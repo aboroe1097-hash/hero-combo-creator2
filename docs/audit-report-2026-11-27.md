@@ -32,7 +32,7 @@
 | `build` | Pass. Warning: 88 S0 multi-level research nodes have no quantitative buff values |
 | `size:check` | **Fail locally**: 34,214 KiB deployed vs 33,384 KiB budget. Machine-dependent (M4) |
 | `smoke:prod` | **Fail**: 3 / 4. CSP inline-handler violations on `#edenHub` (M2) |
-| `smoke` | See the "Smoke run" section at the end |
+| `smoke` | 160 / 184 pass. 21 visual snapshots fail (expected; skipped in CI, M5). 3 functional failures: 2 pass on rerun (load flakes), 1 cold-start race (L13) |
 | Secret scan | Clean. Only `.env.example` is tracked; no keys or private keys found |
 
 The last production deploy (run 521, Oct 11) passed CI. The local failures come from code that newer Chromium exposes (M2) and from dependence on the build machine (M4, M5).
@@ -159,6 +159,20 @@ As a result, any anonymous session can write directly to Firestore and cast the 
 - **L10. Dev-tool advisories.** The root tree has 44 advisories (1 critical, 21 high), almost all through `firebase-tools` and `eslint`, which are dev-only and never shipped. `firebase` (client) 13.x and Playwright 1.65 are available.
 - **L11. The destructive-action override is a plain SHA-256 shipped to the browser.** `js/admin-auth-config.js` gets an unsalted digest injected at build time. It is only a UI confirmation, because rules require `isAdmin()` for the deletes. Still, a short override code can be brute-forced offline from the public bundle, so it shouldn't be treated as a secret.
 - **L12. Heavy initial CSS.** On first paint, `index.html` loads 472 KB (desktop) or 569 KB (mobile) of stylesheets; the entry bundle `ai-launcher-*.css` alone is 421 KB. `admin.html`, `eden-x1`, `eden-x2` and `eden-season` load 660–790 KB. These figures come from `size:check` and sit inside budget, but on the 1.6 Mbps profile used in `scripts/check-size.mjs` that is several seconds of render-blocking download. Splitting the Velo launcher styles out of the critical path would give the biggest win.
+
+- **L13. Clicks before app init are lost.** `tests/p1-specialization-contrib.spec.js:12` clicks `#tabResearchTowers` straight after `domcontentloaded`. On a cold dev server the click lands before the hub handlers are bound, and the page stays on Combo Generator (it failed 1 of 3 runs, then passed once warm). Users who tap a hub button during the first second of load see the same thing. The test should wait for an app-ready signal, and the shell could queue early hub clicks.
+
+## Smoke run
+
+The full `npm run smoke` run took 9.4 minutes: 160 passed and 24 failed. 21 failures are header, combo and admin visual snapshots, which are skipped in CI (M5).
+
+I reran the remaining 3 with `CI=1`:
+
+- `app-smoke.spec.js:5902`, Cyrillic mobile overflow (a popover 6 px past the viewport bottom): passed in isolation. The overflow is font-metric dependent.
+- `p1-eden-navigation-runtime.spec.js:183`, nav loader still visible after 3 s: passed in isolation. Load flake.
+- `p1-specialization-contrib.spec.js:3`: the cold-start race in L13.
+
+`smoke:prod` failed only on the CSP inline-handler violations described in M2.
 
 ## What is in good shape
 
