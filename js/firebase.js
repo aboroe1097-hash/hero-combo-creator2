@@ -450,6 +450,15 @@ export async function isPasswordAuthUser(userOverride = null, _options = {}) {
   }
 }
 
+// The signed-in (non-guest) account's Firebase ID token, for Worker routes that
+// authorize on custom claims. Guests get '' so callers can explain sign-in.
+export async function getFirebaseIdToken(forceRefresh = false) {
+  const user = auth?.currentUser || null;
+  if (!user || user.isAnonymous) return '';
+  const token = await getIdTokenResult(user, forceRefresh);
+  return token?.token || '';
+}
+
 export async function getFirebaseAppCheckToken(forceRefresh = false) {
   const currentAppCheck = await ensureFirebaseAppCheck();
   if (!currentAppCheck) return '';

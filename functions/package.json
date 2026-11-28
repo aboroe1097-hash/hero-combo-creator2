@@ -13,7 +13,7 @@
     "format:check": "prettier --check index.js src/**/*.js"
   },
   "dependencies": {
-    "firebase-admin": "^14.2.0",
+    "firebase-admin": "^14.5.1",
     "firebase-functions": "^7.3.0"
   },
   "devDependencies": {
