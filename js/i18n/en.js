@@ -2183,9 +2183,13 @@ const en = {
   adminActivityTargets: 'Targets',
   adminVoteCandidateTotals: 'Candidate totals',
   adminVoteBallots: 'Ballots',
+  adminVoteFlagSharedSession: 'Same browser voted as {count} members',
+  adminVoteFlagAccountName: 'Signed-in account plays as {name}',
+  adminVoteFlagSummary: "{count} ballots flagged for review. A leader can clear a ballot cast in someone else's name.",
   edenX1VoteNoSimilarMember: 'No similar member found.',
   edenX1VoteSavingShort: 'Saving...',
   edenX1VoteSyncFailed: 'Vote did not sync: {error}',
+  edenX1VoteClaimLimit: 'This browser has already voted under 3 member names this season. If a ballot was cast in your name, ask a leader to clear it.',
 
   edenX1VoteOpen: 'Voting open',
   edenX1VoteClosingSoon: 'Voting closes soon',

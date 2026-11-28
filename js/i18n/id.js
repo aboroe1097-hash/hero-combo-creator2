@@ -1768,6 +1768,7 @@ const id = {
   edenX1VoteNoSimilarMember: 'Tidak ada anggota mirip yang ditemukan.',
   edenX1VoteSavingShort: 'Menyimpan...',
   edenX1VoteSyncFailed: 'Suara tidak tersinkron: {error}',
+  edenX1VoteClaimLimit: 'Browser ini sudah memberikan suara atas nama 3 anggota musim ini. Jika seseorang memilih atas namamu, minta pemimpin untuk menghapusnya.',
   edenX1ModalPlayerBreakdown: 'Rincian pemain',
   adminModalPlayerBreakdown: 'Rincian pemain',
   adminModalActiveHours: 'Jam aktif (waktu game)',
@@ -1779,6 +1780,9 @@ const id = {
   adminActivityTargets: 'Target',
   adminVoteCandidateTotals: 'Total kandidat',
   adminVoteBallots: 'Suara',
+  adminVoteFlagSharedSession: 'Browser yang sama memilih atas nama {count} anggota',
+  adminVoteFlagAccountName: 'Akun yang masuk bermain sebagai {name}',
+  adminVoteFlagSummary: '{count} suara ditandai untuk ditinjau. Pemimpin dapat menghapus suara yang diberikan atas nama orang lain.',
 
   edenX1VoteOpen: 'Pemungutan suara dibuka',
   edenX1VoteClosingSoon: 'Pemungutan suara akan segera ditutup',

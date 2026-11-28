@@ -1761,6 +1761,7 @@ const ru = {
   edenX1VoteNoSimilarMember: 'Похожий участник не найден.',
   edenX1VoteSavingShort: 'Сохранение...',
   edenX1VoteSyncFailed: 'Голос не синхронизирован: {error}',
+  edenX1VoteClaimLimit: 'В этом браузере в этом сезоне уже поданы голоса от имени 3 участников. Если кто-то проголосовал от вашего имени, попросите лидера удалить этот голос.',
   edenX1ModalPlayerBreakdown: 'Разбор игрока',
   adminModalPlayerBreakdown: 'Разбор игрока',
   adminModalActiveHours: 'Активные часы (игровое время)',
@@ -1772,6 +1773,9 @@ const ru = {
   adminActivityTargets: 'Цели',
   adminVoteCandidateTotals: 'Итоги по кандидатам',
   adminVoteBallots: 'Бюллетени',
+  adminVoteFlagSharedSession: 'Один браузер голосовал за {count} участников',
+  adminVoteFlagAccountName: 'Вошедший аккаунт играет как {name}',
+  adminVoteFlagSummary: '{count} бюллетеней отмечено для проверки. Лидер может удалить голос, поданный от чужого имени.',
 
   edenX1VoteOpen: 'Голосование открыто',
   edenX1VoteClosingSoon: 'Голосование скоро закроется',

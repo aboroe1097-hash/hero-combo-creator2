@@ -1218,7 +1218,11 @@ test('client error reports are bounded and not publicly readable', () => {
 
   assert.match(rules, /function validClientError\(\)/);
   assert.match(rules, /match \/errors\/\{errorId\}/);
-  assert.match(rules, /allow create: if signedIn\(\) && validClientError\(\);/);
+  assert.match(
+    rules,
+    /allow create: if signedIn\(\) && validClientError\(\) && validClientErrorId\(errorId\);/
+  );
+  assert.match(rules, /function validClientErrorId\(errorId\)/);
   assert.match(rules, /match \/errors\/\{errorId\}\s*\{\s*allow read, delete: if isAdmin\(\);/);
   assert.match(rules, /request\.resource\.data\.authorId == request\.auth\.uid/);
   assert.match(reporting, /authorId:\s*user\.uid/);

@@ -1671,6 +1671,52 @@ function renderEdenX1VoteHistory() {
   hydrateConductSummaryTableLabels(host);
 }
 
+const edenBallotAccountNames = new Map();
+let edenBallotAccountNamesLoading = false;
+
+// public_profiles is readable by signed-in accounts; a guest session has none.
+async function loadEdenBallotAccountNames(uids) {
+  const missing = uids.filter((uid) => uid && !edenBallotAccountNames.has(uid));
+  if (!missing.length || edenBallotAccountNamesLoading) return;
+  edenBallotAccountNamesLoading = true;
+  try {
+    const db = await ensureCloudSyncReady();
+    if (!db) return;
+    const { doc, getDoc } = await loadFirestoreApi();
+    await Promise.all(
+      missing.slice(0, 300).map(async (uid) => {
+        try {
+          const snap = await getDoc(doc(db, 'public_profiles', uid));
+          edenBallotAccountNames.set(uid, String(snap.exists() ? snap.data()?.gameName || '' : ''));
+        } catch {
+          edenBallotAccountNames.set(uid, '');
+        }
+      })
+    );
+    renderEdenX1VoteResults();
+  } catch {
+    // Flags are advisory; the ballot table still renders without them.
+  } finally {
+    edenBallotAccountNamesLoading = false;
+  }
+}
+
+function renderEdenBallotFlags(vote, sessionVoterKeys) {
+  const flags = [];
+  const sessionCount = sessionVoterKeys.get(vote.voterAuthUid)?.size || 0;
+  if (sessionCount > 1) {
+    flags.push(dashT('adminVoteFlagSharedSession', { count: sessionCount }));
+  }
+  const accountName = edenBallotAccountNames.get(vote.voterAuthUid) || '';
+  if (accountName && compactPlayerIdentity(accountName) !== compactPlayerIdentity(vote.voterName)) {
+    flags.push(dashT('adminVoteFlagAccountName', { name: accountName }));
+  }
+  if (!flags.length) return '';
+  return flags
+    .map((flag) => `<span class="dash-vote-flag" role="note">${esc(flag)}</span>`)
+    .join('');
+}
+
 function renderEdenX1VoteAdmin() {
   renderEdenX1VoteSettings();
   renderEdenX1VoteResults();
@@ -1880,6 +1926,19 @@ function renderEdenX1VoteResults() {
       (a, b) =>
         edenVoteUpdatedAtMs(b) - edenVoteUpdatedAtMs(a) || a.voterName.localeCompare(b.voterName)
     );
+  // Ballot claims (audit M7): a voter name is chosen by the visitor, so flag
+  // ballots for review rather than trusting the name. Only admins see this.
+  const sessionVoterKeys = new Map();
+  ballotRows.forEach((vote) => {
+    if (!vote.voterAuthUid) return;
+    if (!sessionVoterKeys.has(vote.voterAuthUid))
+      sessionVoterKeys.set(vote.voterAuthUid, new Set());
+    sessionVoterKeys.get(vote.voterAuthUid).add(vote.voterKey);
+  });
+  loadEdenBallotAccountNames([...sessionVoterKeys.keys()]);
+  const flaggedBallots = ballotRows.filter((vote) =>
+    renderEdenBallotFlags(vote, sessionVoterKeys)
+  ).length;
   const redirectPanel = renderEdenVoteRedirectPanel(votes, season, totalRows);
 
   host.innerHTML = `<div class="dash-duty-upload-summary">
@@ -1921,12 +1980,13 @@ function renderEdenX1VoteResults() {
     ${redirectPanel}
     <div class="dash-duty-summary-table-wrap">
       <h3 class="dash-modal-section-label">${esc(dashT('adminVoteBallots'))}</h3>
+      ${flaggedBallots ? `<p class="dash-hint dash-vote-flag-summary">${esc(dashT('adminVoteFlagSummary', { count: flaggedBallots }))}</p>` : ''}
       <table class="dash-duty-summary-table">
         <thead><tr><th>${esc(dashT('adminVoteVoter'))}</th><th>${esc(dashT('adminVoteSelection'))}</th><th>${esc(dashT('adminVoteUpdated'))}</th>${dashSuperAdmin === true ? `<th>${esc(dashT('adminEdenVotesBallotAction'))}</th>` : ''}</tr></thead>
         <tbody>${ballotRows
           .map(
             (vote) => `<tr>
-              <td><strong class="dash-duty-cell-value">${esc(vote.voterName)}</strong></td>
+              <td><strong class="dash-duty-cell-value">${esc(vote.voterName)}</strong>${renderEdenBallotFlags(vote, sessionVoterKeys)}</td>
               <td><span class="dash-duty-cell-value">${esc(vote.candidateNames.join(', '))}</span></td>
               <td><span class="dash-duty-cell-value dash-duty-times">${esc(edenVoteUpdatedAtLabel(vote))}</span></td>
               ${dashSuperAdmin === true ? `<td><button type="button" class="dash-btn dash-btn-xs dash-btn-danger" data-eden-vote-delete="${esc(vote.id)}" aria-label="${esc(dashT('adminEdenVotesDeleteBallotFor', { name: vote.voterName }))}">${esc(dashT('adminDelete'))}</button></td>` : ''}

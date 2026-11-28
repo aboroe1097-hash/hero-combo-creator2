@@ -2620,6 +2620,19 @@
 #ocrDashboardRoot .dash-duty-times {
   line-height: 1.35;
 }
+/* Ballot review flags (audit M7): advisory notes for leadership, not verdicts. */
+#ocrDashboardRoot .dash-vote-flag {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--status-warning);
+  overflow-wrap: anywhere;
+}
+#ocrDashboardRoot .dash-vote-flag-summary {
+  margin: 0 0 0.5rem;
+  color: var(--status-warning);
+}
 #ocrDashboardRoot .dash-banner-body {
   padding: 0.75rem 1rem;
 }

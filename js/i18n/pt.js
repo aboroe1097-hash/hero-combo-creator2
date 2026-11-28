@@ -1769,6 +1769,7 @@ const pt = {
   edenX1VoteNoSimilarMember: 'Nenhum membro similar encontrado.',
   edenX1VoteSavingShort: 'Salvando...',
   edenX1VoteSyncFailed: 'O voto não sincronizou: {error}',
+  edenX1VoteClaimLimit: 'Este navegador já votou em nome de 3 membros nesta temporada. Se alguém votou em seu nome, peça a um líder para apagar o voto.',
   edenX1ModalPlayerBreakdown: 'Detalhamento do jogador',
   adminModalPlayerBreakdown: 'Detalhamento do jogador',
   adminModalActiveHours: 'Horas ativas (tempo de jogo)',
@@ -1780,6 +1781,9 @@ const pt = {
   adminActivityTargets: 'Alvos',
   adminVoteCandidateTotals: 'Totais dos candidatos',
   adminVoteBallots: 'Cédulas',
+  adminVoteFlagSharedSession: 'O mesmo navegador votou como {count} membros',
+  adminVoteFlagAccountName: 'A conta conectada joga como {name}',
+  adminVoteFlagSummary: '{count} cédulas marcadas para revisão. Um líder pode apagar uma cédula enviada em nome de outra pessoa.',
 
   edenX1VoteOpen: 'Votação aberta',
   edenX1VoteClosingSoon: 'A votação fecha em breve',

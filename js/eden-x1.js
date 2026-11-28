@@ -123,6 +123,12 @@ const EDEN_ACTIVE_VOTES_PATH = EDEN_IS_PROJECTION
 const EDEN_ACTIVE_VOTE_HISTORY_PATH = EDEN_IS_PROJECTION
   ? edenWorkspaceFirestorePath(EDEN_WORKSPACE_ID, 'voteHistory')
   : EDEN_X1_VOTE_HISTORY_COLLECTION_PATH;
+const EDEN_ACTIVE_VOTE_CLAIMS_PATH = EDEN_WORKSPACE_ID
+  ? edenWorkspaceFirestorePath(EDEN_IS_PROJECTION ? EDEN_WORKSPACE_ID : 'eden-x1', 'voteClaims')
+  : null;
+// firestore.rules caps the voter names one browser session can vote under per
+// season (a main account plus alts); see validEdenVoteClaim.
+const EDEN_VOTE_CLAIM_LIMIT = 3;
 const EDEN_X1_TEAM_VOTE_CATEGORY = 'team_players';
 const EDEN_X1_VOTE_LOCAL_PREFIX = `vts_${EDEN_WORKSPACE_ID.replace('-', '_')}_vote`;
 const EDEN_X1_VOTE_CANDIDATE_INPUT_IDS = [
@@ -2571,31 +2577,72 @@ async function submitEdenTeamVoteForm(form) {
         setEdenVoteStatus(t('edenX1VoteExpired'), 'error');
         return;
       }
-      const batch = writeBatch(db);
-      batch.set(voteRef, {
-        ...localVote,
-        voterAuthUid: user.uid,
-        updatedAt: serverTimestamp(),
-      });
-      if (changed) {
-        const historyRef = doc(collection(db, EDEN_ACTIVE_VOTE_HISTORY_PATH));
-        batch.set(historyRef, {
-          id: historyRef.id,
-          voteId: id,
-          season,
-          category: EDEN_X1_TEAM_VOTE_CATEGORY,
-          voterKey: voter.playerKey,
-          voterName: voter.playerName,
-          previousCandidateKeys,
-          previousCandidateNames,
-          candidateKeys,
-          candidateNames,
-          voterAuthUid: user.uid,
-          action: previousVote ? 'updated' : 'created',
-          createdAt: serverTimestamp(),
-        });
+      const claimId = `${season}__${user.uid}`;
+      const claimRef = EDEN_ACTIVE_VOTE_CLAIMS_PATH
+        ? doc(db, EDEN_ACTIVE_VOTE_CLAIMS_PATH, claimId)
+        : null;
+      let claimKeys = [];
+      if (claimRef) {
+        let claimedKeys = [];
+        try {
+          const claimSnap = await getDoc(claimRef);
+          const stored = claimSnap?.exists?.() ? claimSnap.data()?.voterKeys : [];
+          claimedKeys = Array.isArray(stored) ? stored.map((key) => String(key)) : [];
+        } catch {
+          claimedKeys = [];
+        }
+        claimKeys = [...new Set([...claimedKeys, voter.playerKey])];
+        if (claimKeys.length > EDEN_VOTE_CLAIM_LIMIT) {
+          setEdenVoteStatus(t('edenX1VoteClaimLimit'), 'error');
+          return;
+        }
       }
-      await batch.commit();
+      const commitVote = async (withClaim) => {
+        const batch = writeBatch(db);
+        if (withClaim) {
+          batch.set(claimRef, {
+            id: claimId,
+            season,
+            voterAuthUid: user.uid,
+            voterKeys: claimKeys,
+            updatedAt: serverTimestamp(),
+          });
+        }
+        batch.set(voteRef, {
+          ...localVote,
+          voterAuthUid: user.uid,
+          updatedAt: serverTimestamp(),
+        });
+        if (changed) {
+          const historyRef = doc(collection(db, EDEN_ACTIVE_VOTE_HISTORY_PATH));
+          batch.set(historyRef, {
+            id: historyRef.id,
+            voteId: id,
+            season,
+            category: EDEN_X1_TEAM_VOTE_CATEGORY,
+            voterKey: voter.playerKey,
+            voterName: voter.playerName,
+            previousCandidateKeys,
+            previousCandidateNames,
+            candidateKeys,
+            candidateNames,
+            voterAuthUid: user.uid,
+            action: previousVote ? 'updated' : 'created',
+            createdAt: serverTimestamp(),
+          });
+        }
+        await batch.commit();
+      };
+      try {
+        await commitVote(Boolean(claimRef));
+      } catch (err) {
+        // Rollout window only: the site deploys before the rules that know
+        // the claim collection, and those rules refuse the unknown write. A
+        // vote without its claim is refused once the new rules are live, so
+        // this retry cannot bypass the cap.
+        if (!claimRef || err?.code !== 'permission-denied') throw err;
+        await commitVote(false);
+      }
       localVote.voterAuthUid = user.uid;
     }
     if (!edenVoteWriteContext && isEdenVoteSubmissionClosed()) {

@@ -1740,6 +1740,7 @@ const ar = {
   edenX1VoteNoSimilarMember: 'لم يتم العثور على عضو مشابه.',
   edenX1VoteSavingShort: 'جارٍ الحفظ...',
   edenX1VoteSyncFailed: 'لم تتم مزامنة التصويت: {error}',
+  edenX1VoteClaimLimit: 'صوّت هذا المتصفح بالفعل باسم 3 أعضاء في هذا الموسم. إذا صوّت أحد باسمك، فاطلب من أحد القادة حذف ذلك الصوت.',
   edenX1ModalPlayerBreakdown: 'تفصيل اللاعب',
   adminModalPlayerBreakdown: 'تفصيل اللاعب',
   adminModalActiveHours: 'الساعات النشطة (وقت اللعبة)',
@@ -1751,6 +1752,9 @@ const ar = {
   adminActivityTargets: 'الأهداف',
   adminVoteCandidateTotals: 'مجاميع المرشحين',
   adminVoteBallots: 'الأصوات',
+  adminVoteFlagSharedSession: 'المتصفح نفسه صوّت باسم {count} أعضاء',
+  adminVoteFlagAccountName: 'الحساب المسجّل يلعب باسم {name}',
+  adminVoteFlagSummary: 'تم تمييز {count} أصوات للمراجعة. يمكن للقائد حذف صوت أُدلي به باسم شخص آخر.',
 
   edenX1VoteOpen: 'التصويت مفتوح',
   edenX1VoteClosingSoon: 'التصويت سيغلق قريبًا',

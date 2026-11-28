@@ -1822,6 +1822,7 @@ const fr = {
   edenX1VoteNoSimilarMember: 'Aucun membre similaire trouvé.',
   edenX1VoteSavingShort: 'Enregistrement...',
   edenX1VoteSyncFailed: "Le vote n'a pas été synchronisé : {error}",
+  edenX1VoteClaimLimit: "Ce navigateur a déjà voté au nom de 3 membres cette saison. Si quelqu'un a voté en votre nom, demandez à un responsable de le supprimer.",
   edenX1ModalPlayerBreakdown: 'Détail joueur',
   adminModalPlayerBreakdown: 'Détail joueur',
   adminModalActiveHours: 'Heures actives (temps de jeu)',
@@ -1833,6 +1834,9 @@ const fr = {
   adminActivityTargets: 'Cibles',
   adminVoteCandidateTotals: 'Totaux des candidats',
   adminVoteBallots: 'Bulletins',
+  adminVoteFlagSharedSession: 'Le même navigateur a voté au nom de {count} membres',
+  adminVoteFlagAccountName: 'Le compte connecté joue sous le nom {name}',
+  adminVoteFlagSummary: "{count} bulletins signalés pour vérification. Un responsable peut supprimer un bulletin déposé au nom de quelqu'un d'autre.",
 
   edenX1VoteOpen: 'Vote ouvert',
   edenX1VoteClosingSoon: 'Le vote ferme bientôt',
