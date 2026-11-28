@@ -6,7 +6,7 @@ import {
   getSectorTileIds,
   PARCHMENT_BASE,
 } from './eden-map-assets.js?v=20260708_101500';
-import { SECTOR_FACTION, getEdenSectors, getSectorBounds } from './eden-map-data.js';
+import { getEdenSectors, getSectorBounds } from './eden-map-data.js';
 import { outputCopyText } from './i18n/output-copy.js';
 import { formatLocaleNumber, resolveRuntimeLocale } from './locale-format.js';
 

@@ -17,7 +17,7 @@
 // continuation sheets for columns beyond the current eight.
 
 import { loadSiteModule } from '../../pdf/lib/env.mjs';
-import { icon, resourceIconName } from '../lib/theme.mjs';
+import { icon } from '../lib/theme.mjs';
 
 const TROOP_LABELS = Object.freeze({
   footman: 'Footman',
@@ -25,14 +25,7 @@ const TROOP_LABELS = Object.freeze({
   cavalry: 'Cavalry',
 });
 
-const TROOP_ICONS = Object.freeze({
-  footman: 'footman',
-  archer: 'archer',
-  cavalry: 'cavalry',
-});
-
 const COLUMNS_PER_PAGE = 8; // 2 x 4 grid
-const COLUMNS_PER_CONTINUATION_PAGE = 8;
 
 async function loadSpecialization() {
   const [data, evidence] = await Promise.all([
@@ -40,12 +33,6 @@ async function loadSpecialization() {
     loadSiteModule('js/specialization-towers-medal-evidence.js'),
   ]);
   return { data, evidence };
-}
-
-function titleCase(value) {
-  return String(value || '')
-    .replace(/([a-z])([A-Z])/g, '$1 $2')
-    .replace(/^./, (char) => char.toUpperCase());
 }
 
 /**
@@ -82,10 +69,6 @@ function researchRows({ columns, researchById, evidenceIndex, troop }) {
       unknownCount: rows.length - known.length,
     };
   });
-}
-
-function gridColumnsFor(count) {
-  return count > 4 ? 4 : count > 1 ? 2 : 1;
 }
 
 // One card is the reference's row: a pill for the column, the unlock beside it, the
@@ -152,50 +135,6 @@ function escapeText(value) {
   });
 }
 
-function totalsBlock({ researched, unknownColumns, overall, troop }) {
-  const knownTotal = overall.known;
-  const items = [
-    {
-      label: 'Columns I–VIII',
-      value: knownTotal.columns || null,
-      unknown: !knownTotal.columns,
-      hint: 'Known subtotal',
-    },
-    {
-      label: 'Researches counted',
-      value: knownTotal.researches,
-      hint: `of ${researched.total} researches`,
-    },
-    {
-      label: 'Nodes in the tree',
-      value: researched.nodes,
-      hint: 'structure rows',
-    },
-    {
-      label: 'Columns unknown',
-      value: unknownColumns,
-      unknown: unknownColumns > 0 ? false : undefined,
-      hint: unknownColumns ? 'not stated by the source' : 'every column known',
-    },
-  ];
-  return `
-    <div class="sh-stats sh-stats--4">
-      ${items
-        .map(
-          (item) => `<div class="sh-stat">
-        <span class="sh-stat__label">${escapeText(item.label)}</span>
-        <span class="sh-stat__value${item.unknown ? ' is-unknown' : ''}">${
-          item.value === null || item.value === undefined
-            ? 'Unknown'
-            : Number(item.value).toLocaleString('en-US')
-        }</span>
-        ${item.hint ? `<span class="sh-stat__hint">${escapeText(item.hint)}</span>` : ''}
-      </div>`
-        )
-        .join('')}
-    </div>`;
-}
-
 /**
  * The per-troop sheet: eight column cards, four research rows each, subtotals, and
  * one overall figure for the troop.
@@ -218,12 +157,9 @@ export async function troopSheet({ troop, branding }) {
   const entries = researchRows({ columns, researchById, evidenceIndex, troop });
   const knownColumns = entries.filter((entry) => !entry.incomplete);
   const overallKnown = knownColumns.reduce((sum, entry) => sum + (entry.subtotal || 0), 0);
-  const researchCount = entries.reduce(
-    (sum, entry) => sum + entry.rows.filter((row) => !row.unknown).length,
-    0
-  );
+  entries.reduce((sum, entry) => sum + entry.rows.filter((row) => !row.unknown).length, 0);
   const researchTotal = entries.reduce((sum, entry) => sum + entry.rows.length, 0);
-  const nodeCount = entries.reduce(
+  entries.reduce(
     (sum, entry) => sum + entry.rows.reduce((inner, row) => inner + (row.nodes || 0), 0),
     0
   );

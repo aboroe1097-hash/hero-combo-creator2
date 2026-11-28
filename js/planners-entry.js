@@ -34,7 +34,7 @@ import {
 } from './preset-engine-store.js';
 import { buildPresetShareUrl, decodePresetShare } from './preset-engine-share.js';
 import { parsePresetPayload } from './preset-engine-model.js';
-import { computeCastlePlan, findCastleBlockers } from './castle-planner-model.js';
+import { computeCastlePlan } from './castle-planner-model.js';
 import { computeStaminaProjection, buildStaminaOperationCard } from './stamina-calculator.js';
 import { getExportBranding, drawCanvasFooter } from './export-branding.js';
 import {

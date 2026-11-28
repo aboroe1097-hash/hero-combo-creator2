@@ -4,10 +4,7 @@ import test from 'node:test';
 
 const loaderSource = fs.readFileSync(new URL('../../js/loader-v14.js', import.meta.url), 'utf8');
 const loaderCss = fs.readFileSync(new URL('../../css/loader-v14.css', import.meta.url), 'utf8');
-const motionCss = fs.readFileSync(
-  new URL('../../public/ai-launcher-critical.css', import.meta.url),
-  'utf8'
-);
+fs.readFileSync(new URL('../../public/ai-launcher-critical.css', import.meta.url), 'utf8');
 
 test('Velo walks visible shared loading rails without mounting hidden-tab artwork', () => {
   assert.match(

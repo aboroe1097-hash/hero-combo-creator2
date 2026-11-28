@@ -31,10 +31,6 @@ const HERO_COLUMNS = {
   'combo-snapshots': ['heroes'],
 };
 
-function esc(value) {
-  return String(value ?? '').replace(/\|/g, '\\|').trim();
-}
-
 function parsePOverride(rawP, fallbackVerification, fallbackCredit) {
   const override = { verification: fallbackVerification, credit: fallbackCredit, note: '' };
   if (!rawP) return override;

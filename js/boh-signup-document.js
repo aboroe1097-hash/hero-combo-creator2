@@ -344,18 +344,6 @@ export function mergeRetiredBohSignupFields(values = {}, stored = null) {
  * Document build + validation
  * ------------------------------------------------------------------ */
 
-function normalizedNumber(value, label) {
-  if (value === null || value === undefined || value === '') return null;
-  const number = Number(value);
-  if (!Number.isSafeInteger(number) || number < 0) {
-    throw documentError('invalid_number', `${label} must be a whole number.`, { field: label });
-  }
-  if (number > MAX_POWER_DOCUMENT_VALUE) {
-    throw documentError('invalid_number', `${label} is out of range.`, { field: label });
-  }
-  return number;
-}
-
 /**
  * Turns a filled form (or an admin payload) into the exact document
  * `firestore.rules` accepts.

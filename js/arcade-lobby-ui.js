@@ -514,7 +514,6 @@ function renderCardBests(root) {
 
 let profileApi = null;
 let boardApi = null;
-let uiRoot = null;
 
 function scheduleRefresh(delay = 0) {
   clearTimeout(refreshTimer);
@@ -549,7 +548,6 @@ export function initArcadeLobbyUI(root = document.getElementById('arcadeSection'
   const lobby = root.querySelector('#arcadeLobby');
   if (!lobby || lobby.dataset.arcadeLobbyUiReady === '1') return;
   lobby.dataset.arcadeLobbyUiReady = '1';
-  uiRoot = root;
 
   initArcadeScores();
 

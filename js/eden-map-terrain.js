@@ -251,8 +251,6 @@ function drawIsoDiamond(ctx, cx, cy, w, h, style, seed = 0) {
 
 function drawMountainIso(ctx, worldToIso, scale, mtn) {
   const pts = mtn.polygon.map(p => worldToIso(p.x, p.y));
-  const cx = pts.reduce((s, p) => s + p.x, 0) / pts.length;
-  const cy = pts.reduce((s, p) => s + p.y, 0) / pts.length;
   const h = (mtn.height || 1) * 18 * scale;
   const style = TERRAIN_STYLES.mountain;
 
@@ -332,7 +330,6 @@ function drawParchmentBase(ctx, worldToIso, scale = 1) {
   ctx.clip();
   ctx.strokeStyle = 'rgba(120,100,72,0.14)';
   ctx.lineWidth = 1;
-  const step = Math.max(28, 56 * scale);
   for (let y = b.minY; y <= b.maxY; y += 80) {
     const pts = [];
     for (let x = b.minX; x <= b.maxX; x += 40) {

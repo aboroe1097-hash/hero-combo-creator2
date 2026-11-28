@@ -168,12 +168,6 @@ function compactValue(value) {
   return n.toLocaleString();
 }
 
-function formatSignedNumber(value) {
-  const n = valueOf(value);
-  if (!n) return '0';
-  return `${n > 0 ? '+' : '-'}${Math.abs(n).toLocaleString()}`;
-}
-
 function formatSharePercent(count, total) {
   if (!total) return '0%';
   const share = (count / total) * 100;

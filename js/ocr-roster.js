@@ -1189,7 +1189,6 @@ function showBannerForm(existingIndex = null) {
     const event = $id('dashBannerFormEvent').value.trim();
     const teamRows = document.querySelectorAll('#dashBannerTeamsList .dash-banner-form-row');
     const teams = {};
-    let hasError = false;
     teamRows.forEach((row) => {
       const name = row.querySelector('.dash-banner-team-name').value.trim();
       if (!name) return;
@@ -1412,10 +1411,6 @@ function getDutyMatchStatus(rawName, confirmedName) {
   if (score >= 0.72) return 'likely';
   if (score >= 0.45) return 'weak';
   return 'manual';
-}
-
-function parseDutyNamesFromText(text) {
-  return parseDutyEntriesFromText(text).map((entry) => entry.name);
 }
 
 function normalizeDutyUsageTime(rawTime) {

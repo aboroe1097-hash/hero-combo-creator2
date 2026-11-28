@@ -111,11 +111,8 @@ async function renderCombosToCanvas(combosData, title) {
   ctx.stroke();
 
   const IMG_R   = 54;
-  const IMG_D   = IMG_R * 2;
   const HEROES  = 3;
   const NAME_H  = 18;
-  const ITEM_W  = IMG_D + 20;
-  const HEROES_BLOCK_W = HEROES * ITEM_W + (HEROES - 1) * 10;
 
   const allUrls = combosData.flatMap(c => c.heroes.map(n2 => getHeroImageUrl(n2)));
   const imgCache = {};

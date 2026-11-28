@@ -15,7 +15,6 @@ import { escapeHtml, formatDuration, formatNumber } from '../../scripts/pdf/lib/
 
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
 const read = (path) => readFileSync(join(repoRoot, path), 'utf8');
-const exists = (path) => existsSync(join(repoRoot, path));
 
 const packageJson = JSON.parse(read('package.json'));
 const sizeSource = read('scripts/check-size.mjs');

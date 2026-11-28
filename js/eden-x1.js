@@ -76,7 +76,6 @@ import {
 } from './dashboard-cache-policy.js';
 import { edenWorkspaceFirestorePath, getEdenWorkspace } from './eden-workspaces.js';
 import {
-  EDEN_ACCOUNT_LINK_STATUS,
   EDEN_ACCOUNT_PROFILE_COLLECTION,
   EDEN_SIGNUP_PATH,
   isEdenAccountPlayerResolved,
@@ -142,9 +141,6 @@ const EDEN_X1_VOTE_HELPER_MOBILE_VISIBLE_LIMIT = 3;
 const EDEN_X1_VOTE_HELPER_VISIBLE_LIMIT = 5;
 const EDEN_X1_VOTE_HELPER_FULL_LIMIT = 10;
 const EDEN_X1_MANAGEMENT_VOTE_WINNER_LIMIT = 3;
-const EDEN_X1_ATTACK_WINDOW_DAYS = new Set([0, 2, 4]);
-const EDEN_X1_ATTACK_WINDOW_EPOCH_DOW = 4;
-const MS_PER_DAY = 86_400_000;
 const THEME_STORAGE_KEY = 'vts_theme';
 const WEIGHTED_CONTRIBUTION_COMPACT_KEY = 'vts_weighted_contribution_compact';
 const EDEN_PUBLIC_CACHE_KEY = publicEdenCacheKey(EDEN_WORKSPACE_ID);
@@ -1052,10 +1048,6 @@ function updateEdenVoteSelfPickButton(host, option) {
   button.setAttribute('data-eden-vote-self-key', option.playerKey);
   button.setAttribute('data-eden-vote-self-name', option.playerName);
   bindEdenVoteSelfPickButton(host, button);
-}
-
-function readSavedEdenVoteCandidateNames(vote) {
-  return getEdenVoteSavedSummary(vote).candidateNames;
 }
 
 function findEdenMemberOptionByKey(key) {
@@ -2018,38 +2010,6 @@ function formatEdenTrendAxisTime(row) {
   }
   const fallback = String(row?.time || row?.structure || t('edenX1ModalTime')).trim();
   return fallback.length > 28 ? `${fallback.slice(0, 25)}...` : fallback;
-}
-
-function countAllowedEdenAttackWindowsBeforeDay(dayIndex) {
-  if (!Number.isFinite(dayIndex)) return 0;
-  const wholeWeeks = Math.floor(dayIndex / 7);
-  const remainder = dayIndex - wholeWeeks * 7;
-  let count = wholeWeeks * EDEN_X1_ATTACK_WINDOW_DAYS.size;
-  for (let offset = 0; offset < remainder; offset += 1) {
-    const dow = (EDEN_X1_ATTACK_WINDOW_EPOCH_DOW + offset) % 7;
-    if (EDEN_X1_ATTACK_WINDOW_DAYS.has(dow)) count += 1;
-  }
-  return count;
-}
-
-function edenAttackWindowCoordinate(row, fallbackIndex) {
-  const ms = publicAttackMs(row?.attack || row);
-  if (!Number.isFinite(ms) || ms <= 0) return fallbackIndex;
-  const dayIndex = Math.floor(ms / MS_PER_DAY);
-  const dow = new Date(ms).getUTCDay();
-  const dayFraction = (ms - dayIndex * MS_PER_DAY) / MS_PER_DAY;
-  const base = countAllowedEdenAttackWindowsBeforeDay(dayIndex);
-  if (EDEN_X1_ATTACK_WINDOW_DAYS.has(dow)) return base + dayFraction;
-  return base;
-}
-
-function edenTrendXCoordinates(rows) {
-  const coords = rows.map((row, index) => edenAttackWindowCoordinate(row, index));
-  const finite = coords.every((coord) => Number.isFinite(coord));
-  if (!finite) return rows.map((_, index) => index);
-  const first = coords[0] ?? 0;
-  const allSame = coords.every((coord) => Math.abs(coord - first) < 0.0001);
-  return allSame ? rows.map((_, index) => index) : coords;
 }
 
 function formatEdenTrendTickDate(ms) {
@@ -3276,19 +3236,6 @@ function runEdenNavigationTransition(action) {
       }, remaining);
     });
   });
-}
-
-function activateEdenRewardView(view) {
-  if (!rewardFlowReady || !view) return false;
-  if (currentRewardView === view) {
-    updateRewardFlowControls();
-    return false;
-  }
-  currentTableSort = null;
-  resetWeightedTablePagination(weightedTablePagination);
-  currentRewardView = view;
-  scheduleCurrentTableRender({ scrollIntoView: false });
-  return true;
 }
 
 // One path to the ballot for every entry point: the quick-nav chip, the
@@ -5118,11 +5065,6 @@ function publicAttackDayLabel(attack) {
   return (
     publicGameTimeLabel(attack?.game_time || attack?.time).split(',')[0] || t('edenX1UnknownTime')
   );
-}
-
-function publicAttackHour(attack) {
-  const parsed = parsePublicGameTime(attack?.game_time || attack?.time);
-  return parsed ? parsed.hour : 0;
 }
 
 function publicAverage(values) {

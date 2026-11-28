@@ -20,7 +20,7 @@ function edenT(key) {
 }
 
 export function bindToolbar(state, ctx) {
-  const { plan, layers, pathDraft, root, canvas } = state;
+  const { plan, layers, pathDraft, canvas } = state;
 
   document
     .getElementById('edenSectorSelect')

@@ -7,8 +7,6 @@
 
 import { loadSiteModule } from '../../pdf/lib/env.mjs';
 
-const SKIN_LABELS = Object.freeze({ 1: 'optional', 2: 'recommended', 3: 'must own' });
-
 function skinSummary(combo) {
   const code = String(combo?.skin || '111')
     .padEnd(3, '1')

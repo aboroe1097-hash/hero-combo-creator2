@@ -246,8 +246,6 @@ export function createWorld(options = {}) {
   const events = [];
   let spawnQueue = [];
   let nextId = 1;
-  let nextSpawnAtMs = 0;
-  let cadence = 0;
 
   let currentWave = WAVES[0];
   // A finished (or skipped) tutorial stays finished across restarts.
@@ -529,7 +527,6 @@ export function createWorld(options = {}) {
       }
     }
     spawnQueue.sort((a, b) => a.atMs - b.atMs);
-    nextSpawnAtMs = 0;
     emit('wave', {
       wave: state.wave,
       boss: state.waveIsBoss,
@@ -1908,7 +1905,6 @@ export function createWorld(options = {}) {
     // Derived rather than accumulated: floating-point drift over a long run
     // would otherwise make the same replay end on a different millisecond.
     state.timeMs = state.tick * STEP_MS;
-    cadence += 1;
 
     if (input.skipTutorial) finishTutorial(true);
     if (input.chooseOmen) chooseOmen(input.chooseOmen);

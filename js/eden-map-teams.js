@@ -1,5 +1,5 @@
 // Eden team planning — 4 teams, structure assignments, timeline board
-import { compareGameTimeMinutes, formatGameTimeMinutes, parseGameTimeInput } from './game-time.js';
+import { compareGameTimeMinutes, parseGameTimeInput } from './game-time.js';
 import { getStructurePoints } from './eden-map-data.js';
 import { escapeEdenHtml } from './eden-map-features.js?v=20260708_101500';
 import {

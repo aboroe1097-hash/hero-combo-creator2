@@ -124,7 +124,7 @@ function renderRecordCard(record, deps) {
   const wins = Number(record.wins) || 0;
   const losses = Number(record.losses) || 0;
   const recordedWinRate = battleCount > 0 ? (wins / battleCount) * 100 : 0;
-  const ci = record.confidenceInterval || {};
+  
   const resemblance = scoreAccountResemblance(deps.getAccountProfile(), record);
   const profileLabel = (key) => deps.t(`fieldData.${key}`);
   const dimensionsHtml = resemblance.dimensions

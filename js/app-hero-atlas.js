@@ -1,12 +1,9 @@
 import {
   currentLanguage,
-  selectedSeasons,
-  db,
   seasonColors,
   HERO_ATLAS_ALL_SEASONS,
   POPULATED_HERO_SEASONS,
   paidIconHtml,
-  heroesSection,
   getTroopColorClass,
   getLocalizedTroop,
   getHeroImageUrl,
@@ -20,7 +17,6 @@ import { allHeroesData } from './heroes-data.js';
 import { heroBonusPoints } from './hero-bonuses.js';
 import { escapeHtml, formatLocaleNumber } from './utils.js';
 import {
-  hasSkin,
   getHeroSkins,
   getSkinForHero,
   getSkinCount,
@@ -2117,16 +2113,7 @@ function renderHeroesTab({ suppressLocaleRefresh = false } = {}) {
   const gallerySearchCaret = document.getElementById('skinsGallerySearch')?.selectionStart ?? null;
 
   const stats = computeHeroRankings();
-  const {
-    seasons: selectedSeasons,
-    troop,
-    state,
-    search,
-    selected,
-    view,
-    comboScope,
-    sort,
-  } = _heroesTabState;
+  const { seasons: selectedSeasons, troop, state, search, selected, view, sort } = _heroesTabState;
   const t = translations[currentLanguage] || translations.en;
 
   const mode = _heroesTabState.mode || 'heroes';

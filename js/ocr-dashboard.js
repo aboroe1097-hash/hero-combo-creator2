@@ -1,19 +1,13 @@
 import {
   loadRoster,
-  saveRoster,
   showRosterModal,
   loadRosterSnapshots,
-  saveRosterSnapshots,
-  computeRosterDiff,
   takeRosterSnapshot,
   deleteRosterSnapshot,
   loadAllianceList,
-  saveAllianceList,
   loadRosterAuth,
-  saveRosterAuth,
   rosterLogin,
   rosterLogout,
-  _ensureMember,
   setRosterStatus,
   setRosterAlliance,
   toggleBulkCheck,
@@ -26,11 +20,9 @@ import {
   configureAlliances,
   renderRoster,
   loadBannerRecords,
-  saveBannerRecords,
   showBannerForm,
   deleteBannerRecord,
   renderBanners,
-  getTeamColor,
   hashCode,
   loadDutyRecords,
   showDutyPasteForm,
@@ -69,25 +61,17 @@ import {
   renderAdminTablePager,
   resolveAdminTablePage,
 } from './ocr-render.js';
-import {
-  processFiles,
-  normalizeStructureTarget,
-  parseOcrResults,
-  fmtDate,
-  displayGameTime,
-} from './ocr-engine.js';
+import { processFiles, normalizeStructureTarget, fmtDate, displayGameTime } from './ocr-engine.js';
 import { translations } from './translations.js';
 import { mountBulkSelect } from './admin-bulk-select.js';
 import {
   ACTIVE_EDEN_WORKSPACE,
   ACTIVE_EDEN_WORKSPACE_ID,
   EDEN_WORKSPACE_COLLECTION_PATH,
-  buildEmptyEdenWorkspaceDashboard,
   edenWorkspaceFirestorePath,
   edenWorkspacePublicUrl,
   edenWorkspaceMutationError,
   edenWorkspaceStorageKey,
-  isEdenWorkspaceMutable,
   getEdenWorkspace,
   listEdenWorkspaces,
   parseEdenWorkspaceRecord,
@@ -97,10 +81,8 @@ import {
   EDEN_SNAPSHOT_COLLECTION_KEYS,
   EDEN_SNAPSHOT_DOC_KEYS,
   SEASON_REGISTRY_PATH,
-  SEASON_START_REASONS,
   activeEdenSeason,
   buildEdenSnapshotRecallPlan,
-  defaultEdenSeasonLabel,
   edenRecallDashboardWrite,
   edenSnapshotRecallKeyNeedsAuthorStamp,
   edenSnapshotRecallKeyNeedsTimestamp,
@@ -239,7 +221,6 @@ import {
 } from './contribution-weighting.js';
 import {
   DEFAULT_REWARD_SETTINGS,
-  GUILD_MASTER_SOURCES,
   REWARD_QUOTA_KEYS,
   normalizeRewardSettings,
 } from './eden-reward-settings.js';
@@ -392,31 +373,21 @@ import {
   EX_GUILD_CONTRIBUTION_KEY,
   FS_PATH,
   FS_ROSTER_PATH,
-  ROSTER_USERS,
-  ROSTER_AUTH_KEY,
   ALLIANCE_KEY,
-  ALLIANCE_COUNT,
   LOG_KEY,
-  DURABILITY_TABLE,
   state,
   $id,
   esc,
   log,
   appendLogEntry,
   restoreLogs,
-  tryRepairJson,
-  getSimilarity,
-  getSimilarityAlphaNum,
-  editDistance,
   findBestMatch,
   resolvePlayerNameForAttack,
-  validateTotalDemolition,
   checkOcrService,
   qwenVisionRequest,
   describeOcrRequestError,
   getOcrRetryDelayMs,
   isRetryableOcrRequestError,
-  formatStructureLabel,
   formatDatasetStructureLabel,
   getDatasetStructureTarget,
   isNameOnlyStructure,
@@ -6239,9 +6210,6 @@ JSON SCHEMA: ["Player One", "Player Two", "Player Three"]`;
     { source: 'roster' }
   );
 
-  const prevText = state.rosterSnapshots.length
-    ? state.rosterSnapshots[state.rosterSnapshots.length - 1].members.join('\n')
-    : '';
   const input = prompt(
     dashT('adminRosterReviewExtractedPrompt', { count: unique.length }),
     unique.join('\n')
@@ -9482,14 +9450,6 @@ function collectAdminExportData() {
   };
 }
 
-function buildAdminAllDataRows() {
-  return buildAdminAllDataRowsFromData(collectAdminExportData(), {
-    displayGameTime,
-    structureTarget: getDatasetStructureTarget,
-    rosterDisplayName: readRosterDisplayName,
-  });
-}
-
 async function exportData() {
   try {
     const db = await ensureCloudSyncReady();
@@ -10355,7 +10315,7 @@ export async function bootOcrDashboard() {
     );
 
   // Roster: image upload
-  const rosterZone = $id('dashRosterUploadZone');
+  $id('dashRosterUploadZone');
   const rosterDrop = $id('dashRosterDropZone');
   const rosterInput = $id('dashRosterFileInput');
   if (rosterDrop && rosterInput) {

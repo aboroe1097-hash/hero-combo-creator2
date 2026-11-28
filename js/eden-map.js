@@ -1,22 +1,4 @@
-import {
-  STRUCTURE_TYPES,
-  X1_PLANNING_TARGETS,
-  TEMPLE_TYPES,
-  OVERVIEW_STRUCTURE_TYPES,
-  getEdenSectors,
-  getSectorStructures,
-  getSectorBounds,
-  getStructureLabel,
-  getStructureShort,
-  getStructurePoints,
-  getSectorFaction,
-  syncEdenSectorSelect,
-  isEdenSectorKey,
-  parseCoordInput,
-  findStructureByCoords,
-  findSectorForCoords,
-  ensureEdenDatasetsLoaded,
-} from './eden-map-data.js';
+import { STRUCTURE_TYPES, TEMPLE_TYPES, OVERVIEW_STRUCTURE_TYPES, getEdenSectors, getSectorStructures, getSectorBounds, getStructureLabel, getStructureShort, getStructurePoints, getSectorFaction, syncEdenSectorSelect, isEdenSectorKey, parseCoordInput, findStructureByCoords, findSectorForCoords, ensureEdenDatasetsLoaded } from './eden-map-data.js';
 import { initEdenSeasonPicker } from './eden-map-season.js?v=20260708_101500';
 import {
   MAP_BOUNDS,
@@ -42,30 +24,7 @@ import {
   EDEN_STRATEGY_FLOOR,
 } from './eden-map-assets.js?v=20260708_101500';
 import { initEdenMapUI } from './eden-map-ui.js?v=20260708_101500';
-import {
-  createEmptyPlan,
-  escapeEdenHtml,
-  loadPlansStore,
-  sanitizeEdenPlan,
-  sanitizeEdenPlansStore,
-  savePlansStore,
-  fuzzyIncludes,
-  estimateTravelMinutes,
-  formatTravelTime,
-  hitTestPath,
-  drawSegmentLabels,
-  drawTerritoryOverlay,
-  drawFogOfWar,
-  drawHeatmap,
-  drawSectorSheetFlat,
-  maskReferenceCapitals,
-  animateCamera,
-  exportMapAsPng,
-  drawPlanSketches,
-  applySectorClip,
-  drawSectorIsolateChrome,
-  pathTouchesSector,
-} from './eden-map-features.js?v=20260708_101500';
+import { createEmptyPlan, escapeEdenHtml, loadPlansStore, sanitizeEdenPlan, sanitizeEdenPlansStore, savePlansStore, estimateTravelMinutes, hitTestPath, drawSegmentLabels, drawTerritoryOverlay, drawFogOfWar, drawHeatmap, drawSectorSheetFlat, maskReferenceCapitals, animateCamera, exportMapAsPng, drawPlanSketches, applySectorClip, drawSectorIsolateChrome, pathTouchesSector } from './eden-map-features.js?v=20260708_101500';
 import {
   startScoutSync,
   stopScoutSync,
@@ -78,17 +37,7 @@ import { currentLanguage } from './state.js';
 import { initEdenMapGuide, openEdenGuide } from './eden-map-guide.js';
 import { openLoyaltyFromEden } from './loyalty-calculator.js';
 import { mountGameClock } from './game-time.js';
-import {
-  EDEN_TEAM_IDS,
-  getActiveTeamIds,
-  getTeamInfo,
-  getStructTeamMeta,
-  isTeamPlanEnabled,
-  normalizeTeamPlanSettings,
-  pruneTeamAssignments,
-  setStructTeamMeta,
-  renderTeamBoardHtml,
-} from './eden-map-teams.js';
+import { EDEN_TEAM_IDS, getActiveTeamIds, getTeamInfo, getStructTeamMeta, isTeamPlanEnabled, normalizeTeamPlanSettings, setStructTeamMeta } from './eden-map-teams.js';
 import { initEdenControlTips } from './eden-tooltips.js?v=20260708_101500';
 import { EDEN_MAP_CONFIG } from './eden-map-config.js';
 import { createEdenRoutePlayback } from './eden-route-playback.js';
@@ -148,13 +97,7 @@ const STATUS_COLORS = {
   enemy: '#ef4444',
   neutral: '#94a3b8',
 };
-const CATEGORY_ROW_CLASS = {
-  gate: 'eden-row-gate',
-  town: 'eden-row-town',
-  capital: 'eden-row-capital',
-  stronghold: 'eden-row-capital',
-  temple: 'eden-row-temple',
-};
+
 const MISSION_FALLBACK = {
   id: 'vts',
   name: 'VTS',
