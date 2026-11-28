@@ -33,17 +33,10 @@ import {
   BOH_SIGNUP_ADMIN_PROFILE_IDS,
   BOH_SIGNUP_ADMIN_STAT_KEYS,
   BOH_SIGNUP_ADMIN_UPDATE_KEYS,
-  buildBohAdminSubmissionDocument,
   createBohManualPlayerId,
   createBohSignupAdminHandler,
 } from '../../functions/src/boh-signup-admin.js';
-import {
-  EDEN_ACCOUNT_LINK_STATUS,
-  EDEN_SIGNUP_PATH,
-  isEdenAccountPlayerResolved,
-  readEdenAccountGameName,
-  resolveEdenAccountPlayer,
-} from '../../js/eden-account-link.js';
+import '../../js/eden-account-link.js';
 
 const SEASON = '2027';
 const PROFILE = 'all-star-boh-2027-v1';

@@ -870,10 +870,6 @@ export function mountCombosPlanner(root, adapter = {}) {
     cost: $('cost').value,
     near: $('near').value === 'near',
   });
-  const rankFiltered = () => {
-    const f = rankFilters();
-    return !!(f.hero || f.troop || f.cost || f.near);
-  };
 
   function baseActions(b) {
     if (!editMode) return '';

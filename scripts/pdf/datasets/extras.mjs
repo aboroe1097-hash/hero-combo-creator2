@@ -5,11 +5,6 @@
 import { loadSiteModule } from '../lib/env.mjs';
 import { callout, formatNumber, kpis, section, table } from '../lib/layout.mjs';
 
-const titleCase = (value) =>
-  String(value || '')
-    .replace(/([a-z])([A-Z])/g, '$1 $2')
-    .replace(/^./, (char) => char.toUpperCase());
-
 function compact(text, limit = 220) {
   const value = String(text || '').trim();
   return value.length > limit ? `${value.slice(0, limit - 1)}…` : value;

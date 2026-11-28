@@ -37,9 +37,9 @@
       "storage": "sqlite",
     },
   },
-  // RATE_LIMIT_KV remains optional for the legacy generic OCR route only.
-  // All-Star BoH OCR atomically coordinates actor + global admission through
-  // BOH_OCR_RATE_LIMITER and fails closed without it.
+  // Both OCR routes (Admin OCR and All-Star BoH OCR) atomically coordinate
+  // actor + global admission through BOH_OCR_RATE_LIMITER, each under its own
+  // coordinator, and fail closed without it. RATE_LIMIT_KV is no longer read.
   "vars": {
     "ALLOWED_ORIGINS": "https://roc-vts.com,https://www.roc-vts.com,https://abocombo.web.app,https://abocombo.firebaseapp.com,http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174,http://localhost:5175,http://127.0.0.1:5175,http://localhost:5176,http://127.0.0.1:5176,http://localhost:5177,http://127.0.0.1:5177,http://localhost:4173,http://127.0.0.1:4173,http://localhost:4174,http://127.0.0.1:4174",
     "DASHSCOPE_BASE_URL": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",

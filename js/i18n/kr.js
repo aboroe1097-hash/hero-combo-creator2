@@ -1747,6 +1747,7 @@ const kr = {
   edenX1VoteNoSimilarMember: '비슷한 멤버를 찾을 수 없습니다.',
   edenX1VoteSavingShort: '저장 중...',
   edenX1VoteSyncFailed: '투표가 동기화되지 않았습니다: {error}',
+  edenX1VoteClaimLimit: '이 브라우저에서는 이번 시즌에 이미 3명의 멤버 이름으로 투표했습니다. 누군가 당신의 이름으로 투표했다면 리더에게 삭제를 요청하세요.',
   edenX1ModalPlayerBreakdown: '플레이어 분석',
   adminModalPlayerBreakdown: '플레이어 분석',
   adminModalActiveHours: '활동 시간(게임 시간)',
@@ -1758,6 +1759,9 @@ const kr = {
   adminActivityTargets: '대상',
   adminVoteCandidateTotals: '후보 합계',
   adminVoteBallots: '투표',
+  adminVoteFlagSharedSession: '같은 브라우저가 {count}명의 멤버 이름으로 투표함',
+  adminVoteFlagAccountName: '로그인한 계정의 게임 이름: {name}',
+  adminVoteFlagSummary: '검토가 필요한 투표 {count}건. 리더는 다른 사람 이름으로 제출된 투표를 삭제할 수 있습니다.',
 
   edenX1VoteOpen: '투표 오픈',
   edenX1VoteClosingSoon: '투표 곧 마감',

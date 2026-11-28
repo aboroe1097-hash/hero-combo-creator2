@@ -1757,6 +1757,7 @@ const tr = {
   edenX1VoteNoSimilarMember: 'Benzer üye bulunamadı.',
   edenX1VoteSavingShort: 'Kaydediliyor...',
   edenX1VoteSyncFailed: 'Oy senkronize olmadı: {error}',
+  edenX1VoteClaimLimit: 'Bu tarayıcıdan bu sezon zaten 3 üye adına oy verildi. Biri senin adına oy verdiyse silmesi için bir lidere başvur.',
   edenX1ModalPlayerBreakdown: 'Oyuncu dökümü',
   adminModalPlayerBreakdown: 'Oyuncu dökümü',
   adminModalActiveHours: 'Aktif saatler (oyun saati)',
@@ -1768,6 +1769,9 @@ const tr = {
   adminActivityTargets: 'Hedefler',
   adminVoteCandidateTotals: 'Aday toplamları',
   adminVoteBallots: 'Oylar',
+  adminVoteFlagSharedSession: 'Aynı tarayıcı {count} üye adına oy verdi',
+  adminVoteFlagAccountName: 'Giriş yapan hesap {name} olarak oynuyor',
+  adminVoteFlagSummary: '{count} oy incelenmek üzere işaretlendi. Bir lider başkası adına verilen oyu silebilir.',
 
   edenX1VoteOpen: 'Oylama açık',
   edenX1VoteClosingSoon: 'Oylama yakında kapanıyor',

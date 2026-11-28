@@ -1,7 +1,15 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+
+const PORTRAIT_STUB = readFileSync(new URL('../images/logo-120.webp', import.meta.url));
 
 async function openApp(page) {
   await page.route('https://www.googletagmanager.com/**', route => route.abort());
+  // Render with the pinned image's fonts; see VISUAL_ENVIRONMENT_READY in app-smoke.
+  await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, route => route.abort());
+  await page.route(/^https:\/\/(static\.wixstatic\.com|i\.ibb\.co)\//, route =>
+    route.fulfill({ status: 200, contentType: 'image/webp', body: PORTRAIT_STUB })
+  );
   await page.addInitScript(() => {
     localStorage.setItem('vts_intro_v1_seen', '1');
   });
@@ -36,6 +44,13 @@ async function expectCanvasPainted(page, selector) {
 }
 
 test.describe('visual regression', () => {
+  test.skip(
+    process.env.VTS_VISUAL_DOCKER !== '1',
+    'Visual baselines are rendered in the pinned Playwright image; run npm run visual:docker.'
+  );
+  test.beforeEach(({ browserName }, testInfo) => {
+    testInfo.snapshotSuffix = '';
+  });
   test('combo generator default layout', async ({ page }) => {
     await openApp(page);
     await expect(page.locator('#generatorHeroes .generator-card').first()).toBeVisible({ timeout: 15000 });
@@ -66,7 +81,22 @@ test.describe('visual regression', () => {
     await expectCanvasPainted(page, '#edenMapCanvas');
     await page.locator('#edenMapCanvas').scrollIntoViewIfNeeded();
     await page.evaluate(() => window.stop());
-    const box = await page.locator('#edenMapCanvas').boundingBox();
+    // Measure once the sidebar and canvas have stopped resizing; a box read a
+    // frame early is a couple of pixels short and changes the snapshot size.
+    let box = null;
+    await expect
+      .poll(
+        async () => {
+          const previous = box;
+          await page.waitForTimeout(250);
+          box = await page.locator('#edenMapCanvas').boundingBox();
+          return Boolean(
+            previous && box && previous.width === box.width && previous.height === box.height
+          );
+        },
+        { timeout: 15000 }
+      )
+      .toBe(true);
     expect(box).not.toBeNull();
     const screenshot = await page.screenshot({
       animations: 'disabled',
@@ -74,7 +104,9 @@ test.describe('visual regression', () => {
         x: Math.max(0, Math.floor(box.x)),
         y: Math.max(0, Math.floor(box.y)),
         width: Math.ceil(box.width),
-        height: Math.ceil(box.height)
+        // The canvas height varies by a couple of pixels between runs; a fixed
+        // clip keeps the snapshot size stable (the ratio allowance covers the rest).
+        height: Math.min(640, Math.floor(box.height))
       }
     });
     expect(screenshot).toMatchSnapshot('eden-map-default.png', { maxDiffPixelRatio: 0.06 });

@@ -144,7 +144,7 @@ test('Firestore sanitizer removes undefined values from OCR dashboard data', () 
   assert.equal(JSON.stringify(clean).includes('undefined'), false);
 });
 
-test('Qwen worker requires Firebase App Check configuration before proxying', async () => {
+test('Qwen worker requires Firebase authentication configuration before proxying', async () => {
   const response = await worker.fetch(
     request('/v1/chat/completions', {
       method: 'POST',
@@ -155,18 +155,19 @@ test('Qwen worker requires Firebase App Check configuration before proxying', as
   const body = await response.json();
 
   assert.equal(response.status, 503);
-  assert.match(body.error, /FIREBASE_APP_CHECK_PROJECT_NUMBER/);
+  assert.equal(body.code, 'ocr_not_configured');
 });
 
-test('Qwen worker rejects missing Firebase App Check tokens before proxying', async () => {
+test('Qwen worker rejects requests without a Firebase ID token before proxying', async () => {
   const originalFetch = globalThis.fetch;
   globalThis.fetch = () => {
-    throw new Error('upstream fetch should not run without App Check');
+    throw new Error('upstream fetch should not run without Firebase authentication');
   };
   try {
     const response = await worker.fetch(
       request('/v1/chat/completions', {
         method: 'POST',
+        headers: { 'X-Firebase-AppCheck': 'app-check-only' },
         body: JSON.stringify({
           model: 'qwen-vl-plus',
           messages: [{ role: 'user', content: 'hi' }],
@@ -174,19 +175,21 @@ test('Qwen worker rejects missing Firebase App Check tokens before proxying', as
       }),
       {
         DASHSCOPE_API_KEY: 'secret',
+        FIREBASE_PROJECT_ID: 'demo-project',
         FIREBASE_APP_CHECK_PROJECT_NUMBER: '123456789',
+        FIREBASE_APP_CHECK_APP_ID: '1:123456789:web:abc',
       }
     );
     const body = await response.json();
 
     assert.equal(response.status, 401);
-    assert.match(body.error, /App Check token/);
+    assert.match(body.error, /Firebase authentication is required/);
   } finally {
     globalThis.fetch = originalFetch;
   }
 });
 
-test('Qwen worker status reports whether App Check is configured', async () => {
+test('Qwen worker status reports App Check and an unavailable limiter without the Durable Object', async () => {
   const response = await worker.fetch(request('/status'), {
     DASHSCOPE_API_KEY: 'secret',
     FIREBASE_APP_CHECK_PROJECT_NUMBER: '123456789',
@@ -196,21 +199,22 @@ test('Qwen worker status reports whether App Check is configured', async () => {
   assert.equal(response.status, 200);
   assert.equal(body.configured, true);
   assert.equal(body.appCheckConfigured, true);
+  assert.equal(body.adminAuthRequired, true);
   assert.equal(body.rateLimitDurable, false);
-  assert.equal(body.rateLimitBackend, 'memory');
+  assert.equal(body.rateLimitBackend, 'unavailable');
 });
 
-test('Qwen worker status reports durable rate limiting when KV is bound', async () => {
+test('Qwen worker status reports durable rate limiting when the limiter is bound', async () => {
   const response = await worker.fetch(request('/status'), {
     DASHSCOPE_API_KEY: 'secret',
     FIREBASE_APP_CHECK_PROJECT_NUMBER: '123456789',
-    RATE_LIMIT_KV: {},
+    BOH_OCR_RATE_LIMITER: { getByName() {} },
   });
   const body = await response.json();
 
   assert.equal(response.status, 200);
   assert.equal(body.rateLimitDurable, true);
-  assert.equal(body.rateLimitBackend, 'kv');
+  assert.equal(body.rateLimitBackend, 'durable-object');
 });
 
 test('Qwen worker reports fallback model configuration without exposing secrets', async () => {
@@ -518,6 +522,7 @@ test('Qwen request errors preserve HTTP status and Retry-After', async () => {
       () =>
         qwenVisionRequest([{ role: 'user', content: 'hi' }], {
           appCheckToken: 'test-app-check-token',
+          idToken: 'test-admin-id-token',
         }),
       (err) => {
         assert.equal(err.name, 'QwenVisionRequestError');
@@ -544,6 +549,7 @@ test('Qwen request explains Cloudflare Worker upstream permission denials', asyn
       () =>
         qwenVisionRequest([{ role: 'user', content: 'hi' }], {
           appCheckToken: 'test-app-check-token',
+          idToken: 'test-admin-id-token',
         }),
       (err) => {
         assert.equal(err.name, 'QwenVisionRequestError');
@@ -595,4 +601,41 @@ test('an out-of-balance DashScope account falls back to the second key', async (
   assert.equal(shouldTryNextDashscopeAttempt(400, 'Quota exceeded'), true);
   // A malformed request is the caller's fault; retrying on another key cannot help.
   assert.equal(shouldTryNextDashscopeAttempt(400, 'messages[0].content is invalid'), false);
+});
+
+test('Qwen request sends the admin ID token and refuses guests before calling the Worker', async () => {
+  const originalFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (url, init) => {
+    calls.push({ url: String(url), init });
+    return new Response(JSON.stringify({ choices: [{ message: { content: 'ok' } }] }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  };
+  try {
+    await qwenVisionRequest([{ role: 'user', content: 'hi' }], {
+      appCheckToken: 'test-app-check-token',
+      idToken: 'test-admin-id-token',
+    });
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].init.headers.Authorization, 'Bearer test-admin-id-token');
+    assert.equal(calls[0].init.headers['X-Firebase-AppCheck'], 'test-app-check-token');
+
+    calls.length = 0;
+    await assert.rejects(
+      () =>
+        qwenVisionRequest([{ role: 'user', content: 'hi' }], {
+          appCheckToken: 'test-app-check-token',
+        }),
+      (err) => {
+        assert.equal(err.status, 401);
+        assert.match(err.message, /admin account/);
+        return true;
+      }
+    );
+    assert.equal(calls.length, 0);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });

@@ -1791,6 +1791,7 @@ const es = {
   edenX1VoteNoSimilarMember: 'No se encontró un miembro similar.',
   edenX1VoteSavingShort: 'Guardando...',
   edenX1VoteSyncFailed: 'El voto no se sincronizó: {error}',
+  edenX1VoteClaimLimit: 'Este navegador ya votó a nombre de 3 miembros esta temporada. Si alguien votó en tu nombre, pide a un líder que lo borre.',
   edenX1ModalPlayerBreakdown: 'Desglose del jugador',
   adminModalPlayerBreakdown: 'Desglose del jugador',
   adminModalActiveHours: 'Horas activas (tiempo de juego)',
@@ -1802,6 +1803,9 @@ const es = {
   adminActivityTargets: 'Objetivos',
   adminVoteCandidateTotals: 'Totales de candidatos',
   adminVoteBallots: 'Papeletas',
+  adminVoteFlagSharedSession: 'El mismo navegador votó como {count} miembros',
+  adminVoteFlagAccountName: 'La cuenta conectada juega como {name}',
+  adminVoteFlagSummary: '{count} papeletas marcadas para revisión. Un líder puede borrar una papeleta emitida a nombre de otra persona.',
 
   edenX1VoteOpen: 'Votación abierta',
   edenX1VoteClosingSoon: 'La votación cierra pronto',

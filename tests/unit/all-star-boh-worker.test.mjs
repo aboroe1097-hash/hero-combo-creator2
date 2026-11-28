@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import worker, {
   BohOcrRateLimiter,
   buildBohStatsOcrDashscopePayload,
+  checkAdminOcrRateLimit,
   checkBohStatsOcrRateLimit,
   clearBohStatsOcrRateLimitForTests,
   isSameProjectFirebasePreviewOrigin,
@@ -1346,4 +1347,106 @@ test('verified Admins read a member screenshot without a member grant, with App 
     },
     null
   );
+});
+
+function adminOcrRequest(tokens, body = null) {
+  return new Request('https://worker.example/', {
+    method: 'POST',
+    headers: {
+      Origin: ORIGIN,
+      'Content-Type': 'application/json',
+      ...(tokens.authToken ? { Authorization: `Bearer ${tokens.authToken}` } : {}),
+      'X-Firebase-AppCheck': tokens.appCheckToken,
+    },
+    body: JSON.stringify(
+      body || {
+        model: 'qwen-vl-plus',
+        messages: [{ role: 'user', content: [{ type: 'text', text: 'read this' }] }],
+      }
+    ),
+  });
+}
+
+test('Admin OCR route refuses a valid App Check token without a Firebase ID token', async () => {
+  const tokens = await signedTokens();
+  await withMockFetch(
+    () => {
+      throw new Error('provider must not run without Firebase authentication');
+    },
+    async (providerCalls) => {
+      const response = await worker.fetch(
+        adminOcrRequest({ appCheckToken: tokens.appCheckToken }),
+        baseEnv()
+      );
+      assert.equal(response.status, 401);
+      assert.equal(providerCalls.length, 0);
+    }
+  );
+});
+
+test('Admin OCR route refuses signed-in members without the admin claim', async () => {
+  const tokens = await signedTokens();
+  await withMockFetch(
+    () => {
+      throw new Error('provider must not run for a non-admin caller');
+    },
+    async (providerCalls) => {
+      const response = await worker.fetch(adminOcrRequest(tokens), baseEnv());
+      assert.equal(response.status, 403);
+      assert.equal((await response.json()).code, 'admin_required');
+      assert.equal(providerCalls.length, 0);
+    }
+  );
+});
+
+test('Admin OCR route proxies for admins and fails closed without the durable limiter', async () => {
+  const tokens = await signedTokens({ uid: 'leader-1', admin: true });
+  await withMockFetch(
+    () => Response.json({ choices: [{ message: { content: 'ok' } }] }),
+    async (providerCalls) => {
+      const response = await worker.fetch(adminOcrRequest(tokens), baseEnv());
+      assert.equal(response.status, 200);
+      assert.equal(providerCalls.length, 1);
+    }
+  );
+  await withMockFetch(
+    () => {
+      throw new Error('provider must not run without durable rate limiting');
+    },
+    async (providerCalls) => {
+      const response = await worker.fetch(
+        adminOcrRequest(tokens),
+        baseEnv({ BOH_OCR_RATE_LIMIT_MODE: 'durable' })
+      );
+      assert.equal(response.status, 503);
+      assert.equal((await response.json()).code, 'rate_limit_unavailable');
+      assert.equal(providerCalls.length, 0);
+    }
+  );
+});
+
+test('Admin OCR limiter counts per admin and uses its own durable coordinator', async () => {
+  clearBohStatsOcrRateLimitForTests();
+  const memoryEnv = {
+    BOH_OCR_RATE_LIMIT_MODE: 'memory-test',
+    RATE_LIMIT_MAX_REQUESTS: '1',
+    ADMIN_OCR_GLOBAL_RATE_LIMIT_MAX_REQUESTS: '100',
+  };
+  assert.equal((await checkAdminOcrRateLimit(memoryEnv, 'leader-a')).allowed, true);
+  assert.equal((await checkAdminOcrRateLimit(memoryEnv, 'leader-a')).allowed, false);
+  assert.equal((await checkAdminOcrRateLimit(memoryEnv, 'leader-b')).allowed, true);
+  clearBohStatsOcrRateLimitForTests();
+
+  const names = [];
+  const durableEnv = {
+    BOH_OCR_RATE_LIMIT_MODE: 'durable',
+    BOH_OCR_RATE_LIMITER: {
+      getByName(name) {
+        names.push(name);
+        return { fetch: async () => Response.json({ allowed: true }) };
+      },
+    },
+  };
+  assert.equal((await checkAdminOcrRateLimit(durableEnv, 'leader-a')).allowed, true);
+  assert.deepEqual(names, ['admin-ocr:coordinator']);
 });

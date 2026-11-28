@@ -4,13 +4,11 @@ import {
   ENABLE_RESEARCH_FEATURE,
   activeTechSeasons,
   techSearchQuery,
-  db,
   setActiveTechSeasons,
   setTechSearchQuery,
   getSourceCreditText,
   TechseasonColors,
   TECH_SEASON_ORDER,
-  researchSection,
   currentLanguage,
 } from './state.js';
 // Extracted Research Calculator Module

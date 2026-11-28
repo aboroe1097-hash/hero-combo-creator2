@@ -173,6 +173,9 @@ const it = {
   adminActivityTargets: 'Bersagli',
   adminVoteCandidateTotals: 'Totali candidati',
   adminVoteBallots: 'Schede',
+  adminVoteFlagSharedSession: 'Lo stesso browser ha votato a nome di {count} membri',
+  adminVoteFlagAccountName: "L'account connesso gioca come {name}",
+  adminVoteFlagSummary: '{count} schede segnalate per la revisione. Un leader può cancellare una scheda espressa a nome di un altro.',
   edenX1VoteTitle: 'Voto giocatori di squadra',
   edenX1VoteSubtitle:
     'Voto Eden X1 basato sull’onore. Identificati, scegli fino a quattro compagni e invia di nuovo se devi cambiare voto.',
@@ -228,6 +231,7 @@ const it = {
   edenX1VoteNoSimilarMember: 'Nessun membro simile trovato.',
   edenX1VoteSavingShort: 'Salvataggio...',
   edenX1VoteSyncFailed: 'Voto non sincronizzato: {error}',
+  edenX1VoteClaimLimit: 'Questo browser ha già votato a nome di 3 membri in questa stagione. Se qualcuno ha votato a tuo nome, chiedi a un leader di cancellarlo.',
   edenX1VoteOpen: 'Voto aperto',
   edenX1VoteClosingSoon: 'Il voto chiude presto',
   edenX1VoteStatus: 'Stato voto',

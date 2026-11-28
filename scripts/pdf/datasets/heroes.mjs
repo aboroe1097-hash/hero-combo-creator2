@@ -8,11 +8,6 @@ import { bars, callout, formatNumber, kpis, section, table } from '../lib/layout
 // because it reads DOM elements at module scope.
 const SEASON_ORDER = Object.freeze(['S0', 'S1', 'S2', 'S3', 'S4', 'X1', 'X2', 'X8', 'X10', 'X12']);
 
-const titleCase = (value) =>
-  String(value || '')
-    .replace(/([a-z])([A-Z])/g, '$1 $2')
-    .replace(/^./, (char) => char.toUpperCase());
-
 export async function heroesBySeason() {
   const { allHeroesData } = await loadSiteModule('js/heroes-data.js');
   const { heroSkins } = await loadSiteModule('js/skins-db.js');

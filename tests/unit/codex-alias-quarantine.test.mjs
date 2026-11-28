@@ -23,7 +23,7 @@ test('every alias key is a canonical hero name', () => {
 });
 
 test('every alias entry is well-formed', () => {
-  for (const [canonical, entries] of Object.entries(payload.aliases)) {
+  for (const entries of Object.values(payload.aliases)) {
     assert.ok(Array.isArray(entries));
     for (const entry of entries) {
       assert.equal(typeof entry.alias, 'string');

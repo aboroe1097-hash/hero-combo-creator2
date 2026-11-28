@@ -24,6 +24,16 @@ const overrideHashEnv = String(process.env.VTS_ADMIN_OVERRIDE_HASH || '')
 const overrideCode = String(process.env.VTS_ADMIN_OVERRIDE_CODE || '');
 const overrideHash = overrideHashEnv || (overrideCode ? sha256Hex(overrideCode) : '');
 
+// The digest ships in public JavaScript and is a UI confirmation only (rules
+// enforce the deletes), but a short code can be recovered offline from it.
+// Warn rather than fail so an existing deployment is never blocked by this.
+const MIN_RECOMMENDED_OVERRIDE_LENGTH = 12;
+if (overrideCode && overrideCode.length < MIN_RECOMMENDED_OVERRIDE_LENGTH) {
+  console.warn(
+    `VTS_ADMIN_OVERRIDE_CODE is shorter than ${MIN_RECOMMENDED_OVERRIDE_LENGTH} characters; its public SHA-256 digest is easy to reverse.`
+  );
+}
+
 if (overrideHash && !SHA_256_HEX_RE.test(overrideHash)) {
   console.error('VTS_ADMIN_OVERRIDE_HASH must be a 64-character SHA-256 hex digest.');
   process.exit(1);

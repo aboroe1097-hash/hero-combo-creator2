@@ -47,49 +47,35 @@ import {
 import {
   currentLanguage,
   setCurrentLanguage,
-  heroInfoEnabled,
   setHeroInfoEnabled,
   setSelectedSeasons,
   setSelectedStates,
   setSelectedTypes,
   currentCombo,
   setCurrentCombo,
-  generatorSelectedSeasons,
   setGeneratorSelectedSeasons,
-  generatorSelectedStates,
   setGeneratorSelectedStates,
-  generatorSelectedTypes,
   setGeneratorSelectedTypes,
   setGeneratorSkinsOnly,
   setManualSkinsOnly,
   generatorSelectedHeroes,
-  getUserId,
   setUserId,
   savedCombosCache,
   APP_VERSION,
   ENABLE_RESEARCH_FEATURE,
-  seasonColors,
-  TechseasonColors,
-  TECH_SEASON_ORDER,
-  HERO_ATLAS_ALL_SEASONS,
   POPULATED_HERO_SEASONS,
   DEFAULT_HERO_FILTER_SEASONS,
   DEFAULT_GENERATOR_FILTER_SEASONS,
   languageSelect,
-  availableHeroesEl,
   saveComboBtn,
   clearComboBtn,
   downloadCombosBtn,
   shareAllCombosBtn,
-  savedCombosEl,
-  noCombosMessage,
-  loadingSpinner,
   messageBox,
   messageText,
   messageBoxOkBtn,
   messageBoxCancelBtn,
   manualSection,
-  generatorSection,
   youtubeSection,
   researchSection,
   materialsSection,
@@ -106,14 +92,10 @@ import {
   tabEdenMapBtn,
   tabStrifeBtn,
   tabArcadeBtn,
-  heroesSection,
   edenMapSection,
   strifeSection,
-  specializationSection,
   globalToggleRow,
   comboFooterBar,
-  generatorHeroesEl,
-  generatorResultsEl,
   generateCombosBtn,
   downloadGeneratorBtn,
   seasonFiltersEl,
@@ -122,17 +104,9 @@ import {
   genSeasonFiltersEl,
   genStateFiltersEl,
   genTroopFiltersEl,
-  paidBadgeHtml,
-  paidIconHtml,
-  getTroopColorClass,
-  getLocalizedTroop,
-  getHeroImageUrl,
   heroMatchesFilters,
-  getSeasonCatchupHint,
   getSeasonCatchupItems,
   getComboRankInfo,
-  getCounterLabels,
-  isHeroAlreadyInCombo,
   computeStateSelection,
   computeTypeSelection,
   getCheckedValues,
@@ -184,7 +158,7 @@ function reportDynamicImportFailure(error) {
 
 function loadResearchModule() {
   if (!researchModulePromise) {
-    researchModulePromise = import('./app-research.js?v=20261011_160911').catch((err) => {
+    researchModulePromise = import('./app-research.js?v=20261128_063101').catch((err) => {
       researchModulePromise = null;
       reportDynamicImportFailure(err);
       throw err;
@@ -206,7 +180,7 @@ function loadMaterialModule() {
 
 function loadExportModule() {
   if (!exportModulePromise) {
-    exportModulePromise = import('./app-export.js?v=20261011_160911').catch((error) => {
+    exportModulePromise = import('./app-export.js?v=20261128_063101').catch((error) => {
       exportModulePromise = null;
       reportDynamicImportFailure(error);
       throw error;
@@ -217,7 +191,7 @@ function loadExportModule() {
 
 function loadArcadeModule() {
   if (!arcadeModulePromise) {
-    arcadeModulePromise = import('./arcade-spa.js?v=20261011_160911').catch((error) => {
+    arcadeModulePromise = import('./arcade-spa.js?v=20261128_063101').catch((error) => {
       arcadeModulePromise = null;
       reportDynamicImportFailure(error);
       throw error;
@@ -986,6 +960,8 @@ function wireUIActions({ preserveInitialHash = false } = {}) {
       );
     }
   });
+  // Taps from here on reach the handlers above; loader-v14 stops recording.
+  window.__vtsTabsWired = true;
   wireFilterSets();
   wireGeneratorSkinToggle();
   wireGeneratorSkinNudge();
@@ -1137,9 +1113,9 @@ function wireUIActions({ preserveInitialHash = false } = {}) {
         // The Eden Hub owns the visible sub-tabs, so bind its controls as
         // soon as the template exists. Waiting for the map engine left a
         // short window where a real click on Map was silently dropped.
-        import('./eden-hub.js?v=20261011_160911')
+        import('./eden-hub.js?v=20261128_063101')
           .then((hub) => hub.bootEdenHub())
-          .then(() => import('./eden-map.js?v=20261011_160911'))
+          .then(() => import('./eden-map.js?v=20261128_063101'))
           .then((mod) => mod.bootEdenMapPlanner())
           .then(() => {
             _edenMapReady = true;
@@ -1169,7 +1145,7 @@ function wireUIActions({ preserveInitialHash = false } = {}) {
     if (tabName === 'heroes' && !_heroesTabReady) {
       if (_heroesTabBooting) return;
       _heroesTabBooting = true;
-      import('./app-hero-atlas.js?v=20261011_160911')
+      import('./app-hero-atlas.js?v=20261128_063101')
         .then((mod) => {
           mod.renderHeroesTab();
           _heroesTabReady = true;
@@ -1211,7 +1187,7 @@ function wireUIActions({ preserveInitialHash = false } = {}) {
     if (tabName === 'artifact' && !_artifactReady) {
       if (_artifactBooting) return;
       _artifactBooting = true;
-      import('./app-artifact.js?v=20261011_160911')
+      import('./app-artifact.js?v=20261128_063101')
         .then(async (mod) => {
           await mod.initArtifactCalculator();
           _artifactReady = true;
@@ -1286,7 +1262,7 @@ function wireUIActions({ preserveInitialHash = false } = {}) {
     if (tabName === 'strife' && !_strifeReady) {
       if (_strifeBooting) return;
       _strifeBooting = true;
-      import('./app-strife.js?v=20261011_160911')
+      import('./app-strife.js?v=20261128_063101')
         .then((mod) => mod.initStrifeTool())
         .then(() => {
           _strifeReady = true;
@@ -1339,7 +1315,7 @@ function wireUIActions({ preserveInitialHash = false } = {}) {
     }
     if (tabName === 'youtube' && !_youtubeReady && !_youtubeBooting) {
       _youtubeBooting = true;
-      import('./youtube-v14.js?v=20261011_160911')
+      import('./youtube-v14.js?v=20261128_063101')
         .then((mod) => {
           mod.initYouTubeLibrary();
           _youtubeReady = true;
@@ -1511,7 +1487,7 @@ function wireUIActions({ preserveInitialHash = false } = {}) {
       // calls do not settle in call order, so apply the mode the hub shows once
       // the Atlas has loaded, not the one captured here: otherwise an earlier
       // sub-tab event could undo a later one, such as an early Hero Tables tap.
-      import('./app-hero-atlas.js?v=20261011_160911')
+      import('./app-hero-atlas.js?v=20261128_063101')
         .then((mod) => {
           const mode = _heroesHubModule
             ? _heroesHubModule.atlasModeForSubtab?.(heroesCombosSubtab())
@@ -2119,7 +2095,16 @@ async function startApp() {
   } finally {
     await notifyAppReady();
     window.VTS_ASSET_RECOVERY?.markBootComplete?.();
+    replayEarlyHubTap();
   }
+}
+
+// A hub tap recorded by loader-v14 before the tab handlers existed is applied
+// once boot (including the initial hash route) has settled.
+function replayEarlyHubTap() {
+  const tappedId = window.__vtsEarlyHubTap;
+  window.__vtsEarlyHubTap = '';
+  if (tappedId) document.getElementById(tappedId)?.click();
 }
 
 function initKeyboardAwareLayout() {

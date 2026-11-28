@@ -16,7 +16,6 @@ const CORRECT_TOTAL_POWER = 534_061_498;
 
 const require = createRequire(import.meta.url);
 const { configstore } = require('firebase-tools/lib/configstore');
-const { clientId, clientSecret } = require('firebase-tools/lib/api');
 const { requireAuth } = require('firebase-tools/lib/requireAuth');
 const { Client } = require('firebase-tools/lib/apiv2');
 

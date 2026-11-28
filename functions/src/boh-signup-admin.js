@@ -131,14 +131,7 @@ const PREFERRED_ROLE_VALUES = Object.freeze([
   '',
 ]);
 const FIGHTING_TIME_IDS = Object.freeze(['+12', '+14', '+16']);
-const TEAM_NAME_PREFERENCES = Object.freeze([
-  'iron-wolves',
-  'storm-ravens',
-  'ember-lions',
-  'frost-bears',
-  'night-falcons',
-  'thunder-bulls',
-]);
+
 const SEASON_PATTERN = /^[A-Za-z0-9_-]{1,80}$/;
 const SUBMISSION_ID_PATTERN = /^[A-Za-z0-9_-]{1,128}$/;
 const FIREBASE_UID_PATTERN = /^[A-Za-z0-9_-]{1,128}$/;
@@ -245,11 +238,6 @@ function normalizedEnum(value, allowed, fallback, label) {
 function booleanValue(value, label) {
   if (typeof value !== 'boolean') throw adminError(400, 'invalid_request', label);
   return value;
-}
-
-function optionalBoolean(value, label) {
-  if (value === undefined || value === null) return null;
-  return booleanValue(value, label);
 }
 
 function powerValue(value, label) {

@@ -2,10 +2,10 @@
   <img src="images/logo-120.webp" width="96" height="96" alt="VTS 1097 crest" />
 </p>
 
-# RoC VTS Toolkit - VTS 1097 (v16.6.19)
+# RoC VTS Toolkit - VTS 1097 (v16.6.20)
 
 **The community toolkit for _Rise of Castles: Ice & Fire_, built by and for State 1097.**
-Find your best hero combos, plan research and specialization, prepare for Eden, and run alliance records, all in one place. It works on phones and is available in 13 languages.
+Find your best hero combos, plan research and specialization, prepare for Eden, and run alliance records, all in one place. It works on phones and is available in 12 languages, plus a partial Croatian translation.
 
 <p align="center">
   <a href="https://roc-vts.com"><b>Open the toolkit →</b></a>
@@ -88,7 +88,7 @@ Find your best hero combos, plan research and specialization, prepare for Eden, 
     <td valign="top">
       Every tool is designed for phones as well as desktop. Secondary tools live under <b>More</b>, and <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> opens the command palette on desktop.
       <br /><br />
-      Light and dark themes · 13 languages (English, Arabic, Spanish, Portuguese, French, German, Croatian, Indonesian, Italian, Korean, Russian, Turkish, Chinese) · <b>Velo</b>, the built-in assistant
+      Light and dark themes · 13 languages (English, Arabic, Spanish, Portuguese, French, German, Indonesian, Italian, Korean, Russian, Turkish, Chinese, and a partial Croatian translation) · <b>Velo</b>, the built-in assistant
     </td>
   </tr>
 </table>

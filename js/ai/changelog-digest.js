@@ -1,10 +1,22 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "16.6.19";
+export const VELO_CHANGELOG_DIGEST_VERSION = "16.6.20";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "16.6.20",
+    "date": "2026-11-28",
+    "highlights": [
+      "Require a signed-in Admin for screenshot OCR; the OCR service no longer accepts requests from any visitor, and its rate limit now holds across all servers.",
+      "Shared Eden map links can no longer inject page content through guild, team, time, note or plan names; existing saved plans are cleaned on load.",
+      "Each browser can cast Eden ballots under at most three member names per season, and Admin vote review flags ballots from a browser that voted under several names or whose account plays under a different name.",
+      "Royal Bounty figures and Throne icons now fall back correctly when an image fails to load.",
+      "A hub tab tapped while the page is still starting now opens once the app is ready.",
+      "Community PDFs embed their fonts, so they look the same and are smaller wherever they are built."
+    ]
+  },
   {
     "version": "16.6.19",
     "date": "2026-10-11",
@@ -83,13 +95,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
     "date": "2026-09-27",
     "highlights": [
       "The admin signup table and the VTS Admin growth table flag rows whose dead-troop values were never entered (\"No dead values\"). An untouched member editor saves an all-zero map and a hand-filed row saves none at all; either way the player's comparison is missing a component worth…"
-    ]
-  },
-  {
-    "version": "16.6.10",
-    "date": "2026-09-27",
-    "highlights": [
-      "Reverted the account-id baseline join from 16.6.9: matching is by in-game name again (exact, then the confirmed-alias loose key). One browser or account often files uploads for several people — a member uploading for a friend carries their account id — so a shared account id had…"
     ]
   }
 ].map((release) =>

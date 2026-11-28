@@ -449,14 +449,16 @@ function bytesToBase64(bytes) {
   let binary = '';
   for (const byte of bytes) binary += String.fromCharCode(byte);
   if (typeof btoa === 'function') return btoa(binary);
-  return Buffer.from(bytes).toString('base64');
+  return globalThis.Buffer.from(bytes).toString('base64');
 }
 
 function base64ToBytes(value) {
   const padded =
     value.replaceAll('-', '+').replaceAll('_', '/') + '==='.slice((value.length + 3) % 4);
   const binary =
-    typeof atob === 'function' ? atob(padded) : Buffer.from(padded, 'base64').toString('binary');
+    typeof atob === 'function'
+      ? atob(padded)
+      : globalThis.Buffer.from(padded, 'base64').toString('binary');
   return Uint8Array.from(binary, (character) => character.charCodeAt(0));
 }
 

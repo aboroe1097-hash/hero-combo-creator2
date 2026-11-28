@@ -113,7 +113,6 @@ export const EXCLUDED_SURFACES = Object.freeze([
 ]);
 
 const SOURCE_WORKBOOK = 'Unit Specilization workbook (Ivan & CrazyDD / ΜΟΛΩΝ ΛΑΒΕ)';
-const SOURCE_REPO = 'RoC VTS Toolkit canonical data';
 
 /**
  * Sheets, in catalogue order. `order` is the single source of ordering; a gap is

@@ -1,3 +1,20 @@
+// Hub taps made before app.js wires its tab handlers used to be lost: the page
+// stayed on the Generator (2026-11-27 audit, L13). Remember the last such tap
+// so app.js can replay it once its handlers exist.
+(function rememberEarlyHubTaps(global) {
+  'use strict';
+  var HUB_TAB_IDS = ['tabHeroesCombos', 'tabResearchTowers', 'tabClassDevelopment', 'tabEdenMap'];
+  global.document.addEventListener(
+    'click',
+    function (event) {
+      if (global.__vtsTabsWired) return;
+      var target = event.target && event.target.closest ? event.target.closest('[id]') : null;
+      if (target && HUB_TAB_IDS.indexOf(target.id) !== -1) global.__vtsEarlyHubTap = target.id;
+    },
+    true
+  );
+})(window);
+
 (function initVtsLoader(global) {
   'use strict';
 

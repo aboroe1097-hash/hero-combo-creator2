@@ -5,6 +5,8 @@
 // CSS-width bars rather than canvas: no dependency, crisp at any zoom, and they
 // inherit the table's text metrics.
 
+import { PDF_FONT_STACK, pdfFontFaceCss } from './fonts.mjs';
+
 const ACCENT = '#4f46e5';
 const ACCENT_SOFT = '#eef2ff';
 const INK = '#0f172a';
@@ -50,12 +52,13 @@ export function formatDuration(seconds) {
 
 function styles() {
   return `
+${pdfFontFaceCss()}
 :root { color-scheme: light; }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
+code { font-family: inherit; font-size: .95em; }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
-    Arial, 'DejaVu Sans', sans-serif;
+  font-family: ${PDF_FONT_STACK};
   font-size: 9.5pt;
   line-height: 1.5;
   color: ${INK};

@@ -28,7 +28,6 @@ function wantsTutorial(mode) {
   }
 }
 
-const THEME_KEY = 'vts_theme';
 const HERO_KEY = 'vts_siege_hero';
 
 function params() {
@@ -107,7 +106,7 @@ async function boot() {
   const requestedMap = MAP_ORDER.includes(params().get('map')) ? params().get('map') : 'keep';
   const mapId =
     mode === 'daily' ? dailySiegeFor(seedDateOverride || new Date()).mapId : requestedMap;
-  const map = mapById(mapId);
+  mapById(mapId);
   const hero = heroForToday(mapId);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const webgl = webglAvailable();

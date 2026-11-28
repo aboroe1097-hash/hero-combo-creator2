@@ -24,6 +24,9 @@ service cloud.firestore {
     }
 
     // Team/public emergency pause. Superadmins retain recovery access.
+    // feature '' is deliberate: those writes (conduct, duty weights, reward
+    // settings, throne buffs, arcade scores) map to no pausable feature and
+    // stop only under the global readOnly switch.
     function operationalWritesAllowed(feature) {
       let path = /databases/$(database)/documents/vts_admin/operations_config;
       return isSuperAdmin() || !exists(path)
@@ -771,6 +774,39 @@ service cloud.firestore {
     function validEdenX1VotePath(voteId) {
       return request.resource.data.id == voteId
         && voteId == request.resource.data.season + '__team_players__' + request.resource.data.voterKey;
+    }
+
+    // Ballot claims (2026-11-27 audit, M7): a ballot names its voter by a
+    // roster key the visitor chooses, so one browser session (auth uid) may
+    // claim at most three voter keys per season (a main account plus alts).
+    // The claim document grows only, is written in the same batch as the vote,
+    // and every non-admin vote write must find its voter key in it.
+    function validEdenVoteClaim(claimId) {
+      let claim = request.resource.data;
+      return claim.keys().hasOnly(['id', 'season', 'voterAuthUid', 'voterKeys', 'updatedAt'])
+        && claim.keys().hasAll(['id', 'season', 'voterAuthUid', 'voterKeys', 'updatedAt'])
+        && claim.id == claimId
+        && claim.season is string && claim.season.size() > 0 && claim.season.size() <= 80
+        && claim.voterAuthUid == request.auth.uid
+        && claimId == claim.season + '__' + request.auth.uid
+        && claim.voterKeys is list
+        && claim.voterKeys.size() >= 1 && claim.voterKeys.size() <= 3
+        && claim.updatedAt == request.time;
+    }
+
+    function growsEdenVoteClaim() {
+      return resource.data.voterAuthUid == request.auth.uid
+        && request.resource.data.season == resource.data.season
+        && request.resource.data.voterKeys.hasAll(resource.data.voterKeys);
+    }
+
+    function edenVoteClaimId() {
+      return request.resource.data.season + '__' + request.auth.uid;
+    }
+
+    function claimsEdenVoter(claimPath) {
+      return isAdmin()
+        || getAfter(claimPath).data.voterKeys.hasAny([request.resource.data.voterKey]);
     }
 
     function canGetOwnEdenX1Vote(voteId) {
@@ -2703,9 +2739,20 @@ service cloud.firestore {
       allow delete: if isOwner(uid);
     }
 
+    // At most ten reports per account per UTC hour (audit L1): the client
+    // names each report uid__hour__slot, and an existing id is an update, which
+    // is refused, so a slot cannot be reused.
+    function validClientErrorId(errorId) {
+      let prefix = request.auth.uid + '__' + string(int(request.time.toMillis() / 3600000)) + '__';
+      return errorId in [
+        prefix + '0', prefix + '1', prefix + '2', prefix + '3', prefix + '4',
+        prefix + '5', prefix + '6', prefix + '7', prefix + '8', prefix + '9'
+      ];
+    }
+
     match /errors/{errorId} {
       allow read, delete: if isAdmin();
-      allow create: if signedIn() && validClientError();
+      allow create: if signedIn() && validClientError() && validClientErrorId(errorId);
       allow update: if false;
     }
 
@@ -2945,6 +2992,10 @@ service cloud.firestore {
       }
     }
 
+    // Public by design (2026-11-27 audit, M3): these are the Eden X1 season's
+    // published leaderboard inputs, read directly by the public X1 archive page.
+    // Later seasons publish the same dashboard and roster through
+    // public_projection instead. X1 is archived, so nothing here can change.
     match /vts_admin/dashboard_data {
       allow read: if signedIn();
       allow create: if edenWorkspaceWritable('eden-x1')
@@ -3066,13 +3117,26 @@ service cloud.firestore {
         && operationalWritesAllowed('votes')
         && (signedIn()
         && validEdenX1Vote()
-        && validEdenX1VotePath(voteId));
+        && validEdenX1VotePath(voteId)
+        && claimsEdenVoter(/databases/$(database)/documents/vts_admin/eden_x1_vote_claims/records/$(edenVoteClaimId())));
       allow update: if edenWorkspaceWritable('eden-x1')
         && operationalWritesAllowed('votes')
         && (signedIn()
         && validEdenX1Vote()
         && validEdenX1VotePath(voteId)
-        && (isAdmin() || resource.data.voterAuthUid == request.auth.uid));
+        && (isAdmin() || resource.data.voterAuthUid == request.auth.uid)
+        && claimsEdenVoter(/databases/$(database)/documents/vts_admin/eden_x1_vote_claims/records/$(edenVoteClaimId())));
+    }
+
+    match /vts_admin/eden_x1_vote_claims/records/{claimId} {
+      allow get: if isAdmin() || (signedIn() && resource.data.voterAuthUid == request.auth.uid);
+      allow list: if isAdmin();
+      allow create: if edenWorkspaceWritable('eden-x1') && operationalWritesAllowed('votes')
+        && signedIn() && validEdenVoteClaim(claimId);
+      allow update: if edenWorkspaceWritable('eden-x1') && operationalWritesAllowed('votes')
+        && signedIn() && validEdenVoteClaim(claimId) && growsEdenVoteClaim();
+      allow delete: if edenWorkspaceWritable('eden-x1') && operationalWritesAllowed('votes')
+        && isAdmin();
     }
 
     match /vts_admin/eden_x1_vote_history/records/{historyId} {
@@ -3284,13 +3348,26 @@ service cloud.firestore {
         && operationalWritesAllowed('votes')
         && (signedIn()
         && validEdenX1Vote()
-        && validEdenX1VotePath(voteId));
+        && validEdenX1VotePath(voteId)
+        && claimsEdenVoter(/databases/$(database)/documents/vts_admin/eden_x2_vote_claims/records/$(edenVoteClaimId())));
       allow update: if edenWorkspaceWritable('eden-x2')
         && operationalWritesAllowed('votes')
         && (signedIn()
         && validEdenX1Vote()
         && validEdenX1VotePath(voteId)
-        && (isAdmin() || resource.data.voterAuthUid == request.auth.uid));
+        && (isAdmin() || resource.data.voterAuthUid == request.auth.uid)
+        && claimsEdenVoter(/databases/$(database)/documents/vts_admin/eden_x2_vote_claims/records/$(edenVoteClaimId())));
+    }
+
+    match /vts_admin/eden_x2_vote_claims/records/{claimId} {
+      allow get: if isAdmin() || (signedIn() && resource.data.voterAuthUid == request.auth.uid);
+      allow list: if isAdmin();
+      allow create: if edenWorkspaceWritable('eden-x2') && operationalWritesAllowed('votes')
+        && signedIn() && validEdenVoteClaim(claimId);
+      allow update: if edenWorkspaceWritable('eden-x2') && operationalWritesAllowed('votes')
+        && signedIn() && validEdenVoteClaim(claimId) && growsEdenVoteClaim();
+      allow delete: if edenWorkspaceWritable('eden-x2') && operationalWritesAllowed('votes')
+        && isAdmin();
     }
 
     match /vts_admin/eden_x2_vote_history/records/{historyId} {
@@ -3447,12 +3524,25 @@ service cloud.firestore {
       allow delete: if isSuperAdmin() && writableDynamicEden(workspaceId, 'votes');
       allow create: if signedIn() && writableDynamicEden(workspaceId, 'votes')
         && dynamicEdenVotingOpen(workspaceId)
-        && validEdenX1Vote() && validEdenX1VotePath(voteId);
+        && validEdenX1Vote() && validEdenX1VotePath(voteId)
+        && claimsEdenVoter(/databases/$(database)/documents/eden_seasons/$(workspaceId)/vote_claims/$(edenVoteClaimId()));
       allow update: if signedIn() && writableDynamicEden(workspaceId, 'votes')
         && dynamicEdenVotingOpen(workspaceId)
         && get(/databases/$(database)/documents/eden_seasons/$(workspaceId)/data/vote_settings).data.allowEditing == true
         && validEdenX1Vote() && validEdenX1VotePath(voteId)
-        && (isAdmin() || resource.data.voterAuthUid == request.auth.uid);
+        && (isAdmin() || resource.data.voterAuthUid == request.auth.uid)
+        && claimsEdenVoter(/databases/$(database)/documents/eden_seasons/$(workspaceId)/vote_claims/$(edenVoteClaimId()));
+    }
+
+    match /eden_seasons/{workspaceId}/vote_claims/{claimId} {
+      allow get: if isAdmin() || (signedIn() && resource.data.voterAuthUid == request.auth.uid);
+      allow list: if isAdmin();
+      allow create: if signedIn() && writableDynamicEden(workspaceId, 'votes')
+        && dynamicEdenVotingOpen(workspaceId) && validEdenVoteClaim(claimId);
+      allow update: if signedIn() && writableDynamicEden(workspaceId, 'votes')
+        && dynamicEdenVotingOpen(workspaceId) && validEdenVoteClaim(claimId)
+        && growsEdenVoteClaim();
+      allow delete: if isAdmin() && writableDynamicEden(workspaceId, 'votes');
     }
 
     match /eden_seasons/{workspaceId}/vote_history/{historyId} {

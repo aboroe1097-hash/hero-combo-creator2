@@ -309,7 +309,7 @@ function renderAidingSkillFigures() {
             height="${figure.height}"
             loading="lazy"
             decoding="async"
-            onerror="this.closest('figure')?.remove()"
+            data-bounty-remove-figure-on-error
           />
           <figcaption>${escapeHtml(bt(figure.caption))}</figcaption>
         </figure>`
@@ -498,6 +498,17 @@ export function renderBountyGuide(root) {
   renderBountyGuideNow(root);
 }
 
+function bindFigureFallbacks(root) {
+  root.querySelectorAll('img[data-bounty-remove-figure-on-error]').forEach((img) => {
+    const removeFigure = () => img.closest('figure')?.remove();
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) {
+      removeFigure();
+      return;
+    }
+    img.addEventListener('error', removeFigure, { once: true });
+  });
+}
+
 let lastRoot = null;
 let languageBound = false;
 
@@ -518,6 +529,9 @@ function renderBountyGuideNow(root) {
     </main>
     ${renderCredits()}
   `;
+  // The page CSP forbids inline event handlers, so the missing-image fallback
+  // is attached here rather than as an onerror attribute.
+  bindFigureFallbacks(root);
   wireInteractions(root);
   mounted = true;
 }

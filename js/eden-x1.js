@@ -76,7 +76,6 @@ import {
 } from './dashboard-cache-policy.js';
 import { edenWorkspaceFirestorePath, getEdenWorkspace } from './eden-workspaces.js';
 import {
-  EDEN_ACCOUNT_LINK_STATUS,
   EDEN_ACCOUNT_PROFILE_COLLECTION,
   EDEN_SIGNUP_PATH,
   isEdenAccountPlayerResolved,
@@ -92,7 +91,7 @@ import {
 } from './eden-public-season.js';
 import { SEASON_REGISTRY_PATH, normalizeSeasonRegistry } from './eden-seasons.js';
 
-export const APP_VERSION = '16.6.19';
+export const APP_VERSION = '16.6.20';
 // Every new season uses the published projection; legacy X1 retains its archive.
 const EDEN_WORKSPACE_ID = resolvePublicEdenWorkspace({
   workspace: document.body?.dataset?.edenWorkspace,
@@ -123,6 +122,12 @@ const EDEN_ACTIVE_VOTES_PATH = EDEN_IS_PROJECTION
 const EDEN_ACTIVE_VOTE_HISTORY_PATH = EDEN_IS_PROJECTION
   ? edenWorkspaceFirestorePath(EDEN_WORKSPACE_ID, 'voteHistory')
   : EDEN_X1_VOTE_HISTORY_COLLECTION_PATH;
+const EDEN_ACTIVE_VOTE_CLAIMS_PATH = EDEN_WORKSPACE_ID
+  ? edenWorkspaceFirestorePath(EDEN_IS_PROJECTION ? EDEN_WORKSPACE_ID : 'eden-x1', 'voteClaims')
+  : null;
+// firestore.rules caps the voter names one browser session can vote under per
+// season (a main account plus alts); see validEdenVoteClaim.
+const EDEN_VOTE_CLAIM_LIMIT = 3;
 const EDEN_X1_TEAM_VOTE_CATEGORY = 'team_players';
 const EDEN_X1_VOTE_LOCAL_PREFIX = `vts_${EDEN_WORKSPACE_ID.replace('-', '_')}_vote`;
 const EDEN_X1_VOTE_CANDIDATE_INPUT_IDS = [
@@ -136,9 +141,6 @@ const EDEN_X1_VOTE_HELPER_MOBILE_VISIBLE_LIMIT = 3;
 const EDEN_X1_VOTE_HELPER_VISIBLE_LIMIT = 5;
 const EDEN_X1_VOTE_HELPER_FULL_LIMIT = 10;
 const EDEN_X1_MANAGEMENT_VOTE_WINNER_LIMIT = 3;
-const EDEN_X1_ATTACK_WINDOW_DAYS = new Set([0, 2, 4]);
-const EDEN_X1_ATTACK_WINDOW_EPOCH_DOW = 4;
-const MS_PER_DAY = 86_400_000;
 const THEME_STORAGE_KEY = 'vts_theme';
 const WEIGHTED_CONTRIBUTION_COMPACT_KEY = 'vts_weighted_contribution_compact';
 const EDEN_PUBLIC_CACHE_KEY = publicEdenCacheKey(EDEN_WORKSPACE_ID);
@@ -1046,10 +1048,6 @@ function updateEdenVoteSelfPickButton(host, option) {
   button.setAttribute('data-eden-vote-self-key', option.playerKey);
   button.setAttribute('data-eden-vote-self-name', option.playerName);
   bindEdenVoteSelfPickButton(host, button);
-}
-
-function readSavedEdenVoteCandidateNames(vote) {
-  return getEdenVoteSavedSummary(vote).candidateNames;
 }
 
 function findEdenMemberOptionByKey(key) {
@@ -2014,38 +2012,6 @@ function formatEdenTrendAxisTime(row) {
   return fallback.length > 28 ? `${fallback.slice(0, 25)}...` : fallback;
 }
 
-function countAllowedEdenAttackWindowsBeforeDay(dayIndex) {
-  if (!Number.isFinite(dayIndex)) return 0;
-  const wholeWeeks = Math.floor(dayIndex / 7);
-  const remainder = dayIndex - wholeWeeks * 7;
-  let count = wholeWeeks * EDEN_X1_ATTACK_WINDOW_DAYS.size;
-  for (let offset = 0; offset < remainder; offset += 1) {
-    const dow = (EDEN_X1_ATTACK_WINDOW_EPOCH_DOW + offset) % 7;
-    if (EDEN_X1_ATTACK_WINDOW_DAYS.has(dow)) count += 1;
-  }
-  return count;
-}
-
-function edenAttackWindowCoordinate(row, fallbackIndex) {
-  const ms = publicAttackMs(row?.attack || row);
-  if (!Number.isFinite(ms) || ms <= 0) return fallbackIndex;
-  const dayIndex = Math.floor(ms / MS_PER_DAY);
-  const dow = new Date(ms).getUTCDay();
-  const dayFraction = (ms - dayIndex * MS_PER_DAY) / MS_PER_DAY;
-  const base = countAllowedEdenAttackWindowsBeforeDay(dayIndex);
-  if (EDEN_X1_ATTACK_WINDOW_DAYS.has(dow)) return base + dayFraction;
-  return base;
-}
-
-function edenTrendXCoordinates(rows) {
-  const coords = rows.map((row, index) => edenAttackWindowCoordinate(row, index));
-  const finite = coords.every((coord) => Number.isFinite(coord));
-  if (!finite) return rows.map((_, index) => index);
-  const first = coords[0] ?? 0;
-  const allSame = coords.every((coord) => Math.abs(coord - first) < 0.0001);
-  return allSame ? rows.map((_, index) => index) : coords;
-}
-
 function formatEdenTrendTickDate(ms) {
   if (!Number.isFinite(ms) || ms <= 0) return '';
   return new Intl.DateTimeFormat(currentLang || undefined, {
@@ -2571,31 +2537,72 @@ async function submitEdenTeamVoteForm(form) {
         setEdenVoteStatus(t('edenX1VoteExpired'), 'error');
         return;
       }
-      const batch = writeBatch(db);
-      batch.set(voteRef, {
-        ...localVote,
-        voterAuthUid: user.uid,
-        updatedAt: serverTimestamp(),
-      });
-      if (changed) {
-        const historyRef = doc(collection(db, EDEN_ACTIVE_VOTE_HISTORY_PATH));
-        batch.set(historyRef, {
-          id: historyRef.id,
-          voteId: id,
-          season,
-          category: EDEN_X1_TEAM_VOTE_CATEGORY,
-          voterKey: voter.playerKey,
-          voterName: voter.playerName,
-          previousCandidateKeys,
-          previousCandidateNames,
-          candidateKeys,
-          candidateNames,
-          voterAuthUid: user.uid,
-          action: previousVote ? 'updated' : 'created',
-          createdAt: serverTimestamp(),
-        });
+      const claimId = `${season}__${user.uid}`;
+      const claimRef = EDEN_ACTIVE_VOTE_CLAIMS_PATH
+        ? doc(db, EDEN_ACTIVE_VOTE_CLAIMS_PATH, claimId)
+        : null;
+      let claimKeys = [];
+      if (claimRef) {
+        let claimedKeys = [];
+        try {
+          const claimSnap = await getDoc(claimRef);
+          const stored = claimSnap?.exists?.() ? claimSnap.data()?.voterKeys : [];
+          claimedKeys = Array.isArray(stored) ? stored.map((key) => String(key)) : [];
+        } catch {
+          claimedKeys = [];
+        }
+        claimKeys = [...new Set([...claimedKeys, voter.playerKey])];
+        if (claimKeys.length > EDEN_VOTE_CLAIM_LIMIT) {
+          setEdenVoteStatus(t('edenX1VoteClaimLimit'), 'error');
+          return;
+        }
       }
-      await batch.commit();
+      const commitVote = async (withClaim) => {
+        const batch = writeBatch(db);
+        if (withClaim) {
+          batch.set(claimRef, {
+            id: claimId,
+            season,
+            voterAuthUid: user.uid,
+            voterKeys: claimKeys,
+            updatedAt: serverTimestamp(),
+          });
+        }
+        batch.set(voteRef, {
+          ...localVote,
+          voterAuthUid: user.uid,
+          updatedAt: serverTimestamp(),
+        });
+        if (changed) {
+          const historyRef = doc(collection(db, EDEN_ACTIVE_VOTE_HISTORY_PATH));
+          batch.set(historyRef, {
+            id: historyRef.id,
+            voteId: id,
+            season,
+            category: EDEN_X1_TEAM_VOTE_CATEGORY,
+            voterKey: voter.playerKey,
+            voterName: voter.playerName,
+            previousCandidateKeys,
+            previousCandidateNames,
+            candidateKeys,
+            candidateNames,
+            voterAuthUid: user.uid,
+            action: previousVote ? 'updated' : 'created',
+            createdAt: serverTimestamp(),
+          });
+        }
+        await batch.commit();
+      };
+      try {
+        await commitVote(Boolean(claimRef));
+      } catch (err) {
+        // Rollout window only: the site deploys before the rules that know
+        // the claim collection, and those rules refuse the unknown write. A
+        // vote without its claim is refused once the new rules are live, so
+        // this retry cannot bypass the cap.
+        if (!claimRef || err?.code !== 'permission-denied') throw err;
+        await commitVote(false);
+      }
       localVote.voterAuthUid = user.uid;
     }
     if (!edenVoteWriteContext && isEdenVoteSubmissionClosed()) {
@@ -3229,19 +3236,6 @@ function runEdenNavigationTransition(action) {
       }, remaining);
     });
   });
-}
-
-function activateEdenRewardView(view) {
-  if (!rewardFlowReady || !view) return false;
-  if (currentRewardView === view) {
-    updateRewardFlowControls();
-    return false;
-  }
-  currentTableSort = null;
-  resetWeightedTablePagination(weightedTablePagination);
-  currentRewardView = view;
-  scheduleCurrentTableRender({ scrollIntoView: false });
-  return true;
 }
 
 // One path to the ballot for every entry point: the quick-nav chip, the
@@ -5071,11 +5065,6 @@ function publicAttackDayLabel(attack) {
   return (
     publicGameTimeLabel(attack?.game_time || attack?.time).split(',')[0] || t('edenX1UnknownTime')
   );
-}
-
-function publicAttackHour(attack) {
-  const parsed = parsePublicGameTime(attack?.game_time || attack?.time);
-  return parsed ? parsed.hour : 0;
 }
 
 function publicAverage(values) {

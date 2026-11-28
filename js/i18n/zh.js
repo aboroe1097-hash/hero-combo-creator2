@@ -1711,6 +1711,7 @@ const zh = {
   edenX1VoteNoSimilarMember: '未找到相似成员。',
   edenX1VoteSavingShort: '正在保存...',
   edenX1VoteSyncFailed: '投票未同步：{error}',
+  edenX1VoteClaimLimit: '此浏览器本赛季已以 3 名成员的名义投票。如果有人以你的名义投票，请联系领导删除。',
   edenX1ModalPlayerBreakdown: '玩家明细',
   adminModalPlayerBreakdown: '玩家明细',
   adminModalActiveHours: '活跃时段（游戏时间）',
@@ -1722,6 +1723,9 @@ const zh = {
   adminActivityTargets: '目标',
   adminVoteCandidateTotals: '候选人合计',
   adminVoteBallots: '选票',
+  adminVoteFlagSharedSession: '同一浏览器以 {count} 名成员的名义投票',
+  adminVoteFlagAccountName: '已登录账号的游戏名为 {name}',
+  adminVoteFlagSummary: '{count} 张选票已标记待审核。领导可以删除以他人名义投出的选票。',
 
   edenX1VoteOpen: '投票开放',
   edenX1VoteClosingSoon: '投票即将关闭',
