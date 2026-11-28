@@ -36,6 +36,8 @@
     "test:unit": "node --test tests/unit/*.test.mjs",
     "smoke": "playwright test tests/app-smoke.spec.js tests/p1- --reporter=line",
     "smoke:prod": "playwright test --config=playwright.production.config.js --reporter=line",
+    "visual:docker": "node scripts/visual-docker.mjs",
+    "visual:docker:update": "node scripts/visual-docker.mjs --update-snapshots",
     "version:check": "node scripts/check-version-consistency.mjs",
     "verify:deploy": "node scripts/verify-deploy.mjs",
     "worker:check": "npx wrangler deploy --dry-run",
@@ -55,7 +57,11 @@
     "siege:dev": "vite --open /eden-siege.html",
     "siege:test": "playwright test --config=playwright.siege.config.js --reporter=line",
     "rules:emulator": "firebase emulators:exec --only firestore --project demo-comp12 \"node scripts/rules-emulator/competition12.mjs\"",
-    "rules:emulator:combos": "firebase emulators:exec --only firestore --project demo-combos \"node scripts/rules-emulator/combos-plan.mjs\""
+    "rules:emulator:combos": "firebase emulators:exec --only firestore --project demo-combos \"node scripts/rules-emulator/combos-plan.mjs\"",
+    "rules:emulator:eden": "firebase emulators:exec --only firestore --project demo-eden-autonomy \"node scripts/rules-emulator/eden-autonomy.mjs\"",
+    "rules:emulator:throne": "firebase emulators:exec --only firestore --project demo-throne-admin \"node scripts/rules-emulator/throne-buffs.mjs\"",
+    "rules:emulator:ballots": "firebase emulators:exec --only firestore --project demo-ballot-claims \"node scripts/rules-emulator/ballot-claims.mjs\"",
+    "rules:emulator:all": "npm run rules:emulator && npm run rules:emulator:combos && npm run rules:emulator:eden && npm run rules:emulator:throne && npm run rules:emulator:ballots"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

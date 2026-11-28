@@ -39,3 +39,52 @@ jobs:
           VTS_ADMIN_OVERRIDE_CODE: ci-only-not-a-secret
       - name: Test Eden Siege
         run: npm run siege:test
+
+  # Executes firestore.rules against the local emulator (no credentials, demo
+  # projects only). The unit suite only inspects the rules text; this job runs
+  # the five emulator suites so a rules regression fails before the owner
+  # deploys (2026-11-27 audit, M6).
+  rules-emulator:
+    name: rules-emulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm ci
+      - name: Run Firestore rules emulator suites
+        run: npm run rules:emulator:all
+
+  # Screenshot baselines are rendered in this exact image (npm run
+  # visual:docker:update); comparing anywhere else diffs fonts and
+  # anti-aliasing. Keep the tag equal to the locked @playwright/test version —
+  # tests/unit/visual-regression-config.test.mjs fails when they drift.
+  visual-regression:
+    name: visual-regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --ipc=host
+    env:
+      CI: '1'
+      VTS_VISUAL_DOCKER: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci --no-audit --no-fund
+      - name: Compare screenshots with committed baselines
+        run: npx playwright test tests/app-smoke.spec.js tests/app-visual.spec.js --grep "visual regression" --reporter=line --trace off
+      - name: Keep the diffs for review
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-diffs
+          path: test-results/
+          retention-days: 7

@@ -986,6 +986,8 @@ function wireUIActions({ preserveInitialHash = false } = {}) {
       );
     }
   });
+  // Taps from here on reach the handlers above; loader-v14 stops recording.
+  window.__vtsTabsWired = true;
   wireFilterSets();
   wireGeneratorSkinToggle();
   wireGeneratorSkinNudge();
@@ -2119,7 +2121,16 @@ async function startApp() {
   } finally {
     await notifyAppReady();
     window.VTS_ASSET_RECOVERY?.markBootComplete?.();
+    replayEarlyHubTap();
   }
+}
+
+// A hub tap recorded by loader-v14 before the tab handlers existed is applied
+// once boot (including the initial hash route) has settled.
+function replayEarlyHubTap() {
+  const tappedId = window.__vtsEarlyHubTap;
+  window.__vtsEarlyHubTap = '';
+  if (tappedId) document.getElementById(tappedId)?.click();
 }
 
 function initKeyboardAwareLayout() {
