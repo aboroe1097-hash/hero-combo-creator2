@@ -30,10 +30,77 @@ export function createEmptyPlan() {
   };
 }
 
+// Plans arrive from share links (#eden= / #edenStore=), localStorage and scout
+// intel, so every string in them is untrusted. Renderers escape on output; this
+// cleaner is the second layer: it keeps the JSON shape, drops markup brackets
+// and control characters, bounds sizes, and restricts keys to safe identifiers.
+const PLAN_ID_PATTERN = /^[A-Za-z0-9_:.-]{1,80}$/u;
+const MAX_PLAN_TEXT = 200;
+const MAX_PLAN_ARRAY = 2000;
+const MAX_PLAN_DEPTH = 8;
+const MAX_STORED_PLANS = 50;
+
+export function escapeEdenHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export function cleanEdenPlanText(value, maxLength = MAX_PLAN_TEXT) {
+  return String(value ?? '')
+    .replace(/[<>\p{Cc}]/gu, '')
+    .slice(0, maxLength);
+}
+
+function cleanPlanValue(value, depth) {
+  if (typeof value === 'string') return cleanEdenPlanText(value);
+  if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
+  if (typeof value === 'boolean' || value === null) return value;
+  if (depth >= MAX_PLAN_DEPTH || typeof value !== 'object') return undefined;
+  if (Array.isArray(value)) {
+    return value
+      .slice(0, MAX_PLAN_ARRAY)
+      .map((entry) => cleanPlanValue(entry, depth + 1))
+      .filter((entry) => entry !== undefined);
+  }
+  const out = {};
+  for (const [key, entry] of Object.entries(value)) {
+    if (!PLAN_ID_PATTERN.test(key) || key === '__proto__' || key === 'constructor') continue;
+    const cleaned = cleanPlanValue(entry, depth + 1);
+    if (cleaned !== undefined) out[key] = cleaned;
+  }
+  return out;
+}
+
+export function sanitizeEdenPlan(raw) {
+  const cleaned = cleanPlanValue(raw, 0);
+  return cleaned && typeof cleaned === 'object' && !Array.isArray(cleaned) ? cleaned : {};
+}
+
+export function sanitizeEdenPlansStore(raw) {
+  const plans = {};
+  const entries = raw?.plans && typeof raw.plans === 'object' ? Object.entries(raw.plans) : [];
+  for (const [id, entry] of entries.slice(0, MAX_STORED_PLANS)) {
+    if (!PLAN_ID_PATTERN.test(id) || !entry || typeof entry !== 'object') continue;
+    plans[id] = {
+      name: cleanEdenPlanText(entry.name, 60) || id,
+      plan: sanitizeEdenPlan(entry.plan),
+    };
+  }
+  const ids = Object.keys(plans);
+  if (!ids.length) return null;
+  const activeId = ids.includes(raw?.activeId) ? raw.activeId : ids[0];
+  return { activeId, plans };
+}
+
 export function loadPlansStore() {
   try {
     const raw = localStorage.getItem(PLANS_STORE_KEY);
-    if (raw) return JSON.parse(raw);
+    const store = raw ? sanitizeEdenPlansStore(JSON.parse(raw)) : null;
+    if (store) return store;
   } catch {
     /* ignore */
   }
@@ -42,7 +109,7 @@ export function loadPlansStore() {
   const plan = createEmptyPlan();
   if (legacy) {
     try {
-      Object.assign(plan, JSON.parse(legacy));
+      Object.assign(plan, sanitizeEdenPlan(JSON.parse(legacy)));
     } catch {
       /* ignore */
     }

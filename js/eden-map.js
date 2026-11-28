@@ -44,7 +44,10 @@ import {
 import { initEdenMapUI } from './eden-map-ui.js?v=20260708_101500';
 import {
   createEmptyPlan,
+  escapeEdenHtml,
   loadPlansStore,
+  sanitizeEdenPlan,
+  sanitizeEdenPlansStore,
   savePlansStore,
   fuzzyIncludes,
   estimateTravelMinutes,
@@ -170,7 +173,7 @@ function getCanvasRenderScale() {
   return Math.min(CANVAS_RENDER_SCALE_MAX, Math.max(CANVAS_RENDER_SCALE_MIN, dpr));
 }
 function normalizePlan(raw) {
-  const plan = { ...createEmptyPlan(), ...raw };
+  const plan = { ...createEmptyPlan(), ...sanitizeEdenPlan(raw) };
   normalizeTeamPlanSettings(plan);
   return plan;
 }
@@ -355,7 +358,8 @@ export function initEdenMapPlanner() {
     const prev = sel.value;
     sel.innerHTML = Object.entries(plansStore.plans)
       .map(
-        ([id, entry]) => `<option value="${id}">${getEdenPlanDisplayName(id, entry.name)}</option>`
+        ([id, entry]) =>
+          `<option value="${escapeEdenHtml(id)}">${escapeEdenHtml(getEdenPlanDisplayName(id, entry.name))}</option>`
       )
       .join('');
     if (plansStore.plans[prev]) sel.value = prev;
@@ -737,12 +741,11 @@ export function initEdenMapPlanner() {
     const planMatch = location.hash.match(/eden=([^&]+)/);
     try {
       if (storeMatch) {
-        const payload = JSON.parse(decodeURIComponent(atob(storeMatch[1])));
-        if (payload?.plans && typeof payload.plans === 'object') {
-          plansStore = {
-            activeId: payload.activeId || Object.keys(payload.plans)[0] || 'default',
-            plans: payload.plans,
-          };
+        const payload = sanitizeEdenPlansStore(
+          JSON.parse(decodeURIComponent(atob(storeMatch[1])))
+        );
+        if (payload) {
+          plansStore = payload;
           activePlanId = plansStore.activeId;
           plan = normalizePlan(plansStore.plans[activePlanId]?.plan);
           savePlansStore(plansStore);
@@ -2013,7 +2016,7 @@ export function initEdenMapPlanner() {
     let html = `<option value="all">${edenT('edenTeamFilterAll')}</option>`;
     getActiveTeamIds(plan).forEach((tid) => {
       const t = getTeamInfo(plan, tid);
-      if (t) html += `<option value="${tid}">${t.name}</option>`;
+      if (t) html += `<option value="${escapeEdenHtml(tid)}">${escapeEdenHtml(t.name)}</option>`;
     });
     html += `<option value="unassigned">${edenT('edenTeamUnassigned')}</option>`;
     sel.innerHTML = html;
