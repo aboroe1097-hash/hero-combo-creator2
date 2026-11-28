@@ -21,7 +21,7 @@ The frontend and Functions both run on Node 22, each with its own package. Use t
 |---|---|
 | App opened as a local file fails | Start Vite; use its HTTP URL |
 | Cloud tools unavailable locally | Check valid .env.local values and restart Vite |
-| Protected OCR rejected | Separate ID-token, App Check, origin, membership, and provider failures; inspect sanitized status |
+| Protected OCR rejected | Separate ID-token, App Check, origin, membership, and provider failures; inspect sanitized status. Since 16.6.20 the Admin OCR route (POST /) also needs a signed-in account with the `admin` claim (`admin_required` = signed in without it) and the BOH_OCR_RATE_LIMITER Durable Object (`rate_limit_unavailable` = binding missing) |
 | Signed in but admin denied | Confirm the account's server claims and refresh its token; signing in is not admin approval |
 | Firestore write rejected | Check the current deployed rules (`npm run rules:status`) and the exact path/schema; do not relabel every refusal as signed out |
 | Rules deploy fails with 503 or 409 | Transient Rules API failure, not the rules file: retry per the [deploy runbook](firebase-deploy-runbook.md) until rules:status matches |
@@ -40,7 +40,7 @@ Do not run write-producing verification helpers as if they were read-only smoke 
 
 ## Error and retention records
 
-Client error reporting uses a bounded local queue and Firestore delivery. Sanitize diagnostics before sharing them. Admin activity expiration timestamps and grant expiration checks are separate from TTL configuration: setting expiresAt does not itself enable server deletion. Verify any TTL policy in the service configuration, and never apply broad retention cleanup to roster, plan, or score data.
+Client error reporting uses a bounded local queue and Firestore delivery. Each account may file ten reports per UTC hour (document ids `uid__hour__0`–`9`, enforced by the rules); further reports wait in the local queue for the next hour. Sanitize diagnostics before sharing them. Admin activity expiration timestamps and grant expiration checks are separate from TTL configuration: setting expiresAt does not itself enable server deletion. Verify any TTL policy in the service configuration, and never apply broad retention cleanup to roster, plan, or score data.
 
 ## Recovery record
 

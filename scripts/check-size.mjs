@@ -231,7 +231,11 @@ const LIMITS = {
   // files. Retain the existing ~3 KiB CI margin; route/media caps stay fixed.
   // The on-behalf editor reuses power validation and adds one lazy chunk.
   // Measured 12104.0 KiB; retain roughly 4 KiB for CI drift.
-  totalJsBytes: 12108 * 1024,
+  // 16.6.20 (2026-11-27 audit fixes): ballot claims and review flags, shared
+  // Eden plan sanitising, the Admin OCR ID token, early hub-tap replay and
+  // bounded error slots, net of ~130 removed dead bindings, measure 12121.1
+  // KiB (CI read 0.3 KiB more at the previous commit). Retain ~6 KiB.
+  totalJsBytes: 12128 * 1024,
   // Specialization Towers, Skin Atlas, and the player/Admin All-Star surfaces
   // ship as lazy CSS chunks without changing the primary route's initial CSS
   // graph. The touch-safe Specialization inspector, mobile command view, and
@@ -359,7 +363,12 @@ const LIMITS = {
   // Community Downloads adds the 14 PDFs (~1,259 KiB), the downloads.json
   // manifest, and the hub page with its module and stylesheet, taking the
   // artifact to roughly 33,377 KiB. Retain about 7 KiB.
-  totalDeployBytes: 33384 * 1024,
+  // 16.6.20 embeds pinned fonts in the PDFs. Before, Chromium embedded the
+  // build machine's fonts, so the same exports measured 1,259-1,377 KiB on CI
+  // and ~2.4 MiB elsewhere and this cap passed or failed by machine. They now
+  // measure 1,695 KiB on every machine and the audited artifact is 33,470.8
+  // KiB. Retain roughly 9 KiB.
+  totalDeployBytes: 33480 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.

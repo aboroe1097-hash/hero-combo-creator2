@@ -2,6 +2,17 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 16.6.20 - 2026-11-28
+
+- Require a signed-in Admin for screenshot OCR; the OCR service no longer accepts requests from any visitor, and its rate limit now holds across all servers.
+- Shared Eden map links can no longer inject page content through guild, team, time, note or plan names; existing saved plans are cleaned on load.
+- Each browser can cast Eden ballots under at most three member names per season, and Admin vote review flags ballots from a browser that voted under several names or whose account plays under a different name.
+- Royal Bounty figures and Throne icons now fall back correctly when an image fails to load.
+- A hub tab tapped while the page is still starting now opens once the app is ready.
+- Community PDFs embed their fonts, so they look the same and are smaller wherever they are built.
+- Admin, VtsScore and Profile refuse to load inside other websites; VtsScore, Maintenance and the short links gain a content security policy.
+- Error reports are capped per account per hour; Cloud Functions dependencies are updated to clear known vulnerabilities.
+
 ## 16.6.19 - 2026-10-11
 
 - Let Admins submit reviewed screenshots or typed powers for existing members in VtsScore and 2027 signup review, preserving signup answers and consent, recording the operator/reason, and requiring explicit late-final approval.

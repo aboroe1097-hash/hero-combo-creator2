@@ -2,6 +2,35 @@
 
 > Snapshot of `origin/gh-pages` at `763e76b` (Release 16.6.19). Findings were checked against code and, where marked, reproduced. This is a point-in-time review, not a security certification. Recheck the cited lines before acting.
 
+## Resolution status (16.6.20, 2026-11-28)
+
+All findings were addressed in release 16.6.20 except where the table says otherwise. Worker, Functions and rules changes take effect only after the owner deploys them (see the PR's "Separate backend deployment" section).
+
+| Finding | Status |
+|---|---|
+| H1 Admin OCR open to visitors | Fixed. The generic route requires a Firebase ID token with the `admin` claim, and the BohOcrRateLimiter Durable Object admits requests under its own coordinator. Needs a Worker deploy. |
+| H2 Functions advisories | Fixed: `npm audit --omit=dev` reports 0, with `firebase-admin` at 14.5.1. Dependabot now watches `/functions`. Needs a Functions deploy. |
+| M1 Eden share-link injection | Fixed. Plans are cleaned on import, load and scout merge, and every sink escapes. Reproduction rerun: no injected element. |
+| M2 Inline `onerror` handlers | Fixed. They are now bound listeners, and `production-smoke` passes on Chromium 158. |
+| M3 X1 public read scope | By design. The X2 public projection publishes the same dashboard and roster, and X1 is archived and read-only. The rules document this, and `tests/unit/eden-public-read-scope.test.mjs` pins it. |
+| M4 Machine-dependent PDFs | Fixed. Inter and Noto Sans Math are embedded from the lockfile, and the PDFs measure 1,695 KiB on every machine. Budgets re-audited. |
+| M5 Visual suite | Fixed. Baselines are re-rendered in the locked Playwright image, and the `visual-regression` CI job compares them there. |
+| M6 Rules not executed in CI | Fixed. `npm run rules:emulator:all` runs five suites, in the `rules-emulator` CI job. |
+| M7 Ballot impersonation | Mitigated per the owner's choice ("Flag + cap"). Each browser session may vote under at most three names per season, and Admin vote review flags suspicious ballots. Identity is still self-declared; ballot codes or required sign-in remain the stronger options. Needs a rules deploy after the site. |
+| L1 Error-log flood | Fixed. Ten deterministic report slots per account per hour, enforced by rules. A Firestore TTL policy on `errors` is still recommended (console setting). |
+| L2 Page hardening | Fixed. Frame guard on Admin, VtsScore and Profile, and a CSP on VtsScore, Maintenance and the short links. |
+| L3 Quality gates | `no-unused-vars` is enforced after ~130 removals, Node globals are scoped out of `js/`, and Functions are linted. **Not done:** blanket Prettier formatting of the ~167 unlisted files, which CLAUDE.md asks to avoid as an unrelated rewrite. |
+| L4 Dead code | Removed the five orphan modules. The test-only models (banners planner, gift estimator, preset adapters) are kept as tested work for planned features. |
+| L5 Docs and SEO drift | Fixed. Correction: arcade, battle simulator and the Eden pages are deliberately `noindex`, so the sitemap now lists the three indexable pages only. |
+| L6 Croatian | README now says "partial". Not translated: 3,133 strings need a translator. |
+| L7 Workflow hygiene | Fixed. Retired PIN secrets removed, one CI run per PR, actions on Node 24 majors. SHA pinning is not done; Dependabot manages action versions. |
+| L8 Conduct pause | By design. The rules now document that feature `''` pauses only under global read-only. |
+| L9 S0 buff values | Not done. Values need sourced data; none were invented. |
+| L10 Dev-tool advisories | `npm audit fix` applied. The rest need breaking upgrades of dev tools, plus `@grpc/grpc-js` under the Firebase SDK, which the browser bundle does not include. |
+| L11 Override hash | The build warns when the code is shorter than 12 characters. |
+| L12 Heavy initial CSS | Not done. `css/app.css` is a 517 kB monolith, and splitting it per feature is its own refactor. The new visual-regression job makes that safer to attempt. |
+| L13 Early taps lost | Fixed. Early hub taps are recorded and replayed after boot; the cold-start test passes 3 of 3. |
+
 ## Scope and method
 
 - **Automated gates.** I ran every gate locally on Node 22.23.5 after `npm ci`: version, lint, format, unit, i18n, build, size, production smoke and app smoke. I also ran `npm audit` for the root and Functions packages.
