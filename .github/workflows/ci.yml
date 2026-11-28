@@ -1,7 +1,10 @@
 name: CI
 
+# Pull requests run the gate once; pushes run it only on gh-pages. Running on
+# every branch push as well doubled each PR's CI (2026-11-27 audit, L7).
 on:
   push:
+    branches: [gh-pages]
   pull_request:
 
 permissions:
@@ -12,7 +15,7 @@ jobs:
     name: deploy-verification
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -35,7 +38,6 @@ jobs:
           VITE_RECAPTCHA_SITE_KEY: dummy
           # These deterministic CI-only values exercise the same auth-config
           # injection path as production without exposing or requiring secrets.
-          VTS_EDEN_VOTES_PIN: ci-only-not-a-secret
           VTS_ADMIN_OVERRIDE_CODE: ci-only-not-a-secret
       - name: Test Eden Siege
         run: npm run siege:test
@@ -49,12 +51,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
@@ -77,13 +79,13 @@ jobs:
       CI: '1'
       VTS_VISUAL_DOCKER: '1'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: npm ci --no-audit --no-fund
       - name: Compare screenshots with committed baselines
         run: npx playwright test tests/app-smoke.spec.js tests/app-visual.spec.js --grep "visual regression" --reporter=line --trace off
       - name: Keep the diffs for review
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: visual-diffs
           path: test-results/

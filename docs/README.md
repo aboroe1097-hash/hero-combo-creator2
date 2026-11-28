@@ -6,7 +6,7 @@ Start with the [project README](../README.md) for features and setup. [AGENTS.md
 
 | Task | Guide |
 |---|---|
-| Run the app and tests | [README](../README.md#local-setup) |
+| Run the app and tests | [README](../README.md#quick-start) |
 | Understand module/data ownership | [Architecture](architecture.md) |
 | Diagnose auth, builds, or deployment | [Operations](operations.md) |
 | Deploy Firestore rules or Functions | [Firebase deploy runbook](firebase-deploy-runbook.md) |

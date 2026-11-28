@@ -107,7 +107,8 @@ test('PR CI runs the deploy-equivalent gate without production secrets', () => {
   assert.match(ci, /deploy-verification:/);
   assert.match(ci, /name: deploy-verification/);
   assert.match(ci, /VITE_FIREBASE_API_KEY: dummy/);
-  assert.match(ci, /VTS_EDEN_VOTES_PIN: ci-only-not-a-secret/);
+  // The Eden votes PIN was retired; no workflow may keep passing it.
+  assert.doesNotMatch(ci, /VTS_EDEN_VOTES_PIN/);
   assert.match(ci, /VTS_ADMIN_OVERRIDE_CODE: ci-only-not-a-secret/);
   assert.match(ci, /actions\/setup-python@v7/);
   assert.match(ci, /npx playwright install --with-deps chromium/);
@@ -126,8 +127,8 @@ test('production deploy is gh-pages-only and uses least-privilege secret scope',
   assert.match(deploy, /build:\s*\n\s*if: github\.ref == 'refs\/heads\/gh-pages'/);
   assert.match(deploy, /deploy:[\s\S]*permissions:\s*\n\s*pages: write\s*\n\s*id-token: write/);
   assert.doesNotMatch(deploy, /permissions:\s*\n\s*contents: read\s*\n\s*pages: write/);
-  assert.match(deploy, /name: Verify deploy artifact[\s\S]*env:[\s\S]*VTS_EDEN_VOTES_PIN:/);
-  assert.doesNotMatch(deploy, /VTS_EDEN_VOTES_PIN:\s*\$\{\{[^\n]*vars\.VTS_EDEN_VOTES_PIN/);
+  assert.match(deploy, /name: Verify deploy artifact[\s\S]*env:[\s\S]*VTS_ADMIN_OVERRIDE_HASH:/);
+  assert.doesNotMatch(deploy, /VTS_EDEN_VOTES_PIN/);
   assert.doesNotMatch(
     deploy,
     /VTS_ADMIN_OVERRIDE_CODE:\s*\$\{\{[^\n]*vars\.VTS_ADMIN_OVERRIDE_CODE/

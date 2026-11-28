@@ -25,6 +25,11 @@ const entryHtmlFiles = [
   // shipped 16.x, and why its CSP had no inline-script hashes.
   'vtsscore.html',
   'downloads.html',
+  // Short-link redirect pages: only their CSP hashes matter here (2026-11-27
+  // audit, L2); they reference no stamped assets.
+  'vote/index.html',
+  'eden/index.html',
+  'vtsscore/index.html',
 ];
 const baseAppShellFiles = [
   '/',
@@ -207,6 +212,8 @@ function collectLinkedAssets() {
     // These standalone routes still receive version stamps, but their
     // route-specific assets are fetched only when the route is opened.
     if (file === 'downloads.html' || file === 'eden-siege.html') continue;
+    // Short-link redirect pages only forward to an entry page.
+    if (file.includes('/')) continue;
     if (!fs.existsSync(path.join(root, file))) continue;
     const html = readText(file);
     for (const match of html.matchAll(assetPattern)) {
