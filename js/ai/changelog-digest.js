@@ -1,10 +1,22 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "16.6.20";
+export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.0";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "16.7.0",
+    "date": "2026-12-10",
+    "highlights": [
+      "Rework PDF downloads into one searchable page: type to filter, pick a category, and every file shows its size, date and separate Download and Open buttons. Links to a single PDF and the current search are shareable, and an empty search offers a one-tap reset.",
+      "The PDF builder in the hub now shows a \"Your PDF\" summary beside the options that updates as you choose, and the ready-made PDFs link straight to their file on the downloads page.",
+      "VTS Admin moves \"Clear Active Workspace\" into a \"More\" menu with a clear warning, away from Upload, Export and Refresh.",
+      "Admin hit-value charts scale to the actual hits instead of putting every million-scale hit in a single \"100K+\" bar.",
+      "The More menu on phones shows every destination in one consistent style, and update notices no longer cover it.",
+      "Page introductions on Admin, Arcade and Eden no longer cut off mid-word on wide screens."
+    ]
+  },
   {
     "version": "16.6.20",
     "date": "2026-11-28",
@@ -88,13 +100,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "The public growth board is cached for a minute in the vtsScore function, and requests that arrive together share one rebuild, so repeated page loads no longer re-read every sign-up and past upload.",
       "The Competition #12 phase sync can be paused: a future `phaseSyncPausedUntil` on the season config stops it from overwriting a manual open or close for that long, and saving the season form keeps the pause.",
       "Velo's Rampart accepts `?date=YYYY-MM-DD` to replay a given day (its seed and, for the Daily Siege, its map), and the browser test pins its date, so CI no longer passes or fails depending on the day's seed."
-    ]
-  },
-  {
-    "version": "16.6.11",
-    "date": "2026-09-27",
-    "highlights": [
-      "The admin signup table and the VTS Admin growth table flag rows whose dead-troop values were never entered (\"No dead values\"). An untouched member editor saves an all-zero map and a hand-filed row saves none at all; either way the player's comparison is missing a component worth…"
     ]
   }
 ].map((release) =>

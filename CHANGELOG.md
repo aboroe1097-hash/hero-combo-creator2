@@ -2,6 +2,15 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 16.7.0 - 2026-12-10
+
+- Rework PDF downloads into one searchable page: type to filter, pick a category, and every file shows its size, date and separate Download and Open buttons. Links to a single PDF and the current search are shareable, and an empty search offers a one-tap reset.
+- The PDF builder in the hub now shows a "Your PDF" summary beside the options that updates as you choose, and the ready-made PDFs link straight to their file on the downloads page.
+- VTS Admin moves "Clear Active Workspace" into a "More" menu with a clear warning, away from Upload, Export and Refresh.
+- Admin hit-value charts scale to the actual hits instead of putting every million-scale hit in a single "100K+" bar.
+- The More menu on phones shows every destination in one consistent style, and update notices no longer cover it.
+- Page introductions on Admin, Arcade and Eden no longer cut off mid-word on wide screens.
+
 ## 16.6.20 - 2026-11-28
 
 - Prepare Competition #13: VtsScore, the growth board, Velo and VTS Admin name Competition #13 in every language, and a superadmin starts a fresh competition-13 season so #12's signups stay separate. The schedule panel adds a one-month default; members unlock again once the new season starts.
