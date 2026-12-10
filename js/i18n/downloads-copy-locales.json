@@ -2,7 +2,7 @@
   "es": {
     "title": "Descargas de la comunidad",
     "skip": "Ir a la lista de descargas",
-    "intro": "Todos los desgloses de este sitio, como PDF que puedes guardar y compartir. Un clic por documento, sin registro. Cada archivo se genera con los mismos datos del juego que usa el sitio, y cada uno indica su fuente y revisión de datos en la última página.",
+    "intro": "Referencias imprimibles creadas con los mismos datos del juego que el sitio. Gratis, sin registro, un toque por documento.",
     "noteStrong": "Datos de la comunidad.",
     "noteBody": "Estas cifras provienen de libros de trabajo de la comunidad y capturas del juego, y pueden cambiar cuando el juego se actualiza. Comprueba cualquier gasto importante en el juego real antes de invertir recursos. Cuando un valor no se publica, el documento lo indica en lugar de adivinar.",
     "loading": "Cargando la lista de descargas…",
@@ -16,16 +16,28 @@
       "reference": "Referencia",
       "more": "Más"
     },
-    "stats": {
-      "documents": "Documentos",
-      "totalSize": "Tamaño total",
-      "built": "Generado"
-    }
+    "summary": "{count} documentos · {size} · actualizado {date}",
+    "noteSummary": "Comprueba en el juego cualquier gasto grande antes.",
+    "searchLabel": "Buscar documentos",
+    "searchPlaceholder": "Busca por nombre, p. ej. Eden o aspectos",
+    "filterLabel": "Categoría",
+    "all": "Todos",
+    "download": "Descargar",
+    "downloadAria": "Descargar {title} (PDF, {size})",
+    "open": "Abrir",
+    "openAria": "Abrir {title} en una pestaña nueva",
+    "showing": "Mostrando {count} de {total} documentos",
+    "noMatches": "Ningún documento coincide con «{query}».",
+    "noMatchesCategory": "Todavía no hay documentos en esta categoría.",
+    "showAll": "Mostrar todos los documentos",
+    "customTitle": "¿Necesitas algo más concreto?",
+    "customBody": "Crea tu propio PDF de héroes, mejores combos y aspectos, filtrado por temporada y tropa.",
+    "customLink": "Abrir el creador de PDF"
   },
   "pt": {
     "title": "Downloads da comunidade",
     "skip": "Ir para a lista de downloads",
-    "intro": "Todos os detalhamentos deste site, em PDF que você pode guardar e compartilhar. Um clique por documento, sem cadastro. Cada arquivo é gerado com os mesmos dados do jogo usados no site, e cada um informa a fonte e a revisão dos dados na última página.",
+    "intro": "Referências para imprimir criadas com os mesmos dados do jogo que o site usa. Grátis, sem cadastro, um toque por documento.",
     "noteStrong": "Dados da comunidade.",
     "noteBody": "Estes números vêm de planilhas da comunidade e capturas do jogo, e podem mudar quando o jogo é atualizado. Confira qualquer gasto alto no jogo ao vivo antes de investir recursos. Quando um valor não é publicado, o documento diz isso em vez de adivinhar.",
     "loading": "Carregando a lista de downloads…",
@@ -39,16 +51,28 @@
       "reference": "Referência",
       "more": "Mais"
     },
-    "stats": {
-      "documents": "Documentos",
-      "totalSize": "Tamanho total",
-      "built": "Gerado"
-    }
+    "summary": "{count} documentos · {size} · atualizado em {date}",
+    "noteSummary": "Confira no jogo qualquer gasto alto antes.",
+    "searchLabel": "Pesquisar documentos",
+    "searchPlaceholder": "Pesquise pelo nome, ex.: Eden ou skins",
+    "filterLabel": "Categoria",
+    "all": "Todos",
+    "download": "Baixar",
+    "downloadAria": "Baixar {title} (PDF, {size})",
+    "open": "Abrir",
+    "openAria": "Abrir {title} em uma nova aba",
+    "showing": "Mostrando {count} de {total} documentos",
+    "noMatches": "Nenhum documento corresponde a “{query}”.",
+    "noMatchesCategory": "Ainda não há documentos nesta categoria.",
+    "showAll": "Mostrar todos os documentos",
+    "customTitle": "Precisa de algo mais específico?",
+    "customBody": "Monte seu próprio PDF de heróis, melhores combos e skins, filtrado por temporada e tropa.",
+    "customLink": "Abrir o criador de PDF"
   },
   "de": {
     "title": "Community-Downloads",
     "skip": "Zur Download-Liste springen",
-    "intro": "Jede Auswertung dieser Seite als PDF zum Behalten und Teilen. Ein Klick pro Dokument, keine Anmeldung. Jede Datei wird aus denselben Spieldaten erzeugt, die die Seite nutzt, und nennt ihre Quelle und Datenrevision auf der letzten Seite.",
+    "intro": "Druckbare Übersichten aus denselben Spieldaten wie die Seite. Kostenlos, ohne Anmeldung, ein Tipp pro Dokument.",
     "noteStrong": "Community-Daten.",
     "noteBody": "Diese Werte stammen aus Community-Tabellen und In-Game-Aufnahmen und können sich ändern, wenn das Spiel aktualisiert wird. Prüfe alles Teure im Live-Spiel, bevor du Ressourcen einsetzt. Wo ein Wert nicht veröffentlicht ist, sagt das Dokument es, statt zu raten.",
     "loading": "Download-Liste wird geladen…",
@@ -62,16 +86,28 @@
       "reference": "Referenz",
       "more": "Mehr"
     },
-    "stats": {
-      "documents": "Dokumente",
-      "totalSize": "Gesamtgröße",
-      "built": "Erstellt"
-    }
+    "summary": "{count} Dokumente · {size} · aktualisiert am {date}",
+    "noteSummary": "Prüfe teure Entscheidungen zuerst im Spiel.",
+    "searchLabel": "Dokumente durchsuchen",
+    "searchPlaceholder": "Nach Namen suchen, z. B. Eden oder Skins",
+    "filterLabel": "Kategorie",
+    "all": "Alle",
+    "download": "Herunterladen",
+    "downloadAria": "{title} herunterladen (PDF, {size})",
+    "open": "Öffnen",
+    "openAria": "{title} in einem neuen Tab öffnen",
+    "showing": "{count} von {total} Dokumenten",
+    "noMatches": "Kein Dokument passt zu „{query}“.",
+    "noMatchesCategory": "In dieser Kategorie gibt es noch keine Dokumente.",
+    "showAll": "Alle Dokumente anzeigen",
+    "customTitle": "Brauchst du etwas Genaueres?",
+    "customBody": "Erstelle dein eigenes PDF mit Helden, Top-Kombos und Skins, gefiltert nach Saison und Truppe.",
+    "customLink": "PDF-Ersteller öffnen"
   },
   "fr": {
     "title": "Téléchargements communautaires",
     "skip": "Aller à la liste des téléchargements",
-    "intro": "Tous les détails de ce site, en PDF à conserver et à partager. Un clic par document, sans inscription. Chaque fichier est généré à partir des mêmes données de jeu que le site, et chacun indique sa source et sa révision de données en dernière page.",
+    "intro": "Des références à imprimer, issues des mêmes données de jeu que le site. Gratuit, sans inscription, un geste par document.",
     "noteStrong": "Données communautaires.",
     "noteBody": "Ces chiffres proviennent de classeurs communautaires et de captures en jeu ; ils peuvent changer lorsque le jeu est mis à jour. Vérifiez tout coût important dans le jeu en direct avant d'engager des ressources. Lorsqu'une valeur n'est pas publiée, le document le dit au lieu de deviner.",
     "loading": "Chargement de la liste des téléchargements…",
@@ -85,16 +121,28 @@
       "reference": "Référence",
       "more": "Plus"
     },
-    "stats": {
-      "documents": "Documents",
-      "totalSize": "Taille totale",
-      "built": "Généré"
-    }
+    "summary": "{count} documents · {size} · mis à jour le {date}",
+    "noteSummary": "Vérifiez en jeu toute dépense importante d’abord.",
+    "searchLabel": "Rechercher un document",
+    "searchPlaceholder": "Rechercher par nom, p. ex. Eden ou skins",
+    "filterLabel": "Catégorie",
+    "all": "Tous",
+    "download": "Télécharger",
+    "downloadAria": "Télécharger {title} (PDF, {size})",
+    "open": "Ouvrir",
+    "openAria": "Ouvrir {title} dans un nouvel onglet",
+    "showing": "{count} documents sur {total}",
+    "noMatches": "Aucun document ne correspond à « {query} ».",
+    "noMatchesCategory": "Aucun document dans cette catégorie pour le moment.",
+    "showAll": "Afficher tous les documents",
+    "customTitle": "Besoin de quelque chose de plus précis ?",
+    "customBody": "Créez votre propre PDF de héros, meilleurs combos et skins, filtré par saison et par troupe.",
+    "customLink": "Ouvrir le créateur de PDF"
   },
   "hr": {
     "title": "Preuzimanja zajednice",
     "skip": "Skoči na popis preuzimanja",
-    "intro": "Svi pregledi s ove stranice, kao PDF koji možeš zadržati i podijeliti. Jedan klik po dokumentu, bez prijave. Svaka je datoteka izrađena od istih podataka igre koje stranica koristi i navodi svoj izvor i reviziju podataka na zadnjoj stranici.",
+    "intro": "Pregledi za ispis izrađeni iz istih podataka igre kao i stranica. Besplatno, bez prijave, jedan dodir po dokumentu.",
     "noteStrong": "Podaci zajednice.",
     "noteBody": "Ove brojke dolaze iz tablica zajednice i snimki iz igre te se mogu promijeniti kad se igra ažurira. Provjeri svaki skuplji trošak u živoj igri prije nego uložiš resurse. Kad vrijednost nije objavljena, dokument to kaže umjesto da nagađa.",
     "loading": "Učitavanje popisa preuzimanja…",
@@ -108,16 +156,28 @@
       "reference": "Referenca",
       "more": "Više"
     },
-    "stats": {
-      "documents": "Dokumenti",
-      "totalSize": "Ukupna veličina",
-      "built": "Izrađeno"
-    }
+    "summary": "{count} dokumenata · {size} · ažurirano {date}",
+    "noteSummary": "Prije skupih odluka provjeri u igri.",
+    "searchLabel": "Pretraži dokumente",
+    "searchPlaceholder": "Traži po nazivu, npr. Eden ili skinovi",
+    "filterLabel": "Kategorija",
+    "all": "Sve",
+    "download": "Preuzmi",
+    "downloadAria": "Preuzmi {title} (PDF, {size})",
+    "open": "Otvori",
+    "openAria": "Otvori {title} u novoj kartici",
+    "showing": "Prikazano {count} od {total} dokumenata",
+    "noMatches": "Nijedan dokument ne odgovara upitu „{query}”.",
+    "noMatchesCategory": "U ovoj kategoriji još nema dokumenata.",
+    "showAll": "Prikaži sve dokumente",
+    "customTitle": "Trebaš nešto preciznije?",
+    "customBody": "Izradi vlastiti PDF s junacima, najboljim kombinacijama i skinovima, filtriran po sezoni i postrojbi.",
+    "customLink": "Otvori izradu PDF-a"
   },
   "tr": {
     "title": "Topluluk indirmeleri",
     "skip": "İndirme listesine geç",
-    "intro": "Bu sitedeki tüm dökümler, saklayıp paylaşabileceğiniz PDF olarak. Belge başına bir tık, kayıt yok. Her dosya, sitenin kullandığı aynı oyun verilerinden üretilir ve her biri son sayfada kaynağını ve veri revizyonunu belirtir.",
+    "intro": "Siteyle aynı oyun verilerinden hazırlanan yazdırılabilir başvuru belgeleri. Ücretsiz, kayıt gerekmez, her belge tek dokunuşla.",
     "noteStrong": "Topluluk verileri.",
     "noteBody": "Bu değerler topluluk çalışma kitaplarından ve oyun içi kayıtlardan gelir ve oyun güncellendiğinde değişebilir. Kaynak harcamadan önce pahalı her şeyi canlı oyunda kontrol edin. Bir değer yayımlanmamışsa belge tahmin etmek yerine bunu söyler.",
     "loading": "İndirme listesi yükleniyor…",
@@ -131,16 +191,28 @@
       "reference": "Referans",
       "more": "Daha fazla"
     },
-    "stats": {
-      "documents": "Belgeler",
-      "totalSize": "Toplam boyut",
-      "built": "Oluşturulma"
-    }
+    "summary": "{count} belge · {size} · {date} tarihinde güncellendi",
+    "noteSummary": "Pahalı kararları önce oyunda doğrula.",
+    "searchLabel": "Belgelerde ara",
+    "searchPlaceholder": "Ada göre ara, ör. Eden veya kostümler",
+    "filterLabel": "Kategori",
+    "all": "Tümü",
+    "download": "İndir",
+    "downloadAria": "{title} belgesini indir (PDF, {size})",
+    "open": "Aç",
+    "openAria": "{title} belgesini yeni sekmede aç",
+    "showing": "{total} belgeden {count} tanesi gösteriliyor",
+    "noMatches": "“{query}” ile eşleşen belge yok.",
+    "noMatchesCategory": "Bu kategoride henüz belge yok.",
+    "showAll": "Tüm belgeleri göster",
+    "customTitle": "Daha özel bir şey mi lazım?",
+    "customBody": "Sezona ve birliğe göre filtrelenmiş kahramanlar, en iyi kombolar ve kostümlerle kendi PDF’ini oluştur.",
+    "customLink": "PDF oluşturucuyu aç"
   },
   "ru": {
     "title": "Загрузки сообщества",
     "skip": "Перейти к списку загрузок",
-    "intro": "Все разборы этого сайта в виде PDF, которые можно сохранить и передать. Один клик на документ, без регистрации. Каждый файл создаётся из тех же игровых данных, что использует сайт, и на последней странице указывает источник и ревизию данных.",
+    "intro": "Справочники для печати на тех же игровых данных, что и сайт. Бесплатно, без регистрации, один тап на документ.",
     "noteStrong": "Данные сообщества.",
     "noteBody": "Эти цифры взяты из таблиц сообщества и игровых снимков и могут меняться при обновлении игры. Проверяйте всё дорогое в живой игре, прежде чем тратить ресурсы. Если значение не опубликовано, документ говорит об этом, а не угадывает.",
     "loading": "Загрузка списка…",
@@ -154,16 +226,28 @@
       "reference": "Справочник",
       "more": "Ещё"
     },
-    "stats": {
-      "documents": "Документы",
-      "totalSize": "Общий размер",
-      "built": "Собрано"
-    }
+    "summary": "Документов: {count} · {size} · обновлено {date}",
+    "noteSummary": "Дорогие решения сначала проверьте в игре.",
+    "searchLabel": "Поиск документов",
+    "searchPlaceholder": "Поиск по названию, например Eden или скины",
+    "filterLabel": "Категория",
+    "all": "Все",
+    "download": "Скачать",
+    "downloadAria": "Скачать «{title}» (PDF, {size})",
+    "open": "Открыть",
+    "openAria": "Открыть «{title}» в новой вкладке",
+    "showing": "Показано {count} из {total}",
+    "noMatches": "Нет документов по запросу «{query}».",
+    "noMatchesCategory": "В этой категории пока нет документов.",
+    "showAll": "Показать все документы",
+    "customTitle": "Нужно что-то конкретнее?",
+    "customBody": "Соберите свой PDF с героями, лучшими комбо и скинами с фильтром по сезону и войскам.",
+    "customLink": "Открыть конструктор PDF"
   },
   "id": {
     "title": "Unduhan komunitas",
     "skip": "Lompat ke daftar unduhan",
-    "intro": "Semua rincian situs ini, sebagai PDF yang bisa kau simpan dan bagikan. Satu klik per dokumen, tanpa pendaftaran. Setiap berkas dibuat dari data game yang sama dengan yang dipakai situs, dan mencantumkan sumber serta revisi datanya di halaman terakhir.",
+    "intro": "Referensi siap cetak yang dibuat dari data game yang sama dengan situs. Gratis, tanpa daftar, satu ketukan per dokumen.",
     "noteStrong": "Data komunitas.",
     "noteBody": "Angka-angka ini berasal dari buku kerja komunitas dan tangkapan dalam game, dan bisa berubah saat game diperbarui. Periksa hal mahal di game langsung sebelum menginvestasikan sumber daya. Bila suatu nilai tidak dipublikasikan, dokumen menyebutkannya alih-alih menebak.",
     "loading": "Memuat daftar unduhan…",
@@ -177,16 +261,28 @@
       "reference": "Referensi",
       "more": "Lainnya"
     },
-    "stats": {
-      "documents": "Dokumen",
-      "totalSize": "Ukuran total",
-      "built": "Dibuat"
-    }
+    "summary": "{count} dokumen · {size} · diperbarui {date}",
+    "noteSummary": "Cek dulu di game sebelum keputusan mahal.",
+    "searchLabel": "Cari dokumen",
+    "searchPlaceholder": "Cari berdasarkan nama, mis. Eden atau skin",
+    "filterLabel": "Kategori",
+    "all": "Semua",
+    "download": "Unduh",
+    "downloadAria": "Unduh {title} (PDF, {size})",
+    "open": "Buka",
+    "openAria": "Buka {title} di tab baru",
+    "showing": "Menampilkan {count} dari {total} dokumen",
+    "noMatches": "Tidak ada dokumen yang cocok dengan “{query}”.",
+    "noMatchesCategory": "Belum ada dokumen di kategori ini.",
+    "showAll": "Tampilkan semua dokumen",
+    "customTitle": "Butuh yang lebih spesifik?",
+    "customBody": "Buat PDF sendiri berisi hero, kombo terbaik, dan skin, difilter menurut musim dan pasukan.",
+    "customLink": "Buka pembuat PDF"
   },
   "zh": {
     "title": "社区下载",
     "skip": "跳到下载列表",
-    "intro": "本站所有数据解析，均可作为 PDF 保存和分享。每个文档一键下载，无需注册。每个文件都由网站所用的同一份游戏数据生成，并在最后一页注明来源和数据版本。",
+    "intro": "基于与网站相同游戏数据生成的可打印资料。免费、无需注册，每份文档一点即得。",
     "noteStrong": "社区数据。",
     "noteBody": "这些数字来自社区工作表和游戏内截图，游戏更新后可能变化。在投入资源前，请先在游戏中核实任何昂贵项目。若某项数值未公开，文档会如实说明而不是猜测。",
     "loading": "正在加载下载列表…",
@@ -200,16 +296,28 @@
       "reference": "参考",
       "more": "更多"
     },
-    "stats": {
-      "documents": "文档",
-      "totalSize": "总大小",
-      "built": "生成时间"
-    }
+    "summary": "{count} 份文档 · {size} · 更新于 {date}",
+    "noteSummary": "花费较大的决定请先在游戏中确认。",
+    "searchLabel": "搜索文档",
+    "searchPlaceholder": "按名称搜索，例如 Eden 或皮肤",
+    "filterLabel": "分类",
+    "all": "全部",
+    "download": "下载",
+    "downloadAria": "下载 {title}（PDF，{size}）",
+    "open": "打开",
+    "openAria": "在新标签页中打开 {title}",
+    "showing": "显示 {total} 份中的 {count} 份",
+    "noMatches": "没有与“{query}”匹配的文档。",
+    "noMatchesCategory": "此分类下暂无文档。",
+    "showAll": "显示全部文档",
+    "customTitle": "需要更具体的内容？",
+    "customBody": "按赛季和兵种筛选，生成包含英雄、热门阵容和皮肤的专属 PDF。",
+    "customLink": "打开 PDF 生成器"
   },
   "ar": {
     "title": "تنزيلات المجتمع",
     "skip": "الانتقال إلى قائمة التنزيلات",
-    "intro": "كل التحليلات على هذا الموقع بصيغة PDF يمكنك الاحتفاظ بها ومشاركتها. نقرة واحدة لكل مستند، دون تسجيل. يُنشأ كل ملف من بيانات اللعبة نفسها التي يستخدمها الموقع، ويذكر مصدره ومراجعة بياناته في الصفحة الأخيرة.",
+    "intro": "مراجع قابلة للطباعة مبنية على بيانات اللعبة نفسها التي يستخدمها الموقع. مجانية وبدون تسجيل، بلمسة واحدة لكل مستند.",
     "noteStrong": "بيانات المجتمع.",
     "noteBody": "تأتي هذه الأرقام من جداول المجتمع ولقطات داخل اللعبة، وقد تتغير عند تحديث اللعبة. تحقّق من أي بند مكلف في اللعبة المباشرة قبل إنفاق الموارد. وإذا لم تُنشر قيمة ما، يذكر المستند ذلك بدل التخمين.",
     "loading": "جارٍ تحميل قائمة التنزيلات…",
@@ -223,16 +331,28 @@
       "reference": "مرجع",
       "more": "المزيد"
     },
-    "stats": {
-      "documents": "المستندات",
-      "totalSize": "الحجم الإجمالي",
-      "built": "أُنشئ"
-    }
+    "summary": "{count} مستندات · {size} · آخر تحديث {date}",
+    "noteSummary": "تحقّق داخل اللعبة قبل أي إنفاق كبير.",
+    "searchLabel": "البحث في المستندات",
+    "searchPlaceholder": "ابحث بالاسم، مثل Eden أو الأزياء",
+    "filterLabel": "الفئة",
+    "all": "الكل",
+    "download": "تنزيل",
+    "downloadAria": "تنزيل {title} (PDF، {size})",
+    "open": "فتح",
+    "openAria": "فتح {title} في علامة تبويب جديدة",
+    "showing": "عرض {count} من {total} مستندات",
+    "noMatches": "لا يوجد مستند يطابق «{query}».",
+    "noMatchesCategory": "لا توجد مستندات في هذه الفئة بعد.",
+    "showAll": "عرض كل المستندات",
+    "customTitle": "تحتاج شيئًا أكثر تحديدًا؟",
+    "customBody": "أنشئ ملف PDF خاصًا بك للأبطال وأفضل التشكيلات والأزياء، مصفّى حسب الموسم ونوع القوات.",
+    "customLink": "فتح منشئ PDF"
   },
   "kr": {
     "title": "커뮤니티 다운로드",
     "skip": "다운로드 목록으로 건너뛰기",
-    "intro": "이 사이트의 모든 분석 자료를 보관하고 공유할 수 있는 PDF로 제공합니다. 문서당 한 번의 클릭, 가입 불필요. 각 파일은 사이트가 사용하는 것과 동일한 게임 데이터로 생성되며 마지막 페이지에 출처와 데이터 버전을 명시합니다.",
+    "intro": "사이트와 같은 게임 데이터로 만든 인쇄용 자료입니다. 무료, 가입 불필요, 문서마다 한 번 탭.",
     "noteStrong": "커뮤니티 데이터.",
     "noteBody": "이 수치는 커뮤니티 워크북과 게임 내 캡처에서 나온 것이며 게임이 업데이트되면 바뀔 수 있습니다. 자원을 투자하기 전에 값비싼 항목은 실제 게임에서 확인하세요. 공개되지 않은 값은 문서에서 추측하지 않고 그대로 밝힙니다.",
     "loading": "다운로드 목록을 불러오는 중…",
@@ -246,16 +366,28 @@
       "reference": "참고",
       "more": "더 보기"
     },
-    "stats": {
-      "documents": "문서",
-      "totalSize": "전체 크기",
-      "built": "생성"
-    }
+    "summary": "문서 {count}개 · {size} · {date} 업데이트",
+    "noteSummary": "큰 비용이 드는 결정은 먼저 게임에서 확인하세요.",
+    "searchLabel": "문서 검색",
+    "searchPlaceholder": "이름으로 검색, 예: Eden 또는 스킨",
+    "filterLabel": "분류",
+    "all": "전체",
+    "download": "다운로드",
+    "downloadAria": "{title} 다운로드 (PDF, {size})",
+    "open": "열기",
+    "openAria": "새 탭에서 {title} 열기",
+    "showing": "전체 {total}개 중 {count}개 표시",
+    "noMatches": "“{query}”와 일치하는 문서가 없습니다.",
+    "noMatchesCategory": "이 분류에는 아직 문서가 없습니다.",
+    "showAll": "모든 문서 보기",
+    "customTitle": "더 구체적인 자료가 필요하신가요?",
+    "customBody": "시즌과 병종별로 필터링한 영웅, 추천 조합, 스킨 PDF를 직접 만들어 보세요.",
+    "customLink": "PDF 만들기 열기"
   },
   "it": {
     "title": "Download della community",
     "skip": "Vai alla lista dei download",
-    "intro": "Tutti gli approfondimenti di questo sito, come PDF da conservare e condividere. Un clic per documento, senza registrazione. Ogni file è generato dagli stessi dati di gioco usati dal sito e indica fonte e revisione dei dati nell'ultima pagina.",
+    "intro": "Schede stampabili create dagli stessi dati di gioco del sito. Gratis, senza registrazione, un tocco per documento.",
     "noteStrong": "Dati della community.",
     "noteBody": "Queste cifre provengono da cartelle di lavoro della community e catture in gioco, e possono cambiare quando il gioco viene aggiornato. Controlla ogni spesa importante nel gioco live prima di impegnare risorse. Quando un valore non è pubblicato, il documento lo dice invece di indovinare.",
     "loading": "Caricamento della lista dei download…",
@@ -269,10 +401,22 @@
       "reference": "Riferimento",
       "more": "Altro"
     },
-    "stats": {
-      "documents": "Documenti",
-      "totalSize": "Dimensione totale",
-      "built": "Generato"
-    }
+    "summary": "{count} documenti · {size} · aggiornato il {date}",
+    "noteSummary": "Verifica in gioco ogni spesa importante prima.",
+    "searchLabel": "Cerca documenti",
+    "searchPlaceholder": "Cerca per nome, es. Eden o skin",
+    "filterLabel": "Categoria",
+    "all": "Tutti",
+    "download": "Scarica",
+    "downloadAria": "Scarica {title} (PDF, {size})",
+    "open": "Apri",
+    "openAria": "Apri {title} in una nuova scheda",
+    "showing": "{count} di {total} documenti",
+    "noMatches": "Nessun documento corrisponde a «{query}».",
+    "noMatchesCategory": "Ancora nessun documento in questa categoria.",
+    "showAll": "Mostra tutti i documenti",
+    "customTitle": "Ti serve qualcosa di più specifico?",
+    "customBody": "Crea il tuo PDF di eroi, migliori combo e skin, filtrato per stagione e truppa.",
+    "customLink": "Apri il creatore di PDF"
   }
 }

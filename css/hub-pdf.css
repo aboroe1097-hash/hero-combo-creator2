@@ -1,8 +1,8 @@
 /* Hub PDFs tab: the document builder form. Loaded with the lazy panel chunk. */
 .hub-pdf {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
-  gap: var(--space-4, 16px);
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  gap: var(--space-5, 20px);
   align-items: start;
   color: var(--ff-text);
 }
@@ -22,10 +22,59 @@
   line-height: 1.45;
 }
 
-.hub-pdf-form,
+.hub-pdf-main,
+.hub-pdf-scope,
+.hub-pdf-side,
+.hub-pdf-card,
 .hub-pdf-quick {
   display: grid;
   gap: 12px;
+  min-width: 0;
+}
+
+/* The "Your PDF" card follows the reader down a long scope form. */
+.hub-pdf-side {
+  position: sticky;
+  top: 12px;
+  gap: 14px;
+}
+
+.hub-pdf-card {
+  padding: 16px;
+  border: 1px solid var(--ff-border);
+  border-radius: var(--radius-lg, 14px);
+  background: var(--ff-surface);
+}
+
+.hub-pdf-card-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.hub-pdf-summary {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0 0 4px;
+  border-bottom: 1px solid var(--ff-border-subtle);
+}
+
+.hub-pdf-summary-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.hub-pdf-summary dt {
+  color: var(--ff-text-dim);
+}
+
+.hub-pdf-summary dd {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .hub-pdf-fieldset {
@@ -179,8 +228,22 @@
 }
 
 .hub-pdf-btn--primary {
-  border-color: var(--ff-border-hover);
-  background: var(--ff-surface-selected);
+  border-color: transparent;
+  background: var(--ff-cyan, #7dd3fc);
+  color: #04121f;
+}
+
+[data-theme='light'] .hub-pdf-btn--primary {
+  background: #0369a1;
+  color: #fff;
+}
+
+.hub-pdf-card .hub-pdf-actions .hub-pdf-btn {
+  flex: 1 1 100%;
+}
+
+.hub-pdf-card .hub-pdf-settings {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .hub-pdf-btn:hover,
@@ -213,21 +276,15 @@
 }
 
 .hub-pdf-quick {
-  padding: 14px;
+  padding: 14px 16px;
   border: 1px solid var(--ff-border-subtle);
-  border-radius: var(--radius-md, 10px);
+  border-radius: var(--radius-lg, 14px);
 }
 
 .hub-pdf-quick h3 {
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 800;
-}
-
-.hub-pdf-quick p {
-  margin: 0;
-  color: var(--ff-text-dim);
-  font-size: 0.85rem;
 }
 
 .hub-pdf-quick ul {
@@ -238,16 +295,64 @@
   list-style: none;
 }
 
-.hub-pdf-quick a {
+.hub-pdf-quick-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hub-pdf-quick-link {
+  flex: 1 1 auto;
+  min-width: 0;
   color: var(--ff-text);
   font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.hub-pdf-quick-link:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.hub-pdf-quick-get {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--ff-border);
+  border-radius: var(--radius-md, 10px);
+  color: var(--ff-text);
+}
+
+.hub-pdf-quick-get:hover {
+  border-color: var(--ff-border-hover);
+}
+
+.hub-pdf-quick-get svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hub-pdf-quick-all {
+  color: var(--ff-action, var(--ff-text));
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 
 @media (max-width: 860px) {
   .hub-pdf {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hub-pdf-side {
+    position: static;
   }
 }
 
