@@ -2330,17 +2330,17 @@ const ru = {
   adminBohSignupRocLevel: 'Уровень ROC',
   adminBohSignupFightingFirst: 'Первое время боя',
   adminBohSignupFightingSecond: 'Второе время боя',
-  adminCompScheduleTitle: 'Расписание соревнования №12',
+  adminCompScheduleTitle: 'Расписание соревнования №13',
   adminCompScheduleHelp:
     'Вводите все время по игровому времени (UTC−2). Рядом показывается ваше местное время.',
   adminCompScheduleAutoNote:
     'Сайт автоматически открывает и закрывает регистрацию по этому расписанию в течение ~10 минут; переключатель «Открыто» ниже игнорируется, пока расписание существует.',
   adminCompScheduleLegacyWarning:
-    'Активный сезон всё ещё season-2026, в нём регистрации прошлого сезона. Для соревнования №12 нужен собственный сезон, прежде чем можно сохранить расписание.',
-  adminCompScheduleStartSeason: 'Начать сезон соревнования №12',
-  adminCompScheduleStartingSeason: 'Запуск сезона соревнования №12…',
+    'В активном сезоне всё ещё регистрации предыдущего соревнования. Для соревнования №13 нужен собственный сезон, прежде чем можно сохранить расписание.',
+  adminCompScheduleStartSeason: 'Начать сезон соревнования №13',
+  adminCompScheduleStartingSeason: 'Запуск сезона соревнования №13…',
   adminCompScheduleSeasonStarted:
-    'Сезон соревнования №12 активен. Теперь можно сохранить расписание.',
+    'Сезон соревнования №13 активен. Теперь можно сохранить расписание.',
   adminCompScheduleTitleLabel: 'Название',
   adminCompScheduleSeasonLabel: 'Сезон',
   adminCompScheduleDateLabel: 'Игровая дата',
@@ -2350,8 +2350,9 @@ const ru = {
   adminCompScheduleNow: 'Сейчас: игра {game} · ваше время {local}',
   adminCompScheduleDefaultStart: 'Дата начала (игровой день)',
   adminCompScheduleFillDefault: 'Заполнить шаблон на 2 недели',
+  adminCompScheduleFillMonth: 'Заполнить шаблон на 1 месяц',
   adminCompScheduleDefaultHelp:
-    'Шаблон длится 2 недели с даты начала. Каждая фаза открывается в 00:00 и закрывается в 22:00 по игровому времени. Проверьте поля и нажмите «Сохранить расписание»; до этого ничего не сохраняется.',
+    'Шаблоны длятся 2 недели или 1 месяц с даты начала. Каждая фаза открывается в 00:00 и закрывается в 22:00 по игровому времени. Проверьте поля и нажмите «Сохранить расписание»; до этого ничего не сохраняется.',
   adminCompScheduleOpensAt: 'Открытие регистрации',
   adminCompSchedulePhase1ClosesAt: 'Конец фазы 1 (без новых регистраций)',
   adminCompScheduleDeadlineAt: 'Крайний срок (последние правки)',
@@ -2369,7 +2370,7 @@ const ru = {
   adminCompScheduleErrorSeason:
     'Сохраните активный сезон ниже, прежде чем планировать соревнование.',
   adminCompScheduleErrorLegacySeason:
-    'Сначала начните сезон соревнования №12: расписание не может использовать id прошлого сезона.',
+    'Сначала начните сезон соревнования №13: расписание не может использовать id прошлого сезона.',
   adminCompScheduleErrorTitle: 'Название может содержать не более 80 символов.',
   adminCompScheduleErrorMissing: '{field}: укажите игровую дату и игровое время.',
   adminCompScheduleErrorOrder: '{field} должно быть позже, чем {previous}.',
@@ -3533,7 +3534,7 @@ Object.assign(ru, {
   adminVtsScoreExportEmpty: 'Загрузок для экспорта пока нет.',
   adminVtsScoreExportFailed: 'Не удалось создать изображение.',
   adminVtsScoreExportDone: 'Изображение таблицы лидеров скачано.',
-  c12Title: 'Рост: соревнование №12',
+  c12Title: 'Рост: соревнование №13',
   c12Hint:
     'Предпросмотр 2026 года только для чтения, по % роста общей мощи. Публичная таблица автоматически сопоставляет прошлые сезоны.',
   c12NotRanked: 'Вне рейтинга',

@@ -9099,6 +9099,9 @@ function bindCompetitionScheduleControls(root) {
   $id('dashCompScheduleFillDefault')?.addEventListener('click', () =>
     ensureCompetitionScheduleView().fillDefault(root)
   );
+  $id('dashCompScheduleFillMonth')?.addEventListener('click', () =>
+    ensureCompetitionScheduleView().fillDefault(root, Date.now(), 'month')
+  );
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const view = ensureCompetitionScheduleView();
@@ -9507,9 +9510,9 @@ const ADMIN_EXPORT_DATASET_LABELS = {
   vote_history: 'vote history',
   public_vote_result: 'public vote results',
   alliance_view_member: 'Alliance View rosters',
-  competition_config: 'Competition #12 settings',
-  competition_schedule: 'Competition #12 schedule',
-  competition_signup: 'Competition #12 signups',
+  competition_config: 'Competition #13 settings',
+  competition_schedule: 'Competition #13 schedule',
+  competition_signup: 'Competition #13 signups',
 };
 
 // Suggestions and BoH results only load when their tab opens; load them now

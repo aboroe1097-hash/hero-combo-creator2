@@ -3760,7 +3760,7 @@ const fr = {
   adminVtsScoreExportEmpty: 'Aucun téléversement à exporter pour le moment.',
   adminVtsScoreExportFailed: "Impossible de générer l'image.",
   adminVtsScoreExportDone: 'Image du classement téléchargée.',
-  c12Title: 'Croissance Compétition n°12',
+  c12Title: 'Croissance Compétition n°13',
   c12Hint:
     'Aperçu 2026 en lecture seule, classé par % de croissance de la Puissance totale. Le tableau public rapproche automatiquement les saisons précédentes.',
   c12NotRanked: 'Non classés',
@@ -3947,17 +3947,17 @@ const fr = {
   adminBohSignupRocLevel: 'Niveau ROC',
   adminBohSignupFightingFirst: 'Première heure de combat',
   adminBohSignupFightingSecond: 'Deuxième heure de combat',
-  adminCompScheduleTitle: 'Calendrier de la compétition n° 12',
+  adminCompScheduleTitle: 'Calendrier de la compétition n° 13',
   adminCompScheduleHelp:
     "Saisissez chaque heure en heure du jeu (UTC−2). Votre heure locale s'affiche à côté.",
   adminCompScheduleAutoNote:
     "Le site ouvre et ferme automatiquement les inscriptions selon ce calendrier en 10 minutes environ ; l'interrupteur « Ouvert » ci-dessous est ignoré tant qu'un calendrier existe.",
   adminCompScheduleLegacyWarning:
-    'La saison active est encore season-2026, qui contient les inscriptions de la saison dernière. La compétition n° 12 a besoin de sa propre saison avant de pouvoir enregistrer le calendrier.',
-  adminCompScheduleStartSeason: 'Démarrer la saison de la compétition n° 12',
-  adminCompScheduleStartingSeason: 'Démarrage de la saison de la compétition n° 12…',
+    'La saison active contient encore les inscriptions d’une compétition précédente. La compétition n° 13 a besoin de sa propre saison avant de pouvoir enregistrer le calendrier.',
+  adminCompScheduleStartSeason: 'Démarrer la saison de la compétition n° 13',
+  adminCompScheduleStartingSeason: 'Démarrage de la saison de la compétition n° 13…',
   adminCompScheduleSeasonStarted:
-    'La saison de la compétition n° 12 est active. Vous pouvez enregistrer le calendrier.',
+    'La saison de la compétition n° 13 est active. Vous pouvez enregistrer le calendrier.',
   adminCompScheduleTitleLabel: 'Titre',
   adminCompScheduleSeasonLabel: 'Saison',
   adminCompScheduleDateLabel: 'Date du jeu',
@@ -3967,8 +3967,9 @@ const fr = {
   adminCompScheduleNow: 'Maintenant : jeu {game} · votre heure {local}',
   adminCompScheduleDefaultStart: 'Date de début (jour de jeu)',
   adminCompScheduleFillDefault: 'Remplir le modèle de 2 semaines',
+  adminCompScheduleFillMonth: 'Remplir le modèle de 1 mois',
   adminCompScheduleDefaultHelp:
-    "Le modèle dure 2 semaines à partir de la date de début. Chaque phase ouvre à 00:00 et ferme à 22:00, heure du jeu. Vérifiez les champs puis appuyez sur Enregistrer le calendrier ; rien n'est enregistré avant.",
+    "Les modèles durent 2 semaines ou 1 mois à partir de la date de début. Chaque phase ouvre à 00:00 et ferme à 22:00, heure du jeu. Vérifiez les champs puis appuyez sur Enregistrer le calendrier ; rien n'est enregistré avant.",
   adminCompScheduleOpensAt: 'Ouverture des inscriptions',
   adminCompSchedulePhase1ClosesAt: 'Fin de la phase 1 (plus de nouvelles inscriptions)',
   adminCompScheduleDeadlineAt: 'Date limite (dernières modifications)',
@@ -3986,7 +3987,7 @@ const fr = {
   adminCompScheduleErrorSeason:
     'Enregistrez une saison active ci-dessous avant de planifier la compétition.',
   adminCompScheduleErrorLegacySeason:
-    "Démarrez d'abord la saison de la compétition n° 12 : le calendrier ne peut pas utiliser l'id de la saison dernière.",
+    "Démarrez d'abord la saison de la compétition n° 13 : le calendrier ne peut pas utiliser l'id de la saison dernière.",
   adminCompScheduleErrorTitle: 'Le titre peut contenir au maximum 80 caractères.',
   adminCompScheduleErrorMissing: '{field} : saisissez une date et une heure du jeu.',
   adminCompScheduleErrorOrder: '{field} doit être après {previous}.',

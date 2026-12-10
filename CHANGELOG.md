@@ -4,6 +4,7 @@ This is the release history, newest first. Entries describe their release-time b
 
 ## 16.6.20 - 2026-11-28
 
+- Prepare Competition #13: VtsScore, the growth board, Velo and VTS Admin name Competition #13 in every language, and a superadmin starts a fresh competition-13 season so #12's signups stay separate. The schedule panel adds a one-month default; members unlock again once the new season starts.
 - Require a signed-in Admin for screenshot OCR; the OCR service no longer accepts requests from any visitor, and its rate limit now holds across all servers.
 - Shared Eden map links can no longer inject page content through guild, team, time, note or plan names; existing saved plans are cleaned on load.
 - Each browser can cast Eden ballots under at most three member names per season, and Admin vote review flags ballots from a browser that voted under several names or whose account plays under a different name.

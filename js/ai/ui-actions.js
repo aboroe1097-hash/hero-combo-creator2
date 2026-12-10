@@ -61,8 +61,8 @@ const SOURCE_LABEL_FALLBACKS = Object.freeze({
   'ai.source.vtsPlayers': 'VTS Public Players',
   'ai.source.selectedHeroes': 'Selected Heroes',
   'ai.source.skins': 'Skin Ownership',
-  'ai.source.competition': 'Competition #12 schedule',
-  'ai.source.myCompetition': 'My Competition #12',
+  'ai.source.competition': 'Competition #13 schedule',
+  'ai.source.myCompetition': 'My Competition #13',
   'ai.source.buildings': 'Buildings planner',
   'ai.source.edenOperations': 'Eden Operations Lab',
 });

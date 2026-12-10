@@ -61,7 +61,8 @@
     "rules:emulator:eden": "firebase emulators:exec --only firestore --project demo-eden-autonomy \"node scripts/rules-emulator/eden-autonomy.mjs\"",
     "rules:emulator:throne": "firebase emulators:exec --only firestore --project demo-throne-admin \"node scripts/rules-emulator/throne-buffs.mjs\"",
     "rules:emulator:ballots": "firebase emulators:exec --only firestore --project demo-ballot-claims \"node scripts/rules-emulator/ballot-claims.mjs\"",
-    "rules:emulator:all": "npm run rules:emulator && npm run rules:emulator:combos && npm run rules:emulator:eden && npm run rules:emulator:throne && npm run rules:emulator:ballots"
+    "rules:emulator:rollover": "firebase emulators:exec --only firestore --project demo-comp-rollover \"node scripts/rules-emulator/competition-rollover.mjs\"",
+    "rules:emulator:all": "npm run rules:emulator && npm run rules:emulator:combos && npm run rules:emulator:eden && npm run rules:emulator:throne && npm run rules:emulator:ballots && npm run rules:emulator:rollover"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

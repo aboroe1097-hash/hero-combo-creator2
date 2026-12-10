@@ -2054,7 +2054,7 @@
                  validAllStarBohCompetitionSchedule() pins. The syncCompetitionPhase
                  Function opens and closes registration from it. -->
             <form id="dashCompScheduleForm" class="dash-comp-schedule" data-requires-superadmin hidden novalidate>
-              <h3 class="dash-comp-schedule-title" data-i18n="adminCompScheduleTitle">Competition #12 schedule</h3>
+              <h3 class="dash-comp-schedule-title" data-i18n="adminCompScheduleTitle">Competition #13 schedule</h3>
               <p class="dash-card-subtitle" data-i18n="adminCompScheduleHelp">
                 Enter every time in game time (UTC−2). Your own local time is shown next to each one.
               </p>
@@ -2065,17 +2065,17 @@
               </p>
               <div id="dashCompScheduleLegacy" class="dash-comp-schedule-legacy" role="alert" hidden>
                 <p data-i18n="adminCompScheduleLegacyWarning">
-                  The active season is still season-2026, which holds last season's signups.
-                  Competition #12 needs its own season before the schedule can be saved.
+                  The active season still holds an earlier competition's signups.
+                  Competition #13 needs its own season before the schedule can be saved.
                 </p>
                 <button id="dashCompScheduleStartSeason" class="dash-btn dash-btn-primary" type="button">
-                  <span data-i18n="adminCompScheduleStartSeason">Start Competition #12 season</span>
+                  <span data-i18n="adminCompScheduleStartSeason">Start Competition #13 season</span>
                 </button>
               </div>
               <div class="dash-comp-schedule-meta">
                 <label class="dash-boh-signups-field">
                   <span data-i18n="adminCompScheduleTitleLabel">Title</span>
-                  <input id="dashCompScheduleTitle" class="dash-input" type="text" maxlength="80" autocomplete="off" value="Competition #12" />
+                  <input id="dashCompScheduleTitle" class="dash-input" type="text" maxlength="80" autocomplete="off" value="Competition #13" />
                 </label>
                 <div class="dash-boh-signups-field">
                   <span id="dashCompScheduleSeasonLabel" data-i18n="adminCompScheduleSeasonLabel">Season</span>
@@ -2090,8 +2090,11 @@
                 <button id="dashCompScheduleFillDefault" class="dash-btn" type="button">
                   <span data-i18n="adminCompScheduleFillDefault">Fill 2-week default</span>
                 </button>
+                <button id="dashCompScheduleFillMonth" class="dash-btn" type="button">
+                  <span data-i18n="adminCompScheduleFillMonth">Fill 1-month default</span>
+                </button>
                 <p id="dashCompScheduleDefaultHelp" class="dash-comp-schedule-default-help" data-i18n="adminCompScheduleDefaultHelp">
-                  The default runs 2 weeks from the start date. Every phase opens at 00:00 and closes at
+                  The defaults run 2 weeks or 1 month from the start date. Every phase opens at 00:00 and closes at
                   22:00 game time. Check the fields, then press Save schedule; nothing is saved before that.
                 </p>
               </div>

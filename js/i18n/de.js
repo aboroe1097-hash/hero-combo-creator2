@@ -3640,7 +3640,7 @@ const de = {
   adminVtsScoreExportEmpty: 'Noch keine Uploads zum Exportieren.',
   adminVtsScoreExportFailed: 'Das Bild konnte nicht erstellt werden.',
   adminVtsScoreExportDone: 'Bestenliste-Bild heruntergeladen.',
-  c12Title: 'Wachstum Wettbewerb #12',
+  c12Title: 'Wachstum Wettbewerb #13',
   c12Hint:
     'Schreibgeschützte Vorschau für 2026, sortiert nach Gesamtmacht-Wachstum in %. Die öffentliche Tafel gleicht frühere Saisons automatisch ab.',
   c12NotRanked: 'Nicht gewertet',
@@ -3827,17 +3827,17 @@ const de = {
   adminBohSignupRocLevel: 'ROC-Level',
   adminBohSignupFightingFirst: 'Erste Kampfzeit',
   adminBohSignupFightingSecond: 'Zweite Kampfzeit',
-  adminCompScheduleTitle: 'Zeitplan Wettbewerb #12',
+  adminCompScheduleTitle: 'Zeitplan Wettbewerb #13',
   adminCompScheduleHelp:
     'Alle Zeiten in Spielzeit (UTC−2) eingeben. Deine Ortszeit steht jeweils daneben.',
   adminCompScheduleAutoNote:
     'Die Seite öffnet und schließt die Anmeldung automatisch nach diesem Zeitplan (innerhalb von ca. 10 Minuten); der Schalter „Offen“ unten wird überschrieben, solange ein Zeitplan existiert.',
   adminCompScheduleLegacyWarning:
-    'Die aktive Saison ist noch season-2026 mit den Anmeldungen der letzten Saison. Wettbewerb #12 braucht eine eigene Saison, bevor der Zeitplan gespeichert werden kann.',
-  adminCompScheduleStartSeason: 'Saison für Wettbewerb #12 starten',
-  adminCompScheduleStartingSeason: 'Saison für Wettbewerb #12 wird gestartet…',
+    'Die aktive Saison enthält noch die Anmeldungen eines früheren Wettbewerbs. Wettbewerb #13 braucht eine eigene Saison, bevor der Zeitplan gespeichert werden kann.',
+  adminCompScheduleStartSeason: 'Saison für Wettbewerb #13 starten',
+  adminCompScheduleStartingSeason: 'Saison für Wettbewerb #13 wird gestartet…',
   adminCompScheduleSeasonStarted:
-    'Die Saison für Wettbewerb #12 ist aktiv. Du kannst den Zeitplan jetzt speichern.',
+    'Die Saison für Wettbewerb #13 ist aktiv. Du kannst den Zeitplan jetzt speichern.',
   adminCompScheduleTitleLabel: 'Titel',
   adminCompScheduleSeasonLabel: 'Saison',
   adminCompScheduleDateLabel: 'Spieldatum',
@@ -3847,8 +3847,9 @@ const de = {
   adminCompScheduleNow: 'Jetzt: Spiel {game} · deine Zeit {local}',
   adminCompScheduleDefaultStart: 'Startdatum (Spieltag)',
   adminCompScheduleFillDefault: '2-Wochen-Standard eintragen',
+  adminCompScheduleFillMonth: '1-Monats-Standard eintragen',
   adminCompScheduleDefaultHelp:
-    'Der Standard läuft 2 Wochen ab dem Startdatum. Jede Phase öffnet um 00:00 und schließt um 22:00 Spielzeit. Prüfe die Felder und tippe dann auf Zeitplan speichern; vorher wird nichts gespeichert.',
+    'Die Standards laufen 2 Wochen oder 1 Monat ab dem Startdatum. Jede Phase öffnet um 00:00 und schließt um 22:00 Spielzeit. Prüfe die Felder und tippe dann auf Zeitplan speichern; vorher wird nichts gespeichert.',
   adminCompScheduleOpensAt: 'Anmeldung öffnet',
   adminCompSchedulePhase1ClosesAt: 'Phase 1 endet (keine neuen Anmeldungen)',
   adminCompScheduleDeadlineAt: 'Frist (letzte Änderungen)',
@@ -3866,7 +3867,7 @@ const de = {
   adminCompScheduleErrorSeason:
     'Speichere unten eine aktive Saison, bevor du den Wettbewerb planst.',
   adminCompScheduleErrorLegacySeason:
-    'Starte zuerst die Saison für Wettbewerb #12: Der Zeitplan darf nicht die ID der letzten Saison verwenden.',
+    'Starte zuerst die Saison für Wettbewerb #13: Der Zeitplan darf nicht die ID der letzten Saison verwenden.',
   adminCompScheduleErrorTitle: 'Der Titel darf höchstens 80 Zeichen haben.',
   adminCompScheduleErrorMissing: '{field}: Bitte Spieldatum und Spielzeit eingeben.',
   adminCompScheduleErrorOrder: '{field} muss nach {previous} liegen.',

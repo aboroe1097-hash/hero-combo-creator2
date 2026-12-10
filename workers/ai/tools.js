@@ -383,7 +383,7 @@ export const TOOL_DECLARATIONS = Object.freeze([
     type: 'function',
     name: 'get_competition_status',
     description:
-      'Read the published Competition #12 (VtsScore pre-season prep) schedule: the phase now, the next deadline, each phase\'s open and close times in game time (UTC-2) and in the viewer\'s local time, and the BoH and Epic Showdown time-slot catalogs. Use for "when does registration/re-upload close", "what phase is Competition #12 in", or which slots exist. If no schedule is published, say so instead of guessing dates.',
+      'Read the published Competition #13 (VtsScore growth challenge) schedule: the phase now, the next deadline, each phase\'s open and close times in game time (UTC-2) and in the viewer\'s local time, and the BoH and Epic Showdown time-slot catalogs. Use for "when does registration/re-upload close", "what phase is Competition #13 in", or which slots exist. If no schedule is published, say so instead of guessing dates.',
     parameters: { type: 'object', properties: {}, additionalProperties: false },
   },
   {
@@ -422,7 +422,7 @@ export const TOOL_DECLARATIONS = Object.freeze([
     type: 'function',
     name: 'get_my_competition',
     description:
-      "Read the signed-in member's OWN Competition #12 registration, only with personal:my_competition consent: whether they registered, which power fields are filled, ROC level, chosen BoH and Epic active times, public-comparison consent, and their own baseline source and growth once the growth board is published. When signedIn is false, tell them to sign in (unlock VtsScore with their member PIN on that page) to see their registration. Never ask for the PIN and never discuss another member's private values.",
+      "Read the signed-in member's OWN Competition #13 registration, only with personal:my_competition consent: whether they registered, which power fields are filled, ROC level, chosen BoH and Epic active times, public-comparison consent, and their own baseline source and growth once the growth board is published. When signedIn is false, tell them to sign in (unlock VtsScore with their member PIN on that page) to see their registration. Never ask for the PIN and never discuss another member's private values.",
     parameters: { type: 'object', properties: {}, additionalProperties: false },
   },
 ]);

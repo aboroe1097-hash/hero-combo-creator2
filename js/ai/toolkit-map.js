@@ -254,20 +254,20 @@ const entries = [
   },
   {
     id: 'vtsScore',
-    name: 'VtsScore · Competition #12',
+    name: 'VtsScore · Competition #13',
     kind: 'page',
     href: 'vtsscore.html',
     summary:
-      'Competition #12 (pre-season prep). Members unlock with the member PIN, register by reading the Lord Info → Power screenshot (checked before saving), choose BoH and Epic Showdown active times, then re-upload in the re-upload window. The phases (registration, final check, waiting, re-upload, results, winners) run on game time (UTC−2), and the growth board ranks Total Castle Power growth from each baseline (the 2026 VtsScore upload or the sign-up).',
+      'Competition #13 (growth challenge). Members unlock with the member PIN, register by reading the Lord Info → Power screenshot (checked before saving), choose BoH and Epic Showdown active times, then re-upload in the re-upload window. The phases (registration, final check, waiting, re-upload, results, winners) run on game time (UTC−2), and the growth board ranks Total Castle Power growth from each baseline (the 2026 VtsScore upload or the sign-up).',
     answers: [
-      'When does Competition #12 registration or re-upload close?',
-      'How do I register for Competition #12?',
+      'When does Competition #13 registration or re-upload close?',
+      'How do I register for Competition #13?',
       'Where is the growth board?',
     ],
     keywords: [
       'vtsscore',
       'competition',
-      'competition #12',
+      'competition #13',
       'registration',
       'register',
       'sign up',
@@ -432,7 +432,7 @@ const entries = [
     name: 'Talk with Velo',
     kind: 'drawer',
     summary:
-      "This assistant (build Velo 1.0), opened from the floating launcher or the command palette. Velo gives answer-first, read-only help from app data and curated VTS guide knowledge in all twelve Velo languages, shows a Competition #12 deadline line when a phase closes within 48 hours, and ends answers with buttons that open the right tool. With the My Competition #12 permission it can read a signed-in member's own registration.",
+      "This assistant (build Velo 1.0), opened from the floating launcher or the command palette. Velo gives answer-first, read-only help from app data and curated VTS guide knowledge in all twelve Velo languages, shows a Competition #13 deadline line when a phase closes within 48 hours, and ends answers with buttons that open the right tool. With the My Competition #13 permission it can read a signed-in member's own registration.",
     answers: ['What can Velo do?', 'What Velo version is this?'],
     keywords: ['velo', 'assistant', 'ai', 'chat', 'help', 'version', '1.0'],
   },

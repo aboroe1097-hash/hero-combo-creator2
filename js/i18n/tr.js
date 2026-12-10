@@ -2236,7 +2236,7 @@ const tr = {
   adminVtsScoreExportEmpty: 'Henüz dışa aktarılacak yükleme yok.',
   adminVtsScoreExportFailed: 'Görsel oluşturulamadı.',
   adminVtsScoreExportDone: 'Lider tablosu görseli indirildi.',
-  c12Title: 'Yarışma #12 büyümesi',
+  c12Title: 'Yarışma #13 büyümesi',
   c12Hint:
     'Toplam Güç büyüme yüzdesine göre sıralanan salt okunur 2026 önizlemesi. Genel pano önceki sezonları otomatik eşleştirir.',
   c12NotRanked: 'Sıralanmayan',
@@ -2308,16 +2308,16 @@ const tr = {
   adminBohSignupRocLevel: 'ROC seviyesi',
   adminBohSignupFightingFirst: 'Birinci savaş saati',
   adminBohSignupFightingSecond: 'İkinci savaş saati',
-  adminCompScheduleTitle: 'Yarışma #12 takvimi',
+  adminCompScheduleTitle: 'Yarışma #13 takvimi',
   adminCompScheduleHelp:
     'Tüm saatleri oyun saatiyle (UTC−2) girin. Yerel saatiniz her birinin yanında gösterilir.',
   adminCompScheduleAutoNote:
     'Site, kaydı bu takvime göre yaklaşık 10 dakika içinde otomatik olarak açar ve kapatır; takvim varken aşağıdaki Açık anahtarı dikkate alınmaz.',
   adminCompScheduleLegacyWarning:
-    'Etkin sezon hâlâ season-2026 ve geçen sezonun kayıtlarını içeriyor. Takvimin kaydedilebilmesi için Yarışma #12’nin kendi sezonu olmalı.',
-  adminCompScheduleStartSeason: 'Yarışma #12 sezonunu başlat',
-  adminCompScheduleStartingSeason: 'Yarışma #12 sezonu başlatılıyor…',
-  adminCompScheduleSeasonStarted: 'Yarışma #12 sezonu etkin. Artık takvimi kaydedebilirsiniz.',
+    'Etkin sezon hâlâ önceki bir yarışmanın kayıtlarını içeriyor. Takvimin kaydedilebilmesi için Yarışma #13’ün kendi sezonu olmalı.',
+  adminCompScheduleStartSeason: 'Yarışma #13 sezonunu başlat',
+  adminCompScheduleStartingSeason: 'Yarışma #13 sezonu başlatılıyor…',
+  adminCompScheduleSeasonStarted: 'Yarışma #13 sezonu etkin. Artık takvimi kaydedebilirsiniz.',
   adminCompScheduleTitleLabel: 'Başlık',
   adminCompScheduleSeasonLabel: 'Sezon',
   adminCompScheduleDateLabel: 'Oyun tarihi',
@@ -2327,8 +2327,9 @@ const tr = {
   adminCompScheduleNow: 'Şimdi: oyun {game} · saatiniz {local}',
   adminCompScheduleDefaultStart: 'Başlangıç tarihi (oyun günü)',
   adminCompScheduleFillDefault: '2 haftalık varsayılanı doldur',
+  adminCompScheduleFillMonth: '1 aylık varsayılanı doldur',
   adminCompScheduleDefaultHelp:
-    "Varsayılan program başlangıç tarihinden itibaren 2 hafta sürer. Her aşama oyun saatiyle 00:00'da açılır ve 22:00'de kapanır. Alanları kontrol edin, ardından Takvimi kaydet'e basın; bundan önce hiçbir şey kaydedilmez.",
+    "Varsayılan programlar başlangıç tarihinden itibaren 2 hafta veya 1 ay sürer. Her aşama oyun saatiyle 00:00'da açılır ve 22:00'de kapanır. Alanları kontrol edin, ardından Takvimi kaydet'e basın; bundan önce hiçbir şey kaydedilmez.",
   adminCompScheduleOpensAt: 'Kayıt açılır',
   adminCompSchedulePhase1ClosesAt: 'Aşama 1 kapanır (yeni kayıt yok)',
   adminCompScheduleDeadlineAt: 'Son tarih (son düzenlemeler)',
@@ -2344,7 +2345,7 @@ const tr = {
   adminCompScheduleNone: 'Henüz kayıtlı takvim yok. Kayıt aşağıdaki Açık anahtarını izler.',
   adminCompScheduleErrorSeason: 'Yarışmayı planlamadan önce aşağıda etkin bir sezon kaydedin.',
   adminCompScheduleErrorLegacySeason:
-    'Önce Yarışma #12 sezonunu başlatın: takvim geçen sezonun kimliğini kullanamaz.',
+    'Önce Yarışma #13 sezonunu başlatın: takvim geçen sezonun kimliğini kullanamaz.',
   adminCompScheduleErrorTitle: 'Başlık en fazla 80 karakter olabilir.',
   adminCompScheduleErrorMissing: '{field}: hem oyun tarihini hem oyun saatini girin.',
   adminCompScheduleErrorOrder: '{field}, {previous} sonrasında olmalı.',

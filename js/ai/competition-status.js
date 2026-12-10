@@ -128,7 +128,7 @@ export function buildCompetitionStatus(rawSchedule, options = {}) {
     epic: COMPETITION_EPIC_SLOTS.map((slot) => describeSlot(slot, nowMs, locale, timeZone)),
   };
   const base = {
-    competition: 'Competition #12',
+    competition: 'Competition #13',
     page: COMPETITION_PAGE_HREF,
     gameTimeZone: formatGameClockZone(),
     gameTimeUtcOffsetMinutes: GAME_TIME_UTC_OFFSET_MINUTES,

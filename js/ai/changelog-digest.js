@@ -9,12 +9,12 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
     "version": "16.6.20",
     "date": "2026-11-28",
     "highlights": [
+      "Prepare Competition #13: VtsScore, the growth board, Velo and VTS Admin name Competition #13 in every language, and a superadmin starts a fresh competition-13 season so #12's signups stay separate. The schedule panel adds a one-month default; members unlock again once the new se…",
       "Require a signed-in Admin for screenshot OCR; the OCR service no longer accepts requests from any visitor, and its rate limit now holds across all servers.",
       "Shared Eden map links can no longer inject page content through guild, team, time, note or plan names; existing saved plans are cleaned on load.",
       "Each browser can cast Eden ballots under at most three member names per season, and Admin vote review flags ballots from a browser that voted under several names or whose account plays under a different name.",
       "Royal Bounty figures and Throne icons now fall back correctly when an image fails to load.",
-      "A hub tab tapped while the page is still starting now opens once the app is ready.",
-      "Community PDFs embed their fonts, so they look the same and are smaller wherever they are built."
+      "A hub tab tapped while the page is still starting now opens once the app is ready."
     ]
   },
   {
