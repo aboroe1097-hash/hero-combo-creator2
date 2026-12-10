@@ -927,12 +927,14 @@ body.shell-more-open #app .tool-nav-inner {
   margin-block-start: 8px;
 }
 
+/* Same tile as the tools above (2026-11-27 audit): one visual language for
+   every destination in the sheet, not a second dashed style. */
 #app .shell-more-link {
   display: flex;
   align-items: center;
-  min-height: 48px;
+  min-height: 62px;
   padding: 9px 11px;
-  border: 1px dashed var(--shell-line);
+  border: 1px solid var(--shell-line);
   border-radius: 15px;
   color: var(--text-primary);
   background: var(--shell-glass-soft);
@@ -991,6 +993,9 @@ body.shell-more-open #app .tool-nav-inner {
   font-weight: 800 !important;
   line-height: 1.15;
   text-align: start;
+  /* Tools that are pages (Battle Simulator, VTS Admin) are links; without this
+     they kept the browser underline and read differently from the buttons. */
+  text-decoration: none !important;
   cursor: pointer;
   touch-action: manipulation;
 }

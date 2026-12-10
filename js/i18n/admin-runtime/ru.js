@@ -1,6 +1,8 @@
 // Generated baseline, semantically reviewed for the ru admin UI.
 export const ADMIN_RUNTIME_RU = Object.freeze({
-  adminOcrWorkerKeyNote: 'При загрузке OCR используется защищенный рабочий ключ.',
+  adminOcrWorkerKeyNote: 'Загрузки OCR используют ваш вход администратора.',
+  adminMoreActions: 'Ещё',
+  adminDangerNote: 'Эти действия нельзя отменить.',
   adminOcrCheck: 'Проверить OCR',
   adminOcrProgressAria: 'OCR и прогресс загрузки',
   adminExpCsvDebug: 'CSV-данные отладки',
@@ -87,7 +89,6 @@ export const ADMIN_RUNTIME_RU = Object.freeze({
     '{day} {window}: {players} уникальных игроков, {rows} рядов игроков, {targets} загруженных целей, {demo} сносов',
   adminHeatmapHint:
     'Ячейки показывают уникальных игроков и тотальное разрушение в двухчасовых окнах игрового времени. Наведите указатель мыши, чтобы увидеть количество загруженных целей и строк игроков.',
-  adminDistributionBelow5K: 'Ниже 5К',
   adminAnalyticsNoHitValues: 'Значений атак пока нет.',
   adminDistributionSummary:
     'Строк атак игроков: {rows} · общий снос: {total} · среднее на строку: {average}{ignored}',

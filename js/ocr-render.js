@@ -3,6 +3,7 @@ import {
   renderPlayerSeasonSummary,
   renderScoreBreakdown,
 } from './score-breakdown.js';
+import { hitValueBuckets } from './hit-distribution.js';
 import {
   state,
   $id,
@@ -719,15 +720,10 @@ function renderHeatmap(attacks) {
 function renderDistribution(attacks) {
   const host = $id('dashHitDistribution');
   if (!host) return;
-  const buckets = [
-    { label: adminT('adminDistributionBelow5K'), min: 0, max: 5000 },
-    { label: '5K-10K', min: 5000, max: 10000 },
-    { label: '10K-25K', min: 10000, max: 25000 },
-    { label: '25K-50K', min: 25000, max: 50000 },
-    { label: '50K-75K', min: 50000, max: 75000 },
-    { label: '75K-100K', min: 75000, max: 100000 },
-    { label: '100K+', min: 100000, max: Infinity },
-  ].map((b) => ({ ...b, count: 0, total: 0 }));
+  // Buckets follow the data's own scale (js/hit-distribution.js).
+  const buckets = hitValueBuckets(
+    attacks.flatMap((a) => attackPlayers(a).map((p) => valueOf(p.value ?? p.val)))
+  ).map((b) => ({ ...b, count: 0, total: 0 }));
 
   let ignoredRows = 0;
   attacks.forEach((a) =>

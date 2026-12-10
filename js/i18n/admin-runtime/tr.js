@@ -1,6 +1,8 @@
 // Generated baseline, semantically reviewed for the tr admin UI.
 export const ADMIN_RUNTIME_TR = Object.freeze({
-  adminOcrWorkerKeyNote: 'OCR yüklemeleri güvenli Çalışan anahtarını kullanır.',
+  adminOcrWorkerKeyNote: 'OCR yüklemeleri yönetici girişinizi kullanır.',
+  adminMoreActions: 'Diğer',
+  adminDangerNote: 'Bu işlemler geri alınamaz.',
   adminOcrCheck: "OCR'yi kontrol edin",
   adminOcrProgressAria: 'OCR ve yükleme ilerlemesi',
   adminExpCsvDebug: 'CSV Hata Ayıklama Verileri',
@@ -86,7 +88,6 @@ export const ADMIN_RUNTIME_TR = Object.freeze({
     '{day} {window}: {players} benzersiz oyuncu, {rows} oyuncu satırı, {targets} yüklenen hedef, {demo} yıkım',
   adminHeatmapHint:
     'Hücreler, iki saatlik oyun süresi pencerelerinde benzersiz oyuncuları ve tamamen yıkımı gösterir. Yüklenen hedef ve oyuncu satırı sayıları için fareyle üzerine gelin.',
-  adminDistributionBelow5K: "5K'nın altında",
   adminAnalyticsNoHitValues: 'Henüz isabet değeri yok.',
   adminDistributionSummary:
     '{rows} geçerli oyuncu isabetli satır · {total} toplam yıkım · {average} satır başına ortalama{ignored}',

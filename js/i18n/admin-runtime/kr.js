@@ -1,6 +1,8 @@
 // Generated baseline, semantically reviewed for the kr admin UI.
 export const ADMIN_RUNTIME_KR = Object.freeze({
-  adminOcrWorkerKeyNote: 'OCR 업로드는 보안 작업자 키를 사용합니다.',
+  adminOcrWorkerKeyNote: 'OCR 업로드는 관리자 로그인을 사용합니다.',
+  adminMoreActions: '더보기',
+  adminDangerNote: '이 작업은 되돌릴 수 없습니다.',
   adminOcrCheck: 'OCR 확인',
   adminOcrProgressAria: 'OCR 및 업로드 진행',
   adminExpCsvDebug: 'CSV 디버그 데이터',
@@ -84,7 +86,6 @@ export const ADMIN_RUNTIME_KR = Object.freeze({
     '{day} {window}: {players} 고유 플레이어, {rows} 플레이어 행, {targets} 업로드된 대상, {demo} 철거',
   adminHeatmapHint:
     '셀에는 2시간의 게임 시간 창에서 고유한 플레이어와 전체 철거가 표시됩니다. 업로드된 대상 및 플레이어 행 수를 보려면 마우스를 가져가세요.',
-  adminDistributionBelow5K: '5K 미만',
   adminAnalyticsNoHitValues: '아직 공격 값이 없습니다.',
   adminDistributionSummary:
     '유효한 플레이어 공격 행 {rows}개 · 총 철거 {total} · 행당 평균 {average}{ignored}',

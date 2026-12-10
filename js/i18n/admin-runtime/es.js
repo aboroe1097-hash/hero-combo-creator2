@@ -1,6 +1,8 @@
 // Generated baseline, semantically reviewed for the es admin UI.
 export const ADMIN_RUNTIME_ES = Object.freeze({
-  adminOcrWorkerKeyNote: 'Las cargas de OCR utilizan la clave de trabajador segura.',
+  adminOcrWorkerKeyNote: 'Las cargas de OCR usan tu inicio de sesión de administrador.',
+  adminMoreActions: 'Más',
+  adminDangerNote: 'Estas acciones no se pueden deshacer.',
   adminOcrCheck: 'Verificar OCR',
   adminOcrProgressAria: 'OCR y progreso de carga',
   adminExpCsvDebug: 'Datos de depuración CSV',
@@ -92,7 +94,6 @@ export const ADMIN_RUNTIME_ES = Object.freeze({
     '{day} {window}: {players} jugadores únicos, {rows} filas de jugadores, {targets} objetivos subidos, {demo} demolición',
   adminHeatmapHint:
     'Las celdas muestran jugadores únicos y demolición total en períodos de juego de dos horas. Coloca el cursor para ver el recuento de filas de jugadores y objetivos cargados.',
-  adminDistributionBelow5K: 'Por debajo de 5K',
   adminAnalyticsNoHitValues: 'Aún no hay valores de ataque.',
   adminDistributionSummary:
     '{rows} filas válidas de ataques de jugadores · {total} demolición total · {average} media por fila{ignored}',

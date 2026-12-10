@@ -3006,9 +3006,9 @@ test.describe('app smoke tabs', () => {
     await expect(page.locator('#dashSubtabAnalytics')).toBeVisible();
     await expect(page.locator('#dashStructureChart')).toContainText('Capital');
     await expect(page.locator('#dashPlayerTrends')).toContainText('Alpha');
-    await expect(page.locator('#dashHitDistribution')).toContainText('Below 5K');
-    await expect(page.locator('#dashHitDistribution')).toContainText('5K-10K');
-    await expect(page.locator('#dashHitDistribution')).toContainText('100K+');
+    // Buckets follow the seeded hits (js/hit-distribution.js), not fixed 5K steps.
+    await expect(page.locator('#dashHitDistribution')).toContainText(/\d(?:K|M)?–\d/);
+    await expect(page.locator('#dashHitDistribution')).toContainText('valid player-hit rows');
     await expect(page.locator('#dashStreaks')).toContainText('Current streaks');
 
     await page.evaluate(() => {

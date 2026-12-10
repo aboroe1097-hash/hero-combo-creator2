@@ -2233,6 +2233,12 @@ html[data-initial-tab-pending] #generatorSection {
   pointer-events: none;
   align-items: center;
 }
+/* While the phone More sheet is open it fills the bottom of the screen, so a
+   toast at its usual spot covered the tool tiles. Show it at the top instead. */
+body.shell-more-open #toastContainer {
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  bottom: auto;
+}
 .toast {
   background: rgba(15, 23, 42, 0.98);
   border: 1px solid var(--border);
@@ -17020,7 +17026,9 @@ body.admin-standalone-page .admin-shell-team {
 body.admin-standalone-page .admin-shell-copy {
   grid-column: auto;
   max-width: 72ch !important;
-  width: min(100%, 72ch);
+  /* auto, not min(100%, 72ch): the paragraph is indented under the title, and
+     a 100% width plus that margin ran past the card and clipped mid-word. */
+  width: auto;
   color: var(--text-muted) !important;
 }
 

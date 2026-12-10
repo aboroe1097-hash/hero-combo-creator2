@@ -1,6 +1,8 @@
 // Generated baseline, semantically reviewed for the id admin UI.
 export const ADMIN_RUNTIME_ID = Object.freeze({
-  adminOcrWorkerKeyNote: 'Unggahan OCR menggunakan kunci Pekerja yang aman.',
+  adminOcrWorkerKeyNote: 'Unggahan OCR memakai login admin kamu.',
+  adminMoreActions: 'Lainnya',
+  adminDangerNote: 'Tindakan ini tidak dapat dibatalkan.',
   adminOcrCheck: 'Periksa OCR',
   adminOcrProgressAria: 'OCR dan unggah kemajuan',
   adminExpCsvDebug: 'Data Debug CSV',
@@ -87,7 +89,6 @@ export const ADMIN_RUNTIME_ID = Object.freeze({
     '{day} {window}: {players} pemain unik, {rows} baris pemain, {targets} target yang diunggah, {demo} pembongkaran',
   adminHeatmapHint:
     'Sel menampilkan pemain unik dan penghancuran total dalam jendela waktu permainan dua jam. Arahkan kursor untuk melihat jumlah target yang diupload dan jumlah baris pemain.',
-  adminDistributionBelow5K: 'Di bawah 5K',
   adminAnalyticsNoHitValues: 'Belum ada nilai serangan.',
   adminDistributionSummary:
     '{rows} baris serangan pemain yang valid · {total} total pembongkaran · {average} rata-rata per baris{ignored}',

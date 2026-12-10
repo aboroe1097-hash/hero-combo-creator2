@@ -352,6 +352,41 @@
   display: flex;
   gap: 0.5rem;
 }
+/* "More" menu: destructive workspace actions live here, away from the
+   primary Upload / Export / Refresh row. */
+#ocrDashboardRoot .dash-more-actions {
+  position: relative;
+}
+#ocrDashboardRoot .dash-more-actions > summary {
+  list-style: none;
+  cursor: pointer;
+}
+#ocrDashboardRoot .dash-more-actions > summary::-webkit-details-marker {
+  display: none;
+}
+#ocrDashboardRoot .dash-more-menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 0.4rem);
+  z-index: 30;
+  display: grid;
+  gap: 0.5rem;
+  min-width: 15rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-3, var(--surface-2));
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.7);
+}
+#ocrDashboardRoot .dash-more-menu-note {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text-muted, var(--ff-text-dim));
+}
+#ocrDashboardRoot .dash-more-menu .dash-btn {
+  width: 100%;
+  justify-content: flex-start;
+}
 
 /* Upload zone */
 #ocrDashboardRoot .dash-upload-zone {
@@ -1519,8 +1554,18 @@
     max-width: none;
     grid-template-columns: minmax(0, 1.15fr) minmax(116px, 0.85fr);
   }
-  #ocrDashboardRoot :is(.dash-actions > .dash-btn, .dash-actions > .dash-dropdown) {
+  #ocrDashboardRoot
+    :is(
+      .dash-actions > .dash-btn,
+      .dash-actions > .dash-dropdown,
+      .dash-actions > .dash-more-actions
+    ) {
     min-width: 0;
+  }
+  #ocrDashboardRoot .dash-more-menu {
+    position: static;
+    min-width: 0;
+    margin-top: 0.5rem;
   }
   #ocrDashboardRoot .dash-roster-api-status {
     display: grid;
