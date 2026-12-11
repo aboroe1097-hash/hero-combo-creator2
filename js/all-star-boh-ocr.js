@@ -136,11 +136,44 @@ function getOutputDimensions(image) {
   };
 }
 
-async function defaultDecodeImage(file) {
-  if (typeof globalThis.createImageBitmap !== 'function') {
-    fail('image_decode_unavailable', 'This browser cannot safely prepare the screenshot for OCR.');
+function loadImageElement(file) {
+  const url = globalThis.URL.createObjectURL(file);
+  const image = new globalThis.Image();
+  const loaded =
+    typeof image.decode === 'function'
+      ? null
+      : new Promise((resolve, reject) => {
+          image.onload = resolve;
+          image.onerror = reject;
+        });
+  image.src = url;
+  return (loaded || image.decode())
+    .then(() => image)
+    .finally(() => globalThis.URL.revokeObjectURL(url));
+}
+
+/**
+ * Decodes the screenshot. Some phone browsers reject createImageBitmap() for
+ * screenshots their ordinary image loader reads fine (seen on Android with
+ * Competition #13 sign-ups), so a failure falls back to an <img> element.
+ */
+export async function decodeBohStatsScreenshot(file) {
+  let bitmapError = null;
+  if (typeof globalThis.createImageBitmap === 'function') {
+    try {
+      return await globalThis.createImageBitmap(file);
+    } catch (error) {
+      bitmapError = error;
+    }
   }
-  return globalThis.createImageBitmap(file);
+  if (
+    typeof globalThis.Image === 'function' &&
+    typeof globalThis.URL?.createObjectURL === 'function'
+  ) {
+    return loadImageElement(file);
+  }
+  if (bitmapError) throw bitmapError;
+  fail('image_decode_unavailable', 'This browser cannot safely prepare the screenshot for OCR.');
 }
 
 function defaultCreateCanvas(width, height) {
@@ -332,7 +365,7 @@ export function validateBohStatsScreenshot(file) {
 
 export async function prepareBohStatsScreenshot(file, options = {}) {
   validateBohStatsScreenshot(file);
-  const decodeImage = options.decodeImage || defaultDecodeImage;
+  const decodeImage = options.decodeImage || decodeBohStatsScreenshot;
   const createCanvas = options.createCanvas || defaultCreateCanvas;
   if (typeof decodeImage !== 'function' || typeof createCanvas !== 'function') {
     fail('invalid_image_dependencies', 'Screenshot preparation dependencies are invalid.');

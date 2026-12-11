@@ -15,6 +15,7 @@ import {
   parseBohStatsOcrResult,
   prepareBohStatsScreenshot,
   validateBohStatsScreenshot,
+  decodeBohStatsScreenshot,
 } from '../../js/all-star-boh-ocr.js';
 
 const SANITIZED_JPEG = 'data:image/jpeg;base64,c2FuaXRpemVk';
@@ -431,4 +432,47 @@ test('review model keeps OCR values immutable and derives correction audit metad
     () => applyBohStatsReviewCorrections(review, { imageData: SANITIZED_JPEG }),
     hasCode('unknown_review_field')
   );
+});
+
+test('a screenshot createImageBitmap rejects still decodes through an image element', async () => {
+  const saved = {
+    createImageBitmap: globalThis.createImageBitmap,
+    Image: globalThis.Image,
+    createObjectURL: URL.createObjectURL,
+    revokeObjectURL: URL.revokeObjectURL,
+  };
+  const revoked = [];
+  try {
+    globalThis.createImageBitmap = async () => {
+      throw new DOMException('The source image could not be decoded.', 'InvalidStateError');
+    };
+    globalThis.Image = class {
+      width = 1080;
+      height = 2400;
+      async decode() {
+        assert.equal(this.src, 'blob:shot');
+      }
+    };
+    URL.createObjectURL = () => 'blob:shot';
+    URL.revokeObjectURL = (url) => revoked.push(url);
+    const image = await decodeBohStatsScreenshot({ type: 'image/jpeg', size: 10 });
+    assert.equal(image.width, 1080);
+    assert.deepEqual(revoked, ['blob:shot']);
+
+    // Both decoders failing still reports the decode error to the page.
+    globalThis.Image = class {
+      async decode() {
+        throw new Error('broken');
+      }
+    };
+    await assert.rejects(decodeBohStatsScreenshot({ type: 'image/jpeg', size: 10 }), /broken/);
+    assert.deepEqual(revoked, ['blob:shot', 'blob:shot']);
+  } finally {
+    if (saved.createImageBitmap) globalThis.createImageBitmap = saved.createImageBitmap;
+    else delete globalThis.createImageBitmap;
+    if (saved.Image) globalThis.Image = saved.Image;
+    else delete globalThis.Image;
+    URL.createObjectURL = saved.createObjectURL;
+    URL.revokeObjectURL = saved.revokeObjectURL;
+  }
 });

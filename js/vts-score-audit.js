@@ -4,6 +4,7 @@ import {
   readVtsScoreExemptions,
 } from './vts-score-admin.js';
 import { buildCompetitionGrowthRows, rankCompetitionGrowth } from './competition-growth.js';
+import { COMPETITION_SLOT_EXPORT_FIELDS, slotListToGameClocks } from './competition-schedule.js';
 import { normalizeVtsScoreSettings } from './vts-score-settings.js';
 
 const list = (value) => (Array.isArray(value) ? value : []);
@@ -193,8 +194,17 @@ function flatten(value, prefix = '', output = {}) {
 export function vtsScoreAuditCsv(audit) {
   const rows = [];
   for (const [recordType, values] of Object.entries(audit.records)) {
-    for (const record of Array.isArray(values) ? values : values ? [values] : [])
-      rows.push({ recordType, ...flatten(record) });
+    for (const record of Array.isArray(values) ? values : values ? [values] : []) {
+      const row = { recordType, ...flatten(record) };
+      // Sign-up times also in game time ("00:00, 12:00"), next to the stored list.
+      if (recordType === 'submissions') {
+        for (const [key] of COMPETITION_SLOT_EXPORT_FIELDS) {
+          const slots = record?.commitment?.[key];
+          if (Array.isArray(slots)) row[`commitment.${key}.gameTime`] = slotListToGameClocks(slots);
+        }
+      }
+      rows.push(row);
+    }
   }
   for (const record of audit.reconciliation)
     rows.push({ recordType: 'reconciliation', ...flatten(record) });

@@ -1086,20 +1086,16 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
     }
 
+    // Grants are written only by the unlock Function (no client write rule),
+    // so this checks what matters for access and skips the document's key
+    // lists: the member sign-up runs against Firestore's 1000-expression
+    // limit and evaluates this on every save.
     function validActiveAllStarBohGrant(grant, config, season) {
-      return grant.keys().hasOnly([
-        'schemaVersion', 'uid', 'seasonId', 'issuedAt', 'expiresAt'
-      ])
-      && grant.keys().hasAll([
-        'schemaVersion', 'uid', 'seasonId', 'issuedAt', 'expiresAt'
-      ])
-      && grant.schemaVersion == 1
+      return grant.schemaVersion == 1
       && grant.uid == request.auth.uid
       && grant.seasonId == season
-      && grant.issuedAt is timestamp
       && grant.expiresAt is timestamp
       && grant.issuedAt <= request.time
-      && grant.issuedAt < grant.expiresAt
       && grant.expiresAt > request.time
       && config.activeSeason == season;
     }
@@ -2547,6 +2543,9 @@ service cloud.firestore {
         'notes', 'fightingTimeIds', 'teamNamePreferences',
         'vts1097Member', 'contactNumber', 'currentState', 'joinReason',
         'bohTimeSlots', 'epicTimeSlots', 'publicComparisonConsent',
+        // Competition #13 building-hit hours. Allowed by key only, like the
+        // slot lists before it: this validator has no expression budget left
+        // for list checks. The page, model and admin Function check each hour.
         'buildingHitSlots'
       ])
       && commitment.availability in ['all', 'most', 'backup', 'unavailable', '']
@@ -2566,11 +2565,6 @@ service cloud.firestore {
       && commitment.joinReason.size() <= 1000
       && commitment.notes is string
       && commitment.notes.size() <= 2000
-      // Competition #13: building-hit hours, any of +0 … +23 game time.
-      && (
-        !('buildingHitSlots' in commitment)
-        || validCompetitionBuildingHitSlots(commitment.buildingHitSlots)
-      )
       && ocr is map
       && ocr.keys().hasOnly([
         'used', 'valuesConfirmed', 'confidence', 'warnings', 'fieldConfidence'
@@ -2600,15 +2594,6 @@ service cloud.firestore {
       );
     }
 
-    function validCompetitionBuildingHitSlots(values) {
-      // Shape only, like the BoH and Epic Showdown lists: listing the 24
-      // hours here exceeds the rules' expression budget on a full sign-up.
-      // The page, the sign-up model and the admin Function check each hour.
-      return values is list
-        && values.size() <= 24
-        && values.toSet().size() == values.size();
-    }
-
     function validAllStarBohSubmission(season, uid) {
       let data = request.resource.data;
       return validAllStarBohSubmissionData(
@@ -2621,19 +2606,23 @@ service cloud.firestore {
       );
     }
 
+    // The cheap checks that tell a create from an edit run before the full
+    // validator, so the rule that does not apply stops early: the member save
+    // sits close to Firestore's 1000-expression limit (see the competition12
+    // emulator script).
     function validAllStarBohSubmissionCreate(season, uid) {
-      return validAllStarBohSubmission(season, uid)
-        && request.resource.data.revision == 1
-        && request.resource.data.createdAt == request.time;
+      return request.resource.data.revision == 1
+        && request.resource.data.createdAt == request.time
+        && validAllStarBohSubmission(season, uid);
     }
 
     function validAllStarBohSubmissionUpdate(season, uid) {
-      return validAllStarBohSubmission(season, uid)
-        // The shared validator already pins identity to the path and schema version.
-        // Avoid repeating those checks here so valid edits stay below Firestore's
-        // rules-expression limit.
+      // The shared validator already pins identity to the path and schema version.
+      // Avoid repeating those checks here so valid edits stay below Firestore's
+      // rules-expression limit.
+      return request.resource.data.revision == resource.data.revision + 1
         && request.resource.data.createdAt == resource.data.createdAt
-        && request.resource.data.revision == resource.data.revision + 1;
+        && validAllStarBohSubmission(season, uid);
     }
 
     function validAllStarBohFeedback(season, uid) {

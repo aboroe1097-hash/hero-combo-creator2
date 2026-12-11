@@ -154,3 +154,38 @@ test('cutoff saves require real Admin claims and reject concurrent policy change
   await assert.rejects(saveVtsScoreSettings(10, 3, context), /Admin access/);
   await assert.rejects(saveVtsScoreSettings(10.1, 3, context), /whole Dragon/);
 });
+
+test('the sign-up CSV shows BoH and building-hit times in game time', () => {
+  const audit = buildVtsScoreAudit(
+    {
+      season: 'competition-13',
+      submissions: [
+        {
+          submissionUid: 'hits',
+          gameName: 'Hitter',
+          stats: { totalCastlePower: 1000, troopPower: 500 },
+          commitment: {
+            bohTimeSlots: ['+20', '+8'],
+            epicTimeSlots: [],
+            buildingHitSlots: ['+0', '+12', '+23'],
+          },
+        },
+      ],
+      raceScores: [],
+    },
+    { now: 0 }
+  );
+  const [header, ...lines] = vtsScoreAuditCsv(audit).replace('\uFEFF', '').split('\r\n');
+  const columns = header.split(',').map((cell) => cell.replaceAll('"', ''));
+  const row = lines.find((line) => line.includes('"Hitter"'));
+  const cells = row.match(/"(?:[^"]|"")*"/g).map((cell) => cell.slice(1, -1));
+  const at = (column) => cells[columns.indexOf(column)];
+  assert.equal(at('commitment.buildingHitSlots.gameTime'), '00:00, 12:00, 23:00');
+  assert.equal(at('commitment.bohTimeSlots.gameTime'), '20:00, 08:00');
+  assert.equal(at('commitment.epicTimeSlots.gameTime'), '');
+  // The readable column sits next to the stored list.
+  assert.equal(
+    columns.indexOf('commitment.buildingHitSlots.gameTime'),
+    columns.indexOf('commitment.buildingHitSlots') + 1
+  );
+});
