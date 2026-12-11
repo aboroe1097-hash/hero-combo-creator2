@@ -70,6 +70,9 @@ test('AI assistant is exposed as a floating drawer instead of a main navigation 
   );
   assert.match(launcherCss, /\.ai-drawer-launcher-shell\.is-scroll-hidden:not\(:focus-within\)/);
   assert.match(launcherSource, /currentScrollY < 96[\s\S]*delta > 8[\s\S]*delta < -8/);
+  // The in-flow home-tab launcher must never scroll-hide: members scroll down to reach it.
+  assert.match(launcherSource, /getComputedStyle\(shell\)\.position === 'fixed'/);
+  assert.match(launcherSource, /!floating \|\|\s*currentScrollY < 96/);
   assert.match(launcherSource, /shell\?\.contains\(document\.activeElement\)/);
   assert.match(
     indexHtml,

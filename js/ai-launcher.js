@@ -125,7 +125,13 @@ window.addEventListener(
       const delta = currentScrollY - previousScrollY;
       previousScrollY = currentScrollY;
 
+      // Only the floating (fixed) launcher hides on scroll-down. On the home tab
+      // the launcher sits in the page flow at the bottom, so scrolling down is
+      // how members reach it; hiding it there made it vanish on arrival.
+      const floating = shell && window.getComputedStyle(shell).position === 'fixed';
+
       if (
+        !floating ||
         currentScrollY < 96 ||
         launcher?.getAttribute('aria-expanded') === 'true' ||
         shell?.contains(document.activeElement)

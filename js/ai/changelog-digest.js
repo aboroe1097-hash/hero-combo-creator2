@@ -1,10 +1,17 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.0";
+export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.1";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "16.7.1",
+    "date": "2026-12-11",
+    "highlights": [
+      "On phones, the Velo button at the bottom of the home tab no longer hides itself as you scroll down to it."
+    ]
+  },
   {
     "version": "16.7.0",
     "date": "2026-12-10",
@@ -90,16 +97,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
     "date": "2026-09-30",
     "highlights": [
       "Fixed the admin dashboard crash when historical OCR leaderboard rows have blank or symbol-only player names. Unresolved rows retain their OCR totals without receiving conduct bonuses; valid player adjustments and strict adjustment-entry validation remain intact."
-    ]
-  },
-  {
-    "version": "16.6.12",
-    "date": "2026-09-28",
-    "highlights": [
-      "Anonymous complaints no longer leave any stored record that ties them to an account. Filings go through a new `fileComplaint` Cloud Function instead of being written by the browser: the old path had to stamp a per-account throttle record at the exact moment of the complaint, whi…",
-      "The public growth board is cached for a minute in the vtsScore function, and requests that arrive together share one rebuild, so repeated page loads no longer re-read every sign-up and past upload.",
-      "The Competition #12 phase sync can be paused: a future `phaseSyncPausedUntil` on the season config stops it from overwriting a manual open or close for that long, and saving the season form keeps the pause.",
-      "Velo's Rampart accepts `?date=YYYY-MM-DD` to replay a given day (its seed and, for the Daily Siege, its map), and the browser test pins its date, so CI no longer passes or fails depending on the day's seed."
     ]
   }
 ].map((release) =>
