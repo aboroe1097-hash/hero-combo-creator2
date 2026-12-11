@@ -1,10 +1,18 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.3";
+export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.4";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "16.7.4",
+    "date": "2026-12-11",
+    "highlights": [
+      "Hero portraits that were hosted on an outside image site (26 heroes, including Hunk, Sakura, Beowulf, Lancelot and Valkyrie) now load from the toolkit itself, so the hero picker no longer shows blank tiles when that site is slow or unreachable.",
+      "Dragonite has a clear icon in the Dragon Master calculator, the VtsScore admin export and the PDFs, replacing a picture cut from the edge of a screenshot."
+    ]
+  },
   {
     "version": "16.7.3",
     "date": "2026-12-11",
@@ -92,15 +100,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
     "highlights": [
       "**Artifact planner redesigned.** On wide screens the Sword of Judgment lies on its side next to a pinned inspector, so the whole tree fits in one view instead of a tall column of art beside a narrow sidebar; phones keep the upright sword. Nodes are larger and show at a glance wh…",
       "**DM Materials planner reorganized.** The plan settings, overall progress and save/export/share now sit on one bar at the top, followed by the route choice. Below them, the six-piece set and the recipe have the main column, and one sidebar holds the next step, resources and owne…"
-    ]
-  },
-  {
-    "version": "16.6.15",
-    "date": "2026-10-09",
-    "highlights": [
-      "Admins can hide the Competition growth board. The Signups tab has a **Show the growth board to members** switch (any admin); while it is off the vtsScore function serves no board at all, not even the roster, and the VtsScore page keeps the whole section hidden instead of flashin…",
-      "The growth re-upload no longer turns away members who signed up on another phone or browser. A sign-up belongs to the browser that filed it, so a member on a new device used to see \"You did not register\" with no way forward (registration was already closed). The re-upload form n…",
-      "The homepage \"Vote for the best members\" corner card is gone, along with its code, styles and copy. The Arcade's Velo's Rampart banner is unchanged."
     ]
   }
 ].map((release) =>

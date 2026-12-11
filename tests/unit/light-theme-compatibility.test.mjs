@@ -174,7 +174,7 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   assert.match(sizeCheck, /entryCssBytes: 427 \* 1024/);
   assert.match(sizeCheck, /totalCssBytes: 1635 \* 1024/);
   // 33480 since 16.6.20: PDFs embed pinned fonts and measure the same everywhere.
-  assert.match(sizeCheck, /totalDeployBytes: 33810 \* 1024/);
+  assert.match(sizeCheck, /totalDeployBytes: 33930 \* 1024/);
   // 736 since the 2027 signup revival: sharing js/all-star-boh-model.js between
   // the member route, the admin dashboard and the AI public-data adapter emits
   // two chunks no single route owned before (measured 733 files, three spare).
@@ -182,8 +182,9 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 16.5.9: +4 measured chunks for the admin export model, the R5 bonus export
   // and the shared game-time parser; raised by the minimum.
   // 16.5.13: +12 measured chunks for the lazy Velo tools, raised by the minimum.
-  // 16.6.19 adds one shared lazy member-power editor chunk (862 measured).
-  assert.match(sizeCheck, /deployFileCount: 862/);
+  // 16.6.19 adds one shared lazy member-power editor chunk (862 measured);
+  // 16.7.4 adds the 26 vendored ImgBB hero portraits (888 measured).
+  assert.match(sizeCheck, /deployFileCount: 888/);
   assert.match(sizeCheck, /'profile\.html': \{ desktop: 25 \* 1024, mobile: 25 \* 1024 \}/);
   assert.match(sizeCheck, /'arcade\.html': \{ desktop: 463 \* 1024, mobile: 585 \* 1024 \}/);
   assert.match(

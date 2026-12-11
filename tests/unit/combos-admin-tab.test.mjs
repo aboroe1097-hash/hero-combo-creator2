@@ -85,7 +85,8 @@ test('every hero portrait the planner shows resolves on the admin page and passe
       await access(new URL(url.split('?')[0], root));
     }
   }
-  assert.deepEqual([...hosts].sort(), ['https://i.ibb.co', 'https://static.wixstatic.com']);
+  // ImgBB portraits are vendored in images/heroes/portraits (ImgBB stalled for players).
+  assert.deepEqual([...hosts].sort(), ['https://static.wixstatic.com']);
   await access(new URL(HERO_PORTRAIT_FALLBACK, root));
   // The planner falls back to that same relative placeholder in the admin tab.
   const host = await read('js/admin-combos.js');
