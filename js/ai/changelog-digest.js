@@ -1,15 +1,22 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.7";
+export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.8";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
   {
-    "version": "16.7.7",
+    "version": "16.7.8",
     "date": "2026-12-11",
     "highlights": [
       "On desktop Eden season pages, the candidate stats in the vote panel now show two per row instead of five squeezed into the side column, so every tile is readable and each \"i\" info button can be tapped."
+    ]
+  },
+  {
+    "version": "16.7.7",
+    "date": "2026-12-11",
+    "highlights": [
+      "Firestore rules updates are less likely to fail to deploy: 17 sign-up validators that no rule used any more were removed. Nothing changes for members or admins; the live sign-up checks are the same."
     ]
   },
   {
@@ -85,17 +92,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "Each browser can cast Eden ballots under at most three member names per season, and Admin vote review flags ballots from a browser that voted under several names or whose account plays under a different name.",
       "Royal Bounty figures and Throne icons now fall back correctly when an image fails to load.",
       "A hub tab tapped while the page is still starting now opens once the app is ready."
-    ]
-  },
-  {
-    "version": "16.6.19",
-    "date": "2026-10-11",
-    "highlights": [
-      "Let Admins submit reviewed screenshots or typed powers for existing members in VtsScore and 2027 signup review, preserving signup answers and consent, recording the operator/reason, and requiring explicit late-final approval.",
-      "Make VTS Admin more compact on phones, add a grouped tool picker, retain selected tools in shareable URLs, and clarify season versus alliance-wide records.",
-      "Improve season creation, publication recovery and website-health form spacing in both themes; label working previews accurately and move signups into alliance operations.",
-      "Restore keyboard access to every admin tool group and skip unavailable leadership tabs; require confirmation before removing diagnostic reports.",
-      "Rehearse season creation, management-results import, publication, operation conflicts and ordinary-Admin throne assignments in isolated browser fixtures."
     ]
   }
 ].map((release) =>

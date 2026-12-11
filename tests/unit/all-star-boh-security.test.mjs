@@ -204,15 +204,6 @@ function rulesMatch(source, pattern, label) {
   return match[0];
 }
 
-function rulesSingleQuotedList(source, pattern, label) {
-  const block = rulesMatch(source, pattern, label);
-  const listMatch = block.match(/hasOnly\(\[([\s\S]*?)\]\)/);
-  assert.ok(listMatch, `Missing Firestore rules allowlist: ${label}`);
-  return [...listMatch[1].matchAll(/'((?:\\.|[^'\\])*)'/g)].map((match) =>
-    match[1].replace(/\\'/g, "'").replace(/\\\\/g, '\\')
-  );
-}
-
 test('unlock origin allowlist accepts production, preview, and local emulator origins only', () => {
   for (const origin of [
     'https://roc-vts.com',
@@ -1057,12 +1048,13 @@ test('Firestore submission schema is allowlisted and has no raw PIN or image fie
     /(?:password|secret|pincode|screenshot|imageData|imageBytes|base64|dataUrl)/i
   );
   assert.match(rules, /!value\.matches\('\^data:image\/\.\*'\)/);
-  const statsValidator = rulesMatch(
+  assert.doesNotMatch(validator, /bohUsefulRating/);
+  // The retired per-field validators were removed: the ruleset sits at the
+  // edge of the Rules API compile budget (docs/firebase-deploy-runbook.md).
+  assert.doesNotMatch(
     rules,
-    /function validAllStarBohStats\(stats\) \{[\s\S]*?\n {4}\}/,
-    'member stats schema'
+    /function validAllStarBoh(?:Stats|Commitment|Ocr|FieldConfidence|ResearchProgress|UsableHeroNames)\(/
   );
-  assert.doesNotMatch(statsValidator, /bohUsefulRating/);
 });
 
 test('Firestore string-list validation evaluates only populated item ranges', () => {
@@ -1086,42 +1078,50 @@ test('Firestore string-list validation evaluates only populated item ranges', ()
   assert.doesNotMatch(validator, /maxItems <= (?:6|12|20|30|45)/);
 });
 
-test('Firestore private signup tactical catalogs match canonical source data', () => {
+test('Firestore private signup lists stay within the canonical catalog sizes', () => {
   const rules = readRepositoryFile('firestore.rules');
-  const statsValidator = rulesMatch(
+  const validator = rulesMatch(
     rules,
-    /function validAllStarBohStats\(stats\) \{[\s\S]*?\n {4}\}/,
-    'member stats schema'
+    /function validAllStarBohSubmissionData\(data, stats, commitment, ocr, season, uid\) \{[\s\S]*?\n {4}\}/,
+    'submission schema'
   );
   const statsHasOnly = rulesMatch(
-    statsValidator,
-    /keys\(\)\.hasOnly\(\[[\s\S]*?\]\)/,
+    validator,
+    /stats\.keys\(\)\.hasOnly\(\[[\s\S]*?\]\)/,
     'member stats allowlist'
-  );
-  const statsHasAll = rulesMatch(
-    statsValidator,
-    /keys\(\)\.hasAll\(\[[\s\S]*?\]\)/,
-    'legacy-compatible member stats required keys'
   );
   for (const optionalKey of ['usableHeroNames', 'researchProgressPct', 'deadTroopCounts']) {
     assert.match(statsHasOnly, new RegExp(`'${optionalKey}'`));
-    assert.doesNotMatch(statsHasAll, new RegExp(`'${optionalKey}'`));
   }
+  // The save runs against Firestore's 1000-expression ceiling, so the lists are
+  // checked by shape and size only; the page and the admin Function check each
+  // entry. The caps must still match the canonical catalogs.
+  const canonicalHeroes = allHeroesData.map(({ name }) => name);
+  assert.equal(canonicalHeroes.length, 89);
+  assert.equal(new Set(canonicalHeroes).size, canonicalHeroes.length);
   assert.match(
-    statsValidator,
-    /!\('usableHeroNames' in stats\)[\s\S]*validAllStarBohUsableHeroNames\(stats\.usableHeroNames\)/
+    validator,
+    /!\('usableHeroNames' in stats\)[\s\S]*?stats\.usableHeroNames is list && stats\.usableHeroNames\.size\(\) <= 89/
   );
+
+  // BoH research-progress tracking is scoped to the BoH-tracked trees: the X12
+  // trees added by the tech-db import are excluded on purpose.
+  const canonicalResearchIds = techDatabase
+    .filter((tree) => tree.season !== 'X12')
+    .map(({ id }) => id);
+  assert.equal(canonicalResearchIds.length, 29);
+  assert.equal(new Set(canonicalResearchIds).size, canonicalResearchIds.length);
   assert.match(
-    statsValidator,
-    /!\('researchProgressPct' in stats\)[\s\S]*validAllStarBohResearchProgress\(stats\.researchProgressPct\)/
+    validator,
+    /!\('researchProgressPct' in stats\)[\s\S]*?stats\.researchProgressPct is map && stats\.researchProgressPct\.size\(\) <= 29/
   );
+
   const deadTroopValidator = rulesMatch(
     rules,
     /function validAllStarBohDeadTroopCounts\(counts\) \{[\s\S]*?\n {4}\}/,
     'dead troop counts validator'
   );
-  // The submission validator sits under Firestore's 1000-expression ceiling, so
-  // this check is deliberately its cheapest form: the joined values must be
+  // This check is deliberately its cheapest form: the joined values must be
   // exactly fifteen in-range integers. The canonical fifteen key names stay
   // enforced by the client builder and by normalizeDeadTroopCounts() in
   // js/dead-troops.js, which ignores a breakdown whose keys are not canonical.
@@ -1131,103 +1131,23 @@ test('Firestore private signup tactical catalogs match canonical source data', (
     /counts\.values\(\)\.join\(','\)\.matches\('\^\(0\|\[1-9\]\[0-9\]\{0,11\}\|1000000000000\)/
   );
   assert.match(deadTroopValidator, /\{14\}\$/);
-  // The second size cap lives in validAllStarBohSubmissionData, not in the
-  // stats validator — grep the whole file so this cap can never drift alone.
-  assert.match(rules, /stats\.usableHeroNames\.size\(\) <= 89/);
+  assert.match(
+    validator,
+    /!\('deadTroopCounts' in stats\) \|\| validAllStarBohDeadTroopCounts\(stats\.deadTroopCounts\)/
+  );
 
-  const canonicalHeroes = allHeroesData.map(({ name }) => name);
-  assert.equal(canonicalHeroes.length, 89);
-  assert.equal(new Set(canonicalHeroes).size, canonicalHeroes.length);
-  const rulesHeroes = rulesSingleQuotedList(
-    rules,
-    /function validAllStarBohUsableHeroNames\(values\) \{[\s\S]*?\n {4}\}/,
-    'usable hero catalog'
-  );
-  assert.deepEqual(rulesHeroes, canonicalHeroes);
-  const heroValidator = rulesMatch(
-    rules,
-    /function validAllStarBohUsableHeroNames\(values\) \{[\s\S]*?\n {4}\}/,
-    'usable hero validator'
-  );
-  assert.match(heroValidator, /values is list/);
-  assert.match(heroValidator, /values\.size\(\) <= 89/);
-  assert.match(heroValidator, /values\.toSet\(\)\.size\(\) == values\.size\(\)/);
-
-  // BoH research-progress tracking is scoped to the BoH-tracked trees: the X12
-  // trees added by the tech-db import are excluded from this canonical list on
-  // purpose, so the firestore.rules research allowlist stays frozen to what the
-  // BoH signup path actually validates.
-  const canonicalResearchIds = techDatabase
-    .filter((tree) => tree.season !== 'X12')
-    .map(({ id }) => id);
-  assert.equal(canonicalResearchIds.length, 29);
-  assert.equal(new Set(canonicalResearchIds).size, canonicalResearchIds.length);
-  const rulesResearchIds = rulesSingleQuotedList(
-    rules,
-    /function validAllStarBohResearchProgress\(values\) \{[\s\S]*?\n {4}\}/,
-    'research progress catalog'
-  );
-  assert.deepEqual(rulesResearchIds, canonicalResearchIds);
-  const researchValidator = rulesMatch(
-    rules,
-    /function validAllStarBohResearchProgress\(values\) \{[\s\S]*?\n {4}\}/,
-    'research progress validator'
-  );
-  assert.match(researchValidator, /values is map/);
-  for (const researchId of canonicalResearchIds) {
-    assert.match(
-      rules,
-      new RegExp(`validAllStarBohResearchProgressItem\\(values, '${researchId}'\\)`)
-    );
-  }
-  assert.match(researchValidator, /values\.size\(\) == 0/);
-  for (const group of [1, 2, 3, 4, 5, 6]) {
-    assert.match(researchValidator, new RegExp(`validAllStarBohResearchProgressGroup${group}`));
-  }
-  const researchItemValidator = rulesMatch(
-    rules,
-    /function validAllStarBohResearchProgressItem\(values, researchId\) \{[\s\S]*?\n {4}\}/,
-    'research progress item validator'
-  );
-  assert.match(researchItemValidator, /!\(researchId in values\)/);
-  assert.match(researchItemValidator, /values\.get\(researchId, -1\) is int/);
-  assert.match(researchItemValidator, /values\.get\(researchId, -1\) >= 0/);
-  assert.match(researchItemValidator, /values\.get\(researchId, -1\) <= 100/);
-
-  const commitmentValidator = rulesMatch(
-    rules,
-    /function validAllStarBohCommitment\(commitment\) \{[\s\S]*?\n {4}\}/,
-    'member commitment schema'
-  );
   const commitmentHasOnly = rulesMatch(
-    commitmentValidator,
-    /keys\(\)\.hasOnly\(\[[\s\S]*?\]\)/,
+    validator,
+    /commitment\.keys\(\)\.hasOnly\(\[[\s\S]*?\]\)/,
     'member commitment allowlist'
   );
-  const commitmentHasAll = rulesMatch(
-    commitmentValidator,
-    /keys\(\)\.hasAll\(\[[\s\S]*?\]\)/,
-    'legacy-compatible member commitment required keys'
-  );
-  assert.match(commitmentHasOnly, /'fightingTimeIds'/);
-  assert.match(commitmentHasOnly, /'secondaryRole'/);
-  assert.match(commitmentHasOnly, /'canHelpLead'/);
-  assert.match(commitmentHasOnly, /'teamNamePreferences'/);
-  assert.doesNotMatch(commitmentHasAll, /'fightingTimeIds'/);
-  assert.match(
-    commitmentValidator,
-    /!\('fightingTimeIds' in commitment\)[\s\S]*validAllStarBohFightingTimeIds\(commitment\.fightingTimeIds\)/
-  );
-  assert.match(commitmentValidator, /validAllStarBohTeamNamePreferences/);
-  const fightingTimes = rulesMatch(
-    rules,
-    /function validAllStarBohFightingTimeIds\(values\) \{[\s\S]*?\n {4}\}/,
-    'fighting time validator'
-  );
-  assert.match(fightingTimes, /values is list/);
-  assert.match(fightingTimes, /values\.size\(\) == 2/);
-  assert.match(fightingTimes, /values\.toSet\(\)\.size\(\) == values\.size\(\)/);
-  assert.match(fightingTimes, /hasOnly\(\['\+12', '\+14', '\+16'\]\)/);
+  for (const key of ['fightingTimeIds', 'secondaryRole', 'canHelpLead', 'teamNamePreferences']) {
+    assert.match(commitmentHasOnly, new RegExp(`'${key}'`));
+  }
+  assert.match(validator, /commitment\.fightingTimeIds is list/);
+  assert.match(validator, /commitment\.fightingTimeIds\.size\(\) <= 2/);
+  assert.match(validator, /commitment\.teamNamePreferences is list/);
+  assert.match(validator, /commitment\.teamNamePreferences\.size\(\) <= 6/);
 
   const publishedStart = rules.indexOf('function validAllStarBohPublishedPhaseItem');
   const submissionStart = rules.indexOf('function validAllStarBohSubmissionData(');
