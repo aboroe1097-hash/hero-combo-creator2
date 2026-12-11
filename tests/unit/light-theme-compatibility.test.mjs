@@ -167,7 +167,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 12104.0 KiB, retaining approximately 4 KiB for CI drift.
   // 12128 since 16.6.20: the audit fixes measure 12121.1 KiB net of dead-code removal.
   // 12146 since 16.7.0: the downloads, PDF builder, admin and Velo 1.1 work measure 12140.4 KiB.
-  assert.match(sizeCheck, /totalJsBytes: 12146 \* 1024/);
+  // 12150 since 16.7.5: the building-hit hours question measures 12146.1 KiB.
+  assert.match(sizeCheck, /totalJsBytes: 12150 \* 1024/);
   // 427 since 16.5.0 Phase 0: removing the unconsumed .u-* utilities from
   // atmosphere.css and four dead compatibility tokens from _tokens.css measured
   // 431,155 -> 428,135 bytes, so the ceiling drops by the verified reclaim.

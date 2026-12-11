@@ -71,7 +71,7 @@ async function seedBase(offsets, flags = { open: true, acceptNewSignups: true })
     scoringProfileId: 'all-star-boh-2027-v1',
     ...flags,
   });
-  for (const uid of ['m1', 'm2', 'm3']) {
+  for (const uid of ['m1', 'm2', 'm3', 'm4']) {
     await seed(`boh_allstar_member_grants/${uid}`, {
       schemaVersion: 1,
       uid,
@@ -151,6 +151,7 @@ async function expectDenied(label, fn) {
 const m1 = client({ sub: 'm1', firebase: { sign_in_provider: 'anonymous' } });
 const m2 = client({ sub: 'm2', firebase: { sign_in_provider: 'anonymous' } });
 const m3 = client({ sub: 'm3', firebase: { sign_in_provider: 'anonymous' } });
+const m4 = client({ sub: 'm4', firebase: { sign_in_provider: 'anonymous' } });
 const anon = client({ sub: 'anon1', firebase: { sign_in_provider: 'anonymous' } });
 const admin = client({ sub: 'adm', admin: true, firebase: { sign_in_provider: 'password' } });
 const superadmin = client({
@@ -237,6 +238,26 @@ const heavyStored = (await getDoc(doc(m3, subPath('m3')))).data();
 await expectOk('the heaviest OCR sign-up updates', () =>
   setDoc(doc(m3, subPath('m3')), heavyDoc(heavyStored.createdAt, 2))
 );
+// Competition #13 (pre-Eden): building-hit hours, no Epic Showdown times and
+// no dead troops.
+const competition13Values = () => {
+  const v = values({ epicTimeSlots: [], buildingHitSlots: ['+0', '+12', '+23'] });
+  delete v.stats.deadTroopCounts;
+  return v;
+};
+await expectOk('a Competition #13 sign-up with building-hit hours saves', () =>
+  setDoc(doc(m4, subPath('m4')), signupDoc('m4', serverTimestamp(), 1, competition13Values()))
+);
+await expectDenied('building-hit hours that are not a list are rejected', () => {
+  const d = signupDoc('m2', serverTimestamp(), 1, competition13Values());
+  d.commitment.buildingHitSlots = '+5';
+  return setDoc(doc(m2, subPath('m2')), d);
+});
+await expectDenied('repeated building-hit hours are rejected', () => {
+  const d = signupDoc('m2', serverTimestamp(), 1, competition13Values());
+  d.commitment.buildingHitSlots = ['+5', '+5'];
+  return setDoc(doc(m2, subPath('m2')), d);
+});
 await expectDenied('an unknown commitment key is rejected', () => {
   const d = signupDoc('m2', serverTimestamp());
   d.commitment.favouriteColour = 'red';

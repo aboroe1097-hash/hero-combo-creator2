@@ -2,6 +2,10 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 16.7.5 - 2026-12-11
+
+- Competition #13 registration no longer asks the Eden roles, troops and heroes questions or the Epic Showdown times. Instead it asks which hours suit you to join building hits, from +0 to +23 game time; pick as many as you like. The new question is translated in every language, and leaders see and can edit the chosen hours in VTS Admin.
+
 ## 16.7.4 - 2026-12-11
 
 - Competition #13 registration uses the new Eden + Competition form: it asks your preferred and second Eden role, availability, level 50 heroes, T9 troop types and ready speed heroes, and leaves out the dead-troops section, since no fighting has happened before Eden.

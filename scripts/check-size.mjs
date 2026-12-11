@@ -239,7 +239,9 @@ const LIMITS = {
   // More menu and data-driven histogram buckets measure 12131.5 KiB; the
   // segmented PDF builder and Velo 1.1 (follow-up chips, creative copy in 13
   // locales) bring it to 12140.4 KiB. Retain ~6 KiB.
-  totalJsBytes: 12146 * 1024,
+  // 16.7.5: the building-hit hours question (page, admin, model, 13-locale
+  // copy) measures 12146.1 KiB. Retain ~4 KiB.
+  totalJsBytes: 12150 * 1024,
   // Specialization Towers, Skin Atlas, and the player/Admin All-Star surfaces
   // ship as lazy CSS chunks without changing the primary route's initial CSS
   // graph. The touch-safe Specialization inspector, mobile command view, and

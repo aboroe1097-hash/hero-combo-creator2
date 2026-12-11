@@ -48,6 +48,11 @@ export const COMPETITION_PHASES = Object.freeze([
 // Epic Showdown: 10:00, 13:00, 16:00, 19:00.
 export const COMPETITION_BOH_SLOTS = Object.freeze(['+8', '+12', '+14', '+20']);
 export const COMPETITION_EPIC_SLOTS = Object.freeze(['+10', '+13', '+16', '+19']);
+// Competition #13 (pre-Eden): the hours a member can join building hits,
+// any of +0 … +23 game time, as a multi-select.
+export const COMPETITION_BUILDING_HIT_SLOTS = Object.freeze(
+  Array.from({ length: 24 }, (_, hour) => `+${hour}`)
+);
 
 export { GAME_TIME_UTC_OFFSET_MINUTES };
 

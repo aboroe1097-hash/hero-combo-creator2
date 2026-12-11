@@ -2969,14 +2969,16 @@ const it = {
   adminCompPhaseClosed: 'Chiusa',
   adminBohSignupBohSlots: 'Orari BoH in ordine di preferenza',
   adminBohSignupEpicSlots: 'Orari Epic Showdown in ordine di preferenza',
+  adminBohSignupBuildingSlots: 'Orari degli attacchi agli edifici',
   adminBohSignupSlotsHelp:
     "Ora di gioco (UTC−2). Tocca gli orari nell'ordine del membro; tocca di nuovo per rimuoverne uno.",
   adminBohSignupConsent:
     'Il membro ha accettato di mostrare i suoi valori nella bacheca pubblica della crescita',
-  adminBohSignupErrorSlots: 'Scegli almeno un orario BoH e uno Epic Showdown.',
+  adminBohSignupErrorSlots: 'Scegli almeno un orario BoH.',
   adminBohSignupSlotsColumn: 'Orari (ora di gioco)',
   adminBohSignupSlotsBoh: 'BoH {slots}',
   adminBohSignupSlotsEpic: 'Epic {slots}',
+  adminBohSignupSlotsBuilding: 'Attacchi {slots}',
   adminBohSignupSlotsLegacy: 'Classico {slots}',
   adminBohSignupConsentColumn: 'Bacheca crescita',
   adminBohSignupSourceColumn: 'Origine',

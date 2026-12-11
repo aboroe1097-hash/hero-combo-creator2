@@ -2362,14 +2362,16 @@ const tr = {
   adminCompPhaseClosed: 'Kapandı',
   adminBohSignupBohSlots: 'Tercih sırasına göre BoH saatleri',
   adminBohSignupEpicSlots: 'Tercih sırasına göre Epic Showdown saatleri',
+  adminBohSignupBuildingSlots: 'Bina saldırısı saatleri',
   adminBohSignupSlotsHelp:
     'Oyun saati (UTC−2). Saatlere üyenin sırasıyla dokunun; kaldırmak için yeniden dokunun.',
   adminBohSignupConsent:
     'Üye, değerlerinin herkese açık gelişim panosunda gösterilmesini kabul etti',
-  adminBohSignupErrorSlots: 'En az bir BoH saati ve bir Epic Showdown saati seçin.',
+  adminBohSignupErrorSlots: 'En az bir BoH saati seçin.',
   adminBohSignupSlotsColumn: 'Saatler (oyun saati)',
   adminBohSignupSlotsBoh: 'BoH {slots}',
   adminBohSignupSlotsEpic: 'Epic {slots}',
+  adminBohSignupSlotsBuilding: 'Saldırı {slots}',
   adminBohSignupSlotsLegacy: 'Klasik {slots}',
   adminBohSignupConsentColumn: 'Gelişim panosu',
   adminBohSignupSourceColumn: 'Kaynak',

@@ -3884,14 +3884,16 @@ const de = {
   adminCompPhaseClosed: 'Geschlossen',
   adminBohSignupBohSlots: 'BoH-Zeiten nach Priorität',
   adminBohSignupEpicSlots: 'Epic-Showdown-Zeiten nach Priorität',
+  adminBohSignupBuildingSlots: 'Zeiten für Gebäudeangriffe',
   adminBohSignupSlotsHelp:
     'Spielzeit (UTC−2). Tippe die Zeiten in der Reihenfolge des Mitglieds an; erneut tippen entfernt eine Zeit.',
   adminBohSignupConsent:
     'Das Mitglied hat zugestimmt, seine Werte auf der öffentlichen Wachstumstafel zu zeigen',
-  adminBohSignupErrorSlots: 'Wähle mindestens eine BoH-Zeit und eine Epic-Showdown-Zeit.',
+  adminBohSignupErrorSlots: 'Wähle mindestens eine BoH-Zeit.',
   adminBohSignupSlotsColumn: 'Zeiten (Spielzeit)',
   adminBohSignupSlotsBoh: 'BoH {slots}',
   adminBohSignupSlotsEpic: 'Epic {slots}',
+  adminBohSignupSlotsBuilding: 'Angriffe {slots}',
   adminBohSignupSlotsLegacy: 'Klassisch {slots}',
   adminBohSignupConsentColumn: 'Wachstumstafel',
   adminBohSignupSourceColumn: 'Quelle',
