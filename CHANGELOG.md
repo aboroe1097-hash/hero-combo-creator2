@@ -2,6 +2,10 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 16.7.6 - 2026-12-11
+
+- The VTS Admin exports show each member's building-hit hours and BoH times in game time (for example "00:00, 12:00, 23:00"): the sign-up and competition CSVs have a readable column next to each stored list, and the all-data export fills the Time column of each sign-up.
+
 ## 16.7.5 - 2026-12-11
 
 - Competition #13 registration no longer asks the Eden roles, troops and heroes questions or the Epic Showdown times. Instead it asks which hours suit you to join building hits, from +0 to +23 game time; pick as many as you like. The new question is translated in every language, and leaders see and can edit the chosen hours in VTS Admin.

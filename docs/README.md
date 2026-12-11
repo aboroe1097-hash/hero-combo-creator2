@@ -30,7 +30,7 @@ Current guides describe the repository baseline reviewed on 2026-09-05. Historic
 | Changelog | [CHANGELOG.md](../CHANGELOG.md) |
 | CLAUDE.md — repository working notes | [CLAUDE.md](../CLAUDE.md) |
 | Contributing | [CONTRIBUTING.md](../CONTRIBUTING.md) |
-| RoC VTS Toolkit - VTS 1097 (v16.7.5) | [README.md](../README.md) |
+| RoC VTS Toolkit - VTS 1097 (v16.7.6) | [README.md](../README.md) |
 | Security Policy | [SECURITY.md](../SECURITY.md) |
 | Architecture and data ownership | [docs/architecture.md](architecture.md) |
 | DM Planner & Enhancement — i18n Key Spec | [docs/dm-i18n-key-spec.md](dm-i18n-key-spec.md) |

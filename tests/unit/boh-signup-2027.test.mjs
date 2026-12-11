@@ -350,7 +350,7 @@ test('the VtsScore page carries the revived signup as its first member step', ()
   assert.doesNotMatch(page, /commitment\.fightingTimeIds/);
   // 16.5.9: questions the registration no longer asks. The document still
   // carries them (rule-valid placeholders, see mergeRetiredBohSignupFields).
-  // 16.7.5: the Eden roles/troops step is gone again; Competition #13 asks
+  // 16.7.6: the Eden roles/troops step is gone again; Competition #13 asks
   // for building-hit hours instead.
   for (const eden of [
     'stats.t9TroopTypes',

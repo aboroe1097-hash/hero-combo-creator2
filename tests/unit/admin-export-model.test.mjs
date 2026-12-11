@@ -180,6 +180,7 @@ const FIXTURE = {
         submissionUid: 'u1',
         gameName: 'Finch',
         stats: { totalCastlePower: 1000 },
+        commitment: { bohTimeSlots: ['+20'], buildingHitSlots: ['+0', '+12', '+23'] },
         contactNumber: '+100000',
         pin: '9999',
       },
@@ -296,6 +297,11 @@ test('all-data export includes every dataset and parses without column spills', 
   assert.doesNotMatch(csv, /memberPin|9999|1234|\+100000|contactNumber/);
   assert.ok(byDataset('account_link')[0][16].includes('account type banner'));
   assert.equal(byDataset('r5_season')[0][9], 'season-2027');
+  // Sign-up times read in game time in the Time column.
+  assert.equal(
+    byDataset('competition_signup')[0][14],
+    'BoH 20:00 · Building hits 00:00, 12:00, 23:00'
+  );
 });
 
 test('the manifest names tab datasets that were not loaded', () => {
