@@ -1,0 +1,150 @@
+# Deploys the Firebase backend (Firestore rules, Storage rules, Functions)
+# after the site itself is live. See docs/firebase-deploy-runbook.md.
+#
+# Runs after every successful "Deploy to GitHub Pages" run on gh-pages and
+# deploys only what the merged change touched; the rules go out after the
+# site, as the runbook requires. It can also be started by hand from the
+# Actions tab ("Run workflow").
+#
+# Needs the repository secret FIREBASE_SERVICE_ACCOUNT: the JSON key of a
+# Google Cloud service account for project abocombo. Without it the job
+# prints a notice and skips, so nothing fails.
+name: Deploy Firebase (rules and Functions)
+
+on:
+  workflow_run:
+    workflows: ['Deploy to GitHub Pages']
+    types: [completed]
+    branches: [gh-pages]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: What to deploy
+        type: choice
+        options: [changed, all, firestore-rules, storage-rules, functions]
+        default: changed
+      functions:
+        description: Optional function names, comma separated (blank = all of them; unchanged ones are skipped)
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FIREBASE_PROJECT: abocombo
+      HAS_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+    steps:
+      - name: Check for the deploy key
+        if: env.HAS_KEY != 'true'
+        run: echo "::notice::FIREBASE_SERVICE_ACCOUNT is not set; skipping the Firebase deploy. See docs/firebase-deploy-runbook.md."
+
+      - uses: actions/checkout@v5
+        if: env.HAS_KEY == 'true'
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 2
+
+      - name: Decide what to deploy
+        id: plan
+        if: env.HAS_KEY == 'true'
+        env:
+          TARGET: ${{ inputs.target || 'changed' }}
+          FUNCTION_NAMES: ${{ inputs.functions || '' }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$FUNCTION_NAMES" =~ ^[A-Za-z0-9_,-]*$ ]]; then
+            echo "::error::Function names may only use letters, digits, _, - and commas."
+            exit 2
+          fi
+          rules=false; storage=false; functions=false
+          case "$TARGET" in
+            all) rules=true; storage=true; functions=true ;;
+            firestore-rules) rules=true ;;
+            storage-rules) storage=true ;;
+            functions) functions=true ;;
+            changed)
+              # gh-pages only moves by merging a PR, so the first parent is the
+              # previous production state and this diff is the whole release.
+              if git rev-parse -q --verify HEAD^1 >/dev/null; then
+                changed="$(git diff --name-only HEAD^1 HEAD)"
+              else
+                changed="firestore.rules"$'\n'"storage.rules"$'\n'"functions/"
+              fi
+              grep -qx 'firestore.rules' <<<"$changed" && rules=true
+              grep -qx 'storage.rules' <<<"$changed" && storage=true
+              grep -qE '^(functions/|firebase\.json$)' <<<"$changed" && functions=true
+              ;;
+            *) echo "::error::Unknown target $TARGET"; exit 2 ;;
+          esac
+          only="functions"
+          if [ -n "$FUNCTION_NAMES" ]; then
+            only="$(tr ',' '\n' <<<"$FUNCTION_NAMES" | sed '/^$/d; s/^/functions:/' | paste -sd, -)"
+          fi
+          {
+            echo "rules=$rules"
+            echo "storage=$storage"
+            echo "functions=$functions"
+            echo "functions_only=$only"
+          } >> "$GITHUB_OUTPUT"
+          {
+            echo "### Firebase deploy plan"
+            echo "- Firestore rules: $rules"
+            echo "- Storage rules: $storage"
+            echo "- Functions: $functions ($only)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-node@v7
+        if: env.HAS_KEY == 'true' && (steps.plan.outputs.rules == 'true' || steps.plan.outputs.storage == 'true' || steps.plan.outputs.functions == 'true')
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install tools and write the deploy key
+        if: env.HAS_KEY == 'true' && (steps.plan.outputs.rules == 'true' || steps.plan.outputs.storage == 'true' || steps.plan.outputs.functions == 'true')
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          umask 077
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-deployer.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-deployer.json" >> "$GITHUB_ENV"
+
+      - name: Firestore rules (upload, release, confirm)
+        if: env.HAS_KEY == 'true' && steps.plan.outputs.rules == 'true'
+        run: |
+          set -euo pipefail
+          npm run rules:upload
+          npm run rules:release
+          npm run rules:status
+
+      - name: Storage rules
+        if: env.HAS_KEY == 'true' && steps.plan.outputs.storage == 'true'
+        run: npx firebase deploy --only storage --project "$FIREBASE_PROJECT" --non-interactive
+
+      - name: Functions
+        if: env.HAS_KEY == 'true' && steps.plan.outputs.functions == 'true'
+        env:
+          ONLY: ${{ steps.plan.outputs.functions_only }}
+          # Avoids "User code failed to load" on a slow first Admin SDK load.
+          FUNCTIONS_DISCOVERY_TIMEOUT: '120'
+        run: |
+          set -euo pipefail
+          npm ci --prefix functions
+          # No --force: if the CLI would delete a function that is not in the
+          # code it stops instead, which is the runbook's "answer No".
+          npx firebase deploy --only "$ONLY" --project "$FIREBASE_PROJECT" --non-interactive
+
+      - name: Remove the deploy key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/firebase-deployer.json"
