@@ -376,7 +376,12 @@ const LIMITS = {
   // Sora headings, navy table heads). Gradients are held to one per file and
   // the crest is a 3.8 KB JPEG, but the PDFs still measure 1,688.7 KiB on CI
   // and the audited artifact is 33,503.2 KiB. Retain roughly 17 KiB.
-  totalDeployBytes: 33520 * 1024,
+  // 16.7.3 turns the PDFs into picture sheets: hero portraits (89 vendored 72 px
+  // JPEGs, ~2 KB each) and game icons replace names, and the page count drops
+  // from 210 to 38. Gradients and clipped boxes were removed to pay for it, but
+  // the 14 PDFs measure 1,982.5 KiB and the audited artifact is 33,793.4 KiB.
+  // Retain roughly 17 KiB.
+  totalDeployBytes: 33810 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.

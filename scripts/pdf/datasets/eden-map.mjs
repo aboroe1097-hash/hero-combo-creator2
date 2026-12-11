@@ -6,7 +6,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
-import { bars, callout, formatNumber, kpis, section, table } from '../lib/layout.mjs';
+import {
+  callout,
+  cards,
+  escapeHtml,
+  icon,
+  section,
+  shortNumber,
+  table,
+  token,
+  TONES,
+} from '../lib/layout.mjs';
 
 const REPO_ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
@@ -53,105 +63,85 @@ export async function edenMapStructures() {
     entry.source || '—',
   ]);
 
-  const datasetSections = perDataset.flatMap((dataset) => [
+  // Structure type -> the Eden map marker the site draws for it (js/eden-map-assets.js).
+  const typeIcon = (type) => {
+    const code = String(type).toUpperCase();
+    if (/^CP/.test(code)) return 'eden-gate';
+    if (/^(ST|LT)/.test(code)) return 'eden-town';
+    if (/^(STRHD|CS)/.test(code)) return 'eden-stronghold';
+    if (/^C\d/.test(code)) return 'eden-capital';
+    return '';
+  };
+
+  const datasetSections = perDataset.map((dataset) =>
     section(
-      `${dataset.datasetId} · sector breakdown`,
-      table({
-        columns: [
-          { label: 'Sector', align: 'left' },
-          { label: 'Label', align: 'left' },
-          { label: 'Structures' },
-          { label: 'Total points' },
-        ],
-        rows: dataset.sectorEntries.map(([key, sector]) => {
-          const sectorStructures = sector.structures || [];
-          return [
-            key,
-            sector.label || '—',
-            sectorStructures.length,
-            sectorStructures.reduce((sum, item) => sum + (Number(item.points) || 0), 0),
-          ];
-        }),
-        footer: ['All sectors', '—', dataset.structures.length, dataset.points],
-        caption: `${dataset.datasetId}: ${dataset.structures.length} structures across ${dataset.sectorEntries.length} sectors.`,
-      })
-    ),
-    section(
-      `${dataset.datasetId} · structure types`,
-      table({
-        columns: [
-          { label: 'Type', align: 'left' },
-          { label: 'Count' },
-          { label: 'Share', align: 'left' },
-        ],
-        rows: [...dataset.typeCounts.entries()]
-          .sort((a, b) => b[1] - a[1])
-          .map(([type, count]) => [
-            type,
-            count,
-            `${((count / dataset.structures.length) * 100).toFixed(1)}%`,
-          ]),
-        caption:
-          'Ownership is not part of the dataset — guild assignment is entered per plan, not sourced.',
-      })
-    ),
-  ]);
+      `${dataset.datasetId} · ${dataset.structures.length} structures · ${shortNumber(dataset.points)} pts`,
+      cards(
+        [...dataset.typeCounts.entries()]
+          .sort((x, y) => y[1] - x[1])
+          .map(
+            ([type, count]) =>
+              `<div class="card" style="display:flex;align-items:center;gap:1.4mm;padding:1.4mm 1.8mm">${
+                icon(typeIcon(type), 'ic') || token(String(type).slice(0, 2), 'muted')
+              }<div><div class="big" style="font-size:10pt">${count}</div><div class="lbl">${escapeHtml(type)}</div></div></div>`
+          ),
+        { cols: 6 }
+      ) +
+        cards(
+          dataset.sectorEntries.map(([key, sector]) => {
+            const items = sector.structures || [];
+            const points = items.reduce((sum, item) => sum + (Number(item.points) || 0), 0);
+            return `<div class="card cap" style="--tone:${TONES.violet};padding:1.6mm 1.8mm"><div class="big" style="font-size:11pt">${escapeHtml(
+              key
+            )}</div><div class="muted" style="font-size:5.8pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(
+              sector.label || ''
+            )}</div><div style="margin-top:.8mm"><b style="color:#fff">${items.length}</b> <span class="muted">·</span> <b style="color:${TONES.gold}">${escapeHtml(
+              shortNumber(points)
+            )}</b> <span class="muted">pts</span></div></div>`;
+          }),
+          { cols: 7 }
+        ),
+      { keep: true }
+    )
+  );
 
   return {
     filename: 'roc-eden-map-structures.pdf',
     eyebrow: 'Eden',
     revision: store.builtAt ? `eden-payload-${String(store.builtAt).slice(0, 10)}` : undefined,
     title: 'Map structures by sector',
-    subtitle:
-      'Every placed Eden structure per dataset and sector, with type histograms and point totals for planning marches and objectives.',
-    meta: [
-      { label: 'Datasets', value: String(datasets.length) },
-      { label: 'Structures', value: String(totalStructures) },
-      { label: 'Payload built', value: String(store.builtAt || '—').slice(0, 10) },
+    subtitle: 'Structure types and points per sector, for each season map',
+    meta: [{ label: 'Payload', value: String(store.builtAt || '—').slice(0, 10) }],
+    stats: [
+      { label: 'Maps', value: datasets.length },
+      { label: 'Structures', value: totalStructures },
+      {
+        label: 'Points',
+        value: perDataset.reduce((sum, dataset) => sum + dataset.points, 0),
+        short: true,
+        tone: 'gold',
+      },
     ],
     sections: [
-      kpis([
-        { label: 'Datasets', value: datasets.length },
-        { label: 'Structures', value: totalStructures },
-        {
-          label: 'Sectors (largest)',
-          value: Math.max(...perDataset.map((dataset) => dataset.sectorEntries.length)),
-        },
-        {
-          label: 'Total points',
-          value: perDataset.reduce((sum, dataset) => sum + dataset.points, 0),
-        },
-      ]),
       callout({
-        title: 'Coordinates are not listed here',
-        body: `This export summarises ${formatNumber(
-          totalStructures
-        )} structures by sector and type. Per-structure coordinates are available in the Eden map planner, where they are plotted rather than tabulated.`,
+        title: 'Coordinates',
+        body: 'are plotted in the Eden map planner, not listed here.',
         tone: 'info',
       }),
+      ...datasetSections,
       section(
-        'Structures per dataset',
-        bars({
-          items: perDataset.map((dataset) => ({
-            label: dataset.datasetId,
-            value: dataset.structures.length,
-          })),
-        })
-      ),
-      section(
-        'Dataset catalogue',
+        'Map sources',
         table({
           columns: [
-            { label: 'Dataset', align: 'left' },
+            { label: 'Map', align: 'left' },
             { label: 'Wonder version', align: 'left' },
-            { label: 'Sector mode', align: 'left' },
+            { label: 'Sectors', align: 'left' },
             { label: 'Source', align: 'left' },
           ],
           rows: catalogRows,
-          caption: 'Each dataset is a separate season map; the planner switches between them.',
-        })
+        }),
+        { keep: true }
       ),
-      ...datasetSections,
     ],
   };
 }

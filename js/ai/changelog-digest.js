@@ -1,10 +1,20 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.2";
+export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.3";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "16.7.3",
+    "date": "2026-12-11",
+    "highlights": [
+      "The ready-made PDFs are now picture sheets you can share as they are. Heroes appear as their portraits, with a gold coin for paid heroes and a gem for heroes with a skin. Costs use the game's own icons for Courage Medals, War Badges, gems, Dragonite, Dragon Master gear, material…",
+      "Research trees show one card per tree with its medal total and a cost bar for each node. Specialization towers fit on 4 pages instead of 95, and troops are listed separately only where their costs differ.",
+      "Research gem totals now count every level of a node, not only nodes with a single cost.",
+      "The artifacts PDF no longer lists Sword of Judgment nodes under the Redemption Grail."
+    ]
+  },
   {
     "version": "16.7.2",
     "date": "2026-12-11",
@@ -91,14 +101,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "Admins can hide the Competition growth board. The Signups tab has a **Show the growth board to members** switch (any admin); while it is off the vtsScore function serves no board at all, not even the roster, and the VtsScore page keeps the whole section hidden instead of flashin…",
       "The growth re-upload no longer turns away members who signed up on another phone or browser. A sign-up belongs to the browser that filed it, so a member on a new device used to see \"You did not register\" with no way forward (registration was already closed). The re-upload form n…",
       "The homepage \"Vote for the best members\" corner card is gone, along with its code, styles and copy. The Arcade's Velo's Rampart banner is unchanged."
-    ]
-  },
-  {
-    "version": "16.6.14",
-    "date": "2026-10-06",
-    "highlights": [
-      "The Eden season page's Final Top 20 has a **Download poster** button that draws a designed share image: every winner with their reward group, reward tier (Guild Master or Core), headline score and a short breakdown (support work counts and bonus for Support Work, contribution ra…",
-      "A Hall of Fame closes the Final Top 20 card and the poster: the players who gave up their premium reward this season (published forfeit adjustments), so the slot passed to the next player. A rank is shown only for someone who stepped aside inside the contribution reward window."
     ]
   }
 ].map((release) =>

@@ -1,6 +1,23 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { chip, renderDocument, section, table, troop } from '../../scripts/pdf/lib/layout.mjs';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { allHeroesData } from '../../js/heroes-data.js';
+import { ICON_SOURCES } from '../../scripts/pdf/lib/icons.mjs';
+import {
+  chip,
+  heroTile,
+  qty,
+  renderDocument,
+  section,
+  shortNumber,
+  table,
+  troop,
+} from '../../scripts/pdf/lib/layout.mjs';
+import { portraitSlug } from '../../scripts/pdf/lib/portraits.mjs';
+
+const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
 
 const branding = {
   displayName: 'RoC VTS Toolkit — VTS 1097',
@@ -47,7 +64,7 @@ test('short sections can be kept on one page', () => {
 
 test('chips and troop dots escape their text', () => {
   assert.equal(chip('<b>', 'gold'), '<span class="chip gold">&lt;b&gt;</span>');
-  assert.match(troop('Cavalry'), /class="dot" style="background:#1f6ea8"><\/span>Cavalry$/);
+  assert.match(troop('Cavalry'), /class="dot" style="background:#60a5fa"><\/span>Cavalry$/);
   assert.equal(troop('<x>'), '&lt;x&gt;');
 });
 
@@ -58,7 +75,76 @@ test('the masthead carries the crest, site fonts and no empty revision', () => {
   assert.match(html, /font-family: 'Sora'/);
   assert.doesNotMatch(html, /unversioned/);
   assert.match(html, /dataset\.<\/li>/);
-  // Gradients become one shading object per use in Chromium's PDF output, so
-  // only the masthead rule may use one.
-  assert.equal((html.match(/linear-gradient\(/g) || []).length, 1);
+  // Chromium writes each gradient as a ~30 KB shading pattern: the masthead
+  // rule is three solid blocks instead.
+  assert.equal((html.match(/gradient\(/g) || []).length, 0);
+  assert.match(html, /<div class="rule"><i style="background:#7dd3fc"><\/i>/);
+});
+
+test('the sheet runs edge to edge with a footer on every page', () => {
+  const html = renderDocument({ branding, title: 'T', sections: [] });
+  assert.match(html, /@page \{ size: A4; margin: 0; \}/);
+  assert.match(html, /box-decoration-break: clone/);
+  assert.match(html, /<div class="foot">[\s\S]*roc-vts\.com<\/span><\/div>/);
+  const render = readFileSync(join(repoRoot, 'scripts/pdf/lib/render.mjs'), 'utf8');
+  assert.match(render, /margin: \{ top: '0', right: '0', bottom: '0', left: '0' \}/);
+  assert.doesNotMatch(render, /displayHeaderFooter: true/);
+});
+
+test('headline stats sit in the masthead', () => {
+  const html = renderDocument({
+    branding,
+    title: 'T',
+    stats: [{ label: 'Medals', value: 36377132, short: true, tone: 'cyan' }],
+    sections: [],
+  });
+  assert.match(
+    html,
+    /<div class="mast-stat" style="--tone:#7dd3fc"><b>36\.4M<\/b><small>Medals<\/small><\/div>/
+  );
+});
+
+test('big numbers are shortened to three significant figures', () => {
+  assert.equal(shortNumber(1073920), '1.07M');
+  assert.equal(shortNumber(51200), '51.2K');
+  assert.equal(shortNumber(913130), '913K');
+  assert.equal(shortNumber(9999), '9,999');
+  assert.equal(shortNumber(null), '—');
+});
+
+test('every hero has a vendored portrait and tiles carry no rounded clip', () => {
+  const missing = allHeroesData.filter(
+    (hero) =>
+      !existsSync(join(repoRoot, 'scripts/pdf/assets/heroes', `${portraitSlug(hero.name)}.jpg`))
+  );
+  assert.deepEqual(
+    missing.map((hero) => hero.name),
+    [],
+    'run node scripts/pdf/refresh-portraits.mjs'
+  );
+  const tile = heroTile({ name: allHeroesData[0].name, troop: 'Cavalry', paid: true, skin: true });
+  assert.match(tile, /<img src="data:image\/jpeg;base64,/);
+  assert.match(tile, /class="coin">\$<\/i>/);
+  assert.match(tile, /class="gem"/);
+  // Without a portrait the tile names the hero instead.
+  assert.match(heroTile({ name: 'Nobody <x>' }), /<span class="ini">Nobody &lt;x&gt;<\/span>/);
+  // A rounded, clipped frame per tile made the combos sheet 1 MB.
+  const html = renderDocument({ branding, title: 'T', sections: [] });
+  const pf = html.match(/\.pf \{[^}]*\}/)[0];
+  assert.doesNotMatch(pf, /overflow: hidden|border-radius/);
+});
+
+test('every game icon is vendored and cost lines fall back to a drawn token', () => {
+  const missing = Object.keys(ICON_SOURCES).filter(
+    (id) => !existsSync(join(repoRoot, 'scripts/pdf/assets/icons', `${id}.jpg`))
+  );
+  assert.deepEqual(missing, [], 'run node scripts/pdf/refresh-icons.mjs');
+  assert.match(
+    qty({ iconId: 'gems', value: 545600 }),
+    /<img class="ic" src="data:image\/jpeg;base64,[^"]+" alt=""><b>546K<\/b>/
+  );
+  assert.match(
+    qty({ iconId: 'skin-not-vendored', mark: 'EP', color: 'violet', value: 18 }),
+    /<span class="tk" style="--c:#a78bfa">EP<\/span><b>18<\/b>/
+  );
 });

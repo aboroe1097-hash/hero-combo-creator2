@@ -2,6 +2,13 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 16.7.3 - 2026-12-11
+
+- The ready-made PDFs are now picture sheets you can share as they are. Heroes appear as their portraits, with a gold coin for paid heroes and a gem for heroes with a skin. Costs use the game's own icons for Courage Medals, War Badges, gems, Dragonite, Dragon Master gear, materials, soul stones and Eden structures, and big numbers are shortened to 1.2M. Dark full-page sheets put the headline totals at the top, and the 14 files go from 210 pages to 38.
+- Research trees show one card per tree with its medal total and a cost bar for each node. Specialization towers fit on 4 pages instead of 95, and troops are listed separately only where their costs differ.
+- Research gem totals now count every level of a node, not only nodes with a single cost.
+- The artifacts PDF no longer lists Sword of Judgment nodes under the Redemption Grail.
+
 ## 16.7.2 - 2026-12-11
 
 - The ready-made PDFs on the downloads page match the site: a dark header with the VTS 1097 crest, the site's heading font, navy table heads with gold labels, coloured troop dots and a "Paid" badge. Text columns line up on the left, repeated tables keep the same column widths, short sections stay on one page, and skin names no longer repeat the hero's name.
@@ -408,6 +415,7 @@ This is the release history, newest first. Entries describe their release-time b
 
 - Added the X2 Lobby structure to structure uploads, expected at 700,000. Lobbies are named for a hero, so "Lobby of Beowulf" and any other hero all resolve to Lobby, and like Stronghold they carry no level.
 - Corrected the expected durability of a level 4 gate from 2.5M to 1.5M. The wrong figure flagged correct uploads as mismatched on every Lv4 gate.
+
 ## 16.0.9 - 2026-09-07
 
 - Admin suggestions now open on the pending queue, ten at a time, with filters for pending, approved, rejected or all, and a control to show the full filtered list. A season of decided suggestions no longer buries the few still waiting on a decision.
@@ -459,7 +467,7 @@ This is the release history, newest first. Entries describe their release-time b
 - **Codex Data Platform**: Introduced a scalable dataset pipeline with pipe-delimited source tables, gzipped on-demand payload streaming, strict provenance verification, and hero alias quarantine protection.
 - **Hero Atlas Codex & Field Data**: Added unified multi-table Codex browsing (Free, Paid, Skins+Paid), full 1–8 skill drawer inspection, and the Battle Simulator Field Data evidence panel with match resemblance metrics.
 - **Progression Planners & Preset Engine**: Shipped the unified Research Cost & Progression Planner, Castle Development Planner, Stamina Projection Calculator with shareable alliance operation cards, and a shared Specialty Preset Engine with cross-tool adapters.
-- **X12 Research Trees**: Imported X12 *Melee Legion - Defense* (with 29/29 screenshot-backed layout positions) and *Charge* (with explicit absent-tree gap handling) into the tech database, advancing the research season ladder to X12.
+- **X12 Research Trees**: Imported X12 _Melee Legion - Defense_ (with 29/29 screenshot-backed layout positions) and _Charge_ (with explicit absent-tree gap handling) into the tech database, advancing the research season ladder to X12.
 - **Localization**: Attained 100% key parity across all 13 supported languages for core, atlas, battle simulator, and planner surfaces.
 
 ## 15.0.15 - 2026-09-01
