@@ -3802,7 +3802,7 @@ const es = {
   adminCompScheduleFillDefault: 'Rellenar predeterminado de 2 semanas',
   adminCompScheduleFillMonth: 'Rellenar predeterminado de 1 mes',
   adminCompScheduleDefaultHelp:
-    'Los predeterminados duran 2 semanas o 1 mes desde la fecha de inicio. Cada fase abre a las 00:00 y cierra a las 22:00 hora del juego. Revisa los campos y pulsa Guardar calendario; no se guarda nada antes.',
+    'Los predeterminados duran 2 semanas o 1 mes desde la fecha de inicio. Cada fase abre a las 00:00 y cierra a las 22:00 hora del juego; en el predeterminado de 1 mes, la inscripción cierra a las 23:59, justo antes del reinicio. Revisa los campos y pulsa Guardar calendario; no se guarda nada antes.',
   adminCompScheduleOpensAt: 'Se abre la inscripción',
   adminCompSchedulePhase1ClosesAt: 'Cierra la fase 1 (sin nuevas inscripciones)',
   adminCompScheduleDeadlineAt: 'Fecha límite (últimos cambios)',

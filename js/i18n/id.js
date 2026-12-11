@@ -2242,7 +2242,7 @@ const id = {
   adminCompScheduleFillDefault: 'Isi bawaan 2 minggu',
   adminCompScheduleFillMonth: 'Isi bawaan 1 bulan',
   adminCompScheduleDefaultHelp:
-    'Jadwal bawaan berjalan 2 minggu atau 1 bulan sejak tanggal mulai. Setiap fase dibuka pukul 00:00 dan ditutup pukul 22:00 waktu game. Periksa kolomnya, lalu tekan Simpan jadwal; tidak ada yang disimpan sebelum itu.',
+    'Jadwal bawaan berjalan 2 minggu atau 1 bulan sejak tanggal mulai. Setiap fase dibuka pukul 00:00 dan ditutup pukul 22:00 waktu game; pada jadwal 1 bulan, pendaftaran ditutup pukul 23:59, tepat sebelum reset. Periksa kolomnya, lalu tekan Simpan jadwal; tidak ada yang disimpan sebelum itu.',
   adminCompScheduleOpensAt: 'Pendaftaran dibuka',
   adminCompSchedulePhase1ClosesAt: 'Fase 1 ditutup (tidak ada pendaftaran baru)',
   adminCompScheduleDeadlineAt: 'Batas akhir (perubahan terakhir)',

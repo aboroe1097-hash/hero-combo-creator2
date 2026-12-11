@@ -70,7 +70,7 @@ test('the one-month default from Monday 14 December is a valid schedule', () => 
     ),
     {
       opensAt: '2026-12-14 00:00',
-      phase1ClosesAt: '2026-12-15 22:00',
+      phase1ClosesAt: '2026-12-15 23:59',
       deadlineAt: '2026-12-17 22:00',
       reuploadOpensAt: '2027-01-11 00:00',
       reuploadClosesAt: '2027-01-12 22:00',

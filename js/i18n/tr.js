@@ -2329,7 +2329,7 @@ const tr = {
   adminCompScheduleFillDefault: '2 haftalık varsayılanı doldur',
   adminCompScheduleFillMonth: '1 aylık varsayılanı doldur',
   adminCompScheduleDefaultHelp:
-    "Varsayılan programlar başlangıç tarihinden itibaren 2 hafta veya 1 ay sürer. Her aşama oyun saatiyle 00:00'da açılır ve 22:00'de kapanır. Alanları kontrol edin, ardından Takvimi kaydet'e basın; bundan önce hiçbir şey kaydedilmez.",
+    "Varsayılan programlar başlangıç tarihinden itibaren 2 hafta veya 1 ay sürer. Her aşama oyun saatiyle 00:00'da açılır ve 22:00'de kapanır; 1 aylık varsayılanda kayıt, sıfırlamadan hemen önce 23:59'da kapanır. Alanları kontrol edin, ardından Takvimi kaydet'e basın; bundan önce hiçbir şey kaydedilmez.",
   adminCompScheduleOpensAt: 'Kayıt açılır',
   adminCompSchedulePhase1ClosesAt: 'Aşama 1 kapanır (yeni kayıt yok)',
   adminCompScheduleDeadlineAt: 'Son tarih (son düzenlemeler)',

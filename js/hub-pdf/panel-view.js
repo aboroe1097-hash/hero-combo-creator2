@@ -36,49 +36,116 @@ function optionsHtml(options, value) {
     .join('');
 }
 
+// A short list of short choices reads and taps better as one row of
+// segmented buttons than as a full-width dropdown; long lists stay dropdowns.
+const SEGMENT_MAX_OPTIONS = 6;
+const SEGMENT_MAX_LABEL = 18;
+
+function usesSegments(options) {
+  return (
+    options.length > 1 &&
+    options.length <= SEGMENT_MAX_OPTIONS &&
+    options.every((option) => String(option.label).length <= SEGMENT_MAX_LABEL)
+  );
+}
+
+/** One radio-button row. `attr` is data-field (scope) or data-setting. */
+function segmentsHtml({ id, name, attr, options, value }) {
+  return `<div class="hub-pdf-segments" id="${id}-options">${options
+    .map(
+      (option) =>
+        `<label class="hub-pdf-seg"><input type="radio" name="${name}" value="${escapeHtml(option.value)}" ${attr}="${name}"${String(option.value) === String(value) ? ' checked' : ''}><span>${escapeHtml(option.label)}</span></label>`
+    )
+    .join('')}</div>`;
+}
+
+/** A labelled row of the form card: label on the left, control on the right. */
+function row({ id, label, control, group = '', field = '' }) {
+  const role = group ? ` role="${group}" aria-labelledby="${id}-label"` : '';
+  const data = field ? ` data-field="${field}"` : '';
+  const labelHtml = group
+    ? `<span class="hub-pdf-row-label" id="${id}-label">${label}</span>`
+    : `<label class="hub-pdf-row-label" for="${id}">${label}</label>`;
+  return `<div class="hub-pdf-row"${role}${data}>${labelHtml}<div class="hub-pdf-row-control">${control}</div></div>`;
+}
+
 function renderField(field, state) {
   const { hub, choices, copy } = state;
   if (field.type === 'heading')
     return `<h3 class="hub-pdf-subhead">${escapeHtml(field.label)}</h3>`;
   if (field.type === 'text') return `<p class="hub-pdf-note">${escapeHtml(field.label)}</p>`;
+  const id = fieldId(hub, field.name || field.fromName);
   if (field.type === 'select') {
-    const id = fieldId(hub, field.name);
-    return `<label class="hub-pdf-field" for="${id}"><span>${escapeHtml(field.label)}</span><select id="${id}" name="${field.name}" data-field="${field.name}">${optionsHtml(field.options, choices[field.name])}</select></label>`;
+    const options = field.options || [];
+    if (usesSegments(options)) {
+      return row({
+        id,
+        label: escapeHtml(field.label),
+        group: 'radiogroup',
+        field: field.name,
+        control: segmentsHtml({
+          id,
+          name: field.name,
+          attr: 'data-field',
+          options,
+          value: choices[field.name],
+        }),
+      });
+    }
+    return row({
+      id,
+      label: escapeHtml(field.label),
+      control: `<select id="${id}" name="${field.name}" data-field="${field.name}">${optionsHtml(options, choices[field.name])}</select>`,
+    });
   }
   if (field.type === 'toggle') {
-    return `<label class="hub-pdf-toggle"><input type="checkbox" name="${field.name}" data-field="${field.name}"${choices[field.name] ? ' checked' : ''}><span>${escapeHtml(field.label)}</span></label>`;
+    return `<div class="hub-pdf-row hub-pdf-row--toggle"><span class="hub-pdf-row-label" aria-hidden="true"></span><div class="hub-pdf-row-control"><label class="hub-pdf-toggle"><input type="checkbox" name="${field.name}" data-field="${field.name}"${choices[field.name] ? ' checked' : ''}><span>${escapeHtml(field.label)}</span></label></div></div>`;
   }
   if (field.type === 'checks') {
     const selected = new Set((choices[field.name] || []).map(String));
     const bulk = field.bulk
       ? `<span class="hub-pdf-bulk"><button type="button" data-bulk="${field.name}" data-bulk-value="all">${escapeHtml(copy.selectAll)}</button><button type="button" data-bulk="${field.name}" data-bulk-value="none">${escapeHtml(copy.clearAll)}</button></span>`
       : '';
-    return `<fieldset class="hub-pdf-field hub-pdf-fieldset" data-field="${field.name}"><legend>${escapeHtml(field.label)}${bulk}</legend><div class="hub-pdf-chips">${field.options
+    const chips = `<div class="hub-pdf-chips">${field.options
       .map(
         (option) =>
           `<label class="hub-pdf-chip"><input type="checkbox" name="${field.name}" value="${escapeHtml(option.value)}"${selected.has(String(option.value)) && !option.disabled ? ' checked' : ''}${option.disabled ? ' disabled' : ''}><span>${escapeHtml(option.label)}</span></label>`
       )
-      .join('')}</div></fieldset>`;
+      .join('')}</div>`;
+    return row({
+      id,
+      label: escapeHtml(field.label),
+      group: 'group',
+      field: field.name,
+      control: `${chips}${bulk}`,
+    });
   }
   if (field.type === 'range') {
     const from = choices[field.fromName] ?? field.min;
     const to = choices[field.toName] ?? field.max;
     const input = (name, value, label) =>
       `<label><span>${escapeHtml(label)}</span><input type="number" inputmode="numeric" name="${name}" data-field="${name}" min="${field.min}" max="${field.max}" value="${escapeHtml(value)}"></label>`;
-    return `<fieldset class="hub-pdf-field hub-pdf-range"><legend>${escapeHtml(field.label)}</legend>${input(field.fromName, from, copy.from)}${input(field.toName, to, copy.to)}</fieldset>`;
+    return row({
+      id,
+      label: escapeHtml(field.label),
+      group: 'group',
+      control: `<div class="hub-pdf-range">${input(field.fromName, from, copy.from)}${input(field.toName, to, copy.to)}</div>`,
+    });
   }
   return '';
 }
 
-/** Detail, theme and the two downloads: nothing else belongs in the settings. */
+/** Detail and theme, as two short button rows in the "Your PDF" card. */
 function renderSettings(state) {
   const { hub, settings, copy } = state;
-  const select = (name, label, options) =>
-    `<label class="hub-pdf-field" for="${fieldId(hub, name)}"><span>${escapeHtml(label)}</span><select id="${fieldId(hub, name)}" name="${name}" data-setting="${name}">${optionsHtml(options, settings[name])}</select></label>`;
-  return `<div class="hub-pdf-grid hub-pdf-settings">${select('detail', copy.detail, [
+  const setting = (name, label, options) => {
+    const id = fieldId(hub, name);
+    return `<div class="hub-pdf-setting" role="radiogroup" aria-labelledby="${id}-label"><span class="hub-pdf-setting-label" id="${id}-label">${escapeHtml(label)}</span>${segmentsHtml({ id, name, attr: 'data-setting', options, value: settings[name] })}</div>`;
+  };
+  return `<div class="hub-pdf-settings">${setting('detail', copy.detail, [
     { value: 'summary', label: copy.detailSummary },
     { value: 'full', label: copy.detailFull },
-  ])}${select('theme', copy.theme, [
+  ])}${setting('theme', copy.theme, [
     { value: 'dark', label: copy.themeDark },
     { value: 'light', label: copy.themeLight },
   ])}</div>`;

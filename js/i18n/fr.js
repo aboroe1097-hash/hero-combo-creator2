@@ -3969,7 +3969,7 @@ const fr = {
   adminCompScheduleFillDefault: 'Remplir le modèle de 2 semaines',
   adminCompScheduleFillMonth: 'Remplir le modèle de 1 mois',
   adminCompScheduleDefaultHelp:
-    "Les modèles durent 2 semaines ou 1 mois à partir de la date de début. Chaque phase ouvre à 00:00 et ferme à 22:00, heure du jeu. Vérifiez les champs puis appuyez sur Enregistrer le calendrier ; rien n'est enregistré avant.",
+    "Les modèles durent 2 semaines ou 1 mois à partir de la date de début. Chaque phase ouvre à 00:00 et ferme à 22:00, heure du jeu ; avec le modèle d’1 mois, l’inscription ferme à 23:59, juste avant la réinitialisation. Vérifiez les champs puis appuyez sur Enregistrer le calendrier ; rien n'est enregistré avant.",
   adminCompScheduleOpensAt: 'Ouverture des inscriptions',
   adminCompSchedulePhase1ClosesAt: 'Fin de la phase 1 (plus de nouvelles inscriptions)',
   adminCompScheduleDeadlineAt: 'Date limite (dernières modifications)',

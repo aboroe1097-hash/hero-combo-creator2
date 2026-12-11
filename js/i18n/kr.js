@@ -2270,7 +2270,7 @@ const kr = {
   adminCompScheduleFillDefault: '2주 기본값 채우기',
   adminCompScheduleFillMonth: '1개월 기본값 채우기',
   adminCompScheduleDefaultHelp:
-    '기본 일정은 시작 날짜부터 2주 또는 1개월간 진행됩니다. 모든 단계는 게임 시간 00:00에 열리고 22:00에 닫힙니다. 항목을 확인한 뒤 「일정 저장」을 누르세요. 그 전에는 저장되지 않습니다.',
+    '기본 일정은 시작 날짜부터 2주 또는 1개월간 진행됩니다. 모든 단계는 게임 시간 00:00에 열리고 22:00에 닫힙니다. 1개월 기본 일정에서는 가입이 초기화 직전인 23:59에 마감됩니다. 항목을 확인한 뒤 「일정 저장」을 누르세요. 그 전에는 저장되지 않습니다.',
   adminCompScheduleOpensAt: '등록 시작',
   adminCompSchedulePhase1ClosesAt: '1단계 마감(신규 등록 없음)',
   adminCompScheduleDeadlineAt: '마감(마지막 수정)',

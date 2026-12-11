@@ -2400,7 +2400,7 @@ const zh = {
   adminCompScheduleFillDefault: '填入 2 周默认安排',
   adminCompScheduleFillMonth: '填入 1 个月默认安排',
   adminCompScheduleDefaultHelp:
-    '默认安排从开始日期起持续 2 周或 1 个月。每个阶段在游戏时间 00:00 开启、22:00 关闭。请检查各项后点击“保存日程”；在此之前不会保存任何内容。',
+    '默认安排从开始日期起持续 2 周或 1 个月。每个阶段在游戏时间 00:00 开启、22:00 关闭；1 个月默认安排的报名在重置前的 23:59 截止。请检查各项后点击“保存日程”；在此之前不会保存任何内容。',
   adminCompScheduleOpensAt: '报名开始',
   adminCompSchedulePhase1ClosesAt: '第一阶段结束（不再接受新报名）',
   adminCompScheduleDeadlineAt: '截止时间（最后修改）',

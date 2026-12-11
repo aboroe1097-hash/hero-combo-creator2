@@ -100,6 +100,8 @@ function readChoices(state, form) {
       choices[name] = (field.options || [])
         .map((option) => option.value)
         .filter((value) => list.has(String(value)));
+    } else if (node.type === 'radio') {
+      if (node.checked) choices[name] = node.value;
     } else if (node.type === 'checkbox') {
       choices[name] = node.checked;
     } else if (field.type === 'range') {

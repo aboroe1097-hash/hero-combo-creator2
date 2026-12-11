@@ -2794,7 +2794,7 @@ const en = {
   adminCompScheduleFillDefault: 'Fill 2-week default',
   adminCompScheduleFillMonth: 'Fill 1-month default',
   adminCompScheduleDefaultHelp:
-    'The defaults run 2 weeks or 1 month from the start date. Every phase opens at 00:00 and closes at 22:00 game time. Check the fields, then press Save schedule; nothing is saved before that.',
+    'The defaults run 2 weeks or 1 month from the start date. Every phase opens at 00:00 and closes at 22:00 game time; on the 1-month default, sign-up closes at 23:59, just before reset. Check the fields, then press Save schedule; nothing is saved before that.',
   adminCompScheduleOpensAt: 'Registration opens',
   adminCompSchedulePhase1ClosesAt: 'Phase 1 closes (no new sign-ups)',
   adminCompScheduleDeadlineAt: 'Deadline (last edits)',

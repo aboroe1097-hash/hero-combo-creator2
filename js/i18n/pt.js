@@ -3509,7 +3509,7 @@ const pt = {
   adminCompScheduleFillDefault: 'Preencher padrão de 2 semanas',
   adminCompScheduleFillMonth: 'Preencher padrão de 1 mês',
   adminCompScheduleDefaultHelp:
-    'Os padrões duram 2 semanas ou 1 mês a partir da data de início. Cada fase abre às 00:00 e fecha às 22:00 no horário do jogo. Confira os campos e toque em Salvar calendário; nada é salvo antes disso.',
+    'Os padrões duram 2 semanas ou 1 mês a partir da data de início. Cada fase abre às 00:00 e fecha às 22:00 no horário do jogo; no padrão de 1 mês, a inscrição fecha às 23:59, logo antes do reset. Confira os campos e toque em Salvar calendário; nada é salvo antes disso.',
   adminCompScheduleOpensAt: 'Abertura das inscrições',
   adminCompSchedulePhase1ClosesAt: 'Fim da fase 1 (sem novas inscrições)',
   adminCompScheduleDeadlineAt: 'Prazo final (últimas edições)',

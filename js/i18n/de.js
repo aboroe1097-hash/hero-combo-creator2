@@ -3849,7 +3849,7 @@ const de = {
   adminCompScheduleFillDefault: '2-Wochen-Standard eintragen',
   adminCompScheduleFillMonth: '1-Monats-Standard eintragen',
   adminCompScheduleDefaultHelp:
-    'Die Standards laufen 2 Wochen oder 1 Monat ab dem Startdatum. Jede Phase öffnet um 00:00 und schließt um 22:00 Spielzeit. Prüfe die Felder und tippe dann auf Zeitplan speichern; vorher wird nichts gespeichert.',
+    'Die Standards laufen 2 Wochen oder 1 Monat ab dem Startdatum. Jede Phase öffnet um 00:00 und schließt um 22:00 Spielzeit; beim 1-Monats-Standard endet die Anmeldung um 23:59, kurz vor dem Reset. Prüfe die Felder und tippe dann auf Zeitplan speichern; vorher wird nichts gespeichert.',
   adminCompScheduleOpensAt: 'Anmeldung öffnet',
   adminCompSchedulePhase1ClosesAt: 'Phase 1 endet (keine neuen Anmeldungen)',
   adminCompScheduleDeadlineAt: 'Frist (letzte Änderungen)',

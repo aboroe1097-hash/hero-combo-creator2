@@ -10,11 +10,11 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
     "date": "2026-12-10",
     "highlights": [
       "Rework PDF downloads into one searchable page: type to filter, pick a category, and every file shows its size, date and separate Download and Open buttons. Links to a single PDF and the current search are shareable, and an empty search offers a one-tap reset.",
-      "The PDF builder in the hub now shows a \"Your PDF\" summary beside the options that updates as you choose, and the ready-made PDFs link straight to their file on the downloads page.",
+      "Redesign the PDF builder in every hub: options sit in one tidy card, short choices such as troop, access, detail and theme are one-tap buttons instead of dropdowns, and a \"Your PDF\" summary beside them updates as you choose. The ready-made PDFs link straight to their file on the…",
+      "Competition #13's one-month default closes sign-up on Tuesday at 23:59 game time, just before reset.",
       "VTS Admin moves \"Clear Active Workspace\" into a \"More\" menu with a clear warning, away from Upload, Export and Refresh.",
       "Admin hit-value charts scale to the actual hits instead of putting every million-scale hit in a single \"100K+\" bar.",
-      "The More menu on phones shows every destination in one consistent style, and update notices no longer cover it.",
-      "Page introductions on Admin, Arcade and Eden no longer cut off mid-word on wide screens."
+      "The More menu on phones shows every destination in one consistent style, and update notices no longer cover it."
     ]
   },
   {

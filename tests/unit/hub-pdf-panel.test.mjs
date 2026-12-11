@@ -66,12 +66,14 @@ test('the print-era controls and the three designs are gone', () => {
 
 test('the theme setting offers a dark and a light sheet only', () => {
   const html = renderPanelHtml(stateFor('heroes', heroesPdf));
-  const theme = /data-setting="theme"[\s\S]*?<\/select>/.exec(html)?.[0] || '';
-  assert.match(theme, /value="dark"/);
-  assert.match(theme, /value="light"/);
-  assert.equal((theme.match(/<option/g) || []).length, 2, 'two themes, no more');
-  const detail = /data-setting="detail"[\s\S]*?<\/select>/.exec(html)?.[0] || '';
-  assert.equal((detail.match(/<option/g) || []).length, 2, 'summary or full, no more');
+  const theme = html.match(/<input type="radio" name="theme" value="[a-z]+"/g) || [];
+  assert.deepEqual(
+    theme.map((input) => /value="([a-z]+)"/.exec(input)[1]),
+    ['dark', 'light'],
+    'two themes, no more'
+  );
+  const detail = html.match(/<input type="radio" name="detail"/g) || [];
+  assert.equal(detail.length, 2, 'summary or full, no more');
 });
 
 test('every hub keeps its own scope form beside the same settings', () => {
@@ -180,4 +182,23 @@ test('the Your PDF card summarises the current choices next to the download butt
   assert.match(html, /^<form class="hub-pdf hub-pdf-form"/u);
   assert.match(html, /<aside class="hub-pdf-side">/u);
   assert.match(html, /href="downloads\.html#doc-heroes-by-season"/u);
+});
+
+test('short choices are one-tap segmented buttons; the scope form is one card of rows', () => {
+  const html = renderPanelHtml(stateFor('heroes', heroesPdf));
+  // Troop and Access are short lists: radio rows, not dropdowns.
+  assert.match(html, /role="radiogroup"[^>]*data-field="troop"/);
+  assert.match(html, /<input type="radio" name="access" value="free" data-field="access"/);
+  assert.doesNotMatch(html, /<select[^>]*name="troop"/);
+  // Exactly one option per radio group starts checked.
+  for (const name of ['troop', 'access', 'detail', 'theme']) {
+    const checked = html.match(
+      new RegExp(`name="${name}" value="[^"]*" data-[a-z]+="${name}" checked`, 'g')
+    );
+    assert.equal(checked?.length, 1, `${name} has one checked option`);
+  }
+  assert.match(
+    html,
+    /<div class="hub-pdf-row" role="group" aria-labelledby="hubPdf-heroes-seasons-label" data-field="seasons">/
+  );
 });

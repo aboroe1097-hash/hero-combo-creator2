@@ -210,9 +210,13 @@ export const COMPETITION_DEFAULT_PLAN = Object.freeze({
 // One-month variant (Competition #13): registration and the final check keep
 // the 2-week timing; the growth re-upload falls on days 28-29 and the winners
 // show on days 30-31.
+// Competition #13: sign-up opens Monday at reset and closes Tuesday just
+// before the next reset (23:59 game time). The end (re-upload, winners) is a
+// four-week placeholder the superadmin moves once the date is announced.
+export const COMPETITION_MONTH_SIGNUP_CLOSE_TIME = '23:59';
 export const COMPETITION_MONTH_PLAN = Object.freeze({
   opensAt: Object.freeze({ day: 0, time: COMPETITION_DEFAULT_OPEN_TIME }),
-  phase1ClosesAt: Object.freeze({ day: 1, time: COMPETITION_DEFAULT_CLOSE_TIME }),
+  phase1ClosesAt: Object.freeze({ day: 1, time: COMPETITION_MONTH_SIGNUP_CLOSE_TIME }),
   deadlineAt: Object.freeze({ day: 3, time: COMPETITION_DEFAULT_CLOSE_TIME }),
   reuploadOpensAt: Object.freeze({ day: 28, time: COMPETITION_DEFAULT_OPEN_TIME }),
   reuploadClosesAt: Object.freeze({ day: 29, time: COMPETITION_DEFAULT_CLOSE_TIME }),

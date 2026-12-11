@@ -32,7 +32,7 @@ async function narrowScope(page) {
     if (value !== 'S1' && (await box.isChecked())) await box.uncheck({ force: true });
   }
   await page.locator('input[name="seasons"][value="S1"]').check({ force: true });
-  await page.locator('select[name="troop"]').selectOption('cavalry');
+  await page.locator('input[name="troop"][value="cavalry"]').check({ force: true });
 }
 
 test('the Heroes PDFs tab downloads a PDF and an image', async ({ page }) => {
@@ -50,10 +50,13 @@ test('the Heroes PDFs tab downloads a PDF and an image', async ({ page }) => {
   const pdfBytes = await readFile(await pdf.path());
   expect(pdfBytes.length).toBeGreaterThan(5000);
   expect(pdfBytes.subarray(0, PDF_MAGIC.length).toString('latin1')).toBe(PDF_MAGIC);
-  await expect(page.locator('.hub-pdf-status')).toHaveText(/download|heruntergeladen|descargado|téléchargé|scaricato|baixado|скачано|indirildi|unduhan|تنزيل|다운로드|已下载|downloaded/i, { timeout: 60000 });
+  await expect(page.locator('.hub-pdf-status')).toHaveText(
+    /download|heruntergeladen|descargado|téléchargé|scaricato|baixado|скачано|indirildi|unduhan|تنزيل|다운로드|已下载|downloaded/i,
+    { timeout: 60000 }
+  );
 
   // The light theme draws the same sheet and names the file after it.
-  await page.locator('select[name="theme"]').selectOption('light');
+  await page.locator('input[name="theme"][value="light"]').check({ force: true });
   const pngEvent = page.waitForEvent('download', { timeout: 180000 });
   await page.locator('[data-download="png"]').click();
   const png = await pngEvent;
