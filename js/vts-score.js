@@ -256,7 +256,9 @@ export async function bootVtsScore(options = {}) {
   const signupForm = element('vtsScoreSignupForm');
   // The competition's sign-up template: drops the parts it does not ask
   // (Eden questions, dead troops) before anything reads or fills the form.
-  const signupTemplate = applySignupFormat(signupForm);
+  // A local test harness may pin a template; otherwise the current
+  // competition's applies.
+  const signupTemplate = applySignupFormat(signupForm, options.signupFormat);
   const signupNameInput = signupForm?.querySelector('[data-boh-field="gameName"]');
   const signupNameSuggestions = element('vtsScoreSignupNameSuggestions');
   const signupNameNote = element('vtsScoreSignupNameNote');
