@@ -7,20 +7,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
-import { PDF_FONT_STACK } from './fonts.mjs';
-
-const BRAND_FONT = PDF_FONT_STACK;
-
-function footerTemplate(branding) {
-  const brand = `${branding.displayName} v${branding.appVersion}`;
-  // Chromium draws the footer in its own context: inline styles only.
-  return `<div style="width:100%;font-family:${BRAND_FONT};font-size:6.8pt;color:#56657d;
-    padding:0 12mm;display:flex;justify-content:space-between;align-items:center;">
-    <span><span style="display:inline-block;width:5pt;height:5pt;border-radius:50%;margin-right:4pt;
-      background:#fb923c;-webkit-print-color-adjust:exact;"></span>${brand} &middot; ${branding.siteUrl}</span>
-    <span>Page <span class="pageNumber"></span> / <span class="totalPages"></span></span>
-  </div>`;
-}
 
 export async function renderPdfBatch(jobs, { concurrency = 4, outputDir }) {
   fs.mkdirSync(outputDir, { recursive: true });
@@ -44,11 +30,12 @@ export async function renderPdfBatch(jobs, { concurrency = 4, outputDir }) {
           path: outputPath,
           format: 'A4',
           printBackground: true,
-          displayHeaderFooter: true,
-          headerTemplate: '<div></div>',
-          footerTemplate: footerTemplate(job.branding),
-          margin: { top: '13mm', right: '12mm', bottom: '15mm', left: '12mm' },
-          preferCSSPageSize: false,
+          // The dark page runs edge to edge: layout.mjs sets @page margin 0,
+          // repeats the page padding per page (box-decoration-break: clone) and
+          // prints its fixed footer on every page. Chromium's own header and
+          // footer templates would leave white margins around the sheet.
+          margin: { top: '0', right: '0', bottom: '0', left: '0' },
+          preferCSSPageSize: true,
         });
         results.push({
           id: job.id,

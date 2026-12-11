@@ -3,89 +3,138 @@
 // js/counter-db.js.
 
 import { loadSiteModule } from '../lib/env.mjs';
-import { callout, formatNumber, kpis, section, table } from '../lib/layout.mjs';
+import {
+  callout,
+  cards,
+  escapeHtml,
+  heroGrid,
+  icon,
+  legend,
+  qty,
+  section,
+  TONES,
+  troopColor,
+} from '../lib/layout.mjs';
 
-function compact(text, limit = 220) {
-  const value = String(text || '').trim();
-  return value.length > limit ? `${value.slice(0, limit - 1)}…` : value;
-}
+// Node prefix -> artifact id. Only the Sword of Judgment tree is recorded so far;
+// an artifact without nodes is shown as such instead of borrowing another's.
+const ARTIFACT_NODE_PREFIX = Object.freeze({ sj: 'sword-of-judgment' });
+const RESOURCE_ICON = Object.freeze({ AS: 'soulstone', RGE: 'emblem' });
+const BRANCH_LABEL = Object.freeze({ root: 'Core', a: 'Might', b: 'Guard' });
+
+const ARTIFACT_STYLE = `<style>
+.tier { display: flex; gap: 1.6mm; align-items: stretch; margin: 0 0 1.4mm; break-inside: avoid; }
+.tier-num { width: 9mm; flex: none; display: flex; align-items: center; justify-content: center; background: #172238; border-top: .8mm solid #a78bfa; font-family: 'Sora', 'Inter', sans-serif; font-size: 11pt; font-weight: 700; color: #fff; }
+.tier-cols { flex: 1 1 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4mm; }
+.tier-col { display: flex; flex-direction: column; gap: 1mm; }
+.an { background: #121b2d; border: .5pt solid #24314b; border-left: .8mm solid var(--tone); padding: 1.1mm 1.6mm; }
+.an .nm { font-size: 6.6pt; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.an .row { display: flex; justify-content: space-between; align-items: center; margin-top: .4mm; }
+.an .buff { font-size: 6pt; color: #7dd3fc; }
+.an .qty { margin: 0; }
+.an .qty b { font-size: 7.4pt; }
+.an .qty .ic { width: 4mm; height: 4mm; }
+</style>`;
 
 export async function artifacts() {
   const db = await loadSiteModule('js/artifact-db.js');
   const nodes = db.getAllArtifactNodes ? db.getAllArtifactNodes() : [];
-  const artifacts = Object.values(db.ARTIFACT_DATABASE || {});
+  const artifactList = Object.values(db.ARTIFACT_DATABASE || {});
   const resources = db.ARTIFACT_RESOURCES || {};
   if (!nodes.length) throw new Error('No artifact nodes found');
 
-  const artifactSections = artifacts.map((artifact) => {
-    const artifactNodes = nodes.filter((node) => node.artifact === artifact.id || true);
-    return section(
-      artifact.name,
-      table({
-        columns: [
-          { label: 'Tier' },
-          { label: 'Branch', align: 'left' },
-          { label: 'Node', align: 'left' },
-          { label: 'Type', align: 'left' },
-          { label: 'Max lv' },
-          { label: 'Cost per level', align: 'left' },
-          { label: 'Resource', align: 'left' },
-        ],
-        rows: artifactNodes.map((node) => [
-          node.tier ?? '—',
-          node.branch || '—',
-          node.name,
-          node.statType || node.category || '—',
-          node.maxLevel,
-          Array.isArray(node.costs) && node.costs.length
-            ? node.costs.map(formatNumber).join(' / ')
-            : null,
-          resources[node.resource]?.shortName || node.resource || '—',
-        ]),
-        caption: `${artifact.title || artifact.name}${
-          artifact.subtitle ? ` · ${artifact.subtitle}` : ''
-        }. ${compact(artifact.description || '', 260)}`,
+  const artifactOf = (node) => ARTIFACT_NODE_PREFIX[String(node.id).split('_')[0]];
+  const totalCost = (node) =>
+    (node.costs || []).reduce((sum, value) => sum + (Number(value) || 0), 0);
+  const resourceTotals = Object.keys(resources).map((code) => ({
+    code,
+    value: nodes
+      .filter((node) => node.resource === code)
+      .reduce((sum, node) => sum + totalCost(node), 0),
+  }));
+
+  const nodeCard = (node) => {
+    const tone = node.resource === 'RGE' ? TONES.gold : TONES.cyan;
+    return `<div class="an" style="--tone:${tone}"><div class="nm">${escapeHtml(
+      String(node.name).replace(/^Judgment - /, '')
+    )}</div><div class="row"><span class="buff">${escapeHtml(node.buff || node.statType || '')}</span>${qty(
+      {
+        iconId: RESOURCE_ICON[node.resource],
+        mark: node.resource,
+        color: 'gold',
+        value: totalCost(node),
+        title: resources[node.resource]?.name,
+      }
+    )}</div></div>`;
+  };
+
+  const artifactSections = artifactList.map((artifact) => {
+    const own = nodes.filter((node) => artifactOf(node) === artifact.id);
+    if (!own.length) {
+      return section(
+        artifact.name,
+        callout({
+          title: 'Not recorded yet',
+          body: 'Its node tree has not been transcribed.',
+          tone: 'info',
+        })
+      );
+    }
+    const tiers = [...new Set(own.map((node) => node.tier))].sort((x, y) => x - y);
+    const rows = tiers
+      .map((tier) => {
+        const cols = ['root', 'a', 'b']
+          .map(
+            (branch) =>
+              `<div class="tier-col">${own
+                .filter((node) => node.tier === tier && node.branch === branch)
+                .map(nodeCard)
+                .join('')}</div>`
+          )
+          .join('');
+        return `<div class="tier"><div class="tier-num">${tier}</div><div class="tier-cols">${cols}</div></div>`;
       })
-    );
+      .join('');
+    const head = `<div class="tier" style="margin-bottom:.8mm"><div style="width:9mm"></div><div class="tier-cols">${[
+      'root',
+      'a',
+      'b',
+    ]
+      .map((branch) => `<div class="lbl">${BRANCH_LABEL[branch]}</div>`)
+      .join('')}</div></div>`;
+    return section(`${artifact.name} · ${artifact.subtitle || ''}`, head + rows);
   });
 
   return {
     filename: 'roc-artifacts.pdf',
     eyebrow: 'Artifacts',
-    title: 'Artifact nodes and upgrade costs',
-    subtitle:
-      'Every artifact tree node with its per-level emblem or soulstone cost, grouped by artifact.',
-    meta: [
-      { label: 'Artifacts', value: String(artifacts.length) },
-      { label: 'Nodes', value: String(nodes.length) },
-      { label: 'Resources', value: String(Object.keys(resources).length) },
+    title: 'Artifact trees and upgrade costs',
+    subtitle: 'Every node with its bonus and the total to max it',
+    meta: [{ label: 'Artifacts', value: String(artifactList.length) }],
+    stats: [
+      { label: 'Nodes', value: nodes.length },
+      ...resourceTotals.map((entry) => ({
+        label: `${entry.code} to max`,
+        value: entry.value,
+        short: true,
+        tone: entry.code === 'RGE' ? 'gold' : 'cyan',
+      })),
     ],
     sections: [
-      kpis([
-        { label: 'Artifacts', value: artifacts.length },
-        { label: 'Nodes', value: nodes.length },
-        {
-          label: 'Max level in tree',
-          value: Math.max(...nodes.map((node) => Number(node.maxLevel) || 0)),
-        },
-      ]),
-      section(
-        'Currency sources',
-        table({
-          columns: [
-            { label: 'Resource', align: 'left' },
-            { label: 'Code', align: 'left' },
-            { label: 'Daily reward' },
-            { label: 'Source', align: 'left' },
-          ],
-          rows: Object.values(resources).map((resource) => [
-            resource.name,
-            resource.shortName || resource.id,
-            resource.dailyReward ?? null,
-            resource.source || '—',
-          ]),
-          caption: 'Daily rewards are the passive income used to plan how long a tree will take.',
-        })
+      ARTIFACT_STYLE,
+      cards(
+        Object.values(resources).map(
+          (resource) =>
+            `<div class="card" style="display:flex;align-items:center;gap:2mm">${icon(
+              RESOURCE_ICON[resource.id],
+              'ic lg'
+            )}<div><div style="font-weight:600;color:#fff">${escapeHtml(resource.name)}</div><div class="muted">${escapeHtml(
+              resource.source || ''
+            )}</div></div><div style="margin-left:auto;text-align:right"><div class="big">${escapeHtml(
+              String(resource.dailyReward ?? '—')
+            )}</div><div class="lbl">per day</div></div></div>`
+        ),
+        { cols: 2 }
       ),
       ...artifactSections,
     ],
@@ -95,110 +144,98 @@ export async function artifacts() {
 // Counter entries appear in two shapes: [h1, h2, h3] tuples, or objects with
 // { heroes, reason, confidence }.
 function counterHeroes(entry) {
-  if (Array.isArray(entry)) return entry.join(', ');
-  if (entry && Array.isArray(entry.heroes)) return entry.heroes.join(', ');
-  if (entry && entry.heroes) return String(entry.heroes);
-  return '—';
+  if (Array.isArray(entry)) return entry;
+  if (entry && Array.isArray(entry.heroes)) return entry.heroes;
+  return [];
 }
 
-function counterReason(entry) {
-  if (Array.isArray(entry)) return '';
-  return entry?.reason || '';
-}
+const COMBO_STYLE = `<style>
+.combos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4mm; }
+.combo { display: flex; align-items: center; gap: 1.2mm; background: #121b2d; border: .5pt solid #24314b; padding: 1.1mm 1.4mm; break-inside: avoid; }
+.combo .rank { width: 6.4mm; flex: none; text-align: center; font-family: 'Sora', 'Inter', sans-serif; font-weight: 700; font-size: 8pt; color: #8fa0bd; }
+.combo.top .rank { color: #f5c451; }
+.combo .heroes { flex-wrap: nowrap; gap: .8mm; }
+.vs { display: flex; align-items: center; gap: 2mm; background: #121b2d; border: .5pt solid #24314b; border-radius: 2.4mm; padding: 1.6mm 2mm; margin: 0 0 1.6mm; break-inside: avoid; }
+.vs .target { flex: none; padding-right: 2mm; border-right: .5pt solid #24314b; }
+.vs .arrow { flex: none; font-family: 'Sora', 'Inter', sans-serif; font-size: 6pt; font-weight: 700; color: #f87171; text-transform: uppercase; letter-spacing: .08em; text-align: center; }
+.vs .arrow b { display: block; font-size: 12pt; line-height: 1; }
+.vs .answers { display: flex; flex-wrap: wrap; gap: 1.4mm 2.4mm; }
+.vs .answers .heroes { flex-wrap: nowrap; gap: .6mm; padding: .6mm; border: .4pt solid #24314b; border-radius: 1.6mm; }
+.slots { display: flex; gap: .8mm; font-size: 5.6pt; color: #8fa0bd; }
+</style>`;
 
 export async function combosAndCounters() {
   const combos = await loadSiteModule('js/combos-db.js');
   const counters = await loadSiteModule('js/counter-db.js');
+  const { allHeroesData } = await loadSiteModule('js/heroes-data.js');
   const ranked = combos.rankedCombos || [];
   const counterRows = counters.COMBO_COUNTERS || [];
   if (!ranked.length) throw new Error('No ranked combos found');
+  const troopOf = new Map(allHeroesData.map((hero) => [hero.name, hero.Type]));
+
+  // Skin codes are per slot: 3 = skin required, 2 = recommended, 1 = optional.
+  const trio = (heroes, skin = '', size = '10mm') =>
+    heroGrid(
+      heroes.map((name, slot) => ({
+        name,
+        troop: troopOf.get(name),
+        skin: skin[slot] === '3',
+        skinSoft: skin[slot] === '2',
+      })),
+      { size }
+    );
+
+  const comboCards = ranked
+    .map(
+      (combo, index) =>
+        `<div class="combo${index < 10 ? ' top' : ''}"><span class="rank">${index + 1}</span>${trio(
+          combo.heroes || [],
+          combo.skin || ''
+        )}</div>`
+    )
+    .join('');
+
+  const counterCards = counterRows
+    .map((target) => {
+      const targetHeroes = target.targetHeroes || target.target || [];
+      const list = target.counters || target.entries || target.list || [];
+      return `<div class="vs"><div class="target">${trio(
+        Array.isArray(targetHeroes) ? targetHeroes : [],
+        '',
+        '11mm'
+      )}</div><div class="arrow"><b>×</b>beaten by</div><div class="answers">${(Array.isArray(list)
+        ? list
+        : [list]
+      )
+        .map((entry) => trio(counterHeroes(entry), '', '8.6mm'))
+        .join('')}</div></div>`;
+    })
+    .join('');
 
   const skinMode = ranked.filter((combo) => combo.skin).length;
-
-  const counterSections = counterRows.map((target) => {
-    const targetName =
-      target.targetHeroes?.join(', ') || target.target || target.name || target.combo || 'Target';
-    const list = target.counters || target.entries || target.list || [];
-    return section(
-      `Counters for ${compact(targetName, 70)}`,
-      table({
-        columns: [
-          { label: '#' },
-          { label: 'Heroes', align: 'left' },
-          { label: 'Note', align: 'left' },
-        ],
-        rows: (Array.isArray(list) ? list : [list]).map((entry, index) => [
-          index + 1,
-          counterHeroes(entry),
-          compact(counterReason(entry), 200) || '—',
-        ]),
-        caption: target.note ? compact(target.note, 240) : undefined,
-      })
-    );
-  });
 
   return {
     filename: 'roc-combos-and-counters.pdf',
     eyebrow: 'Heroes',
-    title: 'Ranked combos and their counters',
-    subtitle:
-      'The ranked three-hero combo list in rank order, plus the known counters for each targeted combo.',
-    meta: [
-      { label: 'Combos', value: String(ranked.length) },
-      { label: 'Skin-mode combos', value: String(skinMode) },
-      { label: 'Countered targets', value: String(counterRows.length) },
+    title: 'Ranked combos and counters',
+    subtitle: 'Front · middle · back, best first',
+    meta: [{ label: 'Skin-mode lanes', value: String(skinMode) }],
+    stats: [
+      { label: 'Combos', value: ranked.length },
+      { label: 'Counters', value: counterRows.length, tone: 'red' },
     ],
     sections: [
-      kpis([
-        { label: 'Combos', value: ranked.length },
-        { label: 'Requiring skins', value: skinMode },
-        { label: 'Countered targets', value: counterRows.length },
+      COMBO_STYLE,
+      legend([
+        { label: 'Cavalry', color: troopColor('cavalry'), kind: 'ring' },
+        { label: 'Footmen', color: troopColor('footmen'), kind: 'ring' },
+        { label: 'Archers', color: troopColor('archers'), kind: 'ring' },
+        { label: 'All', color: troopColor('all'), kind: 'ring' },
+        { label: 'Skin required', kind: 'gem' },
+        { label: 'Skin recommended', kind: 'gem-soft' },
       ]),
-      callout({
-        title: 'How to read the skin column',
-        body: 'A combo labelled with a skin code needs that skin in the numbered slot to reach the listed rank. Combos without a code work with the base heroes.',
-        tone: 'info',
-      }),
-      section(
-        'Ranked combos',
-        table({
-          columns: [
-            { label: 'Rank' },
-            { label: 'Front', align: 'left' },
-            { label: 'Mid', align: 'left' },
-            { label: 'Back', align: 'left' },
-            { label: 'Skin slots', align: 'left' },
-          ],
-          rows: ranked.map((combo, index) => [
-            index + 1,
-            combo.heroes?.[0] || '—',
-            combo.heroes?.[1] || '—',
-            combo.heroes?.[2] || '—',
-            combo.skin || 'None',
-          ]),
-          caption:
-            'Skin slot codes are positional within the combo: each digit is the star requirement for that slot. A leading zero or a dash means that slot needs no skin.',
-        })
-      ),
-      section(
-        'Combos that require skins',
-        table({
-          columns: [
-            { label: 'Heroes', align: 'left' },
-            { label: 'Skin code', align: 'left' },
-            { label: 'Note', align: 'left' },
-          ],
-          rows: ranked
-            .filter((combo) => combo.skin)
-            .map((combo) => [
-              (combo.heroes || []).join(', '),
-              combo.skin,
-              compact(combo.note, 200) || '—',
-            ]),
-          caption: 'These combos assume the skin requirement is met.',
-        })
-      ),
-      ...counterSections,
+      section('Counters', counterCards),
+      section('Combo ranking', `<div class="combos">${comboCards}</div>`),
     ],
   };
 }

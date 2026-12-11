@@ -2,7 +2,28 @@
 // tile levels. Source: js/eden-operations-data.js (community sheets, l96.app).
 
 import { loadSiteModule } from '../lib/env.mjs';
-import { bars, callout, escapeHtml, formatNumber, kpis, section, table } from '../lib/layout.mjs';
+import {
+  bars,
+  callout,
+  cards,
+  escapeHtml,
+  formatNumber,
+  icon,
+  legend,
+  section,
+  shortNumber,
+  table,
+  TONES,
+} from '../lib/layout.mjs';
+
+// Map markers from the site's Eden map (js/eden-map-assets.js).
+const STRUCTURE_ICON = Object.freeze({
+  Gate: 'eden-gate',
+  City: 'eden-town',
+  Capital: 'eden-capital',
+  Temple: 'eden-capital',
+  Stronghold: 'eden-stronghold',
+});
 
 const BUILDING_LABELS = Object.freeze({
   workshop: 'Workshop',
@@ -11,12 +32,6 @@ const BUILDING_LABELS = Object.freeze({
   ac2: 'Assault Camp II',
   ac3: 'Assault Camp III',
   ac4: 'Assault Camp IV',
-});
-
-const ROUTE_LABELS = Object.freeze({
-  green: 'Green · economy',
-  blue: 'Blue · military',
-  red: 'Red · siege',
 });
 
 function buildingColumns(keys) {
@@ -54,34 +69,48 @@ export async function edenHonorBuildings() {
     eyebrow: 'Eden',
     revision: ops.EDEN_OPERATIONS_DATA_VERSION,
     title: 'Honor building upgrade costs',
-    subtitle:
-      'Cumulative material cost to raise each Eden Honor building from level 1 to level 20, with the alliance and specialty discount tiers applied.',
-    meta: [
-      { label: 'Buildings', value: String(keys.length) },
-      { label: 'Levels', value: String(levelCount) },
-      { label: 'Discount tiers', value: String(discounts.length) },
+    subtitle: `Material cost per level, 1 to ${levelCount}, and what each discount saves`,
+    meta: [{ label: 'Buildings', value: String(keys.length) }],
+    stats: [
+      { label: 'All six', value: totals.reduce((sum, value) => sum + value, 0), short: true },
+      {
+        label: '56% off',
+        value: Math.ceil(totals.reduce((sum, value) => sum + value, 0) * (1 - 0.56)),
+        short: true,
+        tone: 'green',
+      },
     ],
     sections: [
-      kpis([
-        { label: 'Workshop total', value: totals[keys.indexOf('workshop')] },
-        { label: 'Fortress total', value: totals[keys.indexOf('fortress')] },
-        {
-          label: 'All six, no discount',
-          value: totals.reduce((sum, value) => sum + value, 0),
-        },
-        {
-          label: 'All six, 56% off',
-          value: Math.ceil(totals.reduce((sum, value) => sum + value, 0) * (1 - 0.56)),
-        },
-      ]),
       section(
         'Total cost per building',
         bars({
           items: keys.map((key, index) => ({
             label: BUILDING_LABELS[key],
             value: totals[index],
+            color: key === 'fortress' ? 'fire' : key === 'workshop' ? 'gold' : 'cyan',
           })),
-        })
+        }),
+        { keep: true }
+      ),
+      section(
+        'Discount tiers',
+        cards(
+          discounts.map(
+            (
+              discount
+            ) => `<div class="card cap" style="--tone:${TONES[discount.rate ? 'green' : 'muted']}">
+              <div class="big">${Math.round(discount.rate * 100)}%</div>
+              <div class="lbl">${escapeHtml(discount.label.replace(/ · \d+%$/, ''))}</div>
+              <div style="margin-top:1mm"><b style="color:#fff">${escapeHtml(
+                shortNumber(
+                  Math.ceil(totals.reduce((sum, value) => sum + value, 0) * (1 - discount.rate))
+                )
+              )}</b> <span class="muted">all six</span></div>
+            </div>`
+          ),
+          { cols: discounts.length }
+        ),
+        { keep: true }
       ),
       section(
         'Cost to reach each level',
@@ -89,9 +118,9 @@ export async function edenHonorBuildings() {
           columns: buildingColumns(keys),
           rows: levelRows,
           footer: ['Total', ...totals],
-          caption:
-            'Level 1 is the starting level and costs nothing. Figures are the material cost of the upgrade that reaches the listed level.',
-        })
+          caption: 'Cost of the upgrade that reaches each level; level 1 is free.',
+        }),
+        { keep: true }
       ),
       section(
         'What each discount tier actually saves',
@@ -102,19 +131,17 @@ export async function edenHonorBuildings() {
             ...discounts.slice(1).map((discount) => ({ label: discount.label })),
           ],
           rows: discountRows,
-          caption: 'Discounts are applied to the full level 1 to 20 total and rounded up.',
-        })
+          caption: 'Applied to the full level 1–20 total, rounded up.',
+        }),
+        { keep: true }
       ),
       missingYields
         ? callout({
-            title: 'Honor yields are not published here',
-            body: 'The source sheets record material costs, not the Honor each upgrade awards, so no Honor-per-level column is shown. Treat any Honor-per-cost ranking as unverified.',
+            title: 'No Honor yields',
+            body: 'The sources record material costs only.',
+            tone: 'info',
           })
         : '',
-      section(
-        'Known gaps in this data',
-        `<ul>${ops.SPECIALTY_DATA_GAPS.map((gap) => `<li>${escapeHtml(gap)}</li>`).join('')}</ul>`
-      ),
     ],
   };
 }
@@ -125,45 +152,79 @@ export async function edenSpecialtyHonor() {
   const missing = levels.filter((row) => row.honor === null || row.honor === undefined);
   const last = levels[levels.length - 1];
 
-  const levelRows = levels.map((row) => [
-    `Level ${row.level}`,
-    row.honor === null || row.honor === undefined ? null : row.honor,
-    row.cumulative === null || row.cumulative === undefined ? null : row.cumulative,
-  ]);
-
-  const routeRows = [];
-  Object.entries(ops.SPECIALTY_ROUTE_MILESTONES).forEach(([tone, routes]) => {
-    routeRows.push({ __subgroup: ROUTE_LABELS[tone] || tone });
-    routes.forEach((route) => {
-      routeRows.push([route.name, route.critical, route.essential, route.advanced, route.summary]);
-    });
-  });
+  const ROUTE_TONES = { green: 'green', blue: 'blue', red: 'red' };
+  const routeCards = Object.entries(ops.SPECIALTY_ROUTE_MILESTONES).flatMap(([tone, routes]) =>
+    routes.map(
+      (route) => `<div class="card cap" style="--tone:${TONES[ROUTE_TONES[tone]] || TONES.cyan}">
+        <h4>${escapeHtml(route.name)}</h4>
+        <div style="display:flex;gap:1.4mm">${[
+          ['Critical', route.critical],
+          ['Essential', route.essential],
+          ['Advanced', route.advanced],
+        ]
+          .map(
+            ([label, value]) =>
+              `<div style="flex:1;text-align:center;background:#172238;padding:.8mm 0"><div class="big" style="font-size:10pt">${
+                value ?? '—'
+              }</div><div class="lbl" style="font-size:5.2pt">${label}</div></div>`
+          )
+          .join('')}</div>
+      </div>`
+    )
+  );
+  const routeName = new Map(
+    Object.values(ops.SPECIALTY_ROUTE_MILESTONES)
+      .flat()
+      .map((route) => [route.id, route.name])
+  );
+  const routeTone = (id) => ROUTE_TONES[String(id).split('-')[0]] || 'cyan';
+  const presetCards = ops.SPECIALTY_PRESETS.map(
+    (preset) => `<div class="card cap" style="--tone:${TONES[preset.tone] || TONES.cyan}">
+      <h4>${escapeHtml(preset.name)} <span class="muted" style="font-weight:400">${preset.critical} · ${preset.essential} · ${
+        preset.advanced
+      }</span></h4>
+      <div style="display:flex;flex-wrap:wrap;gap:.8mm;align-items:center">${preset.routeOrder
+        .map(
+          (id, index) =>
+            `${index ? '<span class="muted">›</span>' : ''}<span class="chip" style="border-color:${
+              TONES[routeTone(id)]
+            };color:${TONES[routeTone(id)]}">${escapeHtml(routeName.get(id) || id)}</span>`
+        )
+        .join('')}</div>
+    </div>`
+  );
+  // 143 levels as a three-column list instead of five pages of table.
+  const levelList = `<div style="columns:4;column-gap:2.4mm;font-size:6.4pt">${levels
+    .map(
+      (row) =>
+        `<div style="display:flex;justify-content:space-between;gap:1mm;padding:.2mm 1.2mm;break-inside:avoid;background:${
+          row.level % 2 ? '#121b2d' : '#141f33'
+        }"><span class="muted">${row.level}</span><b style="color:#fff">${
+          row.honor === null || row.honor === undefined
+            ? '<span class="gap">n/a</span>'
+            : shortNumber(row.honor)
+        }</b><span style="color:#7dd3fc">${
+          row.cumulative === null || row.cumulative === undefined
+            ? '—'
+            : shortNumber(row.cumulative)
+        }</span></div>`
+    )
+    .join('')}</div>`;
 
   return {
     filename: 'roc-eden-specialty-honor.pdf',
     eyebrow: 'Eden',
     revision: ops.EDEN_OPERATIONS_DATA_VERSION,
     title: 'Specialty Honor levels and routes',
-    subtitle:
-      'Honor required per specialty level, the cumulative climb to level 143, and the point cost of every specialty route at its critical, essential and advanced breakpoints.',
-    meta: [
-      { label: 'Levels published', value: String(levels.length - missing.length) },
-      { label: 'Levels missing', value: String(missing.length) },
-      { label: 'Routes', value: String(routeRows.length - 3) },
+    subtitle: 'Route points, preset builds and the Honor for every level',
+    meta: [{ label: 'Levels missing', value: String(missing.length) }],
+    stats: [
+      { label: 'Top level', value: last.level },
+      { label: 'Honor to cap', value: last.cumulative, short: true, tone: 'cyan' },
     ],
     sections: [
-      kpis([
-        { label: 'Top level', value: last.level, hint: 'highest level in the chart' },
-        { label: 'Cumulative to cap', value: last.cumulative },
-        { label: 'Unpublished levels', value: missing.length, hint: 'see the note below' },
-        { label: 'Preset builds', value: ops.SPECIALTY_PRESETS.length },
-      ]),
-      missing.length
-        ? callout({
-            title: `Levels ${missing[0].level} to ${missing[missing.length - 1].level} are not published`,
-            body: `The supplied Honor chart omits these ${missing.length} levels, so their per-level and cumulative Honor is unknown. They are marked "not supplied" in the table rather than interpolated.`,
-          })
-        : '',
+      section('Route points', cards(routeCards, { cols: 4 }), { keep: true }),
+      section('Preset builds', cards(presetCards, { cols: 2 }), { keep: true }),
       section(
         'Cumulative Honor milestones',
         bars({
@@ -173,54 +234,13 @@ export async function edenSpecialtyHonor() {
         })
       ),
       section(
-        'Honor per level',
-        table({
-          columns: [
-            { label: 'Level', align: 'left' },
-            { label: 'Honor to reach' },
-            { label: 'Cumulative Honor' },
-          ],
-          rows: levelRows,
-          caption:
-            'Cumulative figures marked as published-rounded in the source are reproduced as supplied.',
-        })
-      ),
-      section(
-        'Route breakpoints',
-        table({
-          columns: [
-            { label: 'Route', align: 'left' },
-            { label: 'Critical' },
-            { label: 'Essential' },
-            { label: 'Advanced' },
-            { label: 'What it buys', align: 'left' },
-          ],
-          rows: routeRows,
-          caption:
-            'Point totals required to reach each breakpoint. An em dash means the source publishes no advanced breakpoint for that route.',
-        })
-      ),
-      section(
-        'Recommended preset builds',
-        table({
-          columns: [
-            { label: 'Preset', align: 'left' },
-            { label: 'Critical' },
-            { label: 'Essential' },
-            { label: 'Advanced' },
-            { label: 'Route order', align: 'left' },
-          ],
-          rows: ops.SPECIALTY_PRESETS.map((preset) => [
-            preset.name,
-            preset.critical,
-            preset.essential,
-            preset.advanced,
-            preset.routeOrder.join(' → '),
-          ]),
-        }) +
-          `<div class="note">${ops.SPECIALTY_PRESETS.map(
-            (preset) => `<p><b>${escapeHtml(preset.name)}:</b> ${escapeHtml(preset.summary)}</p>`
-          ).join('')}</div>`
+        'Honor per level · level / Honor / total',
+        (missing.length
+          ? callout({
+              title: `Levels ${missing[0].level}–${missing[missing.length - 1].level}`,
+              body: 'not published, shown as n/a.',
+            })
+          : '') + levelList
       ),
     ],
   };
@@ -235,36 +255,43 @@ export async function edenSiegeStructures() {
     eyebrow: 'Eden',
     revision: ops.EDEN_OPERATIONS_DATA_VERSION,
     title: 'Siege structures reference',
-    subtitle:
-      'Occupation limits, loyalty and durability, siege damage, and attacker and support capacities for every capturable Eden structure.',
-    meta: [{ label: 'Structures', value: String(structures.length) }],
+    subtitle: 'Loyalty, durability and how many can attack or support',
+    stats: [
+      { label: 'Structures', value: structures.length },
+      {
+        label: 'Top durability',
+        value: Math.max(...structures.map((s) => s.durability || 0)),
+        short: true,
+        tone: 'fire',
+      },
+    ],
     sections: [
-      kpis([
-        { label: 'Structures', value: structures.length },
-        {
-          label: 'Highest durability',
-          value: Math.max(...structures.map((s) => s.durability || 0)),
-          hint: structures
-            .filter((s) => s.durability === Math.max(...structures.map((x) => x.durability || 0)))
-            .map((s) => s.id)
-            .join(', '),
-        },
-        {
-          label: 'Largest attacking force',
-          value: Math.max(...structures.map((s) => s.attackers || 0)),
-        },
+      legend([
+        { label: 'Loyalty', color: TONES.cyan, kind: 'fill' },
+        { label: 'Durability', color: TONES.fire, kind: 'fill' },
+        { label: 'Attackers', color: TONES.red, kind: 'fill' },
+        { label: 'Support', color: TONES.green, kind: 'fill' },
       ]),
-      section(
-        'Durability by structure',
-        bars({
-          items: structures.slice(0, 13).map((s) => ({
-            label: s.id,
-            value: s.durability || 0,
-          })),
-        })
+      cards(
+        structures.map((structure) => {
+          const stat = (value, color) =>
+            `<div style="text-align:center"><div style="font-family:'Sora','Inter',sans-serif;font-weight:700;font-size:8.4pt;color:${TONES[color]}">${escapeHtml(
+              shortNumber(value)
+            )}</div></div>`;
+          return `<div class="card" style="padding:1.6mm 2mm"><div style="display:flex;align-items:center;gap:1.4mm;margin-bottom:1mm">${icon(
+            STRUCTURE_ICON[structure.group] || 'eden-town',
+            'ic'
+          )}<div><div style="font-weight:700;color:#fff;font-size:7.6pt">${escapeHtml(structure.id)}</div><div class="muted" style="font-size:6pt">${escapeHtml(
+            structure.group
+          )} · Lv ${escapeHtml(structure.level)}</div></div></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.6mm">${stat(
+            structure.loyalty,
+            'cyan'
+          )}${stat(structure.durability, 'fire')}${stat(structure.attackers, 'red')}${stat(structure.support, 'green')}</div></div>`;
+        }),
+        { cols: 4 }
       ),
       section(
-        'Full structure table',
+        'Full table',
         table({
           columns: [
             { label: 'Structure', align: 'left' },
@@ -296,9 +323,9 @@ export async function edenSiegeStructures() {
             s.bannerAttackers,
             s.bannerSupport,
           ]),
-          caption:
-            'Faction points are awarded on occupation. Damage figures are the loyalty and durability removed by a successful siege hit.',
-        })
+          caption: 'Damage = loyalty and durability removed per successful siege hit.',
+        }),
+        { keep: true }
       ),
     ],
   };
@@ -314,30 +341,33 @@ export async function edenTileLevels() {
     eyebrow: 'Eden',
     revision: ops.EDEN_OPERATIONS_DATA_VERSION,
     title: 'Tile levels and Blue Loyalty specialty',
-    subtitle:
-      'Loyalty, resistance, influence and Honor for every Eden tile level, plus the Blue specialty ranks that raise camp loyalty.',
-    meta: [
-      { label: 'Tile levels', value: String(tiles.length) },
-      { label: 'Specialty ranks', value: String(specialty.length) },
+    subtitle: 'What each tile level needs and gives, and the Blue camp-loyalty ranks',
+    stats: [
+      { label: 'Tile levels', value: tiles.length },
+      {
+        label: 'Top loyalty',
+        value: Math.max(...tiles.map((t) => t.loyalty || 0)),
+        short: true,
+        tone: 'cyan',
+      },
+      {
+        label: 'Camp bonus',
+        value: Math.max(...specialty.map((s) => s.extraLoyalty || 0)),
+        short: true,
+        tone: 'blue',
+      },
     ],
     sections: [
-      kpis([
-        { label: 'Tile levels', value: tiles.length },
-        {
-          label: 'Top tile loyalty',
-          value: Math.max(...tiles.map((t) => t.loyalty || 0)),
-        },
-        {
-          label: 'Max extra camp loyalty',
-          value: Math.max(...specialty.map((s) => s.extraLoyalty || 0)),
-          hint: 'per Coalition Camp',
-        },
-      ]),
       section(
         'Influence by tile level',
         bars({
-          items: tiles.map((tile) => ({ label: `Level ${tile.level}`, value: tile.influence })),
-        })
+          items: tiles.map((tile) => ({
+            label: `Level ${tile.level}`,
+            value: tile.influence,
+            color: 'violet',
+          })),
+        }),
+        { keep: true }
       ),
       section(
         'Tile requirements and rewards',
@@ -356,9 +386,8 @@ export async function edenTileLevels() {
             tile.influence,
             tile.honor,
           ]),
-          caption:
-            'Honor awarded is not linear with tile level; the source values are reproduced exactly.',
-        })
+        }),
+        { keep: true }
       ),
       section(
         'Blue Loyalty specialty ranks',
@@ -369,10 +398,9 @@ export async function edenTileLevels() {
             { label: 'Extra loyalty per camp' },
           ],
           rows: specialty.map((row) => [row.rank, row.specialtyPoints, row.extraLoyalty]),
-          caption: `Extra loyalty is ${formatNumber(
-            specialty[1] ? specialty[1].extraLoyalty : 60
-          )} per rank beyond rank 1. Four Coalition Camps multiply the bonus by four.`,
-        })
+          caption: `+${formatNumber(specialty[1] ? specialty[1].extraLoyalty : 60)} per rank after rank 1, for each Coalition Camp.`,
+        }),
+        { keep: true }
       ),
     ],
   };
