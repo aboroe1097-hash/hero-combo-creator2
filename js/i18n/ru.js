@@ -1761,6 +1761,7 @@ const ru = {
   edenX1VoteNoSimilarMember: 'Похожий участник не найден.',
   edenX1VoteSavingShort: 'Сохранение...',
   edenX1VoteSyncFailed: 'Голос не синхронизирован: {error}',
+  edenX1VoteClaimLimit: 'В этом браузере в этом сезоне уже поданы голоса от имени 3 участников. Если кто-то проголосовал от вашего имени, попросите лидера удалить этот голос.',
   edenX1ModalPlayerBreakdown: 'Разбор игрока',
   adminModalPlayerBreakdown: 'Разбор игрока',
   adminModalActiveHours: 'Активные часы (игровое время)',
@@ -1772,6 +1773,9 @@ const ru = {
   adminActivityTargets: 'Цели',
   adminVoteCandidateTotals: 'Итоги по кандидатам',
   adminVoteBallots: 'Бюллетени',
+  adminVoteFlagSharedSession: 'Один браузер голосовал за {count} участников',
+  adminVoteFlagAccountName: 'Вошедший аккаунт играет как {name}',
+  adminVoteFlagSummary: '{count} бюллетеней отмечено для проверки. Лидер может удалить голос, поданный от чужого имени.',
 
   edenX1VoteOpen: 'Голосование открыто',
   edenX1VoteClosingSoon: 'Голосование скоро закроется',
@@ -2326,17 +2330,17 @@ const ru = {
   adminBohSignupRocLevel: 'Уровень ROC',
   adminBohSignupFightingFirst: 'Первое время боя',
   adminBohSignupFightingSecond: 'Второе время боя',
-  adminCompScheduleTitle: 'Расписание соревнования №12',
+  adminCompScheduleTitle: 'Расписание соревнования №13',
   adminCompScheduleHelp:
     'Вводите все время по игровому времени (UTC−2). Рядом показывается ваше местное время.',
   adminCompScheduleAutoNote:
     'Сайт автоматически открывает и закрывает регистрацию по этому расписанию в течение ~10 минут; переключатель «Открыто» ниже игнорируется, пока расписание существует.',
   adminCompScheduleLegacyWarning:
-    'Активный сезон всё ещё season-2026, в нём регистрации прошлого сезона. Для соревнования №12 нужен собственный сезон, прежде чем можно сохранить расписание.',
-  adminCompScheduleStartSeason: 'Начать сезон соревнования №12',
-  adminCompScheduleStartingSeason: 'Запуск сезона соревнования №12…',
+    'В активном сезоне всё ещё регистрации предыдущего соревнования. Для соревнования №13 нужен собственный сезон, прежде чем можно сохранить расписание.',
+  adminCompScheduleStartSeason: 'Начать сезон соревнования №13',
+  adminCompScheduleStartingSeason: 'Запуск сезона соревнования №13…',
   adminCompScheduleSeasonStarted:
-    'Сезон соревнования №12 активен. Теперь можно сохранить расписание.',
+    'Сезон соревнования №13 активен. Теперь можно сохранить расписание.',
   adminCompScheduleTitleLabel: 'Название',
   adminCompScheduleSeasonLabel: 'Сезон',
   adminCompScheduleDateLabel: 'Игровая дата',
@@ -2346,8 +2350,9 @@ const ru = {
   adminCompScheduleNow: 'Сейчас: игра {game} · ваше время {local}',
   adminCompScheduleDefaultStart: 'Дата начала (игровой день)',
   adminCompScheduleFillDefault: 'Заполнить шаблон на 2 недели',
+  adminCompScheduleFillMonth: 'Заполнить шаблон на 1 месяц',
   adminCompScheduleDefaultHelp:
-    'Шаблон длится 2 недели с даты начала. Каждая фаза открывается в 00:00 и закрывается в 22:00 по игровому времени. Проверьте поля и нажмите «Сохранить расписание»; до этого ничего не сохраняется.',
+    'Шаблоны длятся 2 недели или 1 месяц с даты начала. Каждая фаза открывается в 00:00 и закрывается в 22:00 по игровому времени; в месячном шаблоне регистрация закрывается в 23:59, перед сбросом. Проверьте поля и нажмите «Сохранить расписание»; до этого ничего не сохраняется.',
   adminCompScheduleOpensAt: 'Открытие регистрации',
   adminCompSchedulePhase1ClosesAt: 'Конец фазы 1 (без новых регистраций)',
   adminCompScheduleDeadlineAt: 'Крайний срок (последние правки)',
@@ -2365,7 +2370,7 @@ const ru = {
   adminCompScheduleErrorSeason:
     'Сохраните активный сезон ниже, прежде чем планировать соревнование.',
   adminCompScheduleErrorLegacySeason:
-    'Сначала начните сезон соревнования №12: расписание не может использовать id прошлого сезона.',
+    'Сначала начните сезон соревнования №13: расписание не может использовать id прошлого сезона.',
   adminCompScheduleErrorTitle: 'Название может содержать не более 80 символов.',
   adminCompScheduleErrorMissing: '{field}: укажите игровую дату и игровое время.',
   adminCompScheduleErrorOrder: '{field} должно быть позже, чем {previous}.',
@@ -2382,13 +2387,15 @@ const ru = {
   adminCompPhaseClosed: 'Закрыто',
   adminBohSignupBohSlots: 'Время BoH в порядке предпочтения',
   adminBohSignupEpicSlots: 'Время Epic Showdown в порядке предпочтения',
+  adminBohSignupBuildingSlots: 'Время атак на здания',
   adminBohSignupSlotsHelp:
     'Игровое время (UTC−2). Нажимайте время в порядке участника; повторное нажатие убирает его.',
   adminBohSignupConsent: 'Участник согласился показывать свои значения на публичной доске роста',
-  adminBohSignupErrorSlots: 'Выберите хотя бы одно время BoH и одно время Epic Showdown.',
+  adminBohSignupErrorSlots: 'Выберите хотя бы одно время BoH.',
   adminBohSignupSlotsColumn: 'Время (игровое)',
   adminBohSignupSlotsBoh: 'BoH {slots}',
   adminBohSignupSlotsEpic: 'Epic {slots}',
+  adminBohSignupSlotsBuilding: 'Атаки {slots}',
   adminBohSignupSlotsLegacy: 'Прежние {slots}',
   adminBohSignupConsentColumn: 'Доска роста',
   adminBohSignupSourceColumn: 'Источник',
@@ -3529,7 +3536,7 @@ Object.assign(ru, {
   adminVtsScoreExportEmpty: 'Загрузок для экспорта пока нет.',
   adminVtsScoreExportFailed: 'Не удалось создать изображение.',
   adminVtsScoreExportDone: 'Изображение таблицы лидеров скачано.',
-  c12Title: 'Рост: соревнование №12',
+  c12Title: 'Рост: соревнование №13',
   c12Hint:
     'Предпросмотр 2026 года только для чтения, по % роста общей мощи. Публичная таблица автоматически сопоставляет прошлые сезоны.',
   c12NotRanked: 'Вне рейтинга',

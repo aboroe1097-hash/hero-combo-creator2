@@ -8,10 +8,6 @@ import {
 export const CODEX_EXPORT_SHARE_VERSION = 1;
 export const MAX_SHARED_PAYLOAD_LENGTH = 8192;
 
-function isObject(value) {
-  return value !== null && typeof value === 'object' && !Array.isArray(value);
-}
-
 function isSensitiveKey(key) {
   const words = String(key)
     .replace(/([a-z])([A-Z])/g, '$1_$2')

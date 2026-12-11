@@ -113,7 +113,7 @@ test('get_competition_status handles no published schedule and a failed read', a
   assert.equal(empty.data.reason, 'no_schedule_published');
   assert.equal(empty.data.nextDeadline, null);
   assert.equal(empty.data.slotCatalogs.boh.length, 4);
-  assert.ok(empty.meta.warnings.some((warning) => /No Competition #12 schedule/u.test(warning)));
+  assert.ok(empty.meta.warnings.some((warning) => /No Competition #13 schedule/u.test(warning)));
 
   const broken = await executeAiToolCall(
     { name: 'get_competition_status', arguments: {} },
@@ -155,7 +155,7 @@ test('the drawer line appears only inside 48 hours of an action phase closing', 
 
   const copy = {
     'ai.reminder.line':
-      'Competition #12 {phase} closes in {remaining} · game {game} ({zone}) · your time {local}',
+      'Competition #13 {phase} closes in {remaining} · game {game} ({zone}) · your time {local}',
     'ai.reminder.phase.reupload': 're-upload',
   };
   const translate = (key, vars = {}) =>
@@ -165,7 +165,7 @@ test('the drawer line appears only inside 48 hours of an action phase closing', 
     );
   assert.equal(
     reminderText(soon, { translate, locale: 'en' }),
-    'Competition #12 re-upload closes in 5h · game 22:00 (UTC−2) · your time 00:00'
+    'Competition #13 re-upload closes in 5h · game 22:00 (UTC−2) · your time 00:00'
   );
   assert.equal(formatRemaining({ days: 1, hours: 5, minutes: 10 }, 'en'), '29h');
   assert.equal(formatRemaining({ days: 0, hours: 0, minutes: 42 }, 'en'), '42m');
@@ -461,7 +461,7 @@ test('answers from the new tools offer buttons that open the right tool', async 
   assert.deepEqual(labels([complaint]), ['eden/#edenX1Complaints']);
   const sources = deriveExecutedSources([status, castle, staffing]).map((source) => source.label);
   assert.deepEqual(sources, [
-    'Competition #12 schedule',
+    'Competition #13 schedule',
     'Buildings planner',
     'Eden Operations Lab',
   ]);

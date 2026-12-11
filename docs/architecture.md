@@ -1,6 +1,6 @@
 # Architecture and data ownership
 
-[Documentation index](README.md) · [Local setup](../README.md#local-setup) · [Operations](operations.md)
+[Documentation index](README.md) · [Local setup](../README.md#quick-start) · [Operations](operations.md)
 
 ## Frontend boundaries
 

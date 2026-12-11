@@ -170,6 +170,7 @@ test('dynamic seasons use valid isolated Firestore paths and public routes', asy
   const collections = new Set([
     'votes',
     'voteHistory',
+    'voteClaims',
     'conductAdjustments',
     'conductSuggestions',
     'publications',

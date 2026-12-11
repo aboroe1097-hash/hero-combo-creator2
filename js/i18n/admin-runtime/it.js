@@ -1,6 +1,8 @@
 // Italian admin runtime translations.
 export const ADMIN_RUNTIME_IT = Object.freeze({
-  adminOcrWorkerKeyNote: "I caricamenti OCR utilizzano la chiave Worker protetta.",
+  adminOcrWorkerKeyNote: 'I caricamenti OCR usano il tuo accesso da admin.',
+  adminMoreActions: 'Altro',
+  adminDangerNote: 'Queste azioni non si possono annullare.',
   adminOcrCheck: "Controlla OCR",
   adminOcrProgressAria: "Avanzamento OCR e caricamento",
   adminExpCsvDebug: "Dati di debug CSV",
@@ -71,7 +73,6 @@ export const ADMIN_RUNTIME_IT = Object.freeze({
   adminAnalyticsNoTimestampedAttacks: "Non sono ancora presenti attacchi con data e ora.",
   adminHeatmapCellTitle: "{day} {window}: {players} giocatori unici, {rows} righe giocatore, {targets} bersagli caricati, {demo} demolizione",
   adminHeatmapHint: "Le celle mostrano i giocatori unici e la demolizione totale in intervalli di due ore dell'orario di gioco. Passa il mouse per vedere il numero di bersagli caricati e di righe giocatore.",
-  adminDistributionBelow5K: "Sotto 5K",
   adminAnalyticsNoHitValues: "Non sono ancora presenti valori degli attacchi.",
   adminDistributionSummary: "{rows} righe valide di attacchi dei giocatori · {total} demolizione totale · {average} media per riga{ignored}",
   adminDistributionIgnoredRows: " · {count} righe OCR con zero o vuote ignorate",

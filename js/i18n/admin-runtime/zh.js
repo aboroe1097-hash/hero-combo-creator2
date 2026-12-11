@@ -1,6 +1,8 @@
 // Generated baseline, semantically reviewed for the zh admin UI.
 export const ADMIN_RUNTIME_ZH = Object.freeze({
-  adminOcrWorkerKeyNote: 'OCR 上传使用安全的工作密钥。',
+  adminOcrWorkerKeyNote: 'OCR 上传使用你的管理员登录。',
+  adminMoreActions: '更多',
+  adminDangerNote: '这些操作无法撤销。',
   adminOcrCheck: '检查光学字符识别',
   adminOcrProgressAria: 'OCR和上传进度',
   adminExpCsvDebug: 'CSV 调试数据',
@@ -75,7 +77,6 @@ export const ADMIN_RUNTIME_ZH = Object.freeze({
     '{day} {window}：{players}个唯一玩家、{rows}个玩家行、{targets}个上传目标、{demo}个拆除',
   adminHeatmapHint:
     '单元格展示了独特的玩家和两小时游戏时间窗口内的彻底破坏。将鼠标悬停在已上传的目标和玩家行计数上。',
-  adminDistributionBelow5K: '5K以下',
   adminAnalyticsNoHitValues: '尚无攻击数值。',
   adminDistributionSummary:
     '有效玩家攻击记录 {rows} 条 · 总拆除值 {total} · 每条平均 {average}{ignored}',

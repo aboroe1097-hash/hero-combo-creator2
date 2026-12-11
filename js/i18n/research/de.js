@@ -173,7 +173,7 @@ const trees = Object.freeze({
   },
   fc190e81: {
     name: 'Segen des Drachenbluts',
-    unlockCondition: 'Start von Eden SX2 + Plündererlegion abgeschlossen',
+    unlockCondition: 'Start von Eden SX2',
     primaryResource: 'Kriegsabzeichen',
     pages: ['Grundlagen', 'Kampfhaltung', 'Drachenkraft'],
   },

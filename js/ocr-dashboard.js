@@ -1,19 +1,13 @@
 import {
   loadRoster,
-  saveRoster,
   showRosterModal,
   loadRosterSnapshots,
-  saveRosterSnapshots,
-  computeRosterDiff,
   takeRosterSnapshot,
   deleteRosterSnapshot,
   loadAllianceList,
-  saveAllianceList,
   loadRosterAuth,
-  saveRosterAuth,
   rosterLogin,
   rosterLogout,
-  _ensureMember,
   setRosterStatus,
   setRosterAlliance,
   toggleBulkCheck,
@@ -26,11 +20,9 @@ import {
   configureAlliances,
   renderRoster,
   loadBannerRecords,
-  saveBannerRecords,
   showBannerForm,
   deleteBannerRecord,
   renderBanners,
-  getTeamColor,
   hashCode,
   loadDutyRecords,
   showDutyPasteForm,
@@ -69,25 +61,17 @@ import {
   renderAdminTablePager,
   resolveAdminTablePage,
 } from './ocr-render.js';
-import {
-  processFiles,
-  normalizeStructureTarget,
-  parseOcrResults,
-  fmtDate,
-  displayGameTime,
-} from './ocr-engine.js';
+import { processFiles, normalizeStructureTarget, fmtDate, displayGameTime } from './ocr-engine.js';
 import { translations } from './translations.js';
 import { mountBulkSelect } from './admin-bulk-select.js';
 import {
   ACTIVE_EDEN_WORKSPACE,
   ACTIVE_EDEN_WORKSPACE_ID,
   EDEN_WORKSPACE_COLLECTION_PATH,
-  buildEmptyEdenWorkspaceDashboard,
   edenWorkspaceFirestorePath,
   edenWorkspacePublicUrl,
   edenWorkspaceMutationError,
   edenWorkspaceStorageKey,
-  isEdenWorkspaceMutable,
   getEdenWorkspace,
   listEdenWorkspaces,
   parseEdenWorkspaceRecord,
@@ -97,10 +81,8 @@ import {
   EDEN_SNAPSHOT_COLLECTION_KEYS,
   EDEN_SNAPSHOT_DOC_KEYS,
   SEASON_REGISTRY_PATH,
-  SEASON_START_REASONS,
   activeEdenSeason,
   buildEdenSnapshotRecallPlan,
-  defaultEdenSeasonLabel,
   edenRecallDashboardWrite,
   edenSnapshotRecallKeyNeedsAuthorStamp,
   edenSnapshotRecallKeyNeedsTimestamp,
@@ -239,7 +221,6 @@ import {
 } from './contribution-weighting.js';
 import {
   DEFAULT_REWARD_SETTINGS,
-  GUILD_MASTER_SOURCES,
   REWARD_QUOTA_KEYS,
   normalizeRewardSettings,
 } from './eden-reward-settings.js';
@@ -392,31 +373,21 @@ import {
   EX_GUILD_CONTRIBUTION_KEY,
   FS_PATH,
   FS_ROSTER_PATH,
-  ROSTER_USERS,
-  ROSTER_AUTH_KEY,
   ALLIANCE_KEY,
-  ALLIANCE_COUNT,
   LOG_KEY,
-  DURABILITY_TABLE,
   state,
   $id,
   esc,
   log,
   appendLogEntry,
   restoreLogs,
-  tryRepairJson,
-  getSimilarity,
-  getSimilarityAlphaNum,
-  editDistance,
   findBestMatch,
   resolvePlayerNameForAttack,
-  validateTotalDemolition,
   checkOcrService,
   qwenVisionRequest,
   describeOcrRequestError,
   getOcrRetryDelayMs,
   isRetryableOcrRequestError,
-  formatStructureLabel,
   formatDatasetStructureLabel,
   getDatasetStructureTarget,
   isNameOnlyStructure,
@@ -1671,6 +1642,52 @@ function renderEdenX1VoteHistory() {
   hydrateConductSummaryTableLabels(host);
 }
 
+const edenBallotAccountNames = new Map();
+let edenBallotAccountNamesLoading = false;
+
+// public_profiles is readable by signed-in accounts; a guest session has none.
+async function loadEdenBallotAccountNames(uids) {
+  const missing = uids.filter((uid) => uid && !edenBallotAccountNames.has(uid));
+  if (!missing.length || edenBallotAccountNamesLoading) return;
+  edenBallotAccountNamesLoading = true;
+  try {
+    const db = await ensureCloudSyncReady();
+    if (!db) return;
+    const { doc, getDoc } = await loadFirestoreApi();
+    await Promise.all(
+      missing.slice(0, 300).map(async (uid) => {
+        try {
+          const snap = await getDoc(doc(db, 'public_profiles', uid));
+          edenBallotAccountNames.set(uid, String(snap.exists() ? snap.data()?.gameName || '' : ''));
+        } catch {
+          edenBallotAccountNames.set(uid, '');
+        }
+      })
+    );
+    renderEdenX1VoteResults();
+  } catch {
+    // Flags are advisory; the ballot table still renders without them.
+  } finally {
+    edenBallotAccountNamesLoading = false;
+  }
+}
+
+function renderEdenBallotFlags(vote, sessionVoterKeys) {
+  const flags = [];
+  const sessionCount = sessionVoterKeys.get(vote.voterAuthUid)?.size || 0;
+  if (sessionCount > 1) {
+    flags.push(dashT('adminVoteFlagSharedSession', { count: sessionCount }));
+  }
+  const accountName = edenBallotAccountNames.get(vote.voterAuthUid) || '';
+  if (accountName && compactPlayerIdentity(accountName) !== compactPlayerIdentity(vote.voterName)) {
+    flags.push(dashT('adminVoteFlagAccountName', { name: accountName }));
+  }
+  if (!flags.length) return '';
+  return flags
+    .map((flag) => `<span class="dash-vote-flag" role="note">${esc(flag)}</span>`)
+    .join('');
+}
+
 function renderEdenX1VoteAdmin() {
   renderEdenX1VoteSettings();
   renderEdenX1VoteResults();
@@ -1880,6 +1897,19 @@ function renderEdenX1VoteResults() {
       (a, b) =>
         edenVoteUpdatedAtMs(b) - edenVoteUpdatedAtMs(a) || a.voterName.localeCompare(b.voterName)
     );
+  // Ballot claims (audit M7): a voter name is chosen by the visitor, so flag
+  // ballots for review rather than trusting the name. Only admins see this.
+  const sessionVoterKeys = new Map();
+  ballotRows.forEach((vote) => {
+    if (!vote.voterAuthUid) return;
+    if (!sessionVoterKeys.has(vote.voterAuthUid))
+      sessionVoterKeys.set(vote.voterAuthUid, new Set());
+    sessionVoterKeys.get(vote.voterAuthUid).add(vote.voterKey);
+  });
+  loadEdenBallotAccountNames([...sessionVoterKeys.keys()]);
+  const flaggedBallots = ballotRows.filter((vote) =>
+    renderEdenBallotFlags(vote, sessionVoterKeys)
+  ).length;
   const redirectPanel = renderEdenVoteRedirectPanel(votes, season, totalRows);
 
   host.innerHTML = `<div class="dash-duty-upload-summary">
@@ -1921,12 +1951,13 @@ function renderEdenX1VoteResults() {
     ${redirectPanel}
     <div class="dash-duty-summary-table-wrap">
       <h3 class="dash-modal-section-label">${esc(dashT('adminVoteBallots'))}</h3>
+      ${flaggedBallots ? `<p class="dash-hint dash-vote-flag-summary">${esc(dashT('adminVoteFlagSummary', { count: flaggedBallots }))}</p>` : ''}
       <table class="dash-duty-summary-table">
         <thead><tr><th>${esc(dashT('adminVoteVoter'))}</th><th>${esc(dashT('adminVoteSelection'))}</th><th>${esc(dashT('adminVoteUpdated'))}</th>${dashSuperAdmin === true ? `<th>${esc(dashT('adminEdenVotesBallotAction'))}</th>` : ''}</tr></thead>
         <tbody>${ballotRows
           .map(
             (vote) => `<tr>
-              <td><strong class="dash-duty-cell-value">${esc(vote.voterName)}</strong></td>
+              <td><strong class="dash-duty-cell-value">${esc(vote.voterName)}</strong>${renderEdenBallotFlags(vote, sessionVoterKeys)}</td>
               <td><span class="dash-duty-cell-value">${esc(vote.candidateNames.join(', '))}</span></td>
               <td><span class="dash-duty-cell-value dash-duty-times">${esc(edenVoteUpdatedAtLabel(vote))}</span></td>
               ${dashSuperAdmin === true ? `<td><button type="button" class="dash-btn dash-btn-xs dash-btn-danger" data-eden-vote-delete="${esc(vote.id)}" aria-label="${esc(dashT('adminEdenVotesDeleteBallotFor', { name: vote.voterName }))}">${esc(dashT('adminDelete'))}</button></td>` : ''}
@@ -6179,9 +6210,6 @@ JSON SCHEMA: ["Player One", "Player Two", "Player Three"]`;
     { source: 'roster' }
   );
 
-  const prevText = state.rosterSnapshots.length
-    ? state.rosterSnapshots[state.rosterSnapshots.length - 1].members.join('\n')
-    : '';
   const input = prompt(
     dashT('adminRosterReviewExtractedPrompt', { count: unique.length }),
     unique.join('\n')
@@ -8959,6 +8987,7 @@ function bindBohSignupsControls() {
       input.value = toggleOrderedSlot(input.value, button.dataset.bohSlot, catalog).join(',');
       syncBohSlotPicker(picker);
     });
+    signupForm.querySelectorAll('[data-boh-slot-picker]').forEach(syncBohSlotPicker);
     signupForm.addEventListener('change', (event) => {
       const picker = event.target.closest?.('[data-boh-slot-picker]');
       if (picker) syncBohSlotPicker(picker);
@@ -9070,6 +9099,9 @@ function bindCompetitionScheduleControls(root) {
   // "Fill 2-week default" only fills the inputs; the admin still presses Save.
   $id('dashCompScheduleFillDefault')?.addEventListener('click', () =>
     ensureCompetitionScheduleView().fillDefault(root)
+  );
+  $id('dashCompScheduleFillMonth')?.addEventListener('click', () =>
+    ensureCompetitionScheduleView().fillDefault(root, Date.now(), 'month')
   );
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -9422,14 +9454,6 @@ function collectAdminExportData() {
   };
 }
 
-function buildAdminAllDataRows() {
-  return buildAdminAllDataRowsFromData(collectAdminExportData(), {
-    displayGameTime,
-    structureTarget: getDatasetStructureTarget,
-    rosterDisplayName: readRosterDisplayName,
-  });
-}
-
 async function exportData() {
   try {
     const db = await ensureCloudSyncReady();
@@ -9487,9 +9511,9 @@ const ADMIN_EXPORT_DATASET_LABELS = {
   vote_history: 'vote history',
   public_vote_result: 'public vote results',
   alliance_view_member: 'Alliance View rosters',
-  competition_config: 'Competition #12 settings',
-  competition_schedule: 'Competition #12 schedule',
-  competition_signup: 'Competition #12 signups',
+  competition_config: 'Competition #13 settings',
+  competition_schedule: 'Competition #13 schedule',
+  competition_signup: 'Competition #13 signups',
 };
 
 // Suggestions and BoH results only load when their tab opens; load them now
@@ -10295,7 +10319,7 @@ export async function bootOcrDashboard() {
     );
 
   // Roster: image upload
-  const rosterZone = $id('dashRosterUploadZone');
+  $id('dashRosterUploadZone');
   const rosterDrop = $id('dashRosterDropZone');
   const rosterInput = $id('dashRosterFileInput');
   if (rosterDrop && rosterInput) {

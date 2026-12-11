@@ -15,6 +15,7 @@ import {
 } from './competition-status.js';
 import {
   COMPETITION_BOH_SLOTS,
+  COMPETITION_BUILDING_HIT_SLOTS,
   COMPETITION_EPIC_SLOTS,
   slotToGameClock,
 } from '../competition-schedule.js';
@@ -61,7 +62,7 @@ export async function getCompetitionStatusAdapter(rawArguments, context = {}) {
   } catch {
     throw new AiToolInputError(
       'data_unavailable',
-      'The Competition #12 schedule could not be read right now; try again in a moment.'
+      'The Competition #13 schedule could not be read right now; try again in a moment.'
     );
   }
   const warnings = [
@@ -72,7 +73,7 @@ export async function getCompetitionStatusAdapter(rawArguments, context = {}) {
     warnings.push(
       status.reason === 'schedule_invalid'
         ? 'The stored schedule is incomplete or out of order, so no phase or deadline can be stated.'
-        : 'No Competition #12 schedule is published yet, so there is no phase or deadline to state.'
+        : 'No Competition #13 schedule is published yet, so there is no phase or deadline to state.'
     );
   }
   return {
@@ -148,6 +149,7 @@ export function summarizeOwnSignup(raw) {
     activeTimes: {
       boh: slots(commitment.bohTimeSlots, COMPETITION_BOH_SLOTS),
       epic: slots(commitment.epicTimeSlots, COMPETITION_EPIC_SLOTS),
+      buildingHits: slots(commitment.buildingHitSlots, COMPETITION_BUILDING_HIT_SLOTS),
     },
     publicComparisonConsent: commitment.publicComparisonConsent === true,
   };
@@ -251,8 +253,8 @@ function signedOut(reason) {
       page: COMPETITION_PAGE_HREF,
       message:
         reason === 'no_member_access'
-          ? 'Unlock VtsScore with your member PIN, then ask again to see your Competition #12 registration.'
-          : 'Sign in on VtsScore to see your Competition #12 registration.',
+          ? 'Unlock VtsScore with your member PIN, then ask again to see your Competition #13 registration.'
+          : 'Sign in on VtsScore to see your Competition #13 registration.',
     },
     meta: {
       sourceId: MY_COMPETITION_SOURCE_ID,
@@ -275,7 +277,7 @@ export async function getMyCompetitionAdapter(rawArguments, context = {}) {
   } catch {
     throw new AiToolInputError(
       'data_unavailable',
-      'Your Competition #12 registration could not be read right now; try again in a moment.'
+      'Your Competition #13 registration could not be read right now; try again in a moment.'
     );
   }
   if (!session?.user?.uid) return signedOut('not_signed_in');
@@ -298,7 +300,7 @@ export async function getMyCompetitionAdapter(rawArguments, context = {}) {
   } catch {
     throw new AiToolInputError(
       'data_unavailable',
-      'Your Competition #12 registration could not be read right now; try again in a moment.'
+      'Your Competition #13 registration could not be read right now; try again in a moment.'
     );
   }
   try {

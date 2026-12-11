@@ -313,12 +313,35 @@ async function getOcrAppCheckToken(options = {}) {
   }
 }
 
+async function getOcrIdToken(options = {}) {
+  const suppliedToken = String(options.idToken || '').trim();
+  if (suppliedToken) return suppliedToken;
+  let idToken = '';
+  try {
+    const { getFirebaseIdToken } = await import('./firebase.js');
+    idToken = await getFirebaseIdToken();
+  } catch {
+    idToken = '';
+  }
+  if (idToken) return idToken;
+  // The OCR Worker spends the provider budget only for admin accounts.
+  throw createQwenVisionRequestError(
+    'Sign in with an admin account to use OCR. The OCR Worker only accepts signed-in admins.',
+    { status: 401, retryable: false }
+  );
+}
+
 export async function qwenVisionRequest(messages, options = {}) {
   assertClientOperationAvailable('uploads');
   const appCheckToken = await getOcrAppCheckToken(options);
+  const idToken = await getOcrIdToken(options);
   const res = await fetch(QWEN_WORKER_URL, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-Firebase-AppCheck': appCheckToken },
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${idToken}`,
+      'X-Firebase-AppCheck': appCheckToken,
+    },
     body: JSON.stringify({ model: 'qwen-vl-plus', messages }),
     signal: options.signal,
   });

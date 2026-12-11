@@ -7,6 +7,7 @@
 import {
   COMPETITION_BOH_SLOTS,
   COMPETITION_EPIC_SLOTS,
+  COMPETITION_BUILDING_HIT_SLOTS,
   normalizeSlotSelection,
 } from './competition-schedule.js';
 import { normalizeDeadTroopCounts } from './dead-troops.js';
@@ -688,16 +689,29 @@ export function normalizeBohSignup(input = {}, options = {}) {
   const competitionCommitment = {};
   const rawBohSlots = firstDefined(input.bohTimeSlots, rawCommitment.bohTimeSlots);
   const rawEpicSlots = firstDefined(input.epicTimeSlots, rawCommitment.epicTimeSlots);
+  const rawBuildingSlots = firstDefined(input.buildingHitSlots, rawCommitment.buildingHitSlots);
   if (requireCompetitionSlots || rawBohSlots !== undefined || rawEpicSlots !== undefined) {
     try {
       competitionCommitment.bohTimeSlots = normalizeSlotSelection(
         rawBohSlots,
         COMPETITION_BOH_SLOTS
       );
+      // Competition #13's form does not ask for Epic Showdown times, so an
+      // empty list is valid; the page decides which pickers are required.
       competitionCommitment.epicTimeSlots = normalizeSlotSelection(
         rawEpicSlots,
-        COMPETITION_EPIC_SLOTS
+        COMPETITION_EPIC_SLOTS,
+        { min: 0 }
       );
+      // Building-hit hours (Competition #13): kept only when the form or the
+      // stored record carries them, so older records keep their exact keys.
+      if (rawBuildingSlots !== undefined) {
+        competitionCommitment.buildingHitSlots = normalizeSlotSelection(
+          rawBuildingSlots,
+          COMPETITION_BUILDING_HIT_SLOTS,
+          { min: 0 }
+        );
+      }
     } catch (error) {
       throw modelError(
         error.code === 'competition_slot_required'

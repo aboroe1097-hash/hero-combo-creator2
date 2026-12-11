@@ -32,6 +32,7 @@
 //   3  no uploaded ruleset matches ./firestore.rules (upload it with the CLI first)
 //   4  permanent API error (400, 403 or 404); retrying will not help
 
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -55,7 +56,50 @@ function configStoreCandidates() {
     .map((dir) => path.join(dir, 'configstore', 'firebase-tools.json'));
 }
 
+// CI login: when GOOGLE_APPLICATION_CREDENTIALS names a service-account key
+// file (the firebase-deploy workflow writes one from a repository secret),
+// trade a signed JWT for an access token. Returns null when no key file is
+// configured, so local runs keep using the firebase-tools login below.
+export async function serviceAccountAccessToken(env = process.env) {
+  const keyFile = env.GOOGLE_APPLICATION_CREDENTIALS;
+  if (!keyFile) return null;
+  const key = JSON.parse(fs.readFileSync(keyFile, 'utf8'));
+  if (key.type !== 'service_account' || !key.client_email || !key.private_key) {
+    throw new Error(`${keyFile} is not a service-account key file.`);
+  }
+  const tokenUri = key.token_uri || 'https://oauth2.googleapis.com/token';
+  const now = Math.floor(Date.now() / 1000);
+  const encode = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
+  const unsigned = `${encode({ alg: 'RS256', typ: 'JWT' })}.${encode({
+    iss: key.client_email,
+    scope: 'https://www.googleapis.com/auth/cloud-platform',
+    aud: tokenUri,
+    iat: now,
+    exp: now + 3600,
+  })}`;
+  const signature = crypto
+    .createSign('RSA-SHA256')
+    .update(unsigned)
+    .sign(key.private_key, 'base64url');
+  const response = await fetch(tokenUri, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+      assertion: `${unsigned}.${signature}`,
+    }),
+  });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok || !body.access_token) {
+    // Never echo the key or the assertion; the error code is enough.
+    throw new Error(`Service-account login failed: ${response.status} ${body.error || ''}`.trim());
+  }
+  return body.access_token;
+}
+
 async function accessToken() {
+  const serviceToken = await serviceAccountAccessToken();
+  if (serviceToken) return serviceToken;
   const { getAccessToken } = await import('firebase-tools/lib/auth.js');
   if (process.env.FIREBASE_TOKEN) {
     const token = await getAccessToken(process.env.FIREBASE_TOKEN, []);

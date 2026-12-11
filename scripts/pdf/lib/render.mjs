@@ -8,18 +8,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
 
-const BRAND_FONT =
-  "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'DejaVu Sans', sans-serif";
-
-function footerTemplate(branding) {
-  const brand = `${branding.displayName} v${branding.appVersion}`;
-  return `<div style="width:100%;font-family:${BRAND_FONT};font-size:6.8pt;color:#64748b;
-    padding:0 12mm;display:flex;justify-content:space-between;align-items:center;">
-    <span>${brand} &middot; ${branding.siteUrl}</span>
-    <span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span>
-  </div>`;
-}
-
 export async function renderPdfBatch(jobs, { concurrency = 4, outputDir }) {
   fs.mkdirSync(outputDir, { recursive: true });
   const browser = await chromium.launch();
@@ -35,16 +23,19 @@ export async function renderPdfBatch(jobs, { concurrency = 4, outputDir }) {
       const page = await context.newPage();
       try {
         await page.setContent(job.html, { waitUntil: 'load' });
+        // The embedded typeface must be decoded before Chromium prints.
+        await page.evaluate(() => document.fonts.ready.then(() => document.fonts.size));
         const outputPath = path.join(outputDir, job.filename);
         await page.pdf({
           path: outputPath,
           format: 'A4',
           printBackground: true,
-          displayHeaderFooter: true,
-          headerTemplate: '<div></div>',
-          footerTemplate: footerTemplate(job.branding),
-          margin: { top: '13mm', right: '12mm', bottom: '15mm', left: '12mm' },
-          preferCSSPageSize: false,
+          // The dark page runs edge to edge: layout.mjs sets @page margin 0,
+          // repeats the page padding per page (box-decoration-break: clone) and
+          // prints its fixed footer on every page. Chromium's own header and
+          // footer templates would leave white margins around the sheet.
+          margin: { top: '0', right: '0', bottom: '0', left: '0' },
+          preferCSSPageSize: true,
         });
         results.push({
           id: job.id,

@@ -5,6 +5,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { CURRENT_COMPETITION } from '../../js/competition-current.js';
 
 import {
   COMPETITION_SCHEDULE_DOC_PATH,
@@ -23,6 +24,7 @@ import {
   addGameDays,
   buildCompetitionSchedulePayload,
   buildDefaultCompetitionSchedule,
+  isLegacyCompetitionSeason,
   buildCompetitionSeasonStart,
   buildCompetitionTimeline,
   competitionScheduleToFormValues,
@@ -167,10 +169,21 @@ test('the schedule always belongs to a real, non-legacy season', () => {
     formValues({ seasonId: COMPETITION_LEGACY_SEASON_ID })
   );
   assert.equal(legacy.error.code, 'legacySeason');
-  assert.match(describeCompetitionScheduleError(legacy.error, fallbackT), /Competition #12/);
+  assert.match(describeCompetitionScheduleError(legacy.error, fallbackT), /Competition #13/);
+  // Any earlier competition's season is legacy too: #13 must never attach its
+  // schedule to #12's season and inherit those signups.
+  for (const previous of CURRENT_COMPETITION.previousSeasonIds) {
+    assert.equal(isLegacyCompetitionSeason(previous), true, previous);
+    assert.equal(
+      validateCompetitionScheduleForm(formValues({ seasonId: previous })).error.code,
+      'legacySeason'
+    );
+  }
+  assert.equal(isLegacyCompetitionSeason(COMPETITION_SEASON_ID), false);
+  assert.equal(isLegacyCompetitionSeason(''), false);
 });
 
-test('"Start Competition #12 season" changes only the season id', () => {
+test('"Start Competition season" changes only the season id', () => {
   const stored = {
     activeSeason: COMPETITION_LEGACY_SEASON_ID,
     open: false,
@@ -317,6 +330,7 @@ test('every panel string is translated in the eleven full admin packs', () => {
     'adminCompScheduleNow',
     'adminCompScheduleDefaultStart',
     'adminCompScheduleFillDefault',
+    'adminCompScheduleFillMonth',
     'adminCompScheduleDefaultHelp',
     'adminCompScheduleSave',
     'adminCompScheduleSaving',
@@ -344,9 +358,12 @@ test('every panel string is translated in the eleven full admin packs', () => {
       assert.deepEqual(tokens(value), tokens(english), `${locale}.${key} keeps its tokens`);
     }
   }
-  // The legacy warning names the season id verbatim so it can be recognised.
+  // The legacy warning covers any earlier competition's season, so it no
+  // longer names season-2026, and it names the current competition number.
   for (const locale of ['en', 'ar', 'de', 'es', 'fr', 'id', 'it', 'kr', 'pt', 'ru', 'tr', 'zh']) {
-    assert.match(translations[locale].adminCompScheduleLegacyWarning, /season-2026/);
+    const warning = translations[locale].adminCompScheduleLegacyWarning;
+    assert.doesNotMatch(warning, /season-2026/, locale);
+    assert.match(warning, new RegExp(String(CURRENT_COMPETITION.number)), locale);
   }
 });
 

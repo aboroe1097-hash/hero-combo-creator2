@@ -1,6 +1,10 @@
 import { importFirestore } from './firebase-sdk.js';
 
 const ERROR_QUEUE_KEY = 'vts_error_report_queue';
+const ERROR_SLOT_KEY = 'vts_error_report_slot';
+// firestore.rules accepts at most ten reports per account per UTC hour, keyed
+// `${uid}__${hour}__${slot}`; an occupied slot can never be overwritten.
+const MAX_REPORTS_PER_HOUR = 10;
 const MAX_QUEUE_LENGTH = 20;
 const MAX_SOURCE_LENGTH = 120;
 const MAX_ERROR_NAME_LENGTH = 120;
@@ -76,6 +80,28 @@ async function getReportingContext() {
   return { db: getDb(), user };
 }
 
+function readReportSlot(uid) {
+  const hour = Math.floor(Date.now() / 3600000);
+  let state = null;
+  try {
+    state = JSON.parse(localStorage.getItem(ERROR_SLOT_KEY) || 'null');
+  } catch {
+    state = null;
+  }
+  if (!state || state.uid !== uid || state.hour !== hour || !Number.isInteger(state.next)) {
+    state = { uid, hour, next: 0 };
+  }
+  return state;
+}
+
+function saveReportSlot(state) {
+  try {
+    localStorage.setItem(ERROR_SLOT_KEY, JSON.stringify(state));
+  } catch {
+    // Without storage a page simply restarts at slot 0; occupied slots refuse.
+  }
+}
+
 export function logClientError(source, error, extra = {}) {
   const entry = {
     source: limitText(source, MAX_SOURCE_LENGTH),
@@ -97,11 +123,16 @@ export async function flushClientErrors() {
   try {
     const { db, user } = await getReportingContext();
     if (!db || !user || !readQueue().length) return;
-    const { collection, addDoc, serverTimestamp } = await importFirestore();
+    const { doc, setDoc, serverTimestamp } = await importFirestore();
     for (let sent = 0; sent < MAX_QUEUE_LENGTH; sent += 1) {
       const entry = readQueue()[0];
       if (!entry) break;
-      await addDoc(collection(db, 'errors'), {
+      const slot = readReportSlot(user.uid);
+      // Hourly allowance used: keep the reports queued for the next hour.
+      if (slot.next >= MAX_REPORTS_PER_HOUR) return;
+      const reportId = `${user.uid}__${slot.hour}__${slot.next}`;
+      saveReportSlot({ ...slot, next: slot.next + 1 });
+      await setDoc(doc(db, 'errors', reportId), {
         ...entry,
         authorId: user.uid,
         receivedAt: serverTimestamp(),

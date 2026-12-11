@@ -174,7 +174,7 @@ export const researchContent = {
     },
     fc190e81: {
       name: 'Ejderha Kanı Kutsaması',
-      unlockCondition: 'Eden SX2 başlangıcında + Akıncı Lejyonu tamamen geliştirilmiş',
+      unlockCondition: 'Eden SX2 başlangıcında',
       primaryResource: 'Savaş Rozeti',
       pages: ['Temel', 'Duruş', 'Ejderha Gücü'],
     },

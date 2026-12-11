@@ -17,16 +17,18 @@ import {
   millisToGameTime,
   normalizeCompetitionSchedule,
 } from './competition-schedule.js';
+import { CURRENT_COMPETITION } from './competition-current.js';
 import { formatGameClockZone, getGameTimeState } from './game-time.js';
 
-export const COMPETITION_DEFAULT_TITLE = 'Competition #12';
+export const COMPETITION_DEFAULT_TITLE = CURRENT_COMPETITION.title;
 export const COMPETITION_TITLE_MAX_LENGTH = 80;
 const SEASON_PATTERN = /^[A-Za-z0-9_-]{1,80}$/u;
 
-// Competition #12 runs under its own season id. The 2026 season still holds
-// last season's signups, so the schedule refuses to attach to it.
+// Each competition runs under its own season id (js/competition-current.js).
+// Earlier seasons still hold earlier competitions' signups, so the schedule
+// refuses to attach to anything but the current competition's season.
 export const COMPETITION_LEGACY_SEASON_ID = 'season-2026';
-export const COMPETITION_SEASON_ID = 'competition-12';
+export const COMPETITION_SEASON_ID = CURRENT_COMPETITION.seasonId;
 
 /** The seven instants in form order, with their label keys and English copy. */
 export const COMPETITION_SCHEDULE_FIELDS = Object.freeze([
@@ -145,8 +147,16 @@ export function competitionPhaseLabel(phase, t) {
  * Season
  * ------------------------------------------------------------------ */
 
+/**
+ * True when the active season belongs to an earlier competition (any season
+ * other than the current competition's), so the panel must offer "Start
+ * season" before a schedule can be saved. Before Competition #13 this only
+ * recognised season-2026, which would have let #13's schedule attach to #12's
+ * season and inherit its signups.
+ */
 export function isLegacyCompetitionSeason(seasonId) {
-  return String(seasonId || '').trim() === COMPETITION_LEGACY_SEASON_ID;
+  const season = String(seasonId || '').trim();
+  return season !== '' && season !== COMPETITION_SEASON_ID;
 }
 
 /**
@@ -197,6 +207,28 @@ export const COMPETITION_DEFAULT_PLAN = Object.freeze({
   winnersEndAt: Object.freeze({ day: 15, time: COMPETITION_DEFAULT_CLOSE_TIME }),
 });
 
+// One-month variant (Competition #13): registration and the final check keep
+// the 2-week timing; the growth re-upload falls on days 28-29 and the winners
+// show on days 30-31.
+// Competition #13: sign-up opens Monday at reset and closes Tuesday just
+// before the next reset (23:59 game time). The end (re-upload, winners) is a
+// four-week placeholder the superadmin moves once the date is announced.
+export const COMPETITION_MONTH_SIGNUP_CLOSE_TIME = '23:59';
+export const COMPETITION_MONTH_PLAN = Object.freeze({
+  opensAt: Object.freeze({ day: 0, time: COMPETITION_DEFAULT_OPEN_TIME }),
+  phase1ClosesAt: Object.freeze({ day: 1, time: COMPETITION_MONTH_SIGNUP_CLOSE_TIME }),
+  deadlineAt: Object.freeze({ day: 3, time: COMPETITION_DEFAULT_CLOSE_TIME }),
+  reuploadOpensAt: Object.freeze({ day: 28, time: COMPETITION_DEFAULT_OPEN_TIME }),
+  reuploadClosesAt: Object.freeze({ day: 29, time: COMPETITION_DEFAULT_CLOSE_TIME }),
+  winnersStartAt: Object.freeze({ day: 30, time: COMPETITION_DEFAULT_OPEN_TIME }),
+  winnersEndAt: Object.freeze({ day: 31, time: COMPETITION_DEFAULT_CLOSE_TIME }),
+});
+
+export const COMPETITION_PLANS = Object.freeze({
+  twoWeeks: COMPETITION_DEFAULT_PLAN,
+  month: COMPETITION_MONTH_PLAN,
+});
+
 const GAME_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/u;
 
 /** "2026-10-01" + 3 → "2026-10-04" (calendar arithmetic, no time zone). */
@@ -224,13 +256,17 @@ export function nextGameDay(nowMs = Date.now()) {
  * `{ startDate, instants: { key: { date, time } } }` in the panel's form shape,
  * or null for an invalid start date. Nothing is saved.
  */
-export function buildDefaultCompetitionSchedule(startGameDate, { nowMs = Date.now() } = {}) {
+export function buildDefaultCompetitionSchedule(
+  startGameDate,
+  { nowMs = Date.now(), plan = 'twoWeeks' } = {}
+) {
   const requested = String(startGameDate ?? '').trim();
   const startDate = requested || nextGameDay(nowMs);
   if (!addGameDays(startDate, 0)) return null;
+  const days = COMPETITION_PLANS[plan] || COMPETITION_DEFAULT_PLAN;
   const instants = {};
   for (const key of COMPETITION_SCHEDULE_KEYS) {
-    const { day, time } = COMPETITION_DEFAULT_PLAN[key];
+    const { day, time } = days[key];
     instants[key] = { date: addGameDays(startDate, day), time };
   }
   return { startDate, instants };
@@ -341,7 +377,7 @@ export function describeCompetitionScheduleError(error, t) {
       return tr(
         'adminCompScheduleErrorLegacySeason',
         {},
-        'Start the Competition #12 season first: the schedule cannot use last season’s id.'
+        'Start the Competition #13 season first: the schedule cannot use last season’s id.'
       );
     case 'title':
       return tr('adminCompScheduleErrorTitle', {}, 'The title can be at most 80 characters.');
@@ -601,9 +637,9 @@ export function createCompetitionScheduleAdminView(options = {}) {
    * "Fill 2-week default": writes the default into the seven inputs from the
    * start-date field (the next game day when blank). Never saves.
    */
-  function fillDefault(root, nowMs = Date.now()) {
+  function fillDefault(root, nowMs = Date.now(), plan = 'twoWeeks') {
     const input = defaultStartInput(root);
-    const built = buildDefaultCompetitionSchedule(input?.value, { nowMs });
+    const built = buildDefaultCompetitionSchedule(input?.value, { nowMs, plan });
     if (!built) return false;
     if (input) input.value = built.startDate;
     writeInstants(root, built.instants);

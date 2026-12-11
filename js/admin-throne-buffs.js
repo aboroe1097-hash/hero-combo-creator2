@@ -194,7 +194,7 @@ export function renderThroneBuffs(
                         alt=""
                         loading="lazy"
                         class="throne-buff-icon"
-                        onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline-flex';"
+                        data-throne-icon-fallback
                       />
                       <span class="throne-buff-fallback-initials" style="display:none;" aria-hidden="true">
                         ${escapeHtml(throneBuffInitials(buff.id))}
@@ -328,7 +328,23 @@ export function renderThroneBuffs(
     `;
 
     mount.innerHTML = html;
+    bindIconFallbacks();
     bindEvents();
+  }
+
+  // CSP blocks inline handlers, so the initials fallback is wired here.
+  function bindIconFallbacks() {
+    mount.querySelectorAll('img[data-throne-icon-fallback]').forEach((img) => {
+      const showFallback = () => {
+        img.style.display = 'none';
+        if (img.nextElementSibling) img.nextElementSibling.style.display = 'inline-flex';
+      };
+      if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) {
+        showFallback();
+        return;
+      }
+      img.addEventListener('error', showFallback, { once: true });
+    });
   }
 
   function bindEvents() {

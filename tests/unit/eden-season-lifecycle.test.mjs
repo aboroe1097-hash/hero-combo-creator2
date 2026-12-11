@@ -120,7 +120,7 @@ test('an active season that is not over carries no end stamp, and one document c
       { id: 'season-2027', label: 'X2', state: 'active', startedAtMs: 200 },
     ],
   });
-  const [older, newer] = cleaned.seasons;
+  const [older] = cleaned.seasons;
   assert.equal(older.endedAtMs, 0, 'a running season never carries an end stamp');
   assert.equal(activeEdenSeason(cleaned).id, 'season-2027', 'the newest active season wins');
   assert.equal(older.state, 'draft', 'the older claim is demoted, not silently kept');

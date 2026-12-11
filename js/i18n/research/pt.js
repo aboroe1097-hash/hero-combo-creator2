@@ -173,7 +173,7 @@ const trees = Object.freeze({
   },
   fc190e81: {
     name: 'Bênção do Sangue de Dragão',
-    unlockCondition: 'Início do Eden SX2 + Legião Invasora no nível máximo',
+    unlockCondition: 'Início do Eden SX2',
     primaryResource: 'Insígnias de Guerra',
     pages: ['Fundação', 'Postura', 'Poder do Dragão'],
   },

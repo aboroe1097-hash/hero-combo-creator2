@@ -231,7 +231,17 @@ const LIMITS = {
   // files. Retain the existing ~3 KiB CI margin; route/media caps stay fixed.
   // The on-behalf editor reuses power validation and adds one lazy chunk.
   // Measured 12104.0 KiB; retain roughly 4 KiB for CI drift.
-  totalJsBytes: 12108 * 1024,
+  // 16.6.20 (2026-11-27 audit fixes): ballot claims and review flags, shared
+  // Eden plan sanitising, the Admin OCR ID token, early hub-tap replay and
+  // bounded error slots, net of ~130 removed dead bindings, measure 12121.1
+  // KiB (CI read 0.3 KiB more at the previous commit). Retain ~6 KiB.
+  // 16.7.0: the searchable downloads hub, the PDF builder summary, the admin
+  // More menu and data-driven histogram buckets measure 12131.5 KiB; the
+  // segmented PDF builder and Velo 1.1 (follow-up chips, creative copy in 13
+  // locales) bring it to 12140.4 KiB. Retain ~6 KiB.
+  // 16.7.5: the building-hit hours question (page, admin, model, 13-locale
+  // copy) measures 12146.1 KiB. Retain ~4 KiB.
+  totalJsBytes: 12150 * 1024,
   // Specialization Towers, Skin Atlas, and the player/Admin All-Star surfaces
   // ship as lazy CSS chunks without changing the primary route's initial CSS
   // graph. The touch-safe Specialization inspector, mobile command view, and
@@ -359,7 +369,25 @@ const LIMITS = {
   // Community Downloads adds the 14 PDFs (~1,259 KiB), the downloads.json
   // manifest, and the hub page with its module and stylesheet, taking the
   // artifact to roughly 33,377 KiB. Retain about 7 KiB.
-  totalDeployBytes: 33384 * 1024,
+  // 16.6.20 embeds pinned fonts in the PDFs. Before, Chromium embedded the
+  // build machine's fonts, so the same exports measured 1,259-1,377 KiB on CI
+  // and ~2.4 MiB elsewhere and this cap passed or failed by machine. They now
+  // measure 1,695 KiB on every machine and the audited artifact is 33,470.8
+  // KiB. Retain roughly 9 KiB.
+  // 16.7.2 restyles the 14 PDFs in the site identity (masthead with the crest,
+  // Sora headings, navy table heads). Gradients are held to one per file and
+  // the crest is a 3.8 KB JPEG, but the PDFs still measure 1,688.7 KiB on CI
+  // and the audited artifact is 33,503.2 KiB. Retain roughly 17 KiB.
+  // 16.7.3 turns the PDFs into picture sheets: hero portraits (89 vendored 72 px
+  // JPEGs, ~2 KB each) and game icons replace names, and the page count drops
+  // from 210 to 38. Gradients and clipped boxes were removed to pay for it, but
+  // the 14 PDFs measure 1,982.5 KiB and the audited artifact is 33,793.4 KiB.
+  // Retain roughly 17 KiB.
+  // 16.7.4 vendors the 26 hero portraits that were hot-linked from ImgBB, which
+  // stalled for players (blank picker tiles): 160 px WebP, ~5 KB each, 127.6 KB
+  // in all, plus the redrawn Dragonite icon. The audited artifact measures
+  // 33,916.7 KiB. Retain roughly 13 KiB.
+  totalDeployBytes: 33930 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.
@@ -453,7 +481,8 @@ const LIMITS = {
   // chunks plus audit/settings and nine throne icon assets: measured 859 files;
   // retain two files of headroom.
   // 16.6.19 adds one shared, lazy Admin member-power editor chunk: 862 measured.
-  deployFileCount: 862,
+  // 16.7.4 adds the 26 vendored ImgBB hero portraits: 888 measured.
+  deployFileCount: 888,
   routeCssBytes: {
     'index.html': { desktop: 530 * 1024, mobile: 625 * 1024 },
     // The audited v14.2.15 profile route links 24,013 bytes of responsive

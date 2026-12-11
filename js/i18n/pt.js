@@ -1769,6 +1769,7 @@ const pt = {
   edenX1VoteNoSimilarMember: 'Nenhum membro similar encontrado.',
   edenX1VoteSavingShort: 'Salvando...',
   edenX1VoteSyncFailed: 'O voto não sincronizou: {error}',
+  edenX1VoteClaimLimit: 'Este navegador já votou em nome de 3 membros nesta temporada. Se alguém votou em seu nome, peça a um líder para apagar o voto.',
   edenX1ModalPlayerBreakdown: 'Detalhamento do jogador',
   adminModalPlayerBreakdown: 'Detalhamento do jogador',
   adminModalActiveHours: 'Horas ativas (tempo de jogo)',
@@ -1780,6 +1781,9 @@ const pt = {
   adminActivityTargets: 'Alvos',
   adminVoteCandidateTotals: 'Totais dos candidatos',
   adminVoteBallots: 'Cédulas',
+  adminVoteFlagSharedSession: 'O mesmo navegador votou como {count} membros',
+  adminVoteFlagAccountName: 'A conta conectada joga como {name}',
+  adminVoteFlagSummary: '{count} cédulas marcadas para revisão. Um líder pode apagar uma cédula enviada em nome de outra pessoa.',
 
   edenX1VoteOpen: 'Votação aberta',
   edenX1VoteClosingSoon: 'A votação fecha em breve',
@@ -3296,7 +3300,7 @@ const pt = {
   adminVtsScoreExportEmpty: 'Ainda não há envios para exportar.',
   adminVtsScoreExportFailed: 'Não foi possível gerar a imagem.',
   adminVtsScoreExportDone: 'Imagem do ranking baixada.',
-  c12Title: 'Crescimento Competição #12',
+  c12Title: 'Crescimento Competição #13',
   c12Hint:
     'Prévia de 2026 somente para leitura, ordenada pelo % de crescimento do Poder Total. O quadro público compara automaticamente as temporadas anteriores.',
   c12NotRanked: 'Não classificados',
@@ -3483,17 +3487,17 @@ const pt = {
   adminBohSignupRocLevel: 'Nível ROC',
   adminBohSignupFightingFirst: 'Primeiro horário de luta',
   adminBohSignupFightingSecond: 'Segundo horário de luta',
-  adminCompScheduleTitle: 'Calendário da Competição nº 12',
+  adminCompScheduleTitle: 'Calendário da Competição nº 13',
   adminCompScheduleHelp:
     'Insira cada horário no horário do jogo (UTC−2). O seu horário local aparece ao lado de cada um.',
   adminCompScheduleAutoNote:
     'O site abre e fecha as inscrições automaticamente conforme este calendário em cerca de 10 minutos; o interruptor «Aberta» abaixo é ignorado enquanto houver um calendário.',
   adminCompScheduleLegacyWarning:
-    'A temporada ativa ainda é season-2026, que contém as inscrições da temporada passada. A Competição nº 12 precisa de uma temporada própria antes de salvar o calendário.',
-  adminCompScheduleStartSeason: 'Iniciar a temporada da Competição nº 12',
-  adminCompScheduleStartingSeason: 'Iniciando a temporada da Competição nº 12…',
+    'A temporada ativa ainda contém as inscrições de uma competição anterior. A Competição nº 13 precisa de uma temporada própria antes de salvar o calendário.',
+  adminCompScheduleStartSeason: 'Iniciar a temporada da Competição nº 13',
+  adminCompScheduleStartingSeason: 'Iniciando a temporada da Competição nº 13…',
   adminCompScheduleSeasonStarted:
-    'A temporada da Competição nº 12 está ativa. Já pode salvar o calendário.',
+    'A temporada da Competição nº 13 está ativa. Já pode salvar o calendário.',
   adminCompScheduleTitleLabel: 'Título',
   adminCompScheduleSeasonLabel: 'Temporada',
   adminCompScheduleDateLabel: 'Data do jogo',
@@ -3503,8 +3507,9 @@ const pt = {
   adminCompScheduleNow: 'Agora: jogo {game} · seu horário {local}',
   adminCompScheduleDefaultStart: 'Data de início (dia do jogo)',
   adminCompScheduleFillDefault: 'Preencher padrão de 2 semanas',
+  adminCompScheduleFillMonth: 'Preencher padrão de 1 mês',
   adminCompScheduleDefaultHelp:
-    'O padrão dura 2 semanas a partir da data de início. Cada fase abre às 00:00 e fecha às 22:00 no horário do jogo. Confira os campos e toque em Salvar calendário; nada é salvo antes disso.',
+    'Os padrões duram 2 semanas ou 1 mês a partir da data de início. Cada fase abre às 00:00 e fecha às 22:00 no horário do jogo; no padrão de 1 mês, a inscrição fecha às 23:59, logo antes do reset. Confira os campos e toque em Salvar calendário; nada é salvo antes disso.',
   adminCompScheduleOpensAt: 'Abertura das inscrições',
   adminCompSchedulePhase1ClosesAt: 'Fim da fase 1 (sem novas inscrições)',
   adminCompScheduleDeadlineAt: 'Prazo final (últimas edições)',
@@ -3521,7 +3526,7 @@ const pt = {
     'Nenhum calendário salvo ainda. As inscrições seguem o interruptor «Aberta» abaixo.',
   adminCompScheduleErrorSeason: 'Salve uma temporada ativa abaixo antes de agendar a competição.',
   adminCompScheduleErrorLegacySeason:
-    'Inicie primeiro a temporada da Competição nº 12: o calendário não pode usar o id da temporada passada.',
+    'Inicie primeiro a temporada da Competição nº 13: o calendário não pode usar o id da temporada passada.',
   adminCompScheduleErrorTitle: 'O título pode ter no máximo 80 caracteres.',
   adminCompScheduleErrorMissing: '{field}: informe a data e a hora do jogo.',
   adminCompScheduleErrorOrder: '{field} deve ser depois de {previous}.',
@@ -3538,14 +3543,16 @@ const pt = {
   adminCompPhaseClosed: 'Encerrada',
   adminBohSignupBohSlots: 'Horários de BoH por ordem de preferência',
   adminBohSignupEpicSlots: 'Horários de Epic Showdown por ordem de preferência',
+  adminBohSignupBuildingSlots: 'Horários de ataque a construções',
   adminBohSignupSlotsHelp:
     'Horário do jogo (UTC−2). Toque nos horários na ordem do membro; toque de novo para remover um.',
   adminBohSignupConsent:
     'O membro concordou em mostrar seus valores no painel público de crescimento',
-  adminBohSignupErrorSlots: 'Escolha pelo menos um horário de BoH e um de Epic Showdown.',
+  adminBohSignupErrorSlots: 'Escolha pelo menos um horário de BoH.',
   adminBohSignupSlotsColumn: 'Horários (horário do jogo)',
   adminBohSignupSlotsBoh: 'BoH {slots}',
   adminBohSignupSlotsEpic: 'Epic {slots}',
+  adminBohSignupSlotsBuilding: 'Ataques {slots}',
   adminBohSignupSlotsLegacy: 'Clássico {slots}',
   adminBohSignupConsentColumn: 'Painel de crescimento',
   adminBohSignupSourceColumn: 'Origem',

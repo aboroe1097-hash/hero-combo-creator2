@@ -14,7 +14,6 @@ import {
   isBohScoringProfileId,
 } from '../../js/all-star-boh-model.js';
 import {
-  BOH_SIGNUP_FIELD_PATHS,
   BOH_SIGNUP_REQUIRED_DOCUMENT_KEYS,
   BOH_SIGNUP_STAT_REQUIRED_FIELDS,
   BohSignupDocumentError,
@@ -212,6 +211,32 @@ test('the built document matches the shape firestore.rules enforces', () => {
   assert.ok(document.commitment.fightingTimeIds.length <= 2);
 });
 
+test('a Competition #13 signup stores building-hit hours and no Epic Showdown times', () => {
+  const values = signupValues();
+  values.commitment = {
+    ...values.commitment,
+    epicTimeSlots: undefined,
+    buildingHitSlots: ['+23', '+0', '+12', '+0'],
+  };
+  const document = build({ values });
+  // Repeats are dropped and the member's tap order is kept.
+  assert.deepEqual(document.commitment.buildingHitSlots, ['+23', '+0', '+12']);
+  assert.deepEqual(document.commitment.epicTimeSlots, []);
+  assert.deepEqual(validateBohSignupDocument(document), []);
+  const rules = readFileSync('firestore.rules', 'utf8');
+  assert.match(rules, /'buildingHitSlots'/);
+  assert.match(rules, /function validCompetitionBuildingHitSlots\(/);
+  // A Competition #12 signup without the hours keeps its exact keys.
+  assert.equal('buildingHitSlots' in build({ values: signupValues() }).commitment, false);
+  assert.deepEqual(
+    validateBohSignupDocument({
+      ...document,
+      commitment: { ...document.commitment, buildingHitSlots: ['+24'] },
+    }),
+    ['commitment.buildingHitSlots']
+  );
+});
+
 test('signup validation rejects what the rules would reject, with reasons', () => {
   assert.throws(
     () => build({ values: signupValues({ commitment: { fightingTimeIds: ['+12'] } }) }),
@@ -325,13 +350,20 @@ test('the VtsScore page carries the revived signup as its first member step', ()
   assert.doesNotMatch(page, /commitment\.fightingTimeIds/);
   // 16.5.9: questions the registration no longer asks. The document still
   // carries them (rule-valid placeholders, see mergeRetiredBohSignupFields).
-  for (const retired of [
+  // 16.7.5: the Eden roles/troops step is gone again; Competition #13 asks
+  // for building-hit hours instead.
+  for (const eden of [
     'stats.t9TroopTypes',
     'stats.readySpeedHeroes',
     'stats.level50HeroCount',
     'commitment.preferredRole',
     'commitment.secondaryRole',
     'commitment.availability',
+  ]) {
+    assert.doesNotMatch(page, new RegExp(`data-boh-field="${eden.replace('.', '\\.')}"`));
+  }
+  assert.match(page, /data-boh-list="true"\s+data-boh-field="commitment\.buildingHitSlots"/);
+  for (const retired of [
     'commitment.vts1097Member',
     'commitment.contactNumber',
     'commitment.joinReason',
@@ -344,8 +376,9 @@ test('the VtsScore page carries the revived signup as its first member step', ()
   const steps = [
     ...page
       .slice(page.indexOf('id="vtsScoreSignupForm"'), page.indexOf('id="vtsScoreSignupSubmit"'))
-      .matchAll(/vts-score-step__number" aria-hidden="true">(\d+)</g),
+      .matchAll(/vts-score-step__number" aria-hidden="true"[^>]*>(\d+)</g),
   ].map((match) => Number(match[1]));
+  // Power (1, 2) and active times (3).
   assert.deepEqual(steps, [1, 2, 3], 'registration steps stay contiguous');
   // The Lord Info → Power screenshot upload sits at the top of the power step.
   const powerStep = page.indexOf('data-vts-i18n="signupPowerTitle"');

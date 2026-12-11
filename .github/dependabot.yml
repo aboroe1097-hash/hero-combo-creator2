@@ -24,6 +24,25 @@ updates:
           - '@playwright/*'
           - 'playwright'
 
+  # Cloud Functions have their own package and lockfile. Without this entry
+  # their transitive dependencies drift (see the 2026-11-27 audit, H2).
+  - package-ecosystem: 'npm'
+    directory: '/functions'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+      time: '09:15'
+      timezone: 'Asia/Dubai'
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+      - functions
+    groups:
+      firebase-server:
+        patterns:
+          - 'firebase-admin'
+          - 'firebase-functions'
+
   - package-ecosystem: 'github-actions'
     directory: '/'
     schedule:

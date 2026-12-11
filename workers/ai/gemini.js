@@ -8,7 +8,7 @@ import {
 import { createContinuationToken, hashProviderState } from './continuation.js';
 import { stableStringify, utf8ByteLength } from './crypto.js';
 import { AiRequestError, asSafeError } from './errors.js';
-import { SYSTEM_INSTRUCTION } from './prompt.js';
+import { ASSISTANT_TEMPERATURE, buildSystemInstruction } from './prompt.js';
 import { encodeSse, parseSseStream } from './sse.js';
 import {
   TOOL_DECLARATIONS,
@@ -61,12 +61,18 @@ function toolsForGroups(groups) {
   );
 }
 
-export function buildGeminiRequest({ model, providerInput, allowedToolGroups, locale, activeTab }) {
-  const activeTabSection = activeTab ? `\n\nACTIVE APP TAB\n${activeTab}` : '';
+export function buildGeminiRequest({
+  model,
+  providerInput,
+  allowedToolGroups,
+  locale,
+  activeTab,
+  now = new Date(),
+}) {
   return {
     model,
     input: providerInput,
-    system_instruction: `${SYSTEM_INSTRUCTION}\n\nCURRENT UI LANGUAGE\n${locale}${activeTabSection}\n\nALLOWED TOOL GROUPS\n${allowedToolGroups.join(', ')}`,
+    system_instruction: buildSystemInstruction({ locale, activeTab, allowedToolGroups, now }),
     tools: toolsForGroups(allowedToolGroups),
     stream: true,
     store: false,
@@ -76,7 +82,7 @@ export function buildGeminiRequest({ model, providerInput, allowedToolGroups, lo
       thinking_summaries: 'none',
       tool_choice: 'auto',
       max_output_tokens: LIMITS.maxOutputTokens,
-      temperature: 0.25,
+      temperature: ASSISTANT_TEMPERATURE,
     },
   };
 }

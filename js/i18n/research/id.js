@@ -175,7 +175,7 @@ export const researchContent = {
     },
     fc190e81: {
       name: 'Berkah Darah Naga',
-      unlockCondition: 'Mulai Eden SX2 + Legiun Penyerbu sudah level maksimal',
+      unlockCondition: 'Mulai Eden SX2',
       primaryResource: 'Lencana Perang',
       pages: ['Fondasi', 'Kuda-kuda', 'Kekuatan Naga'],
     },

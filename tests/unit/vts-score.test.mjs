@@ -43,7 +43,7 @@ test('VtsScore page is one focused, searchable, single-image OCR flow', () => {
   assert.match(page, /id="vtsScoreLanguage"/);
   assert.match(page, /id="vtsScoreThemeToggle"/);
   assert.match(page, /Submit full power breakdown/);
-  assert.match(page, /Competition #12 · Pre-season prep/);
+  assert.match(page, /Competition #13 · Growth challenge/);
   assert.doesNotMatch(page, /\bmultiple\b/);
 });
 
@@ -74,7 +74,7 @@ test('VtsScore light/dark and every offered language have complete UI copy', () 
   assert.deepEqual(auditVtsScoreI18n(), { ok: true, missing: [] });
 });
 
-test('VtsScore shows the live Competition #12 schedule instead of a fixed deadline', () => {
+test('VtsScore shows the live Competition #13 schedule instead of a fixed deadline', () => {
   const page = readFileSync('vtsscore.html', 'utf8');
   // The date comes from boh_allstar_competition/current, never from the markup.
   assert.doesNotMatch(page, /29 July|Game Time<|data-vts-i18n="deadline"/);

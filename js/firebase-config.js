@@ -13,7 +13,7 @@ const DEPLOYED_FIREBASE_CONFIG = Object.freeze({
 });
 
 const viteEnv = import.meta.env || {};
-const nodeEnv = typeof process !== 'undefined' ? process.env : {};
+const nodeEnv = globalThis.process?.env || {};
 const runtimeEnv =
   typeof globalThis !== 'undefined' &&
   globalThis.VTS_FIREBASE_CONFIG &&

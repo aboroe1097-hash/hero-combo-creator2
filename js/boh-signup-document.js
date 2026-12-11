@@ -149,6 +149,7 @@ export const BOH_SIGNUP_FIELD_PATHS = Object.freeze({
   fightingTimes: 'commitment.fightingTimeIds',
   bohTimeSlots: 'commitment.bohTimeSlots',
   epicTimeSlots: 'commitment.epicTimeSlots',
+  buildingHitSlots: 'commitment.buildingHitSlots',
   publicComparisonConsent: 'commitment.publicComparisonConsent',
   member: 'commitment.vts1097Member',
   texts: Object.freeze([
@@ -220,9 +221,7 @@ export function readBohSignupFormValues(root) {
     // This optional field is omitted by the signup model for null, while an
     // empty string is normalized to zero. Preserve blank as absent.
     const normalizedValue =
-      path === 'stats.artifactPower' && typeof value === 'string' && !value.trim()
-        ? null
-        : value;
+      path === 'stats.artifactPower' && typeof value === 'string' && !value.trim() ? null : value;
     setPathValue(values, path, normalizedValue);
   }
   return values;
@@ -276,6 +275,7 @@ export function writeBohSignupFormValues(root, signup = {}) {
     BOH_SIGNUP_FIELD_PATHS.fightingTimes,
     BOH_SIGNUP_FIELD_PATHS.bohTimeSlots,
     BOH_SIGNUP_FIELD_PATHS.epicTimeSlots,
+    BOH_SIGNUP_FIELD_PATHS.buildingHitSlots,
     BOH_SIGNUP_FIELD_PATHS.publicComparisonConsent,
     BOH_SIGNUP_FIELD_PATHS.member,
     ...BOH_SIGNUP_FIELD_PATHS.texts,
@@ -343,18 +343,6 @@ export function mergeRetiredBohSignupFields(values = {}, stored = null) {
 /* ------------------------------------------------------------------ *
  * Document build + validation
  * ------------------------------------------------------------------ */
-
-function normalizedNumber(value, label) {
-  if (value === null || value === undefined || value === '') return null;
-  const number = Number(value);
-  if (!Number.isSafeInteger(number) || number < 0) {
-    throw documentError('invalid_number', `${label} must be a whole number.`, { field: label });
-  }
-  if (number > MAX_POWER_DOCUMENT_VALUE) {
-    throw documentError('invalid_number', `${label} is out of range.`, { field: label });
-  }
-  return number;
-}
 
 /**
  * Turns a filled form (or an admin payload) into the exact document
@@ -606,6 +594,14 @@ export function validateBohSignupDocument(documentInput) {
       !isBoundedString(commitment.unavailableTimes, 800)
     ) {
       problems.push('commitment.unavailableTimes');
+    }
+    if (
+      commitment.buildingHitSlots !== undefined &&
+      (!Array.isArray(commitment.buildingHitSlots) ||
+        commitment.buildingHitSlots.length > 24 ||
+        commitment.buildingHitSlots.some((slot) => !/^\+(\d|1\d|2[0-3])$/u.test(slot)))
+    ) {
+      problems.push('commitment.buildingHitSlots');
     }
   }
 

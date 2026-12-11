@@ -2,7 +2,21 @@
 
 [Documentation index](README.md) · [Operations](operations.md) · [Functions guide](../functions/README.md) · [AGENTS.md](../AGENTS.md)
 
-GitHub Pages ships only the static site. `firestore.rules` and the Functions are deployed separately by the owner from a local checkout, after the PR that changes them is merged into `gh-pages`. Follow this page when a release touches either one, and read the incident log below before treating a failed rules deploy as a problem with the rules.
+GitHub Pages ships only the static site. `firestore.rules`, `storage.rules` and the Functions are deployed separately, after the PR that changes them is merged into `gh-pages`: automatically by the workflow below once its key is set up, otherwise by the owner from a local checkout. Follow this page when a release touches any of them, and read the incident log below before treating a failed rules deploy as a problem with the rules.
+
+## Automatic deploy (GitHub Actions)
+
+`.github/workflows/firebase-deploy.yml` (**Deploy Firebase (rules and Functions)**) runs after every successful **Deploy to GitHub Pages** run on `gh-pages`, so the backend always goes out after the site. It diffs the merge against the previous `gh-pages` commit and deploys only what changed, with the same commands as the manual sections below:
+
+| Changed | Step |
+| --- | --- |
+| `firestore.rules` | `npm run rules:upload`, `rules:release`, then `rules:status` (fails unless the live rules match) |
+| `storage.rules` | `npx firebase deploy --only storage` |
+| `functions/**` or `firebase.json` | `npm ci --prefix functions`, then `npx firebase deploy --only functions` (the CLI skips unchanged functions; it never passes `--force`, so it stops rather than delete a function) |
+
+To redeploy by hand, open Actions → **Deploy Firebase (rules and Functions)** → **Run workflow** and pick `all`, `firestore-rules`, `storage-rules` or `functions` (optionally with comma-separated function names).
+
+**Setup (owner, once):** in the Google Cloud console for project `abocombo`, open IAM & Admin → Service Accounts, create `github-deployer`, and grant it **Firebase Admin** and **Service Account User**. Under Keys → Add key → JSON, download a key, save its full contents as the repository secret `FIREBASE_SERVICE_ACCOUNT` (Settings → Secrets and variables → Actions), then delete the downloaded file. Without the secret the workflow prints a notice and skips. If a Functions deploy fails with `PERMISSION_DENIED`, the log names the missing permission; add the matching role to `github-deployer` (Functions deploys can also need **Cloud Functions Admin**, **Cloud Run Admin**, **Artifact Registry Administrator** and **Secret Manager Admin** for the `BOH_*` secrets). The rules scripts read the same key through `GOOGLE_APPLICATION_CREDENTIALS`; locally they keep using the `firebase login` session.
 
 ## Before any Firebase deploy
 
@@ -44,6 +58,8 @@ Exit codes of `firestore-rules-release.mjs`:
 
 ### Rules paths that need a deploy before their feature works
 
+- `vts_admin/eden_x1_vote_claims`, `vts_admin/eden_x2_vote_claims` and `eden_seasons/{id}/vote_claims` — per-browser ballot claims (16.6.20). Deploy the rules **after** the site: the ballot writes its claim in the same batch as the vote and, while the old rules are live, retries without it. Once the rules are live every non-admin ballot needs its claim. The same release requires `errors/{uid__hour__slot}` ids. Check locally with `npm run rules:emulator:ballots`; `npm run rules:emulator:all` runs every emulator suite (CI runs them in the `rules-emulator` job).
+- Competition rollover (16.6.20, Competition #13) needs no rules change: a superadmin presses **Start Competition #13 season** in VTS Admin → 2027 Signups, then saves the schedule (the **Fill 1-month default** button fills a month from the start date). Members unlock VtsScore again with the PIN because grants follow the active season. `npm run rules:emulator:rollover` rehearses the switch.
 - `combos_plan/current` — the live Combos ranking (see [Combos Planner](combos-planner.md#publishing-live)). Until the rules that add it are live, **Publish live** in VTS Admin → Combos fails with `permission-denied` and every visitor keeps the shipped `js/combos-db.js`; nothing else breaks. After the deploy, a superadmin publish should show "Live: published … by you (N lineups)" in the tab. Check the rules behaviour locally with `npm run rules:emulator:combos` (Firestore emulator, needs Java).
 
 ## Storage rules

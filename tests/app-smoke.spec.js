@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import fs from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { encodeCombos } from '../js/combo-share.js';
 import { encodeRoster } from '../js/roster-share.js';
 
@@ -440,7 +441,27 @@ async function stabilizeVisuals(page) {
   });
 }
 
+// Screenshot baselines are rendered only in the pinned Playwright image
+// (npm run visual:docker, and the visual-regression CI job), so fonts and
+// anti-aliasing match wherever they are compared. Web fonts are blocked so the
+// image's own fonts render every glyph (2026-11-27 audit, M5).
+const VISUAL_ENVIRONMENT_READY = process.env.VTS_VISUAL_DOCKER === '1';
+const VISUAL_SKIP_REASON =
+  'Visual baselines are rendered in the pinned Playwright image; run npm run visual:docker.';
+
+// Remote hero portraits are served from one local image so baselines never
+// depend on a third-party host or on what that host returns today.
+const VISUAL_PORTRAIT_STUB = readFileSync(new URL('../images/logo-120.webp', import.meta.url));
+
+async function blockWebFonts(page) {
+  await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) => route.abort());
+  await page.route(/^https:\/\/(static\.wixstatic\.com|i\.ibb\.co)\//, (route) =>
+    route.fulfill({ status: 200, contentType: 'image/webp', body: VISUAL_PORTRAIT_STUB })
+  );
+}
+
 async function openVisualApp(page, viewport) {
+  await blockWebFonts(page);
   await page.setViewportSize({ width: viewport.width, height: viewport.height });
   await openApp(page, `/?visual=${viewport.name}`);
   await page.waitForFunction(() => document.documentElement.dataset.shellNavReady === '1');
@@ -478,7 +499,13 @@ async function expectVisualSnapshot(page, selector, name, { mask = [] } = {}) {
     content: '#aiDrawerLauncherShell { visibility: hidden !important; }',
   });
   // Keep hover-only card accents deterministic and wait for decoded pixels,
-  // not only image metadata, before capturing remote hero portraits.
+  // not only image metadata, before capturing remote hero portraits. The
+  // visual crop hides overflow, so lazy portraits below it would never load.
+  await target.evaluate((root) => {
+    root.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+      img.loading = 'eager';
+    });
+  });
   await page.mouse.move(0, 0);
   await expect
     .poll(
@@ -974,10 +1001,7 @@ function createEdenX1LiveRefreshFixture() {
 }
 
 test.describe('visual regression', () => {
-  // Screenshot baselines are rendered on the dev OS (Windows). Linux CI renders
-  // fonts/anti-aliasing differently, which diffs every snapshot. Run these locally;
-  // skip in CI until platform-specific (Linux) baselines are committed.
-  test.skip(!!process.env.CI, 'Platform-specific visual baselines; run locally, not in CI.');
+  test.skip(!VISUAL_ENVIRONMENT_READY, VISUAL_SKIP_REASON);
   test.beforeEach(({ browserName }, testInfo) => {
     testInfo.snapshotSuffix = '';
   });
@@ -1009,8 +1033,7 @@ test.describe('visual regression', () => {
 });
 
 test.describe('admin dashboard visual regression', () => {
-  // See note above: platform-specific baselines, skip in CI.
-  test.skip(!!process.env.CI, 'Platform-specific visual baselines; run locally, not in CI.');
+  test.skip(!VISUAL_ENVIRONMENT_READY, VISUAL_SKIP_REASON);
   test.beforeEach(({ browserName }, testInfo) => {
     testInfo.snapshotSuffix = '';
   });
@@ -1106,6 +1129,7 @@ test.describe('admin dashboard visual regression', () => {
   ];
 
   async function seedAndOpenDashboard(page, opts = {}) {
+    await blockWebFonts(page);
     await page.setViewportSize({ width: opts.width, height: opts.height });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     if (opts.lang) {
@@ -3005,9 +3029,9 @@ test.describe('app smoke tabs', () => {
     await expect(page.locator('#dashSubtabAnalytics')).toBeVisible();
     await expect(page.locator('#dashStructureChart')).toContainText('Capital');
     await expect(page.locator('#dashPlayerTrends')).toContainText('Alpha');
-    await expect(page.locator('#dashHitDistribution')).toContainText('Below 5K');
-    await expect(page.locator('#dashHitDistribution')).toContainText('5K-10K');
-    await expect(page.locator('#dashHitDistribution')).toContainText('100K+');
+    // Buckets follow the seeded hits (js/hit-distribution.js), not fixed 5K steps.
+    await expect(page.locator('#dashHitDistribution')).toContainText(/\d(?:K|M)?–\d/);
+    await expect(page.locator('#dashHitDistribution')).toContainText('valid player-hit rows');
     await expect(page.locator('#dashStreaks')).toContainText('Current streaks');
 
     await page.evaluate(() => {

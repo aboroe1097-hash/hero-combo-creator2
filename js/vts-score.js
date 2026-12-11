@@ -16,6 +16,7 @@ import {
   initFirebase,
 } from './firebase.js';
 import { createVtsScoreI18n } from './vts-score-i18n.js';
+import { applySignupFormat } from './competition-current.js';
 import { competitionExactNameKey } from './competition-growth.js';
 import { addDeadTroopPowerToStats, removeDeadTroopPowerFromStats } from './dead-troops.js';
 import { createDeadTroopsEditor } from './dead-troops-ui.js';
@@ -253,6 +254,11 @@ export async function bootVtsScore(options = {}) {
   const signupPanel = element('vtsScoreSignup');
   const signupSuccess = element('vtsScoreSignupSuccess');
   const signupForm = element('vtsScoreSignupForm');
+  // The competition's sign-up template: drops the parts it does not ask
+  // (Eden questions, dead troops) before anything reads or fills the form.
+  // A local test harness may pin a template; otherwise the current
+  // competition's applies.
+  const signupTemplate = applySignupFormat(signupForm, options.signupFormat);
   const signupNameInput = signupForm?.querySelector('[data-boh-field="gameName"]');
   const signupNameSuggestions = element('vtsScoreSignupNameSuggestions');
   const signupNameNote = element('vtsScoreSignupNameNote');
@@ -710,12 +716,19 @@ export async function bootVtsScore(options = {}) {
    * Competition #12: schedule, phase gating and slot pickers
    * ---------------------------------------------------------------- */
 
+  // A picker whose fieldset the sign-up template removed is not mounted.
+  const slotPickerIds = {
+    boh: ['vtsScoreBohSlots', 'vtsScoreSignupBohSlots'],
+    epic: ['vtsScoreEpicSlots', 'vtsScoreSignupEpicSlots'],
+    buildingHits: ['vtsScoreBuildingSlots', 'vtsScoreSignupBuildingSlots'],
+  };
   for (const [key, catalog] of Object.entries(VTS_SCORE_SLOT_CATALOGS)) {
-    const fieldset = element(key === 'boh' ? 'vtsScoreBohSlots' : 'vtsScoreEpicSlots');
-    const input = element(key === 'boh' ? 'vtsScoreSignupBohSlots' : 'vtsScoreSignupEpicSlots');
-    const list = fieldset?.querySelector('[data-slot-list]');
+    const [fieldsetId, inputId] = slotPickerIds[key];
+    const input = element(inputId);
+    const list = element(fieldsetId)?.querySelector('[data-slot-list]');
     if (input && list) {
-      state.pickers[key] = mountSlotPicker({ list, input, catalog, text: i18n.text });
+      const ranked = key !== 'buildingHits';
+      state.pickers[key] = mountSlotPicker({ list, input, catalog, text: i18n.text, ranked });
     }
   }
 
@@ -993,7 +1006,9 @@ export async function bootVtsScore(options = {}) {
     renderSignupState();
     if (existing) {
       state.signupSession.fillForm(signupPanel, existing);
-      const savedDeadTroopCounts = existing.stats?.deadTroopCounts;
+      const savedDeadTroopCounts = signupTemplate.deadTroops
+        ? existing.stats?.deadTroopCounts
+        : null;
       const editableStats = savedDeadTroopCounts
         ? removeDeadTroopPowerFromStats(existing.stats, savedDeadTroopCounts)
         : null;
@@ -1199,19 +1214,21 @@ export async function bootVtsScore(options = {}) {
     if (!['open', 'edit'].includes(currentPageState().signup)) return;
     const values = state.signupSession?.readForm(signupPanel) || {};
     // Dead-troops power lands on top of the baseline the registration stores.
-    if (values?.stats) {
+    if (values?.stats && signupTemplate.deadTroops) {
       // Keep the alive/dead split with the saved totals so editing a signup can
       // restore the helper and subtract its old contribution before re-adding.
       const deadTroopCounts = signupDeadTroopsEditor.getActualCounts();
       values.stats.deadTroopCounts = deadTroopCounts;
       Object.assign(values.stats, addDeadTroopPowerToStats(values.stats, deadTroopCounts));
     }
-    // At least one slot per event is required by the stored document; say
-    // which picker is empty before the write instead of a generic failure.
+    // Every picker the template shows needs at least one slot; say which one
+    // is empty before the write instead of a generic failure.
     for (const [key, path, message] of [
       ['boh', 'bohTimeSlots', 'signupErrorBohSlots'],
       ['epic', 'epicTimeSlots', 'signupErrorEpicSlots'],
+      ['buildingHits', 'buildingHitSlots', 'signupErrorBuildingSlots'],
     ]) {
+      if (key !== 'boh' && !signupTemplate[key]) continue;
       const slots = values?.commitment?.[path];
       if (!Array.isArray(slots) || !slots.length) {
         setStatus(i18n.text(message), 'error');

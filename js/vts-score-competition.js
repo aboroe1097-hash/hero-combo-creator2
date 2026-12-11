@@ -8,6 +8,7 @@
 
 import {
   COMPETITION_BOH_SLOTS,
+  COMPETITION_BUILDING_HIT_SLOTS,
   COMPETITION_EPIC_SLOTS,
   GAME_TIME_UTC_OFFSET_MINUTES,
   slotToGameClock,
@@ -16,6 +17,7 @@ import {
 export const VTS_SCORE_SLOT_CATALOGS = Object.freeze({
   boh: COMPETITION_BOH_SLOTS,
   epic: COMPETITION_EPIC_SLOTS,
+  buildingHits: COMPETITION_BUILDING_HIT_SLOTS,
 });
 
 /** "+20,+8" → ['+20', '+8'], keeping order, dropping blanks, repeats and unknown slots. */
@@ -157,7 +159,9 @@ export function splitCountdown(remainingMs) {
  * rebuilt from its value whenever it changes (a stored signup being loaded
  * dispatches 'change'), so the input is the single source of truth.
  */
-export function mountSlotPicker({ list, input, catalog, text }) {
+// `ranked: false` makes a plain multi-select: chosen slots show a tick
+// instead of their rank (the building-hit hours have no preference order).
+export function mountSlotPicker({ list, input, catalog, text, ranked = true }) {
   const buttons = new Map();
   for (const slot of catalog) {
     const button = document.createElement('button');
@@ -185,11 +189,11 @@ export function mountSlotPicker({ list, input, catalog, text }) {
       const rank = order.indexOf(slot) + 1;
       const label = text('slotGameTime', { time: slotToGameClock(slot) });
       button.setAttribute('aria-pressed', String(rank > 0));
-      button.setAttribute(
-        'aria-label',
-        rank ? text('slotChosenLabel', { label, rank }) : text('slotNotChosenLabel', { label })
-      );
-      button.querySelector('.vts-score-slot__rank').textContent = rank ? String(rank) : '+';
+      let name = text('slotNotChosenLabel', { label });
+      if (rank) name = ranked ? text('slotChosenLabel', { label, rank }) : label;
+      button.setAttribute('aria-label', name);
+      const mark = ranked ? String(rank) : '✓';
+      button.querySelector('.vts-score-slot__rank').textContent = rank ? mark : '+';
       button.querySelector('small').textContent = text('slotGameTimeShort');
     }
   }

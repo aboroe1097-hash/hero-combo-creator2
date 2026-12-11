@@ -175,7 +175,7 @@ const trees = Object.freeze({
   },
   fc190e81: {
     name: 'Bénédiction du sang de dragon',
-    unlockCondition: 'Début d’Eden SX2 + Légion de pillards terminée',
+    unlockCondition: 'Début d’Eden SX2',
     primaryResource: 'Insignes de guerre',
     pages: ['Fondamentaux', 'Postures', 'Puissance du dragon'],
   },

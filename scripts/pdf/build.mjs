@@ -74,6 +74,7 @@ for (const entry of selected) {
       title: document.title,
       subtitle: document.subtitle,
       meta: document.meta || [],
+      stats: document.stats || [],
       // Builders return '' for conditionally-omitted sections.
       sections: (document.sections || []).filter(Boolean),
     });

@@ -1,6 +1,8 @@
 // Generated baseline, semantically reviewed for the ar admin UI.
 export const ADMIN_RUNTIME_AR = Object.freeze({
-  adminOcrWorkerKeyNote: 'تستخدم عمليات تحميل OCR مفتاح العامل الآمن.',
+  adminOcrWorkerKeyNote: 'تستخدم عمليات تحميل OCR تسجيل دخولك كمشرف.',
+  adminMoreActions: 'المزيد',
+  adminDangerNote: 'لا يمكن التراجع عن هذه الإجراءات.',
   adminOcrCheck: 'فحص OCR',
   adminOcrProgressAria: 'التعرف الضوئي على الحروف وتقدم التحميل',
   adminExpCsvDebug: 'بيانات تصحيح CSV',
@@ -85,7 +87,6 @@ export const ADMIN_RUNTIME_AR = Object.freeze({
     '{day} {window}: {players} لاعبين فريدين، {rows} صفوف لاعب، {targets} أهداف تم تحميلها، {demo} هدم',
   adminHeatmapHint:
     'تعرض الخلايا اللاعبين الفريدين وإجمالي الهدم ضمن فترات ساعتين من وقت اللعبة. مرّر المؤشر لرؤية عدد الأهداف المرفوعة وصفوف اللاعبين.',
-  adminDistributionBelow5K: 'أقل من 5K',
   adminAnalyticsNoHitValues: 'لا توجد قيم هجمات حتى الآن.',
   adminDistributionSummary:
     '{rows} صفوف هجمات صالحة · {total} إجمالي الهدم · {average} متوسط كل صف{ignored}',

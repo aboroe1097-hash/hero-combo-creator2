@@ -1,3 +1,30 @@
+// Clickjacking guard (2026-11-27 audit, L2). GitHub Pages cannot send
+// frame-ancestors or X-Frame-Options, and a meta CSP ignores frame-ancestors,
+// so pages marked data-frame-guard (Admin, VtsScore, Profile) refuse to render
+// inside a frame from another origin. Same-origin embeds keep working.
+(function guardAgainstForeignFrames(global) {
+  'use strict';
+  try {
+    var root = global.document && global.document.documentElement;
+    if (!root || !root.hasAttribute('data-frame-guard') || global.top === global.self) return;
+    var sameOrigin = false;
+    try {
+      sameOrigin = global.top.location.origin === global.location.origin;
+    } catch (error) {
+      sameOrigin = false;
+    }
+    if (sameOrigin) return;
+    root.style.setProperty('display', 'none', 'important');
+    try {
+      global.top.location.replace(global.location.href);
+    } catch (error) {
+      // Browsers may refuse the top-level navigation; the page stays hidden.
+    }
+  } catch (error) {
+    // Never block the page over the guard itself.
+  }
+})(window);
+
 (function installPwaRuntimeCopy(global) {
   'use strict';
 

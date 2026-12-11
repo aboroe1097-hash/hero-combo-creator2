@@ -33,17 +33,10 @@ import {
   BOH_SIGNUP_ADMIN_PROFILE_IDS,
   BOH_SIGNUP_ADMIN_STAT_KEYS,
   BOH_SIGNUP_ADMIN_UPDATE_KEYS,
-  buildBohAdminSubmissionDocument,
   createBohManualPlayerId,
   createBohSignupAdminHandler,
 } from '../../functions/src/boh-signup-admin.js';
-import {
-  EDEN_ACCOUNT_LINK_STATUS,
-  EDEN_SIGNUP_PATH,
-  isEdenAccountPlayerResolved,
-  readEdenAccountGameName,
-  resolveEdenAccountPlayer,
-} from '../../js/eden-account-link.js';
+import '../../js/eden-account-link.js';
 
 const SEASON = '2027';
 const PROFILE = 'all-star-boh-2027-v1';
@@ -245,7 +238,25 @@ test('the manual-entry Function pins every key it accepts', async () => {
     createBody({ stats: { ...createBody().stats, level50HeroCount: 501 } }),
     'invalid_request'
   );
+  const withHits = (buildingHitSlots, extra = {}) =>
+    createBody({ commitment: { ...createBody().commitment, ...extra, buildingHitSlots } });
+  await rejected(withHits(['+24']), 'invalid_request');
+  await rejected(withHits('+5'), 'invalid_request');
+  await rejected(withHits(['+5'], { bohTimeSlots: [] }), 'invalid_request');
   assert.equal(state.writes.length, 0, 'a rejected request writes nothing');
+});
+
+test('the manual-entry Function stores Competition #13 building-hit hours', async () => {
+  const { handler, state } = handlerWith();
+  const response = fakeResponse();
+  const body = createBody();
+  body.commitment.epicTimeSlots = [];
+  body.commitment.buildingHitSlots = ['+0', '+12', '+23'];
+  await handler(fakeRequest({ body }), response);
+  assert.equal(response.statusCode, 200, JSON.stringify(response.payload));
+  const stored = state.writes.at(-1)?.data;
+  assert.deepEqual(stored.commitment.buildingHitSlots, ['+0', '+12', '+23']);
+  assert.deepEqual(stored.commitment.epicTimeSlots, []);
 });
 
 test('the manual-entry Function verifies origin, ID token, App Check, and the admin claim', async () => {
@@ -796,7 +807,7 @@ test('the admin tab is wired into the dashboard and the nav', () => {
   assert.doesNotMatch(superadminTabs, /bohSignups/);
 });
 
-test('the slot pickers keep the tap order and the request needs both lists', () => {
+test('the slot pickers keep the tap order and the request needs BoH times', () => {
   let list = [];
   list = toggleOrderedSlot(list, '+20', COMPETITION_BOH_SLOTS);
   list = toggleOrderedSlot(list.join(','), '+8', COMPETITION_BOH_SLOTS);
@@ -812,9 +823,15 @@ test('the slot pickers keep the tap order and the request needs both lists', () 
     });
   assert.equal(bohSignupAdminSlotProblem(request({})), '');
   assert.equal(
-    bohSignupAdminSlotProblem(request({ epicTimeSlots: [] })),
+    bohSignupAdminSlotProblem(request({ bohTimeSlots: [] })),
     'adminBohSignupErrorSlots'
   );
+  // Competition #13 asks no Epic Showdown times; its building-hit hours ride
+  // along only when the form carries them.
+  const hits = request({ epicTimeSlots: [], buildingHitSlots: '+0,+12,+23' });
+  assert.equal(bohSignupAdminSlotProblem(hits), '');
+  assert.deepEqual(hits.commitment.buildingHitSlots, ['+0', '+12', '+23']);
+  assert.equal('buildingHitSlots' in request({}).commitment, false);
   const legacy = request({ fightingTimeIds: ['+12', '+16'] });
   delete legacy.commitment.bohTimeSlots;
   delete legacy.commitment.epicTimeSlots;

@@ -167,7 +167,7 @@ export const researchContent = {
     },
     fc190e81: {
       name: '龙血祝福',
-      unlockCondition: 'Eden SX2赛季开始且掠袭军团已满级',
+      unlockCondition: 'Eden SX2赛季开始',
       primaryResource: '战争徽章',
       pages: ['基础', '阵势', '龙之力'],
     },

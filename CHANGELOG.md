@@ -2,6 +2,56 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 16.7.5 - 2026-12-11
+
+- Competition #13 registration no longer asks the Eden roles, troops and heroes questions or the Epic Showdown times. Instead it asks which hours suit you to join building hits, from +0 to +23 game time; pick as many as you like. The new question is translated in every language, and leaders see and can edit the chosen hours in VTS Admin.
+
+## 16.7.4 - 2026-12-11
+
+- Competition #13 registration uses the new Eden + Competition form: it asks your preferred and second Eden role, availability, level 50 heroes, T9 troop types and ready speed heroes, and leaves out the dead-troops section, since no fighting has happened before Eden.
+- Hero portraits that were hosted on an outside image site (26 heroes, including Hunk, Sakura, Beowulf, Lancelot and Valkyrie) now load from the toolkit itself, so the hero picker no longer shows blank tiles when that site is slow or unreachable.
+- Dragonite has a clear icon in the Dragon Master calculator, the VtsScore admin export and the PDFs, replacing a picture cut from the edge of a screenshot.
+
+## 16.7.3 - 2026-12-11
+
+- The ready-made PDFs are now picture sheets you can share as they are. Heroes appear as their portraits, with a gold coin for paid heroes and a gem for heroes with a skin. Costs use the game's own icons for Courage Medals, War Badges, gems, Dragonite, Dragon Master gear, materials, soul stones and Eden structures, and big numbers are shortened to 1.2M. Dark full-page sheets put the headline totals at the top, and the 14 files go from 210 pages to 38.
+- Research trees show one card per tree with its medal total and a cost bar for each node. Specialization towers fit on 4 pages instead of 95, and troops are listed separately only where their costs differ.
+- Research gem totals now count every level of a node, not only nodes with a single cost.
+- The artifacts PDF no longer lists Sword of Judgment nodes under the Redemption Grail.
+
+## 16.7.2 - 2026-12-11
+
+- The ready-made PDFs on the downloads page match the site: a dark header with the VTS 1097 crest, the site's heading font, navy table heads with gold labels, coloured troop dots and a "Paid" badge. Text columns line up on the left, repeated tables keep the same column widths, short sections stay on one page, and skin names no longer repeat the hero's name.
+- X8 Lofty Legion research costs Courage Medals, not War Badges, and its costs were checked level by level against the community ROE TECH 2.0 sheet: Perfect Cooperation, Enhancement Master and Fighting Back levels 16 and 20, Steel Shield, Horse Armour and Gauntlets levels 28 and 29, and the Grand Expansion level 11 were corrected.
+- Dragon Blood Blessing unlocks at the start of Eden SX2; Raider Legion no longer needs to be maxed.
+
+## 16.7.1 - 2026-12-11
+
+- On phones, the Velo button at the bottom of the home tab no longer hides itself as you scroll down to it.
+
+## 16.7.0 - 2026-12-10
+
+- Rework PDF downloads into one searchable page: type to filter, pick a category, and every file shows its size, date and separate Download and Open buttons. Links to a single PDF and the current search are shareable, and an empty search offers a one-tap reset.
+- Redesign the PDF builder in every hub: options sit in one tidy card, short choices such as troop, access, detail and theme are one-tap buttons instead of dropdowns, and a "Your PDF" summary beside them updates as you choose. The ready-made PDFs link straight to their file on the downloads page.
+- Competition #13's one-month default closes sign-up on Tuesday at 23:59 game time, just before reset.
+- Velo 1.1 is easier to talk with and more creative: it reads quick, misspelled or mixed-language messages without asking you to rephrase, replies briefly to casual chat, and writes alliance posts such as rally calls, recruitment posts, welcomes and event reminders (with placeholders instead of invented times). It knows today's date, adds one forward-looking tip when it matters, can offer a clearly labelled wildcard idea, and ends answers with follow-up questions about what you were just discussing.
+- VTS Admin moves "Clear Active Workspace" into a "More" menu with a clear warning, away from Upload, Export and Refresh.
+- Admin hit-value charts scale to the actual hits instead of putting every million-scale hit in a single "100K+" bar.
+- The More menu on phones shows every destination in one consistent style, and update notices no longer cover it.
+- Page introductions on Admin, Arcade and Eden no longer cut off mid-word on wide screens.
+
+## 16.6.20 - 2026-11-28
+
+- Prepare Competition #13: VtsScore, the growth board, Velo and VTS Admin name Competition #13 in every language, and a superadmin starts a fresh competition-13 season so #12's signups stay separate. The schedule panel adds a one-month default; members unlock again once the new season starts.
+- Require a signed-in Admin for screenshot OCR; the OCR service no longer accepts requests from any visitor, and its rate limit now holds across all servers.
+- Shared Eden map links can no longer inject page content through guild, team, time, note or plan names; existing saved plans are cleaned on load.
+- Each browser can cast Eden ballots under at most three member names per season, and Admin vote review flags ballots from a browser that voted under several names or whose account plays under a different name.
+- Royal Bounty figures and Throne icons now fall back correctly when an image fails to load.
+- A hub tab tapped while the page is still starting now opens once the app is ready.
+- Community PDFs embed their fonts, so they look the same and are smaller wherever they are built.
+- Admin, VtsScore and Profile refuse to load inside other websites; VtsScore, Maintenance and the short links gain a content security policy.
+- Error reports are capped per account per hour; Cloud Functions dependencies are updated to clear known vulnerabilities.
+
 ## 16.6.19 - 2026-10-11
 
 - Let Admins submit reviewed screenshots or typed powers for existing members in VtsScore and 2027 signup review, preserving signup answers and consent, recording the operator/reason, and requiring explicit late-final approval.
@@ -375,6 +425,7 @@ This is the release history, newest first. Entries describe their release-time b
 
 - Added the X2 Lobby structure to structure uploads, expected at 700,000. Lobbies are named for a hero, so "Lobby of Beowulf" and any other hero all resolve to Lobby, and like Stronghold they carry no level.
 - Corrected the expected durability of a level 4 gate from 2.5M to 1.5M. The wrong figure flagged correct uploads as mismatched on every Lv4 gate.
+
 ## 16.0.9 - 2026-09-07
 
 - Admin suggestions now open on the pending queue, ten at a time, with filters for pending, approved, rejected or all, and a control to show the full filtered list. A season of decided suggestions no longer buries the few still waiting on a decision.
@@ -426,7 +477,7 @@ This is the release history, newest first. Entries describe their release-time b
 - **Codex Data Platform**: Introduced a scalable dataset pipeline with pipe-delimited source tables, gzipped on-demand payload streaming, strict provenance verification, and hero alias quarantine protection.
 - **Hero Atlas Codex & Field Data**: Added unified multi-table Codex browsing (Free, Paid, Skins+Paid), full 1–8 skill drawer inspection, and the Battle Simulator Field Data evidence panel with match resemblance metrics.
 - **Progression Planners & Preset Engine**: Shipped the unified Research Cost & Progression Planner, Castle Development Planner, Stamina Projection Calculator with shareable alliance operation cards, and a shared Specialty Preset Engine with cross-tool adapters.
-- **X12 Research Trees**: Imported X12 *Melee Legion - Defense* (with 29/29 screenshot-backed layout positions) and *Charge* (with explicit absent-tree gap handling) into the tech database, advancing the research season ladder to X12.
+- **X12 Research Trees**: Imported X12 _Melee Legion - Defense_ (with 29/29 screenshot-backed layout positions) and _Charge_ (with explicit absent-tree gap handling) into the tech database, advancing the research season ladder to X12.
 - **Localization**: Attained 100% key parity across all 13 supported languages for core, atlas, battle simulator, and planner surfaces.
 
 ## 15.0.15 - 2026-09-01
