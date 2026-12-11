@@ -372,7 +372,11 @@ const LIMITS = {
   // and ~2.4 MiB elsewhere and this cap passed or failed by machine. They now
   // measure 1,695 KiB on every machine and the audited artifact is 33,470.8
   // KiB. Retain roughly 9 KiB.
-  totalDeployBytes: 33480 * 1024,
+  // 16.7.2 restyles the 14 PDFs in the site identity (masthead with the crest,
+  // Sora headings, navy table heads). Gradients are held to one per file and
+  // the crest is a 3.8 KB JPEG, but the PDFs still measure 1,688.7 KiB on CI
+  // and the audited artifact is 33,503.2 KiB. Retain roughly 17 KiB.
+  totalDeployBytes: 33520 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.
