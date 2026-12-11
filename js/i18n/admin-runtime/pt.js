@@ -1,6 +1,8 @@
 // Generated baseline, semantically reviewed for the pt admin UI.
 export const ADMIN_RUNTIME_PT = Object.freeze({
-  adminOcrWorkerKeyNote: 'Os uploads de OCR usam a chave Worker segura.',
+  adminOcrWorkerKeyNote: 'Os uploads de OCR usam seu login de administrador.',
+  adminMoreActions: 'Mais',
+  adminDangerNote: 'Estas ações não podem ser desfeitas.',
   adminOcrCheck: 'Verifique o OCR',
   adminOcrProgressAria: 'OCR e progresso de upload',
   adminExpCsvDebug: 'Dados de depuração CSV',
@@ -89,7 +91,6 @@ export const ADMIN_RUNTIME_PT = Object.freeze({
     '{day} {window}: {players} jogadores únicos, {rows} linhas de jogadores, {targets} alvos carregados, {demo} demolições',
   adminHeatmapHint:
     'As células mostram jogadores únicos e demolição total em janelas de jogo de duas horas. Passe o mouse para ver as contagens de alvos carregados e de linhas de jogadores.',
-  adminDistributionBelow5K: 'Abaixo de 5K',
   adminAnalyticsNoHitValues: 'Ainda não há valores de ataque.',
   adminDistributionSummary:
     '{rows} linhas válidas de ataques de jogadores · {total} demolição total · {average} média por linha{ignored}',

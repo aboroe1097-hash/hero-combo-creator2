@@ -38,7 +38,7 @@ const FIELDS = Object.freeze([
 ]);
 
 export const COMPETITION_BOARD_COPY_EN = Object.freeze({
-  competitionBoardTitle: 'Competition #12 growth board',
+  competitionBoardTitle: 'Competition #13 growth board',
   competitionBoardIntro:
     'Competition growth: the standings rank Total Power growth from each player’s sign-up to their final upload. The last-season comparison is the personal growth tracker that rides alongside. Ties are broken by absolute growth.',
   competitionBoardIntroTracker:
@@ -79,12 +79,12 @@ export const COMPETITION_BOARD_COPY_EN = Object.freeze({
   competitionBoardTotalChange: 'Total power change',
   competitionBoardNoTroopChange: 'Without troops',
   competitionBoardBiggestDriver: 'Biggest driver',
-  competitionBoardBaselineNoteSignup: 'Baseline: the Competition #12 sign-up record.',
+  competitionBoardBaselineNoteSignup: 'Baseline: the Competition #13 sign-up record.',
   competitionBoardBaselineNoteVtsScore: 'Last season: an earlier VtsScore upload.',
   competitionBoardBaselineNoteAliveOnly:
     'Last season: an earlier record without a dead-troop split. Later records include dead troops in Troop and Total power.',
   competitionBoardFinalNoteSignup:
-    'Current: the Competition #12 sign-up record; the final upload replaces it when its window opens.',
+    'Current: the Competition #13 sign-up record; the final upload replaces it when its window opens.',
   competitionBoardStepBaselineSignup: 'Personal: last season → sign-up',
   competitionBoardStepSignupReupload: 'Competition: sign-up → final upload',
   competitionBoardStepBaselineReupload: 'Personal: last season → final upload',
@@ -104,7 +104,7 @@ export const COMPETITION_BOARD_COPY_EN = Object.freeze({
 export const COMPETITION_BOARD_COPY = Object.freeze({
   en: COMPETITION_BOARD_COPY_EN,
   ar: Object.freeze({
-    competitionBoardTitle: 'لوحة نمو المسابقة رقم 12',
+    competitionBoardTitle: 'لوحة نمو المسابقة رقم 13',
     competitionBoardIntro:
       'نمو المسابقة: يرتّب الترتيب نمو القوة الكلية من تسجيل كل لاعب إلى رفعه النهائي. مقارنة الموسم الماضي هي متتبّع النمو الشخصي المرافق. تُكسر التعادلات بالنمو المطلق.',
     competitionBoardPublished: 'آخر تحديث {date}',
@@ -145,12 +145,12 @@ export const COMPETITION_BOARD_COPY = Object.freeze({
     competitionBoardTotalChange: 'تغيير القوة الإجمالية',
     competitionBoardNoTroopChange: 'بدون القوات',
     competitionBoardBiggestDriver: 'أكبر محرّك',
-    competitionBoardBaselineNoteSignup: 'خط الأساس: سجل التسجيل في المسابقة رقم 12.',
+    competitionBoardBaselineNoteSignup: 'خط الأساس: سجل التسجيل في المسابقة رقم 13.',
     competitionBoardBaselineNoteVtsScore: 'الموسم الماضي: رفع VtsScore سابق.',
     competitionBoardBaselineNoteAliveOnly:
       'الموسم الماضي: سجل سابق بدون تفصيل القوات المفقودة. السجلات اللاحقة تشمل القوات المفقودة في قوة القوات والقوة الكلية.',
     competitionBoardFinalNoteSignup:
-      'الحالي: سجل التسجيل في المسابقة رقم 12؛ ويحل الرفع النهائي محله عند فتح نافذته.',
+      'الحالي: سجل التسجيل في المسابقة رقم 13؛ ويحل الرفع النهائي محله عند فتح نافذته.',
     competitionBoardStepBaselineSignup: 'شخصي: الموسم الماضي → التسجيل',
     competitionBoardStepSignupReupload: 'المسابقة: التسجيل → الرفع النهائي',
     competitionBoardStepBaselineReupload: 'شخصي: الموسم الماضي → الرفع النهائي',
@@ -167,7 +167,7 @@ export const COMPETITION_BOARD_COPY = Object.freeze({
     competitionBoardFieldRoyalTech: 'قوة التقنية الملكية',
   }),
   es: Object.freeze({
-    competitionBoardTitle: 'Tabla de crecimiento de la Competición #12',
+    competitionBoardTitle: 'Tabla de crecimiento de la Competición #13',
     competitionBoardIntro:
       'Crecimiento de la competición: la clasificación ordena el crecimiento de la Poder total desde la inscripción de cada jugador hasta su subida final. La comparación con la temporada pasada es el seguimiento personal de crecimiento. Los empates se rompen por crecimiento absoluto.',
     competitionBoardPublished: 'Actualizada el {date}',
@@ -210,12 +210,12 @@ export const COMPETITION_BOARD_COPY = Object.freeze({
     competitionBoardTotalChange: 'Cambio del poder total',
     competitionBoardNoTroopChange: 'Sin tropas',
     competitionBoardBiggestDriver: 'Mayor impulsor',
-    competitionBoardBaselineNoteSignup: 'Base: el registro de inscripción de la Competición #12.',
+    competitionBoardBaselineNoteSignup: 'Base: el registro de inscripción de la Competición #13.',
     competitionBoardBaselineNoteVtsScore: 'Temporada pasada: una subida anterior de VtsScore.',
     competitionBoardBaselineNoteAliveOnly:
       'Temporada pasada: un registro anterior sin desglose de tropas muertas. Los registros posteriores incluyen tropas muertas en Poder de tropas y Poder total.',
     competitionBoardFinalNoteSignup:
-      'Actual: el registro de inscripción de la Competición #12; la subida final lo reemplaza cuando se abre su ventana.',
+      'Actual: el registro de inscripción de la Competición #13; la subida final lo reemplaza cuando se abre su ventana.',
     competitionBoardStepBaselineSignup: 'Personal: temporada pasada → inscripción',
     competitionBoardStepSignupReupload: 'Competición: inscripción → subida final',
     competitionBoardStepBaselineReupload: 'Personal: temporada pasada → subida final',
@@ -232,7 +232,7 @@ export const COMPETITION_BOARD_COPY = Object.freeze({
     competitionBoardFieldRoyalTech: 'Poder de tecnología real',
   }),
   pt: Object.freeze({
-    competitionBoardTitle: 'Quadro de crescimento da Competição #12',
+    competitionBoardTitle: 'Quadro de crescimento da Competição #13',
     competitionBoardIntro:
       'Crescimento da competição: a classificação ordena o crescimento do Poder Total desde a inscrição de cada jogador até ao seu envio final. A comparação com a temporada passada é o acompanhamento pessoal de crescimento. Os empates decidem-se pelo crescimento absoluto.',
     competitionBoardPublished: 'Atualizado em {date}',
@@ -275,12 +275,12 @@ export const COMPETITION_BOARD_COPY = Object.freeze({
     competitionBoardTotalChange: 'Mudança do poder total',
     competitionBoardNoTroopChange: 'Sem tropas',
     competitionBoardBiggestDriver: 'Maior impulsionador',
-    competitionBoardBaselineNoteSignup: 'Base: o registo de inscrição da Competição #12.',
+    competitionBoardBaselineNoteSignup: 'Base: o registo de inscrição da Competição #13.',
     competitionBoardBaselineNoteVtsScore: 'Temporada passada: um envio anterior do VtsScore.',
     competitionBoardBaselineNoteAliveOnly:
       'Temporada passada: um registo anterior sem detalhe de tropas mortas. Os registos seguintes incluem tropas mortas no Poder de tropas e no Poder Total.',
     competitionBoardFinalNoteSignup:
-      'Atual: o registo de inscrição da Competição #12; o envio final substitui-o quando a sua janela abrir.',
+      'Atual: o registo de inscrição da Competição #13; o envio final substitui-o quando a sua janela abrir.',
     competitionBoardStepBaselineSignup: 'Pessoal: temporada passada → inscrição',
     competitionBoardStepSignupReupload: 'Competição: inscrição → envio final',
     competitionBoardStepBaselineReupload: 'Pessoal: temporada passada → envio final',
@@ -297,7 +297,7 @@ export const COMPETITION_BOARD_COPY = Object.freeze({
     competitionBoardFieldRoyalTech: 'Poder de tecnologia real',
   }),
   fr: Object.freeze({
-    competitionBoardTitle: 'Tableau de croissance de la Compétition n°12',
+    competitionBoardTitle: 'Tableau de croissance de la Compétition n°13',
     competitionBoardIntro:
       'Croissance de la compétition : le classement ordonne la croissance de la Puissance totale depuis l’inscription de chaque joueur jusqu’à son envoi final. La comparaison avec la saison dernière est le suivi personnel de croissance. Les égalités sont départagées par la croissance absolue.',
     competitionBoardPublished: 'Mis à jour le {date}',
@@ -340,12 +340,12 @@ export const COMPETITION_BOARD_COPY = Object.freeze({
     competitionBoardTotalChange: 'Variation de la puissance totale',
     competitionBoardNoTroopChange: 'Sans troupes',
     competitionBoardBiggestDriver: 'Principal moteur',
-    competitionBoardBaselineNoteSignup: 'Base : le bulletin d’inscription à la Compétition #12.',
+    competitionBoardBaselineNoteSignup: 'Base : le bulletin d’inscription à la Compétition #13.',
     competitionBoardBaselineNoteVtsScore: 'Saison dernière : un envoi VtsScore antérieur.',
     competitionBoardBaselineNoteAliveOnly:
       'Saison dernière : un enregistrement antérieur sans détail des troupes mortes. Les enregistrements suivants incluent les troupes mortes dans la Puissance de troupes et la Puissance totale.',
     competitionBoardFinalNoteSignup:
-      'Actuel : le bulletin d’inscription à la Compétition #12 ; l’envoi final le remplacera à l’ouverture de sa fenêtre.',
+      'Actuel : le bulletin d’inscription à la Compétition #13 ; l’envoi final le remplacera à l’ouverture de sa fenêtre.',
     competitionBoardStepBaselineSignup: 'Personnel : saison dernière → inscription',
     competitionBoardStepSignupReupload: 'Compétition : inscription → envoi final',
     competitionBoardStepBaselineReupload: 'Personnel : saison dernière → envoi final',
@@ -362,7 +362,7 @@ export const COMPETITION_BOARD_COPY = Object.freeze({
     competitionBoardFieldRoyalTech: 'Puissance de la technologie royale',
   }),
   de: Object.freeze({
-    competitionBoardTitle: 'Wachstumstafel Wettbewerb #12',
+    competitionBoardTitle: 'Wachstumstafel Wettbewerb #13',
     competitionBoardIntro:
       'Wettkampf-Wachstum: Die Rangliste ordnet das Wachstum der Gesamtkampfkraft von der Anmeldung jedes Spielers bis zu seinem finalen Upload. Der Vergleich mit der letzten Saison ist der persönliche Wachstums-Tracker. Gleichstand wird nach absolutem Wachstum aufgelöst.',
     competitionBoardPublished: 'Aktualisiert am {date}',
@@ -405,12 +405,12 @@ export const COMPETITION_BOARD_COPY = Object.freeze({
     competitionBoardTotalChange: 'Veränderung der Gesamtmacht',
     competitionBoardNoTroopChange: 'Ohne Truppen',
     competitionBoardBiggestDriver: 'Größter Treiber',
-    competitionBoardBaselineNoteSignup: 'Basis: der Anmeldedatensatz der Competition #12.',
+    competitionBoardBaselineNoteSignup: 'Basis: der Anmeldedatensatz der Competition #13.',
     competitionBoardBaselineNoteVtsScore: 'Letzte Saison: ein früherer VtsScore-Upload.',
     competitionBoardBaselineNoteAliveOnly:
       'Letzte Saison: ein früherer Datensatz ohne Aufteilung der toten Truppen. Spätere Datensätze enthalten tote Truppen in Truppenstärke und Gesamtkampfkraft.',
     competitionBoardFinalNoteSignup:
-      'Aktuell: der Anmeldedatensatz der Competition #12; der finale Upload ersetzt ihn, sobald sein Fenster öffnet.',
+      'Aktuell: der Anmeldedatensatz der Competition #13; der finale Upload ersetzt ihn, sobald sein Fenster öffnet.',
     competitionBoardStepBaselineSignup: 'Persönlich: letzte Saison → Anmeldung',
     competitionBoardStepSignupReupload: 'Wettkampf: Anmeldung → finaler Upload',
     competitionBoardStepBaselineReupload: 'Persönlich: letzte Saison → finaler Upload',
@@ -427,7 +427,7 @@ export const COMPETITION_BOARD_COPY = Object.freeze({
     competitionBoardFieldRoyalTech: 'Königliche Technologiemacht',
   }),
   hr: Object.freeze({
-    competitionBoardTitle: 'Ploča rasta Natjecanja #12',
+    competitionBoardTitle: 'Ploča rasta Natjecanja #13',
     competitionBoardIntro:
       'Rast natjecanja: ljestvica rangira rast Ukupne snage od prijave svakog igrača do njegovog završnog unosa. Usporedba s prošlom sezonom osobni je pratitelj rasta. Izjednačeni rezultati rješavaju se apsolutnim rastom.',
     competitionBoardPublished: 'Ažurirano {date}',
@@ -468,12 +468,12 @@ export const COMPETITION_BOARD_COPY = Object.freeze({
     competitionBoardTotalChange: 'Promjena ukupne moći',
     competitionBoardNoTroopChange: 'Bez postrojbi',
     competitionBoardBiggestDriver: 'Najveći pokretač',
-    competitionBoardBaselineNoteSignup: 'Osnovica: zapis prijave za Natjecanje #12.',
+    competitionBoardBaselineNoteSignup: 'Osnovica: zapis prijave za Natjecanje #13.',
     competitionBoardBaselineNoteVtsScore: 'Prošla sezona: raniji VtsScore unos.',
     competitionBoardBaselineNoteAliveOnly:
       'Prošla sezona: raniji zapis bez podjele mrtvih postrojbi. Kasniji zapisi uključuju mrtve postrojbe u Snagu postrojbi i Ukupnu snagu.',
     competitionBoardFinalNoteSignup:
-      'Trenutačno: zapis prijave za natjecanje #12; završni unos ga zamjenjuje kad se njegovo razdoblje otvori.',
+      'Trenutačno: zapis prijave za natjecanje #13; završni unos ga zamjenjuje kad se njegovo razdoblje otvori.',
     competitionBoardStepBaselineSignup: 'Osobno: prošla sezona → prijava',
     competitionBoardStepSignupReupload: 'Natjecanje: prijava → završni unos',
     competitionBoardStepBaselineReupload: 'Osobno: prošla sezona → završni unos',
@@ -490,7 +490,7 @@ export const COMPETITION_BOARD_COPY = Object.freeze({
     competitionBoardFieldRoyalTech: 'Moć kraljevske tehnologije',
   }),
   id: Object.freeze({
-    competitionBoardTitle: 'Papan pertumbuhan Kompetisi #12',
+    competitionBoardTitle: 'Papan pertumbuhan Kompetisi #13',
     competitionBoardIntro:
       'Pertumbuhan kompetisi: peringkat mengurutkan pertumbuhan Total Power dari pendaftaran setiap pemain hingga unggahan finalnya. Perbandingan dengan musim lalu adalah pelacak pertumbuhan pribadi. Peringkat seri diputus dengan pertumbuhan absolut.',
     competitionBoardPublished: 'Diperbarui {date}',
@@ -532,12 +532,12 @@ export const COMPETITION_BOARD_COPY = Object.freeze({
     competitionBoardTotalChange: 'Perubahan Total Power',
     competitionBoardNoTroopChange: 'Tanpa pasukan',
     competitionBoardBiggestDriver: 'Pendorong terbesar',
-    competitionBoardBaselineNoteSignup: 'Baseline: catatan pendaftaran Kompetisi #12.',
+    competitionBoardBaselineNoteSignup: 'Baseline: catatan pendaftaran Kompetisi #13.',
     competitionBoardBaselineNoteVtsScore: 'Musim lalu: unggahan VtsScore sebelumnya.',
     competitionBoardBaselineNoteAliveOnly:
       'Musim lalu: catatan sebelumnya tanpa rincian pasukan mati. Catatan berikutnya menyertakan pasukan mati pada Kekuatan pasukan dan Total Power.',
     competitionBoardFinalNoteSignup:
-      'Saat ini: catatan pendaftaran Kompetisi #12; unggahan final menggantikannya saat jendelanya dibuka.',
+      'Saat ini: catatan pendaftaran Kompetisi #13; unggahan final menggantikannya saat jendelanya dibuka.',
     competitionBoardStepBaselineSignup: 'Pribadi: musim lalu → pendaftaran',
     competitionBoardStepSignupReupload: 'Kompetisi: pendaftaran → unggahan final',
     competitionBoardStepBaselineReupload: 'Pribadi: musim lalu → unggahan final',
@@ -554,7 +554,7 @@ export const COMPETITION_BOARD_COPY = Object.freeze({
     competitionBoardFieldRoyalTech: 'Royal Tech Power',
   }),
   it: Object.freeze({
-    competitionBoardTitle: 'Classifica di crescita della Competizione #12',
+    competitionBoardTitle: 'Classifica di crescita della Competizione #13',
     competitionBoardIntro:
       'Crescita della competizione: la classifica ordina la crescita della Potenza totale dall’iscrizione di ogni giocatore al suo caricamento finale. Il confronto con la scorsa stagione è il monitoraggio personale della crescita. I pareggi si sciolgono con la crescita assoluta.',
     competitionBoardPublished: 'Aggiornata il {date}',
@@ -597,12 +597,12 @@ export const COMPETITION_BOARD_COPY = Object.freeze({
     competitionBoardTotalChange: 'Variazione della potenza totale',
     competitionBoardNoTroopChange: 'Senza truppe',
     competitionBoardBiggestDriver: 'Fattore principale',
-    competitionBoardBaselineNoteSignup: 'Base: il record di iscrizione alla Competizione #12.',
+    competitionBoardBaselineNoteSignup: 'Base: il record di iscrizione alla Competizione #13.',
     competitionBoardBaselineNoteVtsScore: 'Scorsa stagione: un caricamento VtsScore precedente.',
     competitionBoardBaselineNoteAliveOnly:
       'Scorsa stagione: un record precedente senza distinzione di truppe morte. I record successivi includono le truppe morte nella Potenza delle truppe e nella Potenza totale.',
     competitionBoardFinalNoteSignup:
-      'Attuale: il registro di iscrizione della Competizione #12; il caricamento finale lo sostituisce quando si apre la sua finestra.',
+      'Attuale: il registro di iscrizione della Competizione #13; il caricamento finale lo sostituisce quando si apre la sua finestra.',
     competitionBoardStepBaselineSignup: 'Personale: scorsa stagione → iscrizione',
     competitionBoardStepSignupReupload: 'Competizione: iscrizione → caricamento finale',
     competitionBoardStepBaselineReupload: 'Personale: scorsa stagione → caricamento finale',
@@ -619,7 +619,7 @@ export const COMPETITION_BOARD_COPY = Object.freeze({
     competitionBoardFieldRoyalTech: 'Potere della Tecnologia Reale',
   }),
   kr: Object.freeze({
-    competitionBoardTitle: '대회 #12 성장 보드',
+    competitionBoardTitle: '대회 #13 성장 보드',
     competitionBoardIntro:
       '대회 성장: 순위는 각 플레이어의 등록부터 최종 업로드까지의 총 전투력 성장을 기준으로 합니다. 지난 시즌 비교는 개인 성장 추적입니다. 동률은 절대 성장으로 가릅니다.',
     competitionBoardPublished: '업데이트: {date}',
@@ -661,12 +661,12 @@ export const COMPETITION_BOARD_COPY = Object.freeze({
     competitionBoardTotalChange: '총 전투력 변화',
     competitionBoardNoTroopChange: '병력 제외',
     competitionBoardBiggestDriver: '최대 요인',
-    competitionBoardBaselineNoteSignup: '기준: 대회 #12 등록 기록.',
+    competitionBoardBaselineNoteSignup: '기준: 대회 #13 등록 기록.',
     competitionBoardBaselineNoteVtsScore: '지난 시즌: 이전 VtsScore 업로드입니다.',
     competitionBoardBaselineNoteAliveOnly:
       '지난 시즌: 전사 병력 구분이 없는 이전 기록입니다. 이후 기록에는 전투력과 총 전투력에 전사 병력이 포함됩니다.',
     competitionBoardFinalNoteSignup:
-      '현재: 제12회 대회 등록 기록입니다. 최종 업로드가 해당 기간에 열리면 이를 대체합니다.',
+      '현재: 제13회 대회 등록 기록입니다. 최종 업로드가 해당 기간에 열리면 이를 대체합니다.',
     competitionBoardStepBaselineSignup: '개인: 지난 시즌 → 등록',
     competitionBoardStepSignupReupload: '대회: 등록 → 최종 업로드',
     competitionBoardStepBaselineReupload: '개인: 지난 시즌 → 최종 업로드',
@@ -683,7 +683,7 @@ export const COMPETITION_BOARD_COPY = Object.freeze({
     competitionBoardFieldRoyalTech: '로열 테크 전투력',
   }),
   ru: Object.freeze({
-    competitionBoardTitle: 'Таблица роста соревнования №12',
+    competitionBoardTitle: 'Таблица роста соревнования №13',
     competitionBoardIntro:
       'Рост в соревновании: рейтинг ранжирует рост Общей силы от регистрации каждого игрока до его финальной загрузки. Сравнение с прошлым сезоном — это личный трекер роста. При равенстве сравнивается абсолютный рост.',
     competitionBoardPublished: 'Обновлено {date}',
@@ -725,12 +725,12 @@ export const COMPETITION_BOARD_COPY = Object.freeze({
     competitionBoardTotalChange: 'Изменение общей силы',
     competitionBoardNoTroopChange: 'Без войск',
     competitionBoardBiggestDriver: 'Главный фактор',
-    competitionBoardBaselineNoteSignup: 'База: запись регистрации на соревнование №12.',
+    competitionBoardBaselineNoteSignup: 'База: запись регистрации на соревнование №13.',
     competitionBoardBaselineNoteVtsScore: 'Прошлый сезон: более ранняя загрузка VtsScore.',
     competitionBoardBaselineNoteAliveOnly:
       'Прошлый сезон: более ранняя запись без разделения погибших войск. В более поздних записях погибшие войска учтены в Силе войск и Общей силе.',
     competitionBoardFinalNoteSignup:
-      'Текущее: запись регистрации соревнования №12; финальная загрузка заменит её, когда откроется окно.',
+      'Текущее: запись регистрации соревнования №13; финальная загрузка заменит её, когда откроется окно.',
     competitionBoardStepBaselineSignup: 'Личное: прошлый сезон → регистрация',
     competitionBoardStepSignupReupload: 'Соревнование: регистрация → финальная загрузка',
     competitionBoardStepBaselineReupload: 'Личное: прошлый сезон → финальная загрузка',
@@ -747,7 +747,7 @@ export const COMPETITION_BOARD_COPY = Object.freeze({
     competitionBoardFieldRoyalTech: 'Сила королевских технологий',
   }),
   tr: Object.freeze({
-    competitionBoardTitle: 'Yarışma #12 büyüme tablosu',
+    competitionBoardTitle: 'Yarışma #13 büyüme tablosu',
     competitionBoardIntro:
       'Yarışma büyümesi: sıralama, her oyuncunun kaydından nihai yüklemesine kadar Toplam Güç büyümesini sıralar. Geçen sezon karşılaştırması kişisel büyüme takibidir. Eşitlikler mutlak büyümeyle çözülür.',
     competitionBoardPublished: '{date} tarihinde güncellendi',
@@ -789,12 +789,12 @@ export const COMPETITION_BOARD_COPY = Object.freeze({
     competitionBoardTotalChange: 'Toplam güç değişimi',
     competitionBoardNoTroopChange: 'Birlikler hariç',
     competitionBoardBiggestDriver: 'En büyük etken',
-    competitionBoardBaselineNoteSignup: 'Başlangıç: Yarışma #12 kayıt kaydı.',
+    competitionBoardBaselineNoteSignup: 'Başlangıç: Yarışma #13 kayıt kaydı.',
     competitionBoardBaselineNoteVtsScore: 'Geçen sezon: daha eski bir VtsScore yüklemesi.',
     competitionBoardBaselineNoteAliveOnly:
       'Geçen sezon: ölü asker ayrımı olmayan eski bir kayıt. Sonraki kayıtlarda ölü askerler Asker Gücü ve Toplam Güç içinde yer alır.',
     competitionBoardFinalNoteSignup:
-      'Güncel: 12. Yarışma kayıt kaydı; nihai yükleme, penceresi açıldığında onun yerini alır.',
+      'Güncel: 13. Yarışma kayıt kaydı; nihai yükleme, penceresi açıldığında onun yerini alır.',
     competitionBoardStepBaselineSignup: 'Kişisel: geçen sezon → kayıt',
     competitionBoardStepSignupReupload: 'Yarışma: kayıt → nihai yükleme',
     competitionBoardStepBaselineReupload: 'Kişisel: geçen sezon → nihai yükleme',
@@ -811,7 +811,7 @@ export const COMPETITION_BOARD_COPY = Object.freeze({
     competitionBoardFieldRoyalTech: 'Kraliyet Teknoloji gücü',
   }),
   zh: Object.freeze({
-    competitionBoardTitle: '第12届比赛成长榜',
+    competitionBoardTitle: '第13届比赛成长榜',
     competitionBoardIntro:
       '竞赛成长：排行榜按每位玩家从报名到最终上传的总战力成长排名。上赛季对比是个人成长追踪。平局以绝对成长决出。',
     competitionBoardPublished: '更新于 {date}',
@@ -850,11 +850,11 @@ export const COMPETITION_BOARD_COPY = Object.freeze({
     competitionBoardTotalChange: '总战力变化',
     competitionBoardNoTroopChange: '不含部队',
     competitionBoardBiggestDriver: '最大驱动因素',
-    competitionBoardBaselineNoteSignup: '基准：第12届比赛报名记录。',
+    competitionBoardBaselineNoteSignup: '基准：第13届比赛报名记录。',
     competitionBoardBaselineNoteVtsScore: '上赛季：较早的 VtsScore 上传。',
     competitionBoardBaselineNoteAliveOnly:
       '上赛季：较早的记录没有阵亡部队区分。后续记录在部队战力和总战力中包含阵亡部队。',
-    competitionBoardFinalNoteSignup: '当前：第12届比赛报名记录；最终上传在其窗口开启时取代它。',
+    competitionBoardFinalNoteSignup: '当前：第13届比赛报名记录；最终上传在其窗口开启时取代它。',
     competitionBoardStepBaselineSignup: '个人：上赛季 → 报名',
     competitionBoardStepSignupReupload: '竞赛：报名 → 最终上传',
     competitionBoardStepBaselineReupload: '个人：上赛季 → 最终上传',

@@ -1747,6 +1747,7 @@ const kr = {
   edenX1VoteNoSimilarMember: '비슷한 멤버를 찾을 수 없습니다.',
   edenX1VoteSavingShort: '저장 중...',
   edenX1VoteSyncFailed: '투표가 동기화되지 않았습니다: {error}',
+  edenX1VoteClaimLimit: '이 브라우저에서는 이번 시즌에 이미 3명의 멤버 이름으로 투표했습니다. 누군가 당신의 이름으로 투표했다면 리더에게 삭제를 요청하세요.',
   edenX1ModalPlayerBreakdown: '플레이어 분석',
   adminModalPlayerBreakdown: '플레이어 분석',
   adminModalActiveHours: '활동 시간(게임 시간)',
@@ -1758,6 +1759,9 @@ const kr = {
   adminActivityTargets: '대상',
   adminVoteCandidateTotals: '후보 합계',
   adminVoteBallots: '투표',
+  adminVoteFlagSharedSession: '같은 브라우저가 {count}명의 멤버 이름으로 투표함',
+  adminVoteFlagAccountName: '로그인한 계정의 게임 이름: {name}',
+  adminVoteFlagSummary: '검토가 필요한 투표 {count}건. 리더는 다른 사람 이름으로 제출된 투표를 삭제할 수 있습니다.',
 
   edenX1VoteOpen: '투표 오픈',
   edenX1VoteClosingSoon: '투표 곧 마감',
@@ -2172,7 +2176,7 @@ const kr = {
   adminVtsScoreExportEmpty: '아직 내보낼 업로드가 없습니다.',
   adminVtsScoreExportFailed: '이미지를 만들 수 없습니다.',
   adminVtsScoreExportDone: '순위표 이미지를 다운로드했습니다.',
-  c12Title: '대회 #12 성장',
+  c12Title: '대회 #13 성장',
   c12Hint:
     '총 전투력 성장률(%)로 정렬된 2026 읽기 전용 미리보기입니다. 공개 보드는 이전 시즌을 자동으로 연결합니다.',
   c12NotRanked: '순위 없음',
@@ -2244,17 +2248,17 @@ const kr = {
   adminBohSignupRocLevel: 'ROC 레벨',
   adminBohSignupFightingFirst: '첫 번째 전투 시간',
   adminBohSignupFightingSecond: '두 번째 전투 시간',
-  adminCompScheduleTitle: '12회 대회 일정',
+  adminCompScheduleTitle: '13회 대회 일정',
   adminCompScheduleHelp:
     '모든 시간을 게임 시간(UTC−2)으로 입력하세요. 각 시간 옆에 현지 시간이 표시됩니다.',
   adminCompScheduleAutoNote:
     '사이트가 이 일정에 따라 약 10분 이내에 등록을 자동으로 열고 닫습니다. 일정이 있는 동안에는 아래의 열림 스위치가 무시됩니다.',
   adminCompScheduleLegacyWarning:
-    '활성 시즌이 아직 season-2026이며, 지난 시즌의 등록이 들어 있습니다. 일정을 저장하려면 12회 대회용 시즌이 먼저 필요합니다.',
-  adminCompScheduleStartSeason: '12회 대회 시즌 시작',
-  adminCompScheduleStartingSeason: '12회 대회 시즌을 시작하는 중…',
+    '활성 시즌에 아직 이전 대회의 등록이 들어 있습니다. 일정을 저장하려면 13회 대회용 시즌이 먼저 필요합니다.',
+  adminCompScheduleStartSeason: '13회 대회 시즌 시작',
+  adminCompScheduleStartingSeason: '13회 대회 시즌을 시작하는 중…',
   adminCompScheduleSeasonStarted:
-    '12회 대회 시즌이 활성화되었습니다. 이제 일정을 저장할 수 있습니다.',
+    '13회 대회 시즌이 활성화되었습니다. 이제 일정을 저장할 수 있습니다.',
   adminCompScheduleTitleLabel: '제목',
   adminCompScheduleSeasonLabel: '시즌',
   adminCompScheduleDateLabel: '게임 날짜',
@@ -2264,8 +2268,9 @@ const kr = {
   adminCompScheduleNow: '현재: 게임 {game} · 현지 시간 {local}',
   adminCompScheduleDefaultStart: '시작 날짜 (게임 일자)',
   adminCompScheduleFillDefault: '2주 기본값 채우기',
+  adminCompScheduleFillMonth: '1개월 기본값 채우기',
   adminCompScheduleDefaultHelp:
-    '기본 일정은 시작 날짜부터 2주간 진행됩니다. 모든 단계는 게임 시간 00:00에 열리고 22:00에 닫힙니다. 항목을 확인한 뒤 「일정 저장」을 누르세요. 그 전에는 저장되지 않습니다.',
+    '기본 일정은 시작 날짜부터 2주 또는 1개월간 진행됩니다. 모든 단계는 게임 시간 00:00에 열리고 22:00에 닫힙니다. 1개월 기본 일정에서는 가입이 초기화 직전인 23:59에 마감됩니다. 항목을 확인한 뒤 「일정 저장」을 누르세요. 그 전에는 저장되지 않습니다.',
   adminCompScheduleOpensAt: '등록 시작',
   adminCompSchedulePhase1ClosesAt: '1단계 마감(신규 등록 없음)',
   adminCompScheduleDeadlineAt: '마감(마지막 수정)',
@@ -2281,7 +2286,7 @@ const kr = {
   adminCompScheduleNone: '저장된 일정이 없습니다. 등록은 아래 열림 스위치를 따릅니다.',
   adminCompScheduleErrorSeason: '대회 일정을 잡기 전에 아래에서 활성 시즌을 저장하세요.',
   adminCompScheduleErrorLegacySeason:
-    '먼저 12회 대회 시즌을 시작하세요. 일정은 지난 시즌 ID를 사용할 수 없습니다.',
+    '먼저 13회 대회 시즌을 시작하세요. 일정은 지난 시즌 ID를 사용할 수 없습니다.',
   adminCompScheduleErrorTitle: '제목은 최대 80자까지 가능합니다.',
   adminCompScheduleErrorMissing: '{field}: 게임 날짜와 게임 시간을 모두 입력하세요.',
   adminCompScheduleErrorOrder: '{field}은(는) {previous} 이후여야 합니다.',

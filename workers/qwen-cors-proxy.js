@@ -27,15 +27,17 @@ import { workerOperationPaused } from './operations-gate.js';
 //   BOH_OCR_RATE_LIMITER Durable Object binding; missing durable coordination
 //   fails closed. BOH_OCR_RATE_LIMIT_MODE=memory-test is only for explicit unit
 //   tests and local harnesses.
-//   RATE_LIMIT_KV=<KV namespace binding>
-//   RATE_LIMIT_WINDOW_SECONDS=60
-//   RATE_LIMIT_MAX_REQUESTS=30
+//   The generic Admin OCR route (POST /) requires a Firebase ID token with the
+//   `admin` custom claim plus App Check, and admits requests through the same
+//   BOH_OCR_RATE_LIMITER Durable Object under its own coordinator:
+//   RATE_LIMIT_WINDOW_SECONDS=60 / RATE_LIMIT_MAX_REQUESTS=30 per admin, and
+//   ADMIN_OCR_GLOBAL_RATE_LIMIT_WINDOW_SECONDS=60 /
+//   ADMIN_OCR_GLOBAL_RATE_LIMIT_MAX_REQUESTS=240 overall.
 //   MAX_BODY_BYTES=5242880
 
-const WORKER_BUILD_ID = '2026-09-17.1';
+const WORKER_BUILD_ID = '2026-11-28.1';
 const DEFAULT_DASHSCOPE_BASE_URL = 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1';
 const DEFAULT_DASHSCOPE_MODEL = 'qwen-vl-plus';
-const APP_CHECK_JWKS_URL = 'https://firebaseappcheck.googleapis.com/v1beta/jwks';
 const DEFAULT_ALLOWED_ORIGINS = [
   'https://roc-vts.com',
   'http://localhost:5173',
@@ -92,6 +94,11 @@ const BOH_OCR_RATE_LIMIT_MODE_DURABLE = 'durable';
 const BOH_OCR_RATE_LIMIT_MODE_MEMORY_TEST = 'memory-test';
 const BOH_OCR_RATE_LIMIT_INTERNAL_URL = 'https://boh-rate-limit.internal/consume';
 const BOH_OCR_RATE_LIMIT_COORDINATOR_NAME = 'boh-ocr:coordinator';
+// The Admin OCR route shares the durable limiter class but keeps its own
+// coordinator, so its global budget never competes with All-Star uploads.
+const ADMIN_OCR_RATE_LIMIT_COORDINATOR_NAME = 'admin-ocr:coordinator';
+const DEFAULT_ADMIN_OCR_GLOBAL_RATE_LIMIT_WINDOW_SECONDS = 60;
+const DEFAULT_ADMIN_OCR_GLOBAL_RATE_LIMIT_MAX_REQUESTS = 240;
 const BOH_OCR_ACTOR_HASH_PATTERN = /^[0-9a-f]{64}$/u;
 const FIRESTORE_DOCUMENTS_BASE_URL = 'https://firestore.googleapis.com/v1/projects';
 const BOH_MEMBER_GRANT_COLLECTION = 'boh_allstar_member_grants';
@@ -104,9 +111,7 @@ const BOH_MEMBER_GRANT_FIELDS = Object.freeze([
   'uid',
 ]);
 const MAX_BOH_MEMBER_GRANT_RESPONSE_BYTES = 16 * 1024;
-const memoryRateLimit = new Map();
 const bohMemoryRateLimit = new Map();
-let appCheckJwksCache = null;
 
 export function resolveDashscopeChatCompletionsUrl(env = {}) {
   const configured = String(env.DASHSCOPE_BASE_URL || DEFAULT_DASHSCOPE_BASE_URL).trim();
@@ -265,8 +270,10 @@ function json(data, init = {}, request, env) {
 function statusPayload(request, env) {
   const origin = request.headers.get('Origin') || '';
   const upstream = dashscopeEndpointDetails(env);
-  const rateLimitDurable = Boolean(env.RATE_LIMIT_KV);
   const bohRateLimitBackend = bohRateLimitBackendStatus(env);
+  // The Admin OCR route and the All-Star route share one Durable Object class
+  // and the same production mode, so they report the same backend.
+  const rateLimitDurable = bohRateLimitBackend === 'durable-object';
   const configuredModels = getConfiguredDashscopeModels(env);
   const fallbackModels = parseCsvEnv(env.DASHSCOPE_FALLBACK_MODELS).slice(0, MAX_FALLBACK_MODELS);
   return {
@@ -282,7 +289,8 @@ function statusPayload(request, env) {
     modelCount: configuredModels.length,
     fallbackModelCount: fallbackModels.length,
     rateLimitDurable,
-    rateLimitBackend: rateLimitDurable ? 'kv' : 'memory',
+    rateLimitBackend: bohRateLimitBackend,
+    adminAuthRequired: true,
     bohRateLimitReady: bohRateLimitBackend === 'durable-object',
     bohRateLimitBackend,
     workerBuild: WORKER_BUILD_ID,
@@ -297,55 +305,6 @@ function statusPayload(request, env) {
 function numericEnv(env, key, fallback) {
   const value = Number(env[key]);
   return Number.isFinite(value) && value > 0 ? value : fallback;
-}
-
-function getClientIp(request) {
-  return (
-    request.headers.get('CF-Connecting-IP') ||
-    request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() ||
-    'unknown'
-  );
-}
-
-function pruneMemoryRateLimit(now) {
-  for (const [key, entry] of memoryRateLimit.entries()) {
-    if (entry.resetAt <= now) memoryRateLimit.delete(key);
-  }
-}
-
-async function checkRateLimit(request, env) {
-  const ip = getClientIp(request);
-  const windowSeconds = numericEnv(
-    env,
-    'RATE_LIMIT_WINDOW_SECONDS',
-    DEFAULT_RATE_LIMIT_WINDOW_SECONDS
-  );
-  const maxRequests = numericEnv(env, 'RATE_LIMIT_MAX_REQUESTS', DEFAULT_RATE_LIMIT_MAX_REQUESTS);
-  const now = Date.now();
-  const windowId = Math.floor(now / (windowSeconds * 1000));
-  const key = `qwen:${ip}:${windowId}`;
-
-  if (env.RATE_LIMIT_KV) {
-    const current = Number((await env.RATE_LIMIT_KV.get(key)) || '0');
-    if (current >= maxRequests) {
-      return {
-        allowed: false,
-        retryAfter: windowSeconds - Math.floor((now / 1000) % windowSeconds),
-      };
-    }
-    await env.RATE_LIMIT_KV.put(key, String(current + 1), { expirationTtl: windowSeconds * 2 });
-    return { allowed: true };
-  }
-
-  pruneMemoryRateLimit(now);
-  const resetAt = (windowId + 1) * windowSeconds * 1000;
-  const current = memoryRateLimit.get(key) || { count: 0, resetAt };
-  if (current.count >= maxRequests) {
-    return { allowed: false, retryAfter: Math.max(1, Math.ceil((current.resetAt - now) / 1000)) };
-  }
-  current.count += 1;
-  memoryRateLimit.set(key, current);
-  return { allowed: true };
 }
 
 export function requestBodySize(request) {
@@ -1051,6 +1010,7 @@ function consumeBohMemoryLimit(key, maximum, windowSeconds, now, maximumKeys) {
 
 async function consumeBohDurableLimits({
   env,
+  coordinatorName = BOH_OCR_RATE_LIMIT_COORDINATOR_NAME,
   actorHash,
   actorMaximum,
   actorWindowSeconds,
@@ -1064,7 +1024,7 @@ async function consumeBohDurableLimits({
     return { allowed: false, unavailable: true, retryAfter: actorWindowSeconds };
   }
   try {
-    const stub = namespace.getByName(BOH_OCR_RATE_LIMIT_COORDINATOR_NAME);
+    const stub = namespace.getByName(coordinatorName);
     if (typeof stub?.fetch !== 'function') {
       return { allowed: false, unavailable: true, retryAfter: actorWindowSeconds };
     }
@@ -1175,6 +1135,77 @@ export async function checkBohStatsOcrRateLimit(request, env, uid) {
     globalMaximum,
     globalWindowSeconds,
     maximumActors: maximumKeys,
+    now,
+  });
+}
+
+/**
+ * Admin OCR admission. The authenticated admin UID is the actor (hashed, never
+ * stored raw); a separate global bucket caps total provider spend per window.
+ * Production runs on the BohOcrRateLimiter Durable Object and fails closed
+ * when it is missing; isolate memory is only for the explicit test mode.
+ */
+export async function checkAdminOcrRateLimit(env, uid) {
+  const now = Date.now();
+  const actorWindowSeconds = boundedNumericEnv(
+    env,
+    'RATE_LIMIT_WINDOW_SECONDS',
+    DEFAULT_RATE_LIMIT_WINDOW_SECONDS,
+    10,
+    3600
+  );
+  const actorMaximum = boundedNumericEnv(
+    env,
+    'RATE_LIMIT_MAX_REQUESTS',
+    DEFAULT_RATE_LIMIT_MAX_REQUESTS,
+    1,
+    60
+  );
+  const globalWindowSeconds = boundedNumericEnv(
+    env,
+    'ADMIN_OCR_GLOBAL_RATE_LIMIT_WINDOW_SECONDS',
+    DEFAULT_ADMIN_OCR_GLOBAL_RATE_LIMIT_WINDOW_SECONDS,
+    60,
+    3600
+  );
+  const globalMaximum = boundedNumericEnv(
+    env,
+    'ADMIN_OCR_GLOBAL_RATE_LIMIT_MAX_REQUESTS',
+    DEFAULT_ADMIN_OCR_GLOBAL_RATE_LIMIT_MAX_REQUESTS,
+    1,
+    10_000
+  );
+  const actorHash = await sha256Hex(`admin-ocr:${uid}`);
+  const mode = bohRateLimitMode(env);
+  if (mode === BOH_OCR_RATE_LIMIT_MODE_MEMORY_TEST) {
+    const actor = consumeBohMemoryLimit(
+      `admin-ocr:actor:${actorHash}`,
+      actorMaximum,
+      actorWindowSeconds,
+      now,
+      DEFAULT_BOH_OCR_MEMORY_RATE_LIMIT_MAX_KEYS
+    );
+    if (!actor.allowed) return actor;
+    return consumeBohMemoryLimit(
+      'admin-ocr:global',
+      globalMaximum,
+      globalWindowSeconds,
+      now,
+      DEFAULT_BOH_OCR_MEMORY_RATE_LIMIT_MAX_KEYS
+    );
+  }
+  if (mode !== BOH_OCR_RATE_LIMIT_MODE_DURABLE) {
+    return { allowed: false, unavailable: true, retryAfter: actorWindowSeconds };
+  }
+  return consumeBohDurableLimits({
+    env,
+    coordinatorName: ADMIN_OCR_RATE_LIMIT_COORDINATOR_NAME,
+    actorHash,
+    actorMaximum,
+    actorWindowSeconds,
+    globalMaximum,
+    globalWindowSeconds,
+    maximumActors: DEFAULT_BOH_OCR_MEMORY_RATE_LIMIT_MAX_KEYS,
     now,
   });
 }
@@ -2119,104 +2150,6 @@ export async function proxyDashscopeWithFallback(payload, attempts, request, env
   );
 }
 
-function base64UrlDecode(value) {
-  const normalized = value.replace(/-/g, '+').replace(/_/g, '/');
-  const padded = normalized.padEnd(Math.ceil(normalized.length / 4) * 4, '=');
-  const binary = atob(padded);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
-  return bytes;
-}
-
-function parseJwt(token) {
-  const parts = String(token || '').split('.');
-  if (parts.length !== 3) throw new Error('App Check token must be a JWT');
-  const decoder = new TextDecoder();
-  return {
-    header: JSON.parse(decoder.decode(base64UrlDecode(parts[0]))),
-    payload: JSON.parse(decoder.decode(base64UrlDecode(parts[1]))),
-    signature: base64UrlDecode(parts[2]),
-    signingInput: new TextEncoder().encode(`${parts[0]}.${parts[1]}`),
-  };
-}
-
-async function appCheckJwks() {
-  const now = Date.now();
-  if (appCheckJwksCache && appCheckJwksCache.expiresAt > now) return appCheckJwksCache.keys;
-  const res = await fetch(APP_CHECK_JWKS_URL, { cache: 'no-store' });
-  if (!res.ok) throw new Error('Could not fetch Firebase App Check keys');
-  const body = await res.json();
-  const maxAge = /max-age=(\d+)/i.exec(res.headers.get('Cache-Control') || '')?.[1];
-  const ttlMs = Math.max(60, Number(maxAge) || 3600) * 1000;
-  appCheckJwksCache = { keys: body.keys || [], expiresAt: now + ttlMs };
-  return appCheckJwksCache.keys;
-}
-
-async function verifyAppCheck(request, env) {
-  const projectNumber = String(env.FIREBASE_APP_CHECK_PROJECT_NUMBER || '').trim();
-  if (!projectNumber) {
-    return {
-      ok: false,
-      status: 503,
-      error: 'OCR worker is missing FIREBASE_APP_CHECK_PROJECT_NUMBER',
-    };
-  }
-
-  const token = request.headers.get('X-Firebase-AppCheck') || '';
-  if (!token) return { ok: false, status: 401, error: 'Missing Firebase App Check token' };
-
-  try {
-    const parsed = parseJwt(token);
-    if (parsed.header.alg !== 'RS256' || !parsed.header.kid) {
-      return { ok: false, status: 401, error: 'Invalid Firebase App Check token' };
-    }
-
-    const keys = await appCheckJwks();
-    const jwk = keys.find((key) => key.kid === parsed.header.kid);
-    if (!jwk) return { ok: false, status: 401, error: 'Unknown Firebase App Check key' };
-
-    const cryptoKey = await crypto.subtle.importKey(
-      'jwk',
-      jwk,
-      { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' },
-      false,
-      ['verify']
-    );
-    const verified = await crypto.subtle.verify(
-      'RSASSA-PKCS1-v1_5',
-      cryptoKey,
-      parsed.signature,
-      parsed.signingInput
-    );
-    if (!verified) return { ok: false, status: 401, error: 'Invalid Firebase App Check signature' };
-
-    const now = Math.floor(Date.now() / 1000);
-    const expectedAudience = `projects/${projectNumber}`;
-    const audience = Array.isArray(parsed.payload.aud) ? parsed.payload.aud : [parsed.payload.aud];
-    const expectedIssuer = `https://firebaseappcheck.googleapis.com/${projectNumber}`;
-    if (parsed.payload.iss !== expectedIssuer || !audience.includes(expectedAudience)) {
-      return {
-        ok: false,
-        status: 401,
-        error: 'Firebase App Check token is for a different project',
-      };
-    }
-    if (typeof parsed.payload.exp !== 'number' || parsed.payload.exp <= now) {
-      return { ok: false, status: 401, error: 'Firebase App Check token expired' };
-    }
-    if (typeof parsed.payload.nbf === 'number' && parsed.payload.nbf > now) {
-      return { ok: false, status: 401, error: 'Firebase App Check token is not active yet' };
-    }
-    const expectedAppId = String(env.FIREBASE_APP_CHECK_APP_ID || '').trim();
-    if (expectedAppId && parsed.payload.sub !== expectedAppId) {
-      return { ok: false, status: 401, error: 'Firebase App Check token is for a different app' };
-    }
-    return { ok: true, appId: parsed.payload.sub || '' };
-  } catch (err) {
-    return { ok: false, status: 401, error: 'Invalid Firebase App Check token' };
-  }
-}
-
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -2256,11 +2189,46 @@ export default {
       return handleBohStatsOcr(request, env);
     }
 
-    const appCheck = await verifyAppCheck(request, env);
-    if (!appCheck.ok) {
-      return json({ error: appCheck.error }, { status: appCheck.status }, request, env);
+    // Leadership OCR spends the provider budget, so it needs the same proof as
+    // every other privileged call: a verified Firebase ID token carrying the
+    // admin claim, plus App Check. App Check alone is minted for any visitor.
+    const firebaseEnv = mappedBohFirebaseEnv(env);
+    if (
+      !firebaseEnv.FIREBASE_PROJECT_ID ||
+      !firebaseEnv.FIREBASE_PROJECT_NUMBER ||
+      !firebaseEnv.FIREBASE_APP_ID
+    ) {
+      return json(
+        { error: 'OCR authentication is not configured.', code: 'ocr_not_configured' },
+        { status: 503 },
+        request,
+        env
+      );
     }
-    if (await workerOperationPaused(env, ['uploads'])) {
+    let auth;
+    try {
+      auth = await authenticateFirebaseRequest(request, firebaseEnv);
+    } catch (error) {
+      const status = Number.isInteger(error?.status) ? error.status : 401;
+      return json(
+        {
+          error: error?.message || 'Firebase authentication failed.',
+          code: error?.code || 'auth_failed',
+        },
+        { status },
+        request,
+        env
+      );
+    }
+    if (auth.claims?.admin !== true) {
+      return json(
+        { error: 'Admin access is required for OCR uploads.', code: 'admin_required' },
+        { status: 403 },
+        request,
+        env
+      );
+    }
+    if (await workerOperationPaused(env, ['uploads'], { claims: auth.claims })) {
       return json({ error: 'OCR uploads are temporarily paused.' }, { status: 503 }, request, env);
     }
 
@@ -2275,10 +2243,21 @@ export default {
 
     const maxBodyBytes = numericEnv(env, 'MAX_BODY_BYTES', DEFAULT_MAX_BODY_BYTES);
 
-    const rateLimit = await checkRateLimit(request, env);
+    const rateLimit = await checkAdminOcrRateLimit(env, auth.uid);
     if (!rateLimit.allowed) {
+      if (rateLimit.unavailable) {
+        return json(
+          {
+            error: 'OCR is temporarily unavailable. Please retry shortly.',
+            code: 'rate_limit_unavailable',
+          },
+          { status: 503 },
+          request,
+          env
+        );
+      }
       return json(
-        { error: 'Rate limit exceeded. Please retry shortly.' },
+        { error: 'Rate limit exceeded. Please retry shortly.', code: 'rate_limited' },
         {
           status: 429,
           headers: {

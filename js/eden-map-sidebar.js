@@ -8,6 +8,7 @@ import {
 } from './eden-map-data.js';
 import { getStructureIcon, isIconReady } from './eden-map-assets.js?v=20260708_101500';
 import {
+  escapeEdenHtml,
   estimateTravelMinutes,
   formatTravelTime,
   fuzzyIncludes,
@@ -188,7 +189,7 @@ export function renderSidebar(state) {
         ? getActiveTeamIds(plan)
             .map((tid) => {
               const t = getTeamInfo(plan, tid);
-              return `<option value="${tid}" ${tm.team === tid ? 'selected' : ''}>${t.name}</option>`;
+              return `<option value="${escapeEdenHtml(tid)}" ${tm.team === tid ? 'selected' : ''}>${escapeEdenHtml(t.name)}</option>`;
             })
             .join('')
         : '';
@@ -215,7 +216,7 @@ export function renderSidebar(state) {
             </select>
           </label>
           <label class="eden-guild-label">${edenT('edenGuildLabel')}
-            <input id="edenGuildInput" value="${selected.guild || ''}" placeholder="${edenT('edenGuildPh')}" />
+            <input id="edenGuildInput" value="${escapeEdenHtml(selected.guild || '')}" placeholder="${edenT('edenGuildPh')}" />
           </label>
           ${
             isTeamPlanEnabled(plan)
@@ -228,10 +229,10 @@ export function renderSidebar(state) {
               </select>
             </label>
             <label class="eden-guild-label">${edenT('edenTeamTimeLabel')}
-              <input id="edenTeamTime" type="text" inputmode="numeric" maxlength="5" value="${tm.gameTime || ''}" placeholder="${edenT('edenTeamTimePh')}" />
+              <input id="edenTeamTime" type="text" inputmode="numeric" maxlength="5" value="${escapeEdenHtml(tm.gameTime || '')}" placeholder="${edenT('edenTeamTimePh')}" />
             </label>
             <label class="eden-guild-label">${edenT('edenTeamNoteLabel')}
-              <input id="edenTeamNote" type="text" maxlength="48" value="${tm.note || ''}" placeholder="${edenT('edenTeamNotePh')}" />
+              <input id="edenTeamNote" type="text" maxlength="48" value="${escapeEdenHtml(tm.note || '')}" placeholder="${edenT('edenTeamNotePh')}" />
             </label>
           </div>`
               : ''
@@ -265,12 +266,12 @@ export function renderSidebar(state) {
           : `<span class="eden-struct-dot" style="background:${meta?.color}"></span>`;
         const rowClass = CATEGORY_ROW_CLASS[meta?.category] || '';
         const ring = STATUS_COLORS[getStructureStatus(plan, s)] || STATUS_COLORS.neutral;
-        return `<button type="button" class="eden-struct-row ${rowClass} ${selectedId === s.id ? 'active' : ''}" data-id="${s.id}">
+        return `<button type="button" class="eden-struct-row ${rowClass} ${selectedId === s.id ? 'active' : ''}" data-id="${escapeEdenHtml(s.id)}">
         <span class="eden-status-ring" style="--ring:${ring}"></span>
         ${thumb}
         <span class="eden-struct-info"><strong>${getEdenStructureDisplayLabel(s.type)}</strong> ${s.zone} <em>${s.x}:${s.y}</em></span>
         <span class="eden-struct-pts">${meta?.points} ${edenMapText('ov')}</span>
-        ${team ? `<span class="eden-team-pill" style="--team-color:${team.color}" title="${team.name}${tm.gameTime ? ' @ ' + tm.gameTime : ''}">${tm.gameTime || team.name.slice(-1)}</span>` : ''}
+        ${team ? `<span class="eden-team-pill" style="--team-color:${team.color}" title="${escapeEdenHtml(`${team.name}${tm.gameTime ? ' @ ' + tm.gameTime : ''}`)}">${escapeEdenHtml(tm.gameTime || team.name.slice(-1))}</span>` : ''}
         ${isTarget ? '<span class="eden-target-star">★</span>' : ''}
       </button>`;
       })

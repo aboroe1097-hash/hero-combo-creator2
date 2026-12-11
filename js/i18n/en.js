@@ -438,7 +438,7 @@ const en = {
   adminVtsScoreExportEmpty: 'No uploads to export yet.',
   adminVtsScoreExportFailed: 'Could not build the image.',
   adminVtsScoreExportDone: 'Leader board image downloaded.',
-  c12Title: 'Competition #12 growth',
+  c12Title: 'Competition #13 growth',
   c12Hint:
     'Read-only 2026 preview ranked by Total Power growth %. The public board matches prior seasons automatically.',
   c12NotRanked: 'Not ranked',
@@ -2183,9 +2183,13 @@ const en = {
   adminActivityTargets: 'Targets',
   adminVoteCandidateTotals: 'Candidate totals',
   adminVoteBallots: 'Ballots',
+  adminVoteFlagSharedSession: 'Same browser voted as {count} members',
+  adminVoteFlagAccountName: 'Signed-in account plays as {name}',
+  adminVoteFlagSummary: "{count} ballots flagged for review. A leader can clear a ballot cast in someone else's name.",
   edenX1VoteNoSimilarMember: 'No similar member found.',
   edenX1VoteSavingShort: 'Saving...',
   edenX1VoteSyncFailed: 'Vote did not sync: {error}',
+  edenX1VoteClaimLimit: 'This browser has already voted under 3 member names this season. If a ballot was cast in your name, ask a leader to clear it.',
 
   edenX1VoteOpen: 'Voting open',
   edenX1VoteClosingSoon: 'Voting closes soon',
@@ -2768,17 +2772,17 @@ const en = {
   adminBohSignupRocLevel: 'ROC level',
   adminBohSignupFightingFirst: 'First fighting time',
   adminBohSignupFightingSecond: 'Second fighting time',
-  adminCompScheduleTitle: 'Competition #12 schedule',
+  adminCompScheduleTitle: 'Competition #13 schedule',
   adminCompScheduleHelp:
     'Enter every time in game time (UTC−2). Your own local time is shown next to each one.',
   adminCompScheduleAutoNote:
     'The site opens and closes registration automatically from this schedule within ~10 minutes; the Open switch below is overridden while a schedule exists.',
   adminCompScheduleLegacyWarning:
-    "The active season is still season-2026, which holds last season's signups. Competition #12 needs its own season before the schedule can be saved.",
-  adminCompScheduleStartSeason: 'Start Competition #12 season',
-  adminCompScheduleStartingSeason: 'Starting the Competition #12 season…',
+    "The active season still holds an earlier competition's signups. Competition #13 needs its own season before the schedule can be saved.",
+  adminCompScheduleStartSeason: 'Start Competition #13 season',
+  adminCompScheduleStartingSeason: 'Starting the Competition #13 season…',
   adminCompScheduleSeasonStarted:
-    'The Competition #12 season is active. You can save the schedule now.',
+    'The Competition #13 season is active. You can save the schedule now.',
   adminCompScheduleTitleLabel: 'Title',
   adminCompScheduleSeasonLabel: 'Season',
   adminCompScheduleDateLabel: 'Game date',
@@ -2788,8 +2792,9 @@ const en = {
   adminCompScheduleNow: 'Now: game {game} · your time {local}',
   adminCompScheduleDefaultStart: 'Start date (game day)',
   adminCompScheduleFillDefault: 'Fill 2-week default',
+  adminCompScheduleFillMonth: 'Fill 1-month default',
   adminCompScheduleDefaultHelp:
-    'The default runs 2 weeks from the start date. Every phase opens at 00:00 and closes at 22:00 game time. Check the fields, then press Save schedule; nothing is saved before that.',
+    'The defaults run 2 weeks or 1 month from the start date. Every phase opens at 00:00 and closes at 22:00 game time; on the 1-month default, sign-up closes at 23:59, just before reset. Check the fields, then press Save schedule; nothing is saved before that.',
   adminCompScheduleOpensAt: 'Registration opens',
   adminCompSchedulePhase1ClosesAt: 'Phase 1 closes (no new sign-ups)',
   adminCompScheduleDeadlineAt: 'Deadline (last edits)',
@@ -2805,7 +2810,7 @@ const en = {
   adminCompScheduleNone: 'No schedule saved yet. Registration follows the Open switch below.',
   adminCompScheduleErrorSeason: 'Save an active season below before scheduling the competition.',
   adminCompScheduleErrorLegacySeason:
-    "Start the Competition #12 season first: the schedule cannot use last season's id.",
+    "Start the Competition #13 season first: the schedule cannot use last season's id.",
   adminCompScheduleErrorTitle: 'The title can be at most 80 characters.',
   adminCompScheduleErrorMissing: '{field}: enter both a game date and a game time.',
   adminCompScheduleErrorOrder: '{field} must be after {previous}.',

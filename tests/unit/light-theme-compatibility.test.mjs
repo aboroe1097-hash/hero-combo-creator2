@@ -165,13 +165,16 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 12024 since 16.6.16: the Artifact and DM Materials redesign grows it to 12022.7 KiB.
   // 12108 since 16.6.19: audited admin navigation and on-behalf member editor measure
   // 12104.0 KiB, retaining approximately 4 KiB for CI drift.
-  assert.match(sizeCheck, /totalJsBytes: 12108 \* 1024/);
+  // 12128 since 16.6.20: the audit fixes measure 12121.1 KiB net of dead-code removal.
+  // 12146 since 16.7.0: the downloads, PDF builder, admin and Velo 1.1 work measure 12140.4 KiB.
+  assert.match(sizeCheck, /totalJsBytes: 12146 \* 1024/);
   // 427 since 16.5.0 Phase 0: removing the unconsumed .u-* utilities from
   // atmosphere.css and four dead compatibility tokens from _tokens.css measured
   // 431,155 -> 428,135 bytes, so the ceiling drops by the verified reclaim.
   assert.match(sizeCheck, /entryCssBytes: 427 \* 1024/);
   assert.match(sizeCheck, /totalCssBytes: 1635 \* 1024/);
-  assert.match(sizeCheck, /totalDeployBytes: 33384 \* 1024/);
+  // 33480 since 16.6.20: PDFs embed pinned fonts and measure the same everywhere.
+  assert.match(sizeCheck, /totalDeployBytes: 33480 \* 1024/);
   // 736 since the 2027 signup revival: sharing js/all-star-boh-model.js between
   // the member route, the admin dashboard and the AI public-data adapter emits
   // two chunks no single route owned before (measured 733 files, three spare).

@@ -44,14 +44,7 @@ import {
   getHeroPlanStep,
   getNextHeroPlanResearch,
 } from './specialization-hero-plans.js';
-import {
-  F2P_PATH_ID,
-  getHeroImage,
-  getPathPreset,
-  getPathPresets,
-  paidHeroesForTroop,
-  rankPathPresets,
-} from './specialization-hero-paths.js';
+import { F2P_PATH_ID, getHeroImage, getPathPreset, paidHeroesForTroop, rankPathPresets } from './specialization-hero-paths.js';
 import {
   specializationTowersV2Text,
   resolveSpecializationTowersV2Locale,

@@ -99,7 +99,7 @@ test('the eager launcher stylesheet is available during local Vite development',
 });
 
 test('Velo 1.0 consent settings preserve grants and remain responsive', () => {
-  assert.match(assistantTemplate, /aria-label="Velo 1\.0">Velo 1\.0</);
+  assert.match(assistantTemplate, /aria-label="Velo 1\.1">Velo 1\.1</);
   assert.match(
     assistantTemplate,
     /id="aiConsentDialog"[\s\S]*aria-labelledby="aiConsentTitle"[\s\S]*aria-describedby="aiConsentDescription"/
@@ -203,7 +203,8 @@ test('Velo branding replaces provider-led assistant chrome with an animated masc
   );
   assert.match(assistantCss, /\.ai-message\[hidden\] \{[\s\S]*display: none;/);
   assert.match(assistantSource, /'malformed_tool_request'/);
-  assert.match(assistantSource, /deriveContextualActions\(bufferedText, translate\)/);
+  // Actions read the answer after Velo's [[next: …]] line is removed.
+  assert.match(assistantSource, /deriveContextualActions\(answerText, translate\)/);
   assert.match(assistantCss, /\.velo-mascot--message \.velo-mascot__helmet,[\s\S]*display: none;/);
   assert.match(assistantCss, /\.ai-drawer \.ai-assistant \{[\s\S]*height: 100%/);
   assert.match(

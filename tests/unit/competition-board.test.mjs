@@ -238,10 +238,10 @@ test('a row renders the full comparison: summary cards, category table, baseline
   assert.match(html, />500</);
   assert.match(html, /Last season: an earlier VtsScore upload\./);
   // Which side is current is spelled out: sign-up values until the final upload.
-  assert.match(html, /Current: the Competition #12 sign-up record/);
+  assert.match(html, /Current: the Competition #13 sign-up record/);
   assert.match(html, /Last season: an earlier record without a dead-troop split/);
   // A player with no earlier upload shows the sign-up itself as the baseline.
-  assert.match(html, /Baseline: the Competition #12 sign-up record\./);
+  assert.match(html, /Baseline: the Competition #13 sign-up record\./);
 });
 
 test('a board without results shows the empty state', () => {

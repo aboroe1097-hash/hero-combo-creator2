@@ -7,9 +7,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
+import { PDF_FONT_STACK } from './fonts.mjs';
 
-const BRAND_FONT =
-  "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'DejaVu Sans', sans-serif";
+const BRAND_FONT = PDF_FONT_STACK;
 
 function footerTemplate(branding) {
   const brand = `${branding.displayName} v${branding.appVersion}`;
@@ -35,6 +35,8 @@ export async function renderPdfBatch(jobs, { concurrency = 4, outputDir }) {
       const page = await context.newPage();
       try {
         await page.setContent(job.html, { waitUntil: 'load' });
+        // The embedded typeface must be decoded before Chromium prints.
+        await page.evaluate(() => document.fonts.ready.then(() => document.fonts.size));
         const outputPath = path.join(outputDir, job.filename);
         await page.pdf({
           path: outputPath,

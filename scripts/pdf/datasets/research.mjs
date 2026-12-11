@@ -13,11 +13,6 @@ import {
   table,
 } from '../lib/layout.mjs';
 
-const titleCase = (value) =>
-  String(value || '')
-    .replace(/([a-z])([A-Z])/g, '$1 $2')
-    .replace(/^./, (char) => char.toUpperCase());
-
 function groupByTree(rows) {
   const trees = new Map();
   rows.forEach((row) => {

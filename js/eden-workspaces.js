@@ -60,6 +60,7 @@ const EDEN_WORKSPACE_FIRESTORE_PATHS = Object.freeze({
     conductSuggestions: 'vts_admin/conduct_suggestions/records',
     votes: 'vts_admin/eden_x1_votes/records',
     voteHistory: 'vts_admin/eden_x1_vote_history/records',
+    voteClaims: 'vts_admin/eden_x1_vote_claims/records',
     voteSettings: 'vts_admin/eden_x1_vote_settings',
     // Per workspace so a weight change in the season being played never
     // restates a finished season's scores.
@@ -78,6 +79,7 @@ const EDEN_WORKSPACE_FIRESTORE_PATHS = Object.freeze({
     conductSuggestions: 'vts_admin/eden_x2_conduct_suggestions/records',
     votes: 'vts_admin/eden_x2_votes/records',
     voteHistory: 'vts_admin/eden_x2_vote_history/records',
+    voteClaims: 'vts_admin/eden_x2_vote_claims/records',
     voteSettings: 'vts_admin/eden_x2_vote_settings',
     // Per workspace so a weight change in the season being played never
     // restates a finished season's scores.
@@ -147,6 +149,7 @@ export function edenWorkspaceFirestorePaths(workspaceId) {
     conductSuggestions: `${root}/conduct_suggestions`,
     votes: `${root}/votes`,
     voteHistory: `${root}/vote_history`,
+    voteClaims: `${root}/vote_claims`,
     voteSettings: `${root}/data/vote_settings`,
     dutyPointWeights: `${root}/data/duty_point_weights`,
     rewardSettings: `${root}/data/reward_settings`,

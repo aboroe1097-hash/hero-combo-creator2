@@ -14,7 +14,6 @@ import {
   isBohScoringProfileId,
 } from '../../js/all-star-boh-model.js';
 import {
-  BOH_SIGNUP_FIELD_PATHS,
   BOH_SIGNUP_REQUIRED_DOCUMENT_KEYS,
   BOH_SIGNUP_STAT_REQUIRED_FIELDS,
   BohSignupDocumentError,

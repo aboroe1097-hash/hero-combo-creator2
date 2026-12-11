@@ -130,7 +130,7 @@
           </div>
           <div id="dashApiKeyContainer" class="dash-api-key">
             <span class="dash-api-key-note" data-i18n="adminOcrWorkerKeyNote"
-              >OCR uploads use the secured Worker key.</span
+              >OCR uploads use your admin sign-in.</span
             >
             <div class="dash-api-key-actions">
               <span
@@ -425,25 +425,48 @@
             ><span data-i18n="adminBtnRefresh">Refresh</span>
           </button>
 
-          <button id="dashClearDataBtn" class="dash-btn dash-btn-danger">
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M3 6h18" />
-              <path
-                d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
-              />
-              <line x1="10" y1="11" x2="10" y2="17" />
-              <line x1="14" y1="11" x2="14" y2="17" /></svg
-            ><span data-i18n="adminBtnClearWorkspace">Clear Active Workspace</span>
-          </button>
+          <!-- Rarely used and irreversible: kept out of the primary action row
+               (2026-11-27 audit). The button keeps its id, so its confirmation
+               and override flow are unchanged. -->
+          <details class="dash-more-actions">
+            <summary class="dash-btn">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <circle cx="5" cy="12" r="1.8" />
+                <circle cx="12" cy="12" r="1.8" />
+                <circle cx="19" cy="12" r="1.8" /></svg
+              ><span data-i18n="adminMoreActions">More</span>
+            </summary>
+            <div class="dash-more-menu">
+              <p class="dash-more-menu-note" data-i18n="adminDangerNote">
+                These actions cannot be undone.
+              </p>
+              <button id="dashClearDataBtn" class="dash-btn dash-btn-danger">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 6h18" />
+                  <path
+                    d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+                  />
+                  <line x1="10" y1="11" x2="10" y2="17" />
+                  <line x1="14" y1="11" x2="14" y2="17" /></svg
+                ><span data-i18n="adminBtnClearWorkspace">Clear Active Workspace</span>
+              </button>
+            </div>
+          </details>
           <button id="dashSignOutBtn" class="dash-btn">
             <svg
               width="14"
@@ -2054,7 +2077,7 @@
                  validAllStarBohCompetitionSchedule() pins. The syncCompetitionPhase
                  Function opens and closes registration from it. -->
             <form id="dashCompScheduleForm" class="dash-comp-schedule" data-requires-superadmin hidden novalidate>
-              <h3 class="dash-comp-schedule-title" data-i18n="adminCompScheduleTitle">Competition #12 schedule</h3>
+              <h3 class="dash-comp-schedule-title" data-i18n="adminCompScheduleTitle">Competition #13 schedule</h3>
               <p class="dash-card-subtitle" data-i18n="adminCompScheduleHelp">
                 Enter every time in game time (UTC−2). Your own local time is shown next to each one.
               </p>
@@ -2065,17 +2088,17 @@
               </p>
               <div id="dashCompScheduleLegacy" class="dash-comp-schedule-legacy" role="alert" hidden>
                 <p data-i18n="adminCompScheduleLegacyWarning">
-                  The active season is still season-2026, which holds last season's signups.
-                  Competition #12 needs its own season before the schedule can be saved.
+                  The active season still holds an earlier competition's signups.
+                  Competition #13 needs its own season before the schedule can be saved.
                 </p>
                 <button id="dashCompScheduleStartSeason" class="dash-btn dash-btn-primary" type="button">
-                  <span data-i18n="adminCompScheduleStartSeason">Start Competition #12 season</span>
+                  <span data-i18n="adminCompScheduleStartSeason">Start Competition #13 season</span>
                 </button>
               </div>
               <div class="dash-comp-schedule-meta">
                 <label class="dash-boh-signups-field">
                   <span data-i18n="adminCompScheduleTitleLabel">Title</span>
-                  <input id="dashCompScheduleTitle" class="dash-input" type="text" maxlength="80" autocomplete="off" value="Competition #12" />
+                  <input id="dashCompScheduleTitle" class="dash-input" type="text" maxlength="80" autocomplete="off" value="Competition #13" />
                 </label>
                 <div class="dash-boh-signups-field">
                   <span id="dashCompScheduleSeasonLabel" data-i18n="adminCompScheduleSeasonLabel">Season</span>
@@ -2090,8 +2113,11 @@
                 <button id="dashCompScheduleFillDefault" class="dash-btn" type="button">
                   <span data-i18n="adminCompScheduleFillDefault">Fill 2-week default</span>
                 </button>
+                <button id="dashCompScheduleFillMonth" class="dash-btn" type="button">
+                  <span data-i18n="adminCompScheduleFillMonth">Fill 1-month default</span>
+                </button>
                 <p id="dashCompScheduleDefaultHelp" class="dash-comp-schedule-default-help" data-i18n="adminCompScheduleDefaultHelp">
-                  The default runs 2 weeks from the start date. Every phase opens at 00:00 and closes at
+                  The defaults run 2 weeks or 1 month from the start date. Every phase opens at 00:00 and closes at
                   22:00 game time. Check the fields, then press Save schedule; nothing is saved before that.
                 </p>
               </div>

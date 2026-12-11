@@ -7,7 +7,7 @@ import {
 import { createContinuationToken, hashProviderState } from './continuation.js';
 import { stableStringify, utf8ByteLength } from './crypto.js';
 import { AiRequestError, asSafeError } from './errors.js';
-import { SYSTEM_INSTRUCTION } from './prompt.js';
+import { ASSISTANT_TEMPERATURE, buildSystemInstruction } from './prompt.js';
 import { encodeSse, parseSseStream } from './sse.js';
 import {
   TOOL_DECLARATIONS,
@@ -148,9 +148,9 @@ export function buildDeepseekRequest({
   allowedToolGroups,
   locale,
   activeTab,
+  now = new Date(),
 }) {
-  const activeTabSection = activeTab ? `\n\nACTIVE APP TAB\n${activeTab}` : '';
-  const systemInstruction = `${SYSTEM_INSTRUCTION}\n\nCURRENT UI LANGUAGE\n${locale}${activeTabSection}\n\nALLOWED TOOL GROUPS\n${allowedToolGroups.join(', ')}`;
+  const systemInstruction = buildSystemInstruction({ locale, activeTab, allowedToolGroups, now });
   const messages = convertProviderInputToMessages(providerInput, systemInstruction);
   const tools = toolsForGroups(allowedToolGroups);
 
@@ -164,7 +164,7 @@ export function buildDeepseekRequest({
     request.tools = tools;
   }
   if (model !== 'deepseek-reasoner') {
-    request.temperature = 0.25;
+    request.temperature = ASSISTANT_TEMPERATURE;
   }
   return request;
 }

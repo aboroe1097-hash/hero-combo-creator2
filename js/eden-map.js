@@ -1,22 +1,4 @@
-import {
-  STRUCTURE_TYPES,
-  X1_PLANNING_TARGETS,
-  TEMPLE_TYPES,
-  OVERVIEW_STRUCTURE_TYPES,
-  getEdenSectors,
-  getSectorStructures,
-  getSectorBounds,
-  getStructureLabel,
-  getStructureShort,
-  getStructurePoints,
-  getSectorFaction,
-  syncEdenSectorSelect,
-  isEdenSectorKey,
-  parseCoordInput,
-  findStructureByCoords,
-  findSectorForCoords,
-  ensureEdenDatasetsLoaded,
-} from './eden-map-data.js';
+import { STRUCTURE_TYPES, TEMPLE_TYPES, OVERVIEW_STRUCTURE_TYPES, getEdenSectors, getSectorStructures, getSectorBounds, getStructureLabel, getStructureShort, getStructurePoints, getSectorFaction, syncEdenSectorSelect, isEdenSectorKey, parseCoordInput, findStructureByCoords, findSectorForCoords, ensureEdenDatasetsLoaded } from './eden-map-data.js';
 import { initEdenSeasonPicker } from './eden-map-season.js?v=20260708_101500';
 import {
   MAP_BOUNDS,
@@ -42,27 +24,7 @@ import {
   EDEN_STRATEGY_FLOOR,
 } from './eden-map-assets.js?v=20260708_101500';
 import { initEdenMapUI } from './eden-map-ui.js?v=20260708_101500';
-import {
-  createEmptyPlan,
-  loadPlansStore,
-  savePlansStore,
-  fuzzyIncludes,
-  estimateTravelMinutes,
-  formatTravelTime,
-  hitTestPath,
-  drawSegmentLabels,
-  drawTerritoryOverlay,
-  drawFogOfWar,
-  drawHeatmap,
-  drawSectorSheetFlat,
-  maskReferenceCapitals,
-  animateCamera,
-  exportMapAsPng,
-  drawPlanSketches,
-  applySectorClip,
-  drawSectorIsolateChrome,
-  pathTouchesSector,
-} from './eden-map-features.js?v=20260708_101500';
+import { createEmptyPlan, escapeEdenHtml, loadPlansStore, sanitizeEdenPlan, sanitizeEdenPlansStore, savePlansStore, estimateTravelMinutes, hitTestPath, drawSegmentLabels, drawTerritoryOverlay, drawFogOfWar, drawHeatmap, drawSectorSheetFlat, maskReferenceCapitals, animateCamera, exportMapAsPng, drawPlanSketches, applySectorClip, drawSectorIsolateChrome, pathTouchesSector } from './eden-map-features.js?v=20260708_101500';
 import {
   startScoutSync,
   stopScoutSync,
@@ -75,17 +37,7 @@ import { currentLanguage } from './state.js';
 import { initEdenMapGuide, openEdenGuide } from './eden-map-guide.js';
 import { openLoyaltyFromEden } from './loyalty-calculator.js';
 import { mountGameClock } from './game-time.js';
-import {
-  EDEN_TEAM_IDS,
-  getActiveTeamIds,
-  getTeamInfo,
-  getStructTeamMeta,
-  isTeamPlanEnabled,
-  normalizeTeamPlanSettings,
-  pruneTeamAssignments,
-  setStructTeamMeta,
-  renderTeamBoardHtml,
-} from './eden-map-teams.js';
+import { EDEN_TEAM_IDS, getActiveTeamIds, getTeamInfo, getStructTeamMeta, isTeamPlanEnabled, normalizeTeamPlanSettings, setStructTeamMeta } from './eden-map-teams.js';
 import { initEdenControlTips } from './eden-tooltips.js?v=20260708_101500';
 import { EDEN_MAP_CONFIG } from './eden-map-config.js';
 import { createEdenRoutePlayback } from './eden-route-playback.js';
@@ -145,13 +97,7 @@ const STATUS_COLORS = {
   enemy: '#ef4444',
   neutral: '#94a3b8',
 };
-const CATEGORY_ROW_CLASS = {
-  gate: 'eden-row-gate',
-  town: 'eden-row-town',
-  capital: 'eden-row-capital',
-  stronghold: 'eden-row-capital',
-  temple: 'eden-row-temple',
-};
+
 const MISSION_FALLBACK = {
   id: 'vts',
   name: 'VTS',
@@ -170,7 +116,7 @@ function getCanvasRenderScale() {
   return Math.min(CANVAS_RENDER_SCALE_MAX, Math.max(CANVAS_RENDER_SCALE_MIN, dpr));
 }
 function normalizePlan(raw) {
-  const plan = { ...createEmptyPlan(), ...raw };
+  const plan = { ...createEmptyPlan(), ...sanitizeEdenPlan(raw) };
   normalizeTeamPlanSettings(plan);
   return plan;
 }
@@ -355,7 +301,8 @@ export function initEdenMapPlanner() {
     const prev = sel.value;
     sel.innerHTML = Object.entries(plansStore.plans)
       .map(
-        ([id, entry]) => `<option value="${id}">${getEdenPlanDisplayName(id, entry.name)}</option>`
+        ([id, entry]) =>
+          `<option value="${escapeEdenHtml(id)}">${escapeEdenHtml(getEdenPlanDisplayName(id, entry.name))}</option>`
       )
       .join('');
     if (plansStore.plans[prev]) sel.value = prev;
@@ -737,12 +684,11 @@ export function initEdenMapPlanner() {
     const planMatch = location.hash.match(/eden=([^&]+)/);
     try {
       if (storeMatch) {
-        const payload = JSON.parse(decodeURIComponent(atob(storeMatch[1])));
-        if (payload?.plans && typeof payload.plans === 'object') {
-          plansStore = {
-            activeId: payload.activeId || Object.keys(payload.plans)[0] || 'default',
-            plans: payload.plans,
-          };
+        const payload = sanitizeEdenPlansStore(
+          JSON.parse(decodeURIComponent(atob(storeMatch[1])))
+        );
+        if (payload) {
+          plansStore = payload;
           activePlanId = plansStore.activeId;
           plan = normalizePlan(plansStore.plans[activePlanId]?.plan);
           savePlansStore(plansStore);
@@ -2013,7 +1959,7 @@ export function initEdenMapPlanner() {
     let html = `<option value="all">${edenT('edenTeamFilterAll')}</option>`;
     getActiveTeamIds(plan).forEach((tid) => {
       const t = getTeamInfo(plan, tid);
-      if (t) html += `<option value="${tid}">${t.name}</option>`;
+      if (t) html += `<option value="${escapeEdenHtml(tid)}">${escapeEdenHtml(t.name)}</option>`;
     });
     html += `<option value="unassigned">${edenT('edenTeamUnassigned')}</option>`;
     sel.innerHTML = html;

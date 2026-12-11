@@ -44,6 +44,8 @@ Exit codes of `firestore-rules-release.mjs`:
 
 ### Rules paths that need a deploy before their feature works
 
+- `vts_admin/eden_x1_vote_claims`, `vts_admin/eden_x2_vote_claims` and `eden_seasons/{id}/vote_claims` — per-browser ballot claims (16.6.20). Deploy the rules **after** the site: the ballot writes its claim in the same batch as the vote and, while the old rules are live, retries without it. Once the rules are live every non-admin ballot needs its claim. The same release requires `errors/{uid__hour__slot}` ids. Check locally with `npm run rules:emulator:ballots`; `npm run rules:emulator:all` runs every emulator suite (CI runs them in the `rules-emulator` job).
+- Competition rollover (16.6.20, Competition #13) needs no rules change: a superadmin presses **Start Competition #13 season** in VTS Admin → 2027 Signups, then saves the schedule (the **Fill 1-month default** button fills a month from the start date). Members unlock VtsScore again with the PIN because grants follow the active season. `npm run rules:emulator:rollover` rehearses the switch.
 - `combos_plan/current` — the live Combos ranking (see [Combos Planner](combos-planner.md#publishing-live)). Until the rules that add it are live, **Publish live** in VTS Admin → Combos fails with `permission-denied` and every visitor keeps the shipped `js/combos-db.js`; nothing else breaks. After the deploy, a superadmin publish should show "Live: published … by you (N lineups)" in the tab. Check the rules behaviour locally with `npm run rules:emulator:combos` (Firestore emulator, needs Java).
 
 ## Storage rules

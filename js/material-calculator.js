@@ -4,8 +4,6 @@ import { queueAccountSync } from './account-sync.js';
 import { currentLanguage, setCurrentLanguage } from './state.js';
 import { escapeHtml, formatLocaleNumber } from './utils.js';
 import {
-  DM_COPY_FALLBACKS,
-  DM_ENHANCE_FALLBACKS,
   dmMaterialsText,
   getDmPlannerCopy,
   loadDmMaterialsLocale,

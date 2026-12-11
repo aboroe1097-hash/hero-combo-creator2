@@ -1,5 +1,7 @@
 export const ADMIN_RUNTIME_EN = Object.freeze({
-  adminOcrWorkerKeyNote: 'OCR uploads use the secured Worker key.',
+  adminOcrWorkerKeyNote: 'OCR uploads use your admin sign-in.',
+  adminMoreActions: 'More',
+  adminDangerNote: 'These actions cannot be undone.',
   adminOcrCheck: 'Check OCR',
   adminOcrProgressAria: 'OCR and upload progress',
   adminExpCsvDebug: 'CSV Debug Data',
@@ -86,7 +88,6 @@ export const ADMIN_RUNTIME_EN = Object.freeze({
     '{day} {window}: {players} unique players, {rows} player rows, {targets} uploaded targets, {demo} demolition',
   adminHeatmapHint:
     'Cells show unique players and total demolition in two-hour game-time windows. Hover for uploaded-target and player-row counts.',
-  adminDistributionBelow5K: 'Below 5K',
   adminAnalyticsNoHitValues: 'No hit values yet.',
   adminDistributionSummary:
     '{rows} valid player-hit rows · {total} total demolition · {average} average per row{ignored}',

@@ -34,7 +34,7 @@ For hero, combo, skin, research, Artifact, or Eden changes, record the source, a
 
 The full check includes build, size, rules, translations, and browser gates. CI and production invoke npm run verify:deploy with different configuration values. A focused local pass does not substitute for required CI or branch protection.
 
-For browser tests, install Chromium first. Keep screenshot names aligned with the test-generated names; never regenerate a baseline merely to hide a functional regression. Some Windows baselines are explicitly excluded from Linux CI.
+For browser tests, install Chromium first. Screenshot baselines are rendered only in the Playwright Docker image that matches the locked version: run `npm run visual:docker` to compare and `npm run visual:docker:update` after an intended UI change (Docker required). Outside that image the visual suites skip; CI compares them in the `visual-regression` job. Never regenerate a baseline merely to hide a functional regression, and review the new images in the PR diff.
 
 ## Pull requests
 

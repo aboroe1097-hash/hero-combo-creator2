@@ -2,6 +2,29 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 16.7.0 - 2026-12-10
+
+- Rework PDF downloads into one searchable page: type to filter, pick a category, and every file shows its size, date and separate Download and Open buttons. Links to a single PDF and the current search are shareable, and an empty search offers a one-tap reset.
+- Redesign the PDF builder in every hub: options sit in one tidy card, short choices such as troop, access, detail and theme are one-tap buttons instead of dropdowns, and a "Your PDF" summary beside them updates as you choose. The ready-made PDFs link straight to their file on the downloads page.
+- Competition #13's one-month default closes sign-up on Tuesday at 23:59 game time, just before reset.
+- Velo 1.1 is easier to talk with and more creative: it reads quick, misspelled or mixed-language messages without asking you to rephrase, replies briefly to casual chat, and writes alliance posts such as rally calls, recruitment posts, welcomes and event reminders (with placeholders instead of invented times). It knows today's date, adds one forward-looking tip when it matters, can offer a clearly labelled wildcard idea, and ends answers with follow-up questions about what you were just discussing.
+- VTS Admin moves "Clear Active Workspace" into a "More" menu with a clear warning, away from Upload, Export and Refresh.
+- Admin hit-value charts scale to the actual hits instead of putting every million-scale hit in a single "100K+" bar.
+- The More menu on phones shows every destination in one consistent style, and update notices no longer cover it.
+- Page introductions on Admin, Arcade and Eden no longer cut off mid-word on wide screens.
+
+## 16.6.20 - 2026-11-28
+
+- Prepare Competition #13: VtsScore, the growth board, Velo and VTS Admin name Competition #13 in every language, and a superadmin starts a fresh competition-13 season so #12's signups stay separate. The schedule panel adds a one-month default; members unlock again once the new season starts.
+- Require a signed-in Admin for screenshot OCR; the OCR service no longer accepts requests from any visitor, and its rate limit now holds across all servers.
+- Shared Eden map links can no longer inject page content through guild, team, time, note or plan names; existing saved plans are cleaned on load.
+- Each browser can cast Eden ballots under at most three member names per season, and Admin vote review flags ballots from a browser that voted under several names or whose account plays under a different name.
+- Royal Bounty figures and Throne icons now fall back correctly when an image fails to load.
+- A hub tab tapped while the page is still starting now opens once the app is ready.
+- Community PDFs embed their fonts, so they look the same and are smaller wherever they are built.
+- Admin, VtsScore and Profile refuse to load inside other websites; VtsScore, Maintenance and the short links gain a content security policy.
+- Error reports are capped per account per hour; Cloud Functions dependencies are updated to clear known vulnerabilities.
+
 ## 16.6.19 - 2026-10-11
 
 - Let Admins submit reviewed screenshots or typed powers for existing members in VtsScore and 2027 signup review, preserving signup answers and consent, recording the operator/reason, and requiring explicit late-final approval.

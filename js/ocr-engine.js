@@ -113,11 +113,6 @@ async function renderDashboard() {
   scheduleDashboardRender();
 }
 
-async function getCloudDb() {
-  const { getDb } = await import('./firebase.js');
-  return getDb();
-}
-
 function isSamePlayerForOcrDedup(existing, incoming) {
   const existingProtected = getProtectedPlayerIdentity(existing?.name);
   const incomingProtected = getProtectedPlayerIdentity(incoming?.name);

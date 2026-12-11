@@ -214,13 +214,23 @@ const vote = () => ({
   voterAuthUid: 'member',
   updatedAt: serverTimestamp(),
 });
-await expect('a closed ballot rejects member writes', false, () =>
-  setDoc(doc(member, `${path('votes')}/${voteId}`), vote())
-);
+// Ballots carry their per-session claim in the same batch (audit M7), so a
+// refusal below is about the season state, not a missing claim.
+const castVote = () => {
+  const batch = writeBatch(member);
+  batch.set(doc(member, `${path('voteClaims')}/season-x8__member`), {
+    id: 'season-x8__member',
+    season: 'season-x8',
+    voterAuthUid: 'member',
+    voterKeys: ['member'],
+    updatedAt: serverTimestamp(),
+  });
+  batch.set(doc(member, `${path('votes')}/${voteId}`), vote());
+  return batch.commit();
+};
+await expect('a closed ballot rejects member writes', false, () => castVote());
 await setDoc(doc(superadmin, path('voteSettings')), settings(true));
-await expect('an open published ballot accepts own member vote', true, () =>
-  setDoc(doc(member, `${path('votes')}/${voteId}`), vote())
-);
+await expect('an open published ballot accepts own member vote', true, () => castVote());
 
 const config = (revision, changes = {}) => ({
   schemaVersion: 1,
@@ -254,9 +264,7 @@ await setDoc(
 await expect('runtime read-only blocks Admin uploads', false, () =>
   setDoc(doc(admin, path('dashboardData')), dashboard(5))
 );
-await expect('runtime read-only blocks member ballots', false, () =>
-  setDoc(doc(member, `${path('votes')}/${voteId}`), vote())
-);
+await expect('runtime read-only blocks member ballots', false, () => castVote());
 await setDoc(doc(superadmin, 'vts_admin/operations_config'), config(4, { disabledFeatures: [] }));
 const adjustment = {
   id: 'restore',
@@ -309,9 +317,7 @@ await expect('archived projection cannot be republished', false, () => publish(3
 await expect('archiving is terminal', false, () =>
   setDoc(doc(superadmin, metadataPath()), metadata())
 );
-await expect('archived member votes cannot change', false, () =>
-  setDoc(doc(member, `${path('votes')}/${voteId}`), vote())
-);
+await expect('archived member votes cannot change', false, () => castVote());
 await expect('legacy X2 archived uploads are also protected', false, () =>
   setDoc(doc(admin, path('dashboardData', 'eden-x2')), { ...dashboard(2), r5Season: 'season-2027' })
 );

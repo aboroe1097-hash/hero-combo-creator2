@@ -1,4 +1,5 @@
 // Eden Map scout mode — optional Firebase intel sync
+import { sanitizeEdenPlan } from './eden-map-features.js?v=20260708_101500';
 let _firebaseMod = null;
 let _firestoreMod = null;
 
@@ -89,9 +90,10 @@ export async function pushScoutIntel(plan) {
 
 export function mergeScoutIntel(plan, intel) {
   if (!intel) return plan;
+  const clean = sanitizeEdenPlan({ guilds: intel.guilds, status: intel.status });
   return {
     ...plan,
-    guilds: { ...plan.guilds, ...intel.guilds },
-    status: { ...plan.status, ...intel.status },
+    guilds: { ...plan.guilds, ...(clean.guilds || {}) },
+    status: { ...plan.status, ...(clean.status || {}) },
   };
 }

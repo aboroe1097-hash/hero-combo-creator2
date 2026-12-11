@@ -31,7 +31,6 @@ import {
   CACHE_ROOT,
   RENDERER_VERSION,
   REPO_ROOT,
-  cacheDirFor,
   readCache,
   restoreCache,
   sheetCacheKey,

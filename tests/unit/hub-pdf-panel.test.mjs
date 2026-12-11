@@ -66,12 +66,14 @@ test('the print-era controls and the three designs are gone', () => {
 
 test('the theme setting offers a dark and a light sheet only', () => {
   const html = renderPanelHtml(stateFor('heroes', heroesPdf));
-  const theme = /data-setting="theme"[\s\S]*?<\/select>/.exec(html)?.[0] || '';
-  assert.match(theme, /value="dark"/);
-  assert.match(theme, /value="light"/);
-  assert.equal((theme.match(/<option/g) || []).length, 2, 'two themes, no more');
-  const detail = /data-setting="detail"[\s\S]*?<\/select>/.exec(html)?.[0] || '';
-  assert.equal((detail.match(/<option/g) || []).length, 2, 'summary or full, no more');
+  const theme = html.match(/<input type="radio" name="theme" value="[a-z]+"/g) || [];
+  assert.deepEqual(
+    theme.map((input) => /value="([a-z]+)"/.exec(input)[1]),
+    ['dark', 'light'],
+    'two themes, no more'
+  );
+  const detail = html.match(/<input type="radio" name="detail"/g) || [];
+  assert.equal(detail.length, 2, 'summary or full, no more');
 });
 
 test('every hub keeps its own scope form beside the same settings', () => {
@@ -115,4 +117,88 @@ test('the panel markup escapes the copy it prints', () => {
   });
   assert.ok(!html.includes('<img src=x'), 'a hostile title cannot become markup');
   assert.match(html, /&lt;img src=x/);
+});
+
+test('the Your PDF card summarises the current choices next to the download buttons', async () => {
+  const { summaryItems, renderPanelHtml } = await import('../../js/hub-pdf/panel-view.js');
+  const copy = {
+    summaryNone: 'Nothing selected',
+    summaryAll: 'All',
+    summaryIncludes: 'Includes',
+  };
+  const fields = [
+    {
+      type: 'checks',
+      name: 'seasons',
+      label: 'Seasons',
+      options: ['S0', 'S1', 'S2', 'S3', 'S4'].map((value) => ({ value, label: value })),
+    },
+    {
+      type: 'select',
+      name: 'troop',
+      label: 'Troop',
+      options: [
+        { value: 'all', label: 'All troops' },
+        { value: 'archer', label: 'Archers' },
+      ],
+    },
+    { type: 'range', label: 'Levels', fromName: 'from', toName: 'to', min: 1, max: 20 },
+    { type: 'toggle', name: 'skins', label: 'Skins' },
+    { type: 'toggle', name: 'combos', label: 'Top combos' },
+  ];
+  const summarise = (choices) =>
+    Object.fromEntries(summaryItems(fields, choices, copy).map((item) => [item.label, item.value]));
+  assert.deepEqual(
+    summarise({ seasons: ['S0', 'S1', 'S2', 'S3', 'S4'], troop: 'archer', skins: true }),
+    { Seasons: 'All', Troop: 'Archers', Levels: '1–20', Includes: 'Skins' }
+  );
+  assert.equal(summarise({ seasons: ['S1', 'S3'] }).Seasons, 'S1, S3');
+  assert.equal(summarise({ seasons: ['S0', 'S1', 'S2', 'S3'] }).Seasons, '4 / 5');
+  assert.equal(summarise({ seasons: [] }).Seasons, 'Nothing selected');
+
+  // The whole panel is one form wrapped in the two-column .hub-pdf grid.
+  const html = renderPanelHtml({
+    hub: 'heroes',
+    copy: {
+      ...copy,
+      panelTitle: 'Build a PDF',
+      summaryTitle: 'Your PDF',
+      downloadPdf: 'Download PDF',
+      downloadImage: 'Download image',
+      detail: 'Detail',
+      detailSummary: 'Summary',
+      detailFull: 'Full',
+      theme: 'Theme',
+      themeDark: 'Dark',
+      themeLight: 'Light',
+      quickTitle: 'Quick downloads',
+      quickAll: 'All downloads',
+    },
+    def: { form: () => fields, quick: [['roc-heroes-by-season.pdf', 'Heroes by season']] },
+    choices: { seasons: ['S0'] },
+    settings: { detail: 'summary', theme: 'dark' },
+    fields,
+  });
+  assert.match(html, /^<form class="hub-pdf hub-pdf-form"/u);
+  assert.match(html, /<aside class="hub-pdf-side">/u);
+  assert.match(html, /href="downloads\.html#doc-heroes-by-season"/u);
+});
+
+test('short choices are one-tap segmented buttons; the scope form is one card of rows', () => {
+  const html = renderPanelHtml(stateFor('heroes', heroesPdf));
+  // Troop and Access are short lists: radio rows, not dropdowns.
+  assert.match(html, /role="radiogroup"[^>]*data-field="troop"/);
+  assert.match(html, /<input type="radio" name="access" value="free" data-field="access"/);
+  assert.doesNotMatch(html, /<select[^>]*name="troop"/);
+  // Exactly one option per radio group starts checked.
+  for (const name of ['troop', 'access', 'detail', 'theme']) {
+    const checked = html.match(
+      new RegExp(`name="${name}" value="[^"]*" data-[a-z]+="${name}" checked`, 'g')
+    );
+    assert.equal(checked?.length, 1, `${name} has one checked option`);
+  }
+  assert.match(
+    html,
+    /<div class="hub-pdf-row" role="group" aria-labelledby="hubPdf-heroes-seasons-label" data-field="seasons">/
+  );
 });

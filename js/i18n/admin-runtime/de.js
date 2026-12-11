@@ -1,6 +1,8 @@
 // Generated baseline, semantically reviewed for the de admin UI.
 export const ADMIN_RUNTIME_DE = Object.freeze({
-  adminOcrWorkerKeyNote: 'OCR-Uploads verwenden den gesicherten Worker-Schlüssel.',
+  adminOcrWorkerKeyNote: 'OCR-Uploads verwenden deine Admin-Anmeldung.',
+  adminMoreActions: 'Mehr',
+  adminDangerNote: 'Diese Aktionen lassen sich nicht rückgängig machen.',
   adminOcrCheck: 'Überprüfen Sie die OCR',
   adminOcrProgressAria: 'OCR und Upload-Fortschritt',
   adminExpCsvDebug: 'CSV-Debug-Daten',
@@ -90,7 +92,6 @@ export const ADMIN_RUNTIME_DE = Object.freeze({
     '{day} {window}: {players} einzelne Spieler, {rows} Spielerreihen, {targets} hochgeladene Ziele, {demo} Abriss',
   adminHeatmapHint:
     'Zellen zeigen einzelne Spieler und die totale Zerstörung in zweistündigen Spielzeitfenstern. Bewegen Sie den Mauszeiger, um die Anzahl der hochgeladenen Ziele und Spielerzeilen anzuzeigen.',
-  adminDistributionBelow5K: 'Unter 5K',
   adminAnalyticsNoHitValues: 'Noch keine Trefferwerte.',
   adminDistributionSummary:
     '{rows} gültige, von Spielern getroffene Reihen · {total} Gesamtzerstörung · {average} Durchschnitt pro Reihe{ignored}',

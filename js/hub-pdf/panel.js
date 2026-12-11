@@ -10,7 +10,7 @@ import { currentLanguage } from '../state.js';
 import { SITE_LOGO, SITE_URL } from '../seo.js';
 import { getLanguageDirection } from '../translations.js';
 import { loadHubPdfCopy, normalizeHubPdfLanguage } from '../i18n/hub-pdf/index.js';
-import { PANEL_SETTINGS, renderPanelHtml, sheetFileName } from './panel-view.js';
+import { PANEL_SETTINGS, renderPanelHtml, renderSummaryHtml, sheetFileName } from './panel-view.js';
 
 const HUBS = Object.freeze({
   heroes: () => import('./heroes.js').then((module) => module.heroesPdf),
@@ -100,6 +100,8 @@ function readChoices(state, form) {
       choices[name] = (field.options || [])
         .map((option) => option.value)
         .filter((value) => list.has(String(value)));
+    } else if (node.type === 'radio') {
+      if (node.checked) choices[name] = node.value;
     } else if (node.type === 'checkbox') {
       choices[name] = node.checked;
     } else if (field.type === 'range') {
@@ -131,6 +133,8 @@ function bind(panel, state) {
       return;
     }
     state.choices = readChoices(state, form);
+    const summary = panel.querySelector('.hub-pdf-summary');
+    if (summary) summary.innerHTML = renderSummaryHtml(state);
   });
   form.addEventListener('click', (event) => {
     const download = event.target.closest?.('[data-download]');

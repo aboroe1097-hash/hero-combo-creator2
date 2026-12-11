@@ -33,7 +33,10 @@ export default [
     rules: {
       'no-empty': 'off',
       'no-inner-declarations': 'off',
-      'no-unused-vars': 'off',
+      // Enabled by the 2026-11-27 audit (L3) after removing ~130 dead bindings.
+      // Unused parameters and caught errors stay allowed: callbacks and catch
+      // clauses keep their documented shape.
+      'no-unused-vars': ['error', { args: 'none', caughtErrors: 'none', ignoreRestSiblings: true }],
       // Added to `recommended` after ESLint 8. This upgrade keeps the lint policy
       // it inherited. The 27 no-useless-assignment hits are the defensive
       // "initialise, then assign in every branch" pattern rather than dead code,
@@ -44,11 +47,11 @@ export default [
     },
   },
   {
-    // The eslintrc override listed "*.js" and "*.mjs". In eslintrc a pattern
-    // with no slash matches the basename at any depth, so Node globals applied
-    // to every file in the project, browser modules included. Flat config
-    // anchors patterns to the project root, so keep that scope with "**/".
+    // Node globals belong to build scripts, tests, configs and Functions only.
+    // Browser modules under js/ (and the service worker) stay browser-scoped so
+    // a stray process/Buffer/require is reported (2026-11-27 audit, L3).
     files: ['**/*.js', '**/*.mjs'],
+    ignores: ['js/**', 'public/sw.js'],
     languageOptions: {
       globals: {
         ...globals.node,

@@ -64,8 +64,8 @@ function errorHarness(addDoc) {
     console: { warn() {}, info() {} },
     mockContext: async () => ({ db: {}, user: { uid: 'user' } }),
     importFirestore: async () => ({
-      collection: () => 'errors',
-      addDoc,
+      doc: (_db, _collection, id) => id,
+      setDoc: addDoc,
       serverTimestamp: () => 'server',
     }),
   };
@@ -124,4 +124,20 @@ test('diagnostics continue to queue after reporting permission is denied', async
     harness.queue().map((entry) => entry.error.message),
     ['first', 'second']
   );
+});
+
+test('diagnostics use ten deterministic report slots per hour, then stay queued', async () => {
+  const ids = [];
+  const harness = errorHarness(async (id) => {
+    ids.push(id);
+  });
+  for (let index = 0; index < 12; index += 1) {
+    harness.api.logClientError('test', new Error(`e${index}`));
+  }
+  await harness.api.flushClientErrors();
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(ids.length, 10);
+  assert.equal(new Set(ids).size, 10);
+  assert.ok(ids.every((id) => /^user__\d+__\d$/.test(id)));
+  assert.equal(harness.queue().length, 2);
 });

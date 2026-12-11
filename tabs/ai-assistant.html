@@ -4,7 +4,7 @@
     <div class="ai-header-copy">
       <div class="ai-kicker-row">
         <span class="ai-kicker" data-i18n="ai.kicker">VTS Assistant</span>
-        <span class="ai-version-badge" aria-label="Velo 1.0">Velo 1.0</span>
+        <span class="ai-version-badge" aria-label="Velo 1.1">Velo 1.1</span>
       </div>
       <h2 class="ai-title" data-i18n="ai.title">Talk with Velo</h2>
       <p class="ai-disclaimer">
@@ -58,9 +58,9 @@
     <section id="aiWelcome" class="ai-welcome" aria-labelledby="aiWelcomeTitle">
       <span data-velo-mascot="hero"></span>
       <h3 id="aiWelcomeTitle" data-i18n="ai.welcomeTitle">Ready when you are.</h3>
-      <p data-i18n="ai.welcomeBody">
-        I’m Velo, your VTS Assistant. Let’s work through heroes, formations, counters, Strife,
-        research, materials, skins, or Eden.
+      <p data-velo-i18n="ai.welcomeIntro">
+        I’m Velo, your VTS Assistant. Ask me about heroes, counters, research, Eden or Competition
+        #13, or let me write your next rally call or recruitment post.
       </p>
       <div
         id="aiSuggestions"
@@ -118,6 +118,24 @@
         <button
           type="button"
           class="ai-suggestion"
+          data-ai-prompt="Write a short rally message for our next Eden fight."
+          data-ai-key="ai.suggestion.rally"
+          data-velo-i18n="ai.suggestion.rally"
+        >
+          Write a short rally message for our next Eden fight.
+        </button>
+        <button
+          type="button"
+          class="ai-suggestion"
+          data-ai-prompt="Draft a recruitment post for VTS 1097."
+          data-ai-key="ai.suggestion.recruit"
+          data-velo-i18n="ai.suggestion.recruit"
+        >
+          Draft a recruitment post for VTS 1097.
+        </button>
+        <button
+          type="button"
+          class="ai-suggestion"
           data-ai-prompt="Compare Cleopatra and Theodora."
           data-ai-key="ai.suggestion.compare"
         >
@@ -130,14 +148,6 @@
           data-ai-key="ai.suggestion.strife"
         >
           What works against Gambosate in Strife?
-        </button>
-        <button
-          type="button"
-          class="ai-suggestion"
-          data-ai-prompt="Show this recommended lineup as JSON."
-          data-ai-key="ai.suggestion.json"
-        >
-          Show this recommended lineup as JSON.
         </button>
         <button
           type="button"
@@ -291,7 +301,7 @@
           <label class="ai-consent-option" data-ai-consent-option="my_competition">
             <input type="checkbox" value="my_competition" />
             <span
-              ><strong data-velo-i18n="ai.category.myCompetition">My Competition #12</strong
+              ><strong data-velo-i18n="ai.category.myCompetition">My Competition #13</strong
               ><small data-velo-i18n="ai.category.myCompetitionHint"
                 >Your own VtsScore registration, read with your signed-in member access</small
               ></span

@@ -52,7 +52,15 @@ test('downloads group and stat labels are authored per locale', () => {
     getDownloadsCopy('de', PACKS).groups.unitSpecialisation,
     'Einheiten-Spezialisierung'
   );
-  assert.equal(getDownloadsCopy('ar', PACKS).stats.totalSize, 'الحجم الإجمالي');
+  assert.equal(getDownloadsCopy('ar', PACKS).download, 'تنزيل');
+  // Every locale authors the new interface copy rather than falling back.
+  for (const locale of LOCALES.filter((code) => code !== 'en')) {
+    for (const key of ['download', 'open', 'searchLabel', 'showAll', 'customLink']) {
+      assert.ok(PACKS[locale][key], `${locale}.${key}`);
+    }
+    assert.match(PACKS[locale].showing, /\{count\}/, `${locale}.showing keeps {count}`);
+    assert.match(PACKS[locale].showing, /\{total\}/, `${locale}.showing keeps {total}`);
+  }
   assert.equal(getDownloadsCopy('kr', PACKS).groups.dragonMaster, '드래곤 마스터');
 });
 

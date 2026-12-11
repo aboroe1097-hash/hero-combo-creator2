@@ -1,8 +1,8 @@
 /* Hub PDFs tab: the document builder form. Loaded with the lazy panel chunk. */
 .hub-pdf {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
-  gap: var(--space-4, 16px);
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  gap: var(--space-5, 20px);
   align-items: start;
   color: var(--ff-text);
 }
@@ -22,122 +22,295 @@
   line-height: 1.45;
 }
 
-.hub-pdf-form,
+.hub-pdf-main,
+.hub-pdf-scope,
+.hub-pdf-side,
+.hub-pdf-card,
 .hub-pdf-quick {
   display: grid;
   gap: 12px;
-}
-
-.hub-pdf-fieldset {
-  display: grid;
-  gap: 12px;
   min-width: 0;
-  margin: 0;
-  padding: 14px;
+}
+
+/* The "Your PDF" card follows the reader down a long scope form. */
+.hub-pdf-side {
+  position: sticky;
+  top: 12px;
+  gap: 14px;
+}
+
+.hub-pdf-card {
+  padding: 16px;
   border: 1px solid var(--ff-border);
-  border-radius: var(--radius-md, 10px);
-  background: var(--ff-surface-soft);
+  border-radius: var(--radius-lg, 14px);
+  background: var(--ff-surface);
 }
 
-.hub-pdf-fieldset > legend {
-  padding: 0 6px;
+.hub-pdf-card-title {
+  margin: 0;
+  font-size: 1.05rem;
   font-weight: 800;
-  font-size: 0.95rem;
 }
 
-.hub-pdf-subhead {
-  margin: 6px 0 -4px;
-  padding-top: 8px;
-  border-top: 1px solid var(--ff-border-subtle);
+.hub-pdf-summary {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0 0 4px;
+  border-bottom: 1px solid var(--ff-border-subtle);
+}
+
+.hub-pdf-summary-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 8px;
   font-size: 0.85rem;
-  font-weight: 800;
-  letter-spacing: 0.02em;
+}
+
+.hub-pdf-summary dt {
   color: var(--ff-text-dim);
 }
 
-.hub-pdf-field {
-  display: grid;
-  gap: 6px;
-  min-width: 0;
+.hub-pdf-summary dd {
   margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.hub-pdf-field > legend,
-.hub-pdf-field > span {
-  padding: 0;
-  font-size: 0.85rem;
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
-.hub-pdf-field select,
-.hub-pdf-field input[type='number'] {
-  width: 100%;
-  min-height: 44px;
+/* The scope form is one card of labelled rows: the label on the left, the
+   control on the right, a hairline between rows. Short choices are segmented
+   buttons and multi-picks are check chips, so the common changes are one tap
+   instead of a full-width dropdown each (2026-12 rework). */
+.hub-pdf-scope {
+  gap: 0;
+  padding: 4px 18px;
+  border: 1px solid var(--ff-border);
+  border-radius: var(--radius-lg, 14px);
+  background: var(--ff-surface);
+}
+
+.hub-pdf-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 170px) minmax(0, 1fr);
+  gap: 8px 18px;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid var(--ff-border-subtle);
+}
+
+.hub-pdf-scope > .hub-pdf-row:first-child,
+.hub-pdf-subhead + .hub-pdf-row {
+  border-top: 0;
+}
+
+.hub-pdf-row-label {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--ff-text);
+}
+
+.hub-pdf-row-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.hub-pdf-subhead {
+  margin: 0;
+  padding: 16px 0 4px;
+  border-top: 1px solid var(--ff-border-subtle);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ff-text-dim);
+}
+
+.hub-pdf-scope > .hub-pdf-subhead:first-child {
+  border-top: 0;
+}
+
+.hub-pdf-scope > .hub-pdf-note {
+  margin: 0;
+  padding: 10px 0;
+}
+
+.hub-pdf-row select,
+.hub-pdf-range input[type='number'] {
+  width: min(100%, 320px);
+  min-height: 42px;
   padding: 8px 10px;
   border: 1px solid var(--ff-border);
   border-radius: var(--radius-md, 10px);
-  background: var(--ff-surface);
+  background: var(--ff-surface-soft, var(--ff-surface));
   color: var(--ff-text);
   font: inherit;
 }
 
-.hub-pdf-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 12px;
+/* Segmented buttons: one radio group per row, the native input hidden but
+   still focusable and announced. */
+.hub-pdf-segments {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--ff-border);
+  border-radius: 12px;
+  background: var(--ff-surface-soft, transparent);
 }
 
+.hub-pdf-seg {
+  position: relative;
+  display: inline-flex;
+}
+
+.hub-pdf-seg input,
+.hub-pdf-chip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.hub-pdf-seg span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 9px;
+  color: var(--ff-text-dim);
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.hub-pdf-seg:hover span {
+  color: var(--ff-text);
+}
+
+.hub-pdf-seg input:checked + span {
+  background: var(--ff-cyan, #7dd3fc);
+  color: #04121f;
+}
+
+[data-theme='light'] .hub-pdf-seg input:checked + span {
+  background: #0369a1;
+  color: #fff;
+}
+
+/* Check chips for multi-picks: a tick appears when selected. */
 .hub-pdf-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.hub-pdf-chip,
+.hub-pdf-chip {
+  position: relative;
+  display: inline-flex;
+}
+
+.hub-pdf-chip span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--ff-border);
+  border-radius: 999px;
+  color: var(--ff-text-dim);
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.hub-pdf-chip span::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  opacity: 0.6;
+}
+
+.hub-pdf-chip input:checked + span {
+  border-color: var(--ff-cyan, #7dd3fc);
+  background: color-mix(in srgb, var(--ff-cyan, #7dd3fc) 16%, transparent);
+  color: var(--ff-text);
+}
+
+.hub-pdf-chip input:checked + span::before {
+  border-color: transparent;
+  background: var(--ff-cyan, #7dd3fc)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%2304121f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 12px no-repeat;
+  opacity: 1;
+}
+
+.hub-pdf-chip input:disabled + span {
+  opacity: 0.45;
+}
+
+.hub-pdf-chip input:disabled {
+  cursor: not-allowed;
+}
+
+.hub-pdf-seg:has(input:focus-visible) span,
+.hub-pdf-chip:has(input:focus-visible) span {
+  outline: 2px solid var(--ff-focus-ring, var(--ff-border-hover));
+  outline-offset: 2px;
+}
+
 .hub-pdf-toggle {
   display: inline-flex;
   gap: 8px;
   align-items: center;
-  min-height: 40px;
-  padding: 6px 10px;
-  border: 1px solid var(--ff-border);
-  border-radius: var(--radius-md, 10px);
-  background: var(--ff-surface);
-  font-size: 0.88rem;
+  min-height: 36px;
+  font-size: 0.9rem;
   cursor: pointer;
 }
 
-.hub-pdf-chip:has(input:checked) {
-  border-color: var(--ff-border-hover);
-  background: var(--ff-surface-selected);
-}
-
-.hub-pdf-chip:has(input:disabled) {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.hub-pdf-chip input,
 .hub-pdf-toggle input {
   width: 18px;
   height: 18px;
   margin: 0;
   flex: 0 0 auto;
-}
-
-.hub-pdf-toggle {
-  justify-self: start;
+  accent-color: var(--ff-cyan, #7dd3fc);
 }
 
 .hub-pdf-bulk {
   display: inline-flex;
   gap: 6px;
-  margin-inline-start: 8px;
 }
 
-.hub-pdf-bulk button,
+.hub-pdf-bulk button {
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ff-action, var(--ff-cyan, #7dd3fc));
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hub-pdf-bulk button:hover {
+  background: var(--ff-surface-soft, rgba(148, 163, 184, 0.12));
+}
+
 .hub-pdf-btn {
   min-height: 36px;
   padding: 6px 12px;
@@ -152,11 +325,9 @@
 }
 
 .hub-pdf-range {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.hub-pdf-range > legend {
-  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .hub-pdf-range label {
@@ -164,6 +335,40 @@
   gap: 4px;
   font-size: 0.8rem;
   color: var(--ff-text-dim);
+}
+
+.hub-pdf-range input[type='number'] {
+  width: 110px;
+}
+
+/* Detail and theme in the "Your PDF" card. */
+.hub-pdf-settings {
+  display: grid;
+  gap: 10px;
+}
+
+.hub-pdf-setting {
+  display: grid;
+  gap: 6px;
+}
+
+.hub-pdf-setting-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ff-text-dim);
+}
+
+.hub-pdf-setting .hub-pdf-segments {
+  display: flex;
+}
+
+.hub-pdf-setting .hub-pdf-seg {
+  flex: 1 1 0;
+}
+
+.hub-pdf-setting .hub-pdf-seg span {
+  flex: 1 1 auto;
+  justify-content: center;
 }
 
 .hub-pdf-actions {
@@ -179,18 +384,26 @@
 }
 
 .hub-pdf-btn--primary {
-  border-color: var(--ff-border-hover);
-  background: var(--ff-surface-selected);
+  border-color: transparent;
+  background: var(--ff-cyan, #7dd3fc);
+  color: #04121f;
 }
 
-.hub-pdf-btn:hover,
-.hub-pdf-bulk button:hover {
+[data-theme='light'] .hub-pdf-btn--primary {
+  background: #0369a1;
+  color: #fff;
+}
+
+.hub-pdf-card .hub-pdf-actions .hub-pdf-btn {
+  flex: 1 1 100%;
+}
+
+.hub-pdf-btn:hover {
   border-color: var(--ff-border-hover);
 }
 
 .hub-pdf-btn:focus-visible,
 .hub-pdf-bulk button:focus-visible,
-.hub-pdf-chip:focus-within,
 .hub-pdf-toggle:focus-within {
   outline: 2px solid var(--ff-focus-ring, var(--ff-border-hover));
   outline-offset: 2px;
@@ -213,21 +426,15 @@
 }
 
 .hub-pdf-quick {
-  padding: 14px;
+  padding: 14px 16px;
   border: 1px solid var(--ff-border-subtle);
-  border-radius: var(--radius-md, 10px);
+  border-radius: var(--radius-lg, 14px);
 }
 
 .hub-pdf-quick h3 {
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 800;
-}
-
-.hub-pdf-quick p {
-  margin: 0;
-  color: var(--ff-text-dim);
-  font-size: 0.85rem;
 }
 
 .hub-pdf-quick ul {
@@ -238,29 +445,89 @@
   list-style: none;
 }
 
-.hub-pdf-quick a {
+.hub-pdf-quick-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hub-pdf-quick-link {
+  flex: 1 1 auto;
+  min-width: 0;
   color: var(--ff-text);
   font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.hub-pdf-quick-link:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.hub-pdf-quick-get {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--ff-border);
+  border-radius: var(--radius-md, 10px);
+  color: var(--ff-text);
+}
+
+.hub-pdf-quick-get:hover {
+  border-color: var(--ff-border-hover);
+}
+
+.hub-pdf-quick-get svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hub-pdf-quick-all {
+  color: var(--ff-action, var(--ff-text));
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 
 @media (max-width: 860px) {
   .hub-pdf {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .hub-pdf-side {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .hub-pdf-scope {
+    padding: 2px 12px;
+  }
+
+  .hub-pdf-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 12px 0;
+  }
+
+  .hub-pdf-row--toggle .hub-pdf-row-label {
+    display: none;
+  }
+
+  .hub-pdf-row select {
+    width: 100%;
+  }
 }
 
 @media (max-width: 480px) {
-  .hub-pdf-fieldset {
-    padding: 12px 10px;
-  }
-
   .hub-pdf-actions .hub-pdf-btn {
     flex: 1 1 100%;
-  }
-
-  .hub-pdf-bulk {
-    margin-inline-start: 0;
   }
 }

@@ -227,7 +227,7 @@ function researchTotals(sections) {
 }
 
 function renderModule(snapshot, sections) {
-  const roman = (tower) => ROMAN[tower - 1];
+  
   const tabLines = TROOP_ORDER.map((troop) => {
     const entries = Object.keys(SPECIALIZATION_COLUMNS)
       .map(Number)
@@ -452,7 +452,7 @@ const drifted = [...totals.entries()].filter(
   ([researchId, { total }]) => SPECIALIZATION_RESEARCH[researchId]?.cost !== total
 );
 console.log(`badge-cost drift: ${drifted.length} of ${totals.size} researches`);
-for (const [researchId, { total, troopTotals }] of drifted) {
+for (const [researchId, { total }] of drifted) {
   console.log(`  ${researchId}: shipped ${SPECIALIZATION_RESEARCH[researchId].cost} -> sheet ${total}`);
 }
 const divergent = [...totals.entries()].filter(

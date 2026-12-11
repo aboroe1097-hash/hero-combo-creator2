@@ -23,9 +23,12 @@ const CODEX_PRESETS = ['free', 'paid', 'skins-paid'];
 test('Codex mode renders one Atlas mode with three filter presets', () => {
   assert.match(atlasSource, /mode === 'codex'/);
   assert.match(atlasSource, /function renderCodexView\(\)/);
+  // The template interpolates the preset; every preset value must also be one
+  // the renderer knows.
+  assert.match(atlasSource, new RegExp(`data-codex-preset="\\$\\{preset\\}"`));
+  assert.match(atlasSource, new RegExp(`heroUi\\(preset === 'free' \\? 'codexPresetFree'`));
   for (const preset of CODEX_PRESETS) {
-    assert.match(atlasSource, new RegExp(`data-codex-preset="\\$\\{preset\\}"`));
-    assert.match(atlasSource, new RegExp(`heroUi\\(preset === 'free' \\? 'codexPresetFree'`));
+    assert.ok(atlasSource.includes(`'${preset}'`), `missing Codex preset ${preset}`);
   }
   assert.match(atlasSource, /normalizeCodexPreset/);
   assert.match(atlasSource, /data-codex-state="\$\{loadStatus\}"/);
