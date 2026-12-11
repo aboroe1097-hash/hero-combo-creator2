@@ -4,6 +4,7 @@ This is the release history, newest first. Entries describe their release-time b
 
 ## 16.7.4 - 2026-12-11
 
+- Competition #13 registration uses the new Eden + Competition form: it asks your preferred and second Eden role, availability, level 50 heroes, T9 troop types and ready speed heroes, and leaves out the dead-troops section, since no fighting has happened before Eden.
 - Hero portraits that were hosted on an outside image site (26 heroes, including Hunk, Sakura, Beowulf, Lancelot and Valkyrie) now load from the toolkit itself, so the hero picker no longer shows blank tiles when that site is slow or unreachable.
 - Dragonite has a clear icon in the Dragon Master calculator, the VtsScore admin export and the PDFs, replacing a picture cut from the edge of a screenshot.
 

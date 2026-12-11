@@ -324,13 +324,23 @@ test('the VtsScore page carries the revived signup as its first member step', ()
   assert.doesNotMatch(page, /commitment\.fightingTimeIds/);
   // 16.5.9: questions the registration no longer asks. The document still
   // carries them (rule-valid placeholders, see mergeRetiredBohSignupFields).
-  for (const retired of [
+  // 16.7.4 brings the Eden questions back, but only inside the Eden section
+  // that the Eden + Competition sign-up format shows (js/competition-current.js).
+  const edenStart = page.indexOf('data-signup-section="eden"');
+  const edenEnd = page.indexOf('data-vts-i18n="signupCommitmentTitle"');
+  assert.ok(edenStart > 0 && edenEnd > edenStart, 'the Eden step precedes the active times');
+  const outsideEden = page.slice(0, edenStart) + page.slice(edenEnd);
+  for (const eden of [
     'stats.t9TroopTypes',
     'stats.readySpeedHeroes',
     'stats.level50HeroCount',
     'commitment.preferredRole',
     'commitment.secondaryRole',
     'commitment.availability',
+  ]) {
+    assert.doesNotMatch(outsideEden, new RegExp(`data-boh-field="${eden.replace('.', '\\.')}"`));
+  }
+  for (const retired of [
     'commitment.vts1097Member',
     'commitment.contactNumber',
     'commitment.joinReason',
@@ -343,9 +353,11 @@ test('the VtsScore page carries the revived signup as its first member step', ()
   const steps = [
     ...page
       .slice(page.indexOf('id="vtsScoreSignupForm"'), page.indexOf('id="vtsScoreSignupSubmit"'))
-      .matchAll(/vts-score-step__number" aria-hidden="true">(\d+)</g),
+      .matchAll(/vts-score-step__number" aria-hidden="true"[^>]*>(\d+)</g),
   ].map((match) => Number(match[1]));
-  assert.deepEqual(steps, [1, 2, 3], 'registration steps stay contiguous');
+  // Power (1, 2), Eden (3) and active times (4); a format without the Eden
+  // step renumbers the active times to 3 at runtime.
+  assert.deepEqual(steps, [1, 2, 3, 4], 'registration steps stay contiguous');
   // The Lord Info → Power screenshot upload sits at the top of the power step.
   const powerStep = page.indexOf('data-vts-i18n="signupPowerTitle"');
   assert.ok(powerStep > 0 && page.indexOf('id="vtsScoreSignupImage"') > powerStep);

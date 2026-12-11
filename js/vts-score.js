@@ -16,6 +16,7 @@ import {
   initFirebase,
 } from './firebase.js';
 import { createVtsScoreI18n } from './vts-score-i18n.js';
+import { applySignupFormat } from './competition-current.js';
 import { competitionExactNameKey } from './competition-growth.js';
 import { addDeadTroopPowerToStats, removeDeadTroopPowerFromStats } from './dead-troops.js';
 import { createDeadTroopsEditor } from './dead-troops-ui.js';
@@ -253,6 +254,9 @@ export async function bootVtsScore(options = {}) {
   const signupPanel = element('vtsScoreSignup');
   const signupSuccess = element('vtsScoreSignupSuccess');
   const signupForm = element('vtsScoreSignupForm');
+  // The competition's sign-up template: drops the parts it does not ask
+  // (Eden questions, dead troops) before anything reads or fills the form.
+  const signupTemplate = applySignupFormat(signupForm);
   const signupNameInput = signupForm?.querySelector('[data-boh-field="gameName"]');
   const signupNameSuggestions = element('vtsScoreSignupNameSuggestions');
   const signupNameNote = element('vtsScoreSignupNameNote');
@@ -993,7 +997,9 @@ export async function bootVtsScore(options = {}) {
     renderSignupState();
     if (existing) {
       state.signupSession.fillForm(signupPanel, existing);
-      const savedDeadTroopCounts = existing.stats?.deadTroopCounts;
+      const savedDeadTroopCounts = signupTemplate.deadTroops
+        ? existing.stats?.deadTroopCounts
+        : null;
       const editableStats = savedDeadTroopCounts
         ? removeDeadTroopPowerFromStats(existing.stats, savedDeadTroopCounts)
         : null;
@@ -1199,7 +1205,7 @@ export async function bootVtsScore(options = {}) {
     if (!['open', 'edit'].includes(currentPageState().signup)) return;
     const values = state.signupSession?.readForm(signupPanel) || {};
     // Dead-troops power lands on top of the baseline the registration stores.
-    if (values?.stats) {
+    if (values?.stats && signupTemplate.deadTroops) {
       // Keep the alive/dead split with the saved totals so editing a signup can
       // restore the helper and subtract its old contribution before re-adding.
       const deadTroopCounts = signupDeadTroopsEditor.getActualCounts();
