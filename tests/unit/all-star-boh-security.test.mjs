@@ -606,7 +606,9 @@ test('Firestore grant helper requires a matching active server grant and preserv
   assert.match(helper, /validActiveAllStarBohGrant\(/);
   assert.equal((helper.match(/get\(grantPath\)\.data/gu) || []).length, 1);
   assert.equal((helper.match(/get\(configPath\)\.data/gu) || []).length, 1);
-  assert.match(grantValidator, /grant\.keys\(\)\.hasOnly/);
+  // Server-written grants skip their key lists to stay inside the sign-up's
+  // rules-expression budget; the access-relevant fields are still checked.
+  assert.doesNotMatch(grantValidator, /grant\.keys\(\)/);
   assert.match(grantValidator, /grant\.schemaVersion == 1/);
   assert.match(grantValidator, /grant\.uid == request\.auth\.uid/);
   assert.match(grantValidator, /grant\.seasonId == season/);

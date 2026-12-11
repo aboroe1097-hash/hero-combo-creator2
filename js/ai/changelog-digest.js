@@ -1,15 +1,24 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.6";
+export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.7";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
   {
-    "version": "16.7.6",
+    "version": "16.7.7",
     "date": "2026-12-11",
     "highlights": [
       "On desktop Eden season pages, the candidate stats in the vote panel now show two per row instead of five squeezed into the side column, so every tile is readable and each \"i\" info button can be tapped."
+    ]
+  },
+  {
+    "version": "16.7.6",
+    "date": "2026-12-11",
+    "highlights": [
+      "Competition #13 registrations save again. Since 16.7.5 the save was refused with \"Registration is closed right now, or your member access expired\" because the new building-hit hours pushed the server's checks over Firebase's limit. The checks are now lighter, with room to spare …",
+      "Reading the Power screenshot works on phones whose browser refused to decode it (\"The stats screenshot could not be decoded\").",
+      "The VTS Admin exports show each member's building-hit hours and BoH times in game time (for example \"00:00, 12:00, 23:00\"): the sign-up and competition CSVs have a readable column next to each stored list, and the all-data export fills the Time column of each sign-up."
     ]
   },
   {
@@ -87,14 +96,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "Improve season creation, publication recovery and website-health form spacing in both themes; label working previews accurately and move signups into alliance operations.",
       "Restore keyboard access to every admin tool group and skip unavailable leadership tabs; require confirmation before removing diagnostic reports.",
       "Rehearse season creation, management-results import, publication, operation conflicts and ordinary-Admin throne assignments in isolated browser fixtures."
-    ]
-  },
-  {
-    "version": "16.6.18",
-    "date": "2026-10-11",
-    "highlights": [
-      "Restore existing X2 management vote results during publication by importing the legacy Sheet once when cloud results are missing; preserve reviewed imports and independent vote-count privacy.",
-      "Stop publication with an actionable error if the import fails, and protect concurrent CSV edits and voting-season changes."
     ]
   }
 ].map((release) =>

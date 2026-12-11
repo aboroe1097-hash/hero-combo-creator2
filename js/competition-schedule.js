@@ -200,6 +200,28 @@ export function normalizeSlotSelection(values, catalog, { min = 1 } = {}) {
   return out;
 }
 
+// The sign-up's slot lists, labelled for the admin exports.
+export const COMPETITION_SLOT_EXPORT_FIELDS = Object.freeze([
+  ['bohTimeSlots', 'BoH'],
+  ['epicTimeSlots', 'Epic'],
+  ['buildingHitSlots', 'Building hits'],
+]);
+
+/** ['+0', '+12'] → "00:00, 12:00" (game time); '' for no list. */
+export function slotListToGameClocks(values) {
+  return (Array.isArray(values) ? values : []).map((slot) => slotToGameClock(slot)).join(', ');
+}
+
+/** "BoH 20:00 · Building hits 00:00, 12:00" for a sign-up's commitment. */
+export function describeCompetitionSlots(commitment) {
+  return COMPETITION_SLOT_EXPORT_FIELDS.map(([key, label]) => {
+    const clocks = slotListToGameClocks(commitment?.[key]);
+    return clocks ? `${label} ${clocks}` : '';
+  })
+    .filter(Boolean)
+    .join(' · ');
+}
+
 /** "+8" → "08:00" (game time) for display. */
 export function slotToGameClock(slot) {
   const hours = Number(String(slot).replace('+', ''));

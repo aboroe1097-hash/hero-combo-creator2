@@ -5,6 +5,7 @@
 // Admin data is the alliance's own record: no footer credits a data source,
 // and the exports never carry complaints, credentials or PINs.
 
+import { describeCompetitionSlots } from './competition-schedule.js';
 import { GAME_TIME_UTC_OFFSET_MINUTES } from './game-time.js';
 import { parseGameTimeDateMs } from './ocr-time-filter.js';
 
@@ -737,6 +738,8 @@ export function buildAdminAllDataRows(data = {}, helpers = {}) {
         guild: signup?.alliance || '',
         metric: 'total_castle_power',
         value: signup?.stats?.totalCastlePower ?? '',
+        // BoH, Epic Showdown and building-hit times in game time.
+        time: describeCompetitionSlots(signup?.commitment),
         status: text(competition.season),
         rawJson: signup,
       });

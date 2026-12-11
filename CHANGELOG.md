@@ -2,9 +2,15 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
-## 16.7.6 - 2026-12-11
+## 16.7.7 - 2026-12-11
 
 - On desktop Eden season pages, the candidate stats in the vote panel now show two per row instead of five squeezed into the side column, so every tile is readable and each "i" info button can be tapped.
+
+## 16.7.6 - 2026-12-11
+
+- Competition #13 registrations save again. Since 16.7.5 the save was refused with "Registration is closed right now, or your member access expired" because the new building-hit hours pushed the server's checks over Firebase's limit. The checks are now lighter, with room to spare even for sign-ups filled from a screenshot.
+- Reading the Power screenshot works on phones whose browser refused to decode it ("The stats screenshot could not be decoded").
+- The VTS Admin exports show each member's building-hit hours and BoH times in game time (for example "00:00, 12:00, 23:00"): the sign-up and competition CSVs have a readable column next to each stored list, and the all-data export fills the Time column of each sign-up.
 
 ## 16.7.5 - 2026-12-11
 
