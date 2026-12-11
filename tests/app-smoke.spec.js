@@ -77,6 +77,13 @@ async function readPopoverPaintState(popover) {
   // otherwise the probe reports the loader as a blocker. Pages without the
   // loader pass this wait immediately.
   await expect(popover.page().locator('#edenX1NavLoader')).toBeHidden();
+  // An opened popover fades in from visibility: hidden (css/ocr-dashboard.css),
+  // and a hidden element is not hit-tested, so a read taken before the
+  // transition advances reports whatever lies underneath as blockers.
+  await expect(popover).toBeVisible();
+  await popover.evaluate((element) =>
+    Promise.all(element.getAnimations().map((animation) => animation.finished.catch(() => null)))
+  );
   return popover.evaluate((element) => {
     const rect = element.getBoundingClientRect();
     const xSamples = [rect.left + 8, rect.left + rect.width / 2, rect.right - 8];
@@ -1788,7 +1795,17 @@ test.describe('app smoke tabs', () => {
     ]) {
       await page.setViewportSize(viewport);
       await openApp(page, `/?velo-chat-chrome=${viewport.width}`);
-      await page.locator('#aiDrawerLauncher').click();
+      // On phones the generator page puts the launcher in flow at the foot of
+      // the document, and js/ai-launcher.js hides it (is-scroll-hidden) on any
+      // downward scroll past 96px. Scrolling it into view for the click is such
+      // a scroll, so a click that missed its first attempt (the page was still
+      // settling) then waited the whole test timeout for a hidden button.
+      // Focus keeps the launcher shown (focusin and :focus-within) and starts
+      // loading the drawer before the click.
+      const launcher = page.locator('#aiDrawerLauncher');
+      await launcher.focus();
+      await expect(page.locator('#aiDrawerLauncherShell')).not.toHaveClass(/is-scroll-hidden/);
+      await launcher.click();
       await expect(page.locator('#aiDrawer')).toBeVisible({ timeout: 15000 });
       await expect(page.locator('#aiComposer')).toBeVisible({ timeout: 15000 });
 
@@ -5515,10 +5532,28 @@ test.describe('app smoke tabs', () => {
       expect(firstInfoPopoverMetrics.bottom).toBeLessThanOrEqual(
         firstInfoPopoverMetrics.viewportHeight - 8
       );
-      const detailStatColumns = await panel
+      // The candidate detail sits in the ~320px desktop side rail, so its stats
+      // go two across; five columns crushed the tiles and stacked the info
+      // badges on top of each other.
+      const detailStatLayout = await panel
         .locator('#edenX1VoteCandidateDetail .eden-x1-vote-stat-grid')
-        .evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(' ').length);
-      expect(detailStatColumns).toBe(5);
+        .evaluate((grid) => {
+          const badges = [...grid.querySelectorAll('.eden-x1-vote-info')].map((badge) =>
+            badge.getBoundingClientRect()
+          );
+          const overlaps = badges.some((a, index) =>
+            badges
+              .slice(index + 1)
+              .some(
+                (b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
+              )
+          );
+          return {
+            columns: getComputedStyle(grid).gridTemplateColumns.split(' ').length,
+            overlaps,
+          };
+        });
+      expect(detailStatLayout).toEqual({ columns: 2, overlaps: false });
       await panel.locator('#edenX1CandidateName').fill('\u0410lpha');
       await expect(
         panel.locator('[data-eden-vote-suggestions-for="edenX1CandidateName"]')

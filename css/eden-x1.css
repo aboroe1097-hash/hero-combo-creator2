@@ -5256,6 +5256,13 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   .eden-x1-page #edenX1TeamVotePanel .eden-x1-vote-name-stack {
     grid-column: 1 / -1;
   }
+  /* The stats grid goes five across from 1024px for the full-width My Stats
+     card. In this ~320px side rail that crushed each candidate tile to ~55px
+     and stacked neighbouring info badges on top of each other, so the first
+     badge could not be tapped. Two columns fit the rail. */
+  .eden-x1-page #edenX1TeamVotePanel .eden-x1-vote-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .eden-x1-page #edenX1TeamVotePanel .dash-input {
     width: 100%;
     min-width: 0;
