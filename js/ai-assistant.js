@@ -26,6 +26,7 @@ import {
   toVisibleWireHistory,
 } from './ai/session-history.js';
 import { AiTransportError, streamAssistantRequest } from './ai/sse-client.js';
+import { splitVeloFollowups } from './ai/followup-marker.js';
 import { createVeloMascot } from './velo-mascot.js';
 import {
   applyConfirmedGeneratorSelection,
@@ -458,7 +459,10 @@ class AiAssistantController {
 
   localizeVeloLabels() {
     this.root.querySelectorAll('[data-velo-i18n]').forEach((element) => {
-      element.textContent = translate(element.dataset.veloI18n, element.textContent.trim());
+      const text = translate(element.dataset.veloI18n, element.textContent.trim());
+      element.textContent = text;
+      // A suggestion sends its own label, so keep the prompt in step with it.
+      if (element.dataset.aiKey) element.dataset.aiPrompt = text;
     });
   }
 
@@ -796,13 +800,16 @@ class AiAssistantController {
       }
 
       const message = this.messages[assistantIndex];
-      message.text = bufferedText;
+      // Velo may end with a [[next: …]] line of its own follow-up questions;
+      // it never reaches the transcript, the copy button or the history.
+      const { text: answerText, followups: veloFollowups } = splitVeloFollowups(bufferedText);
+      message.text = answerText;
       message.complete = true;
       message.pending = false;
       message.sources = deriveExecutedSources(this.activeToolResults, translate);
       const candidateActions = [
         ...deriveSetupActions(this.activeToolResults, translate),
-        ...deriveContextualActions(bufferedText, translate),
+        ...deriveContextualActions(answerText, translate),
         ...deriveDeterministicActions(this.activeToolResults, translate),
       ];
       message.actions = candidateActions
@@ -816,7 +823,9 @@ class AiAssistantController {
             ) === index
         )
         .slice(0, 3);
-      message.followups = this.deriveFollowups(this.activeToolResults);
+      message.followups = veloFollowups.length
+        ? veloFollowups
+        : this.deriveFollowups(this.activeToolResults);
       this.persistVisibleHistory();
       this.renderMessageAt(assistantIndex);
       this.setStatus('answerReady');
@@ -1130,10 +1139,7 @@ class AiAssistantController {
   }
 
   syncConsentCopy(settings = false) {
-    this.elements.consentKicker.textContent = translate(
-      'ai.consent.kicker',
-      'Privacy and consent'
-    );
+    this.elements.consentKicker.textContent = translate('ai.consent.kicker', 'Privacy and consent');
     this.elements.consentTitle.textContent = settings
       ? translate('ai.privacySettings', 'Privacy settings')
       : translate('ai.consent.title', 'Choose what this chat can use');

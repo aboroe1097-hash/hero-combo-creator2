@@ -236,9 +236,10 @@ const LIMITS = {
   // bounded error slots, net of ~130 removed dead bindings, measure 12121.1
   // KiB (CI read 0.3 KiB more at the previous commit). Retain ~6 KiB.
   // 16.7.0: the searchable downloads hub, the PDF builder summary, the admin
-  // More menu and data-driven histogram buckets measure 12131.5 KiB. Retain
-  // ~6 KiB.
-  totalJsBytes: 12138 * 1024,
+  // More menu and data-driven histogram buckets measure 12131.5 KiB; the
+  // segmented PDF builder and Velo 1.1 (follow-up chips, creative copy in 13
+  // locales) bring it to 12140.4 KiB. Retain ~6 KiB.
+  totalJsBytes: 12146 * 1024,
   // Specialization Towers, Skin Atlas, and the player/Admin All-Star surfaces
   // ship as lazy CSS chunks without changing the primary route's initial CSS
   // graph. The touch-safe Specialization inspector, mobile command view, and

@@ -432,9 +432,20 @@ const entries = [
     name: 'Talk with Velo',
     kind: 'drawer',
     summary:
-      "This assistant (build Velo 1.0), opened from the floating launcher or the command palette. Velo gives answer-first, read-only help from app data and curated VTS guide knowledge in all twelve Velo languages, shows a Competition #13 deadline line when a phase closes within 48 hours, and ends answers with buttons that open the right tool. With the My Competition #13 permission it can read a signed-in member's own registration.",
+      "This assistant (build Velo 1.1), opened from the floating launcher or the command palette. Velo gives answer-first, read-only help from app data and curated VTS guide knowledge in all twelve Velo languages, understands quick casual messages, writes alliance posts such as rally calls, recruitment posts and event reminders, knows today's date, shows a Competition #13 deadline line when a phase closes within 48 hours, and ends answers with suggested next questions and buttons that open the right tool. With the My Competition #13 permission it can read a signed-in member's own registration.",
     answers: ['What can Velo do?', 'What Velo version is this?'],
-    keywords: ['velo', 'assistant', 'ai', 'chat', 'help', 'version', '1.0'],
+    keywords: [
+      'velo',
+      'assistant',
+      'ai',
+      'chat',
+      'help',
+      'version',
+      '1.1',
+      'write',
+      'rally',
+      'recruitment',
+    ],
   },
 ];
 

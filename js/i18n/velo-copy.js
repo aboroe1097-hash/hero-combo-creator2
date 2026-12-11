@@ -37,6 +37,10 @@ const COPY = Object.freeze({
     'ai.reminder.ask': 'Ask Velo about Competition #13',
     'ai.reminder.dismiss': 'Dismiss reminder',
     'ai.reminder.prompt': 'What is the Competition #13 status and the next deadline?',
+    'ai.welcomeIntro':
+      'I’m Velo, your VTS Assistant. Ask me about heroes, counters, research, Eden or Competition #13, or let me write your next rally call or recruitment post.',
+    'ai.suggestion.rally': 'Write a short rally message for our next Eden fight.',
+    'ai.suggestion.recruit': 'Draft a recruitment post for VTS 1097.',
   }),
   ar: Object.freeze({
     'ai.source.competition': 'جدول المسابقة رقم 13',
@@ -68,6 +72,10 @@ const COPY = Object.freeze({
     'ai.reminder.ask': 'اسأل Velo عن المسابقة رقم 13',
     'ai.reminder.dismiss': 'إخفاء التذكير',
     'ai.reminder.prompt': 'ما حالة المسابقة رقم 13 وما الموعد النهائي التالي؟',
+    'ai.welcomeIntro':
+      'أنا Velo، مساعد VTS. اسألني عن الأبطال والمضادات والأبحاث وEden والمسابقة رقم 13، أو دعني أكتب رسالة الحشد أو منشور التجنيد القادم.',
+    'ai.suggestion.rally': 'اكتب رسالة حشد قصيرة لمعركة Eden القادمة.',
+    'ai.suggestion.recruit': 'اكتب منشور تجنيد لـ VTS 1097.',
   }),
   de: Object.freeze({
     'ai.source.competition': 'Zeitplan Wettbewerb #13',
@@ -100,6 +108,10 @@ const COPY = Object.freeze({
     'ai.reminder.ask': 'Velo zu Wettbewerb #13 fragen',
     'ai.reminder.dismiss': 'Erinnerung ausblenden',
     'ai.reminder.prompt': 'Wie ist der Stand von Wettbewerb #13 und was ist die nächste Frist?',
+    'ai.welcomeIntro':
+      'Ich bin Velo, dein VTS-Assistent. Frag mich zu Helden, Kontern, Forschung, Eden oder Wettbewerb #13 – oder lass mich deinen nächsten Sammelaufruf oder Rekrutierungspost schreiben.',
+    'ai.suggestion.rally': 'Schreib eine kurze Sammelnachricht für unseren nächsten Eden-Kampf.',
+    'ai.suggestion.recruit': 'Entwirf einen Rekrutierungspost für VTS 1097.',
   }),
   es: Object.freeze({
     'ai.source.competition': 'Calendario de la Competición #13',
@@ -132,6 +144,11 @@ const COPY = Object.freeze({
     'ai.reminder.ask': 'Preguntar a Velo por la Competición #13',
     'ai.reminder.dismiss': 'Descartar recordatorio',
     'ai.reminder.prompt': '¿Cuál es el estado de la Competición #13 y el próximo plazo?',
+    'ai.welcomeIntro':
+      'Soy Velo, tu asistente de VTS. Pregúntame por héroes, counters, investigación, Eden o la Competición #13, o deja que escriba tu próximo mensaje de reunión o anuncio de reclutamiento.',
+    'ai.suggestion.rally':
+      'Escribe un mensaje corto para reunir al equipo en nuestra próxima batalla de Eden.',
+    'ai.suggestion.recruit': 'Redacta un anuncio de reclutamiento para VTS 1097.',
   }),
   fr: Object.freeze({
     'ai.source.competition': 'Calendrier de la Compétition n° 13',
@@ -164,6 +181,11 @@ const COPY = Object.freeze({
     'ai.reminder.ask': 'Demander à Velo pour la Compétition n° 13',
     'ai.reminder.dismiss': 'Masquer le rappel',
     'ai.reminder.prompt': 'Où en est la Compétition n° 13 et quelle est la prochaine échéance ?',
+    'ai.welcomeIntro':
+      'Je suis Velo, ton assistant VTS. Pose-moi tes questions sur les héros, les contres, la recherche, Eden ou la Compétition n° 13, ou laisse-moi écrire ton prochain appel au rassemblement ou message de recrutement.',
+    'ai.suggestion.rally':
+      'Écris un court message de ralliement pour notre prochain combat d’Eden.',
+    'ai.suggestion.recruit': 'Rédige une annonce de recrutement pour VTS 1097.',
   }),
   id: Object.freeze({
     'ai.source.competition': 'Jadwal Kompetisi #13',
@@ -196,6 +218,10 @@ const COPY = Object.freeze({
     'ai.reminder.ask': 'Tanya Velo tentang Kompetisi #13',
     'ai.reminder.dismiss': 'Tutup pengingat',
     'ai.reminder.prompt': 'Bagaimana status Kompetisi #13 dan kapan tenggat berikutnya?',
+    'ai.welcomeIntro':
+      'Aku Velo, Asisten VTS-mu. Tanyakan soal hero, counter, riset, Eden, atau Kompetisi #13, atau biar aku tulis seruan kumpul atau postingan rekrutmen berikutnya.',
+    'ai.suggestion.rally': 'Tulis pesan seruan singkat untuk pertempuran Eden berikutnya.',
+    'ai.suggestion.recruit': 'Buat draf postingan rekrutmen untuk VTS 1097.',
   }),
   it: Object.freeze({
     'ai.source.competition': 'Calendario della Competizione #13',
@@ -228,6 +254,11 @@ const COPY = Object.freeze({
     'ai.reminder.ask': 'Chiedi a Velo della Competizione #13',
     'ai.reminder.dismiss': 'Chiudi promemoria',
     'ai.reminder.prompt': 'Qual è lo stato della Competizione #13 e la prossima scadenza?',
+    'ai.welcomeIntro':
+      'Sono Velo, il tuo assistente VTS. Chiedimi di eroi, counter, ricerca, Eden o Competizione #13, oppure lascia che scriva il tuo prossimo messaggio di raduno o annuncio di reclutamento.',
+    'ai.suggestion.rally':
+      'Scrivi un breve messaggio di raduno per la nostra prossima battaglia di Eden.',
+    'ai.suggestion.recruit': 'Scrivi una bozza di annuncio di reclutamento per VTS 1097.',
   }),
   kr: Object.freeze({
     'ai.source.competition': '대회 #13 일정',
@@ -259,6 +290,10 @@ const COPY = Object.freeze({
     'ai.reminder.ask': 'Velo에게 대회 #13 물어보기',
     'ai.reminder.dismiss': '알림 닫기',
     'ai.reminder.prompt': '대회 #13의 현재 상황과 다음 마감은 언제인가요?',
+    'ai.welcomeIntro':
+      '저는 VTS 도우미 Velo예요. 영웅, 카운터, 연구, Eden, 대회 #13에 대해 물어보거나 다음 집결 메시지나 모집 글을 맡겨 주세요.',
+    'ai.suggestion.rally': '다음 Eden 전투를 위한 짧은 집결 메시지를 써 줘.',
+    'ai.suggestion.recruit': 'VTS 1097 모집 글 초안을 써 줘.',
   }),
   pt: Object.freeze({
     'ai.source.competition': 'Calendário da Competição #13',
@@ -291,6 +326,11 @@ const COPY = Object.freeze({
     'ai.reminder.ask': 'Perguntar ao Velo sobre a Competição #13',
     'ai.reminder.dismiss': 'Dispensar lembrete',
     'ai.reminder.prompt': 'Qual é a situação da Competição #13 e o próximo prazo?',
+    'ai.welcomeIntro':
+      'Sou o Velo, seu assistente VTS. Pergunte sobre heróis, counters, pesquisa, Eden ou a Competição #13, ou deixe eu escrever sua próxima convocação ou post de recrutamento.',
+    'ai.suggestion.rally':
+      'Escreva uma mensagem curta de convocação para nossa próxima batalha de Eden.',
+    'ai.suggestion.recruit': 'Faça um rascunho de post de recrutamento para VTS 1097.',
   }),
   ru: Object.freeze({
     'ai.source.competition': 'Расписание соревнования №13',
@@ -323,6 +363,10 @@ const COPY = Object.freeze({
     'ai.reminder.ask': 'Спросить Velo о соревновании №13',
     'ai.reminder.dismiss': 'Скрыть напоминание',
     'ai.reminder.prompt': 'Какой статус у соревнования №13 и какой следующий срок?',
+    'ai.welcomeIntro':
+      'Я Velo, ваш помощник VTS. Спрашивайте о героях, контрпиках, исследованиях, Eden или соревновании №13 — или поручите мне написать призыв к сбору или пост для набора.',
+    'ai.suggestion.rally': 'Напиши короткий призыв к сбору перед нашей следующей битвой в Eden.',
+    'ai.suggestion.recruit': 'Набросай пост для набора в VTS 1097.',
   }),
   tr: Object.freeze({
     'ai.source.competition': 'Yarışma #13 takvimi',
@@ -354,6 +398,10 @@ const COPY = Object.freeze({
     'ai.reminder.ask': "Velo'ya Yarışma #13'ü sor",
     'ai.reminder.dismiss': 'Hatırlatıcıyı kapat',
     'ai.reminder.prompt': 'Yarışma #13 ne durumda ve sıradaki son tarih ne?',
+    'ai.welcomeIntro':
+      'Ben Velo, VTS asistanınım. Kahramanlar, karşı dizilişler, araştırma, Eden veya Yarışma #13 hakkında sor ya da bir sonraki toplanma çağrını veya üye alım ilanını ben yazayım.',
+    'ai.suggestion.rally': 'Bir sonraki Eden savaşımız için kısa bir toplanma mesajı yaz.',
+    'ai.suggestion.recruit': 'VTS 1097 için bir üye alım ilanı taslağı hazırla.',
   }),
   zh: Object.freeze({
     'ai.source.competition': '第13届比赛日程',
@@ -385,6 +433,10 @@ const COPY = Object.freeze({
     'ai.reminder.ask': '向 Velo 询问第13届比赛',
     'ai.reminder.dismiss': '关闭提醒',
     'ai.reminder.prompt': '第13届比赛目前进展如何？下一个截止时间是什么时候？',
+    'ai.welcomeIntro':
+      '我是 Velo，你的 VTS 助手。可以问我英雄、克制、研究、Eden 或第13届比赛，也可以让我帮你写下一条集结号召或招募帖。',
+    'ai.suggestion.rally': '为我们下一场 Eden 战斗写一条简短的集结消息。',
+    'ai.suggestion.recruit': '为 VTS 1097 起草一条招募帖。',
   }),
   hr: Object.freeze({
     'ai.source.heroAtlas': 'Atlas heroja',
@@ -426,6 +478,10 @@ const COPY = Object.freeze({
     'ai.reminder.ask': 'Pitaj Velo o Natjecanju #13',
     'ai.reminder.dismiss': 'Odbaci podsjetnik',
     'ai.reminder.prompt': 'Kakvo je stanje Natjecanja #13 i koji je sljedeći rok?',
+    'ai.welcomeIntro':
+      'Ja sam Velo, tvoj VTS asistent. Pitaj me o herojima, kontrama, istraživanju, Edenu ili Natjecanju #13, ili mi prepusti da napišem tvoj sljedeći poziv na okupljanje ili objavu za novačenje.',
+    'ai.suggestion.rally': 'Napiši kratku poruku za okupljanje prije naše sljedeće bitke u Edenu.',
+    'ai.suggestion.recruit': 'Sastavi objavu za novačenje u VTS 1097.',
   }),
 });
 

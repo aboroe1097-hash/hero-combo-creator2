@@ -51,7 +51,7 @@ test('Gemini public API request omits Enterprise-only safety settings', () => {
   assert.match(request.system_instruction, /do not confuse\nAbo with the current user/);
   assert.match(request.system_instruction, /helmet is visibly separate from your scales/);
   assert.match(request.system_instruction, /Never claim that you do not\nwear a helmet/);
-  assert.match(request.system_instruction, /Velo 1\.0/);
+  assert.match(request.system_instruction, /Velo 1\.1/);
   assert.doesNotMatch(request.system_instruction, /Velo b0\.4/);
   assert.match(request.system_instruction, /CHARACTER LORE \(REACTIVE ONLY\)/);
   assert.match(request.system_instruction, /Mention\nthe helmet only when the user brings it up/);
@@ -751,7 +751,7 @@ test('DeepSeek request translation maps roles, tools, and reasoner temperature c
 
   assert.equal(request.model, 'deepseek-chat');
   assert.equal(request.stream, true);
-  assert.equal(request.temperature, 0.25);
+  assert.equal(request.temperature, 0.7);
   assert.equal(request.messages[0].role, 'system');
   assert.match(request.messages[0].content, /You are Velo/);
   assert.match(request.messages[0].content, /ACTIVE APP TAB\ngenerator/);
