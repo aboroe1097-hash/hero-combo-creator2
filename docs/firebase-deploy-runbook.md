@@ -2,7 +2,21 @@
 
 [Documentation index](README.md) · [Operations](operations.md) · [Functions guide](../functions/README.md) · [AGENTS.md](../AGENTS.md)
 
-GitHub Pages ships only the static site. `firestore.rules` and the Functions are deployed separately by the owner from a local checkout, after the PR that changes them is merged into `gh-pages`. Follow this page when a release touches either one, and read the incident log below before treating a failed rules deploy as a problem with the rules.
+GitHub Pages ships only the static site. `firestore.rules`, `storage.rules` and the Functions are deployed separately, after the PR that changes them is merged into `gh-pages`: automatically by the workflow below once its key is set up, otherwise by the owner from a local checkout. Follow this page when a release touches any of them, and read the incident log below before treating a failed rules deploy as a problem with the rules.
+
+## Automatic deploy (GitHub Actions)
+
+`.github/workflows/firebase-deploy.yml` (**Deploy Firebase (rules and Functions)**) runs after every successful **Deploy to GitHub Pages** run on `gh-pages`, so the backend always goes out after the site. It diffs the merge against the previous `gh-pages` commit and deploys only what changed, with the same commands as the manual sections below:
+
+| Changed | Step |
+| --- | --- |
+| `firestore.rules` | `npm run rules:upload`, `rules:release`, then `rules:status` (fails unless the live rules match) |
+| `storage.rules` | `npx firebase deploy --only storage` |
+| `functions/**` or `firebase.json` | `npm ci --prefix functions`, then `npx firebase deploy --only functions` (the CLI skips unchanged functions; it never passes `--force`, so it stops rather than delete a function) |
+
+To redeploy by hand, open Actions → **Deploy Firebase (rules and Functions)** → **Run workflow** and pick `all`, `firestore-rules`, `storage-rules` or `functions` (optionally with comma-separated function names).
+
+**Setup (owner, once):** in the Google Cloud console for project `abocombo`, open IAM & Admin → Service Accounts, create `github-deployer`, and grant it **Firebase Admin** and **Service Account User**. Under Keys → Add key → JSON, download a key, save its full contents as the repository secret `FIREBASE_SERVICE_ACCOUNT` (Settings → Secrets and variables → Actions), then delete the downloaded file. Without the secret the workflow prints a notice and skips. If a Functions deploy fails with `PERMISSION_DENIED`, the log names the missing permission; add the matching role to `github-deployer` (Functions deploys can also need **Cloud Functions Admin**, **Cloud Run Admin**, **Artifact Registry Administrator** and **Secret Manager Admin** for the `BOH_*` secrets). The rules scripts read the same key through `GOOGLE_APPLICATION_CREDENTIALS`; locally they keep using the `firebase login` session.
 
 ## Before any Firebase deploy
 

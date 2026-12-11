@@ -19,7 +19,7 @@ import path from 'node:path';
 
 // Shared with the release script so both agree on what "matches" means. Its
 // main() only runs when it is the entry point, so importing it is safe.
-import { rulesetSourceMatches } from './firestore-rules-release.mjs';
+import { rulesetSourceMatches, serviceAccountAccessToken } from './firestore-rules-release.mjs';
 
 const PROJECT = process.env.FIREBASE_PROJECT || 'abocombo';
 const RELEASE = 'cloud.firestore';
@@ -42,7 +42,13 @@ function configStoreCandidates() {
 }
 
 async function accessToken() {
-  // An explicit CI token wins when present, so this also works headless.
+  // A service-account key file (the firebase-deploy workflow) wins, then an
+  // explicit CI token, so this also works headless.
+  const serviceToken = await serviceAccountAccessToken();
+  if (serviceToken) {
+    console.log('credentials  : service account (GOOGLE_APPLICATION_CREDENTIALS)');
+    return serviceToken;
+  }
   if (process.env.FIREBASE_TOKEN) {
     const { getAccessToken } = await import('firebase-tools/lib/auth.js');
     const token = await getAccessToken(process.env.FIREBASE_TOKEN, []);
