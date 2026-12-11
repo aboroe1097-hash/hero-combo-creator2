@@ -71,6 +71,12 @@ async function expectTab(page, buttonId, sectionId, marker) {
 }
 
 async function readPopoverPaintState(popover) {
+  // Eden reward-card and quick-nav clicks run runEdenNavigationTransition
+  // (js/eden-x1.js), which deliberately keeps #edenX1NavLoader painted over
+  // the page for at least 900 ms. Sample the paint order after it is gone,
+  // otherwise the probe reports the loader as a blocker. Pages without the
+  // loader pass this wait immediately.
+  await expect(popover.page().locator('#edenX1NavLoader')).toBeHidden();
   return popover.evaluate((element) => {
     const rect = element.getBoundingClientRect();
     const xSamples = [rect.left + 8, rect.left + rect.width / 2, rect.right - 8];
