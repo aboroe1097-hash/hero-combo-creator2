@@ -7,18 +7,18 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.gstatic.com https://www.google.com https://apis.google.com https://www.googletagmanager.com https://html2canvas.hertzen.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://roc-vts.com https://static.wixstatic.com https://i.ibb.co https://www.gstatic.com https://www.google.com https://www.googletagmanager.com https://www.google-analytics.com https://stats.g.doubleclick.net; connect-src 'self' https://us-central1-abocombo.cloudfunctions.net https://delicate-term-725f.aboroe1097.workers.dev https://vts-ai-strategy-assistant.aboroe1097.workers.dev https://*.googleapis.com https://*.gstatic.com https://www.google.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://stats.g.doubleclick.net; frame-src 'self' https://www.youtube.com https://www.google.com https://abocombo.firebaseapp.com; manifest-src 'self'; worker-src 'self'"
     />
-    <meta name="vts-app-version" content="16.7.4" />
+    <meta name="vts-app-version" content="16.7.5" />
     <meta
       name="description"
-      content="VTS 1097 Competition #13: register your BoH and Epic Showdown active times, upload your data, and re-upload later to measure your growth."
+      content="VTS 1097 Competition #13: register your BoH active times and your best times for building hits, upload your data, and re-upload later to measure your growth."
     />
     <meta id="themeColorMeta" name="theme-color" content="#08111f" />
     <title>VtsScore · Competition #13</title>
     <link rel="icon" href="images/logo.png" />
-    <link rel="stylesheet" href="css/_tokens.css?v=20261211_163450" />
-    <link rel="stylesheet" href="css/vts-score.css?v=20261211_163450" />
-    <link rel="stylesheet" href="css/account-chip.css?v=20261211_163450" />
-    <script src="js/theme-prepaint.js?v=20261211_163450"></script>
+    <link rel="stylesheet" href="css/_tokens.css?v=20261211_184026" />
+    <link rel="stylesheet" href="css/vts-score.css?v=20261211_184026" />
+    <link rel="stylesheet" href="css/account-chip.css?v=20261211_184026" />
+    <script src="js/theme-prepaint.js?v=20261211_184026"></script>
   </head>
   <body>
     <main id="vtsScoreApp" class="vts-score-shell">
@@ -62,8 +62,8 @@
           <p class="vts-score-kicker" data-vts-i18n="kicker">VTS 1097 · COMPETITION #13</p>
           <h1 data-vts-i18n="title">Competition #13 · Growth challenge</h1>
           <p data-vts-i18n="intro">
-            Unlock with the member PIN, register your BoH and Epic Showdown active times and upload
-            your data. Later, a re-upload measures your growth.
+            Unlock with the member PIN, register your BoH active times and your best times for
+            building hits, and upload your data. Later, a re-upload measures your growth.
           </p>
         </div>
         <!-- The live schedule: phase, what members can do now, and a countdown
@@ -359,101 +359,8 @@
             </div>
           </div>
 
-          <!-- Eden questions: shown by the Eden + Competition sign-up format
-               (js/competition-current.js). Removed from the page, not just
-               hidden, under a format without them, so the form never sends
-               them and the stored values stay as they are. -->
-          <div class="vts-score-step" data-signup-section="eden">
-            <span class="vts-score-step__number" aria-hidden="true" data-signup-step>3</span>
-            <div>
-              <h2 data-vts-i18n="signupEdenTitle">Eden roles and troops</h2>
-              <p class="vts-score-field-hint" data-vts-i18n="signupEdenHint">
-                For Eden team planning. Separate several values with commas.
-              </p>
-              <div class="vts-score-signup-grid">
-                <label for="vtsScoreSignupPreferredRole">
-                  <span data-vts-i18n="signupPreferredRole">Preferred role</span>
-                  <select
-                    id="vtsScoreSignupPreferredRole"
-                    data-boh-field="commitment.preferredRole"
-                  >
-                    <option value="" data-vts-i18n="signupRoleNone">No preference</option>
-                    <option value="offensive" data-vts-i18n="signupRoleOffensive">
-                      Offensive team
-                    </option>
-                    <option value="rune" data-vts-i18n="signupRoleRune">Rune team</option>
-                    <option value="top" data-vts-i18n="signupRoleTop">Top side</option>
-                    <option value="bottom" data-vts-i18n="signupRoleBottom">Bottom side</option>
-                    <option value="backup" data-vts-i18n="signupRoleBackup">Backup</option>
-                    <option value="flexible" data-vts-i18n="signupRoleFlexible">Flexible</option>
-                  </select>
-                </label>
-                <label for="vtsScoreSignupSecondaryRole">
-                  <span data-vts-i18n="signupSecondaryRole">Second role (optional)</span>
-                  <select
-                    id="vtsScoreSignupSecondaryRole"
-                    data-boh-field="commitment.secondaryRole"
-                  >
-                    <option value="" data-vts-i18n="signupRoleNone">No preference</option>
-                    <option value="offensive" data-vts-i18n="signupRoleOffensive">
-                      Offensive team
-                    </option>
-                    <option value="rune" data-vts-i18n="signupRoleRune">Rune team</option>
-                    <option value="top" data-vts-i18n="signupRoleTop">Top side</option>
-                    <option value="bottom" data-vts-i18n="signupRoleBottom">Bottom side</option>
-                    <option value="backup" data-vts-i18n="signupRoleBackup">Backup</option>
-                    <option value="flexible" data-vts-i18n="signupRoleFlexible">Flexible</option>
-                  </select>
-                </label>
-                <label for="vtsScoreSignupAvailability">
-                  <span data-vts-i18n="signupAvailability">Availability</span>
-                  <select id="vtsScoreSignupAvailability" data-boh-field="commitment.availability">
-                    <option value="all" data-vts-i18n="signupAvailabilityAll">Every fight</option>
-                    <option value="most" data-vts-i18n="signupAvailabilityMost">Most fights</option>
-                    <option value="backup" data-vts-i18n="signupAvailabilityBackup">
-                      Backup only
-                    </option>
-                  </select>
-                </label>
-                <label for="vtsScoreSignupLevel50Heroes">
-                  <span data-vts-i18n="signupLevel50Heroes">Level 50 heroes</span>
-                  <input
-                    id="vtsScoreSignupLevel50Heroes"
-                    type="number"
-                    min="0"
-                    max="500"
-                    step="1"
-                    inputmode="numeric"
-                    autocomplete="off"
-                    data-boh-field="stats.level50HeroCount"
-                  />
-                </label>
-                <label for="vtsScoreSignupT9TroopTypes">
-                  <span data-vts-i18n="signupT9TroopTypes">T9 troop types</span>
-                  <input
-                    id="vtsScoreSignupT9TroopTypes"
-                    type="text"
-                    maxlength="120"
-                    autocomplete="off"
-                    data-boh-field="stats.t9TroopTypes"
-                  />
-                </label>
-                <label for="vtsScoreSignupReadySpeedHeroes">
-                  <span data-vts-i18n="signupReadySpeedHeroes">Ready speed heroes</span>
-                  <input
-                    id="vtsScoreSignupReadySpeedHeroes"
-                    type="text"
-                    maxlength="240"
-                    autocomplete="off"
-                    data-boh-field="stats.readySpeedHeroes"
-                  />
-                </label>
-              </div>
-            </div>
-          </div>
-
           <div class="vts-score-step">
-            <span class="vts-score-step__number" aria-hidden="true" data-signup-step>4</span>
+            <span class="vts-score-step__number" aria-hidden="true">3</span>
             <div>
               <h2 data-vts-i18n="signupCommitmentTitle">Active times and commitment</h2>
               <!-- Ordered slot pickers: each tap appends a slot to the member's
@@ -470,7 +377,12 @@
                   value=""
                 />
               </fieldset>
-              <fieldset id="vtsScoreEpicSlots" class="vts-score-slots" data-slot-catalog="epic">
+              <fieldset
+                id="vtsScoreEpicSlots"
+                class="vts-score-slots"
+                data-slot-catalog="epic"
+                data-signup-section="epic"
+              >
                 <legend data-vts-i18n="slotEpicLegend">Epic Showdown active times</legend>
                 <div class="vts-score-slot-list" data-slot-list></div>
                 <input
@@ -478,6 +390,29 @@
                   type="hidden"
                   data-boh-list="true"
                   data-boh-field="commitment.epicTimeSlots"
+                  value=""
+                />
+              </fieldset>
+              <!-- Competition #13 (pre-Eden): every hour the member can join
+                   building hits, +0 … +23 game time, as a multi-select. -->
+              <fieldset
+                id="vtsScoreBuildingSlots"
+                class="vts-score-slots vts-score-slots--hours"
+                data-slot-catalog="buildingHits"
+                data-signup-section="buildingHits"
+              >
+                <legend data-vts-i18n="slotBuildingLegend">
+                  Best times to attend building hits
+                </legend>
+                <p class="vts-score-field-hint" data-vts-i18n="slotBuildingHelp">
+                  Pick every hour that works for you (game time). You can pick as many as you like.
+                </p>
+                <div class="vts-score-slot-list" data-slot-list></div>
+                <input
+                  id="vtsScoreSignupBuildingSlots"
+                  type="hidden"
+                  data-boh-list="true"
+                  data-boh-field="commitment.buildingHitSlots"
                   value=""
                 />
               </fieldset>
@@ -654,7 +589,7 @@
         </p>
       </section>
     </main>
-    <script type="module" src="js/vts-score.js?v=20261211_163450"></script>
+    <script type="module" src="js/vts-score.js?v=20261211_184026"></script>
     <script type="module" src="js/account-chip-bootstrap.js"></script>
   </body>
 </html>

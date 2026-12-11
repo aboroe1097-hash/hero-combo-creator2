@@ -4004,14 +4004,16 @@ const fr = {
   adminCompPhaseClosed: 'Fermé',
   adminBohSignupBohSlots: 'Horaires BoH par ordre de préférence',
   adminBohSignupEpicSlots: 'Horaires Epic Showdown par ordre de préférence',
+  adminBohSignupBuildingSlots: 'Heures des attaques de bâtiments',
   adminBohSignupSlotsHelp:
     "Heure du jeu (UTC−2). Touchez les horaires dans l'ordre du membre ; touchez à nouveau pour en retirer un.",
   adminBohSignupConsent:
     'Le membre accepte d’afficher ses valeurs sur le tableau public de progression',
-  adminBohSignupErrorSlots: 'Choisissez au moins un horaire BoH et un horaire Epic Showdown.',
+  adminBohSignupErrorSlots: 'Choisissez au moins un horaire BoH.',
   adminBohSignupSlotsColumn: 'Horaires (heure du jeu)',
   adminBohSignupSlotsBoh: 'BoH {slots}',
   adminBohSignupSlotsEpic: 'Epic {slots}',
+  adminBohSignupSlotsBuilding: 'Attaques {slots}',
   adminBohSignupSlotsLegacy: 'Classique {slots}',
   adminBohSignupConsentColumn: 'Tableau de progression',
   adminBohSignupSourceColumn: 'Source',

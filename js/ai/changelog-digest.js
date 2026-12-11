@@ -1,10 +1,17 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.4";
+export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.5";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "16.7.5",
+    "date": "2026-12-11",
+    "highlights": [
+      "Competition #13 registration no longer asks the Eden roles, troops and heroes questions or the Epic Showdown times. Instead it asks which hours suit you to join building hits, from +0 to +23 game time; pick as many as you like. The new question is translated in every language, a…"
+    ]
+  },
   {
     "version": "16.7.4",
     "date": "2026-12-11",
@@ -93,14 +100,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "Fix authoritative role listing, Super Admin self-demotion, stale role authorization and session revocation on demotion.",
       "Add versioned workspace backup/restore coverage, dry-run recovery, concurrent-edit protection, per-season scoring and management-vote CSV imports.",
       "Add expiring operational notices and pause controls, error triage, durable error-report retries, scheduled availability checks and an administrator handover guide."
-    ]
-  },
-  {
-    "version": "16.6.16",
-    "date": "2026-10-09",
-    "highlights": [
-      "**Artifact planner redesigned.** On wide screens the Sword of Judgment lies on its side next to a pinned inspector, so the whole tree fits in one view instead of a tall column of art beside a narrow sidebar; phones keep the upright sword. Nodes are larger and show at a glance wh…",
-      "**DM Materials planner reorganized.** The plan settings, overall progress and save/export/share now sit on one bar at the top, followed by the route choice. Below them, the six-piece set and the recipe have the main column, and one sidebar holds the next step, resources and owne…"
     ]
   }
 ].map((release) =>

@@ -8987,6 +8987,7 @@ function bindBohSignupsControls() {
       input.value = toggleOrderedSlot(input.value, button.dataset.bohSlot, catalog).join(',');
       syncBohSlotPicker(picker);
     });
+    signupForm.querySelectorAll('[data-boh-slot-picker]').forEach(syncBohSlotPicker);
     signupForm.addEventListener('change', (event) => {
       const picker = event.target.closest?.('[data-boh-slot-picker]');
       if (picker) syncBohSlotPicker(picker);

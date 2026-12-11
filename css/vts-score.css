@@ -238,6 +238,15 @@ input {
   margin-top: 8px;
 }
 
+/* 24 building-hit hours: a denser grid; the hint already says game time. */
+.vts-score-slots--hours .vts-score-slot-list {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.vts-score-slots--hours .vts-score-slot small {
+  display: none;
+}
+
 .vts-score-slot {
   display: grid;
   padding: 8px 4px;
@@ -795,6 +804,10 @@ footer a {
 
   .vts-score-slot-list {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .vts-score-slots--hours .vts-score-slot-list {
+    grid-template-columns: repeat(4, 1fr);
   }
 
   .vts-score-progress {

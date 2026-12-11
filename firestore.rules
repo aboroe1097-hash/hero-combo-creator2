@@ -2546,7 +2546,8 @@ service cloud.firestore {
         'unavailableTimes', 'canTeleport', 'canUseVoice', 'planCommitment',
         'notes', 'fightingTimeIds', 'teamNamePreferences',
         'vts1097Member', 'contactNumber', 'currentState', 'joinReason',
-        'bohTimeSlots', 'epicTimeSlots', 'publicComparisonConsent'
+        'bohTimeSlots', 'epicTimeSlots', 'publicComparisonConsent',
+        'buildingHitSlots'
       ])
       && commitment.availability in ['all', 'most', 'backup', 'unavailable', '']
       && commitment.preferredRole in [
@@ -2565,6 +2566,11 @@ service cloud.firestore {
       && commitment.joinReason.size() <= 1000
       && commitment.notes is string
       && commitment.notes.size() <= 2000
+      // Competition #13: building-hit hours, any of +0 … +23 game time.
+      && (
+        !('buildingHitSlots' in commitment)
+        || validCompetitionBuildingHitSlots(commitment.buildingHitSlots)
+      )
       && ocr is map
       && ocr.keys().hasOnly([
         'used', 'valuesConfirmed', 'confidence', 'warnings', 'fieldConfidence'
@@ -2592,6 +2598,15 @@ service cloud.firestore {
           && ocr.valuesConfirmed == true
         )
       );
+    }
+
+    function validCompetitionBuildingHitSlots(values) {
+      // Shape only, like the BoH and Epic Showdown lists: listing the 24
+      // hours here exceeds the rules' expression budget on a full sign-up.
+      // The page, the sign-up model and the admin Function check each hour.
+      return values is list
+        && values.size() <= 24
+        && values.toSet().size() == values.size();
     }
 
     function validAllStarBohSubmission(season, uid) {

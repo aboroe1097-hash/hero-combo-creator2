@@ -104,9 +104,17 @@ export const BOH_SIGNUP_ADMIN_LEGACY_COMMITMENT_KEYS = Object.freeze(
     (key) => !['bohTimeSlots', 'epicTimeSlots', 'publicComparisonConsent'].includes(key)
   )
 );
+// Competition #13 adds the building-hit hours to the Competition #12 shape.
+export const BOH_SIGNUP_ADMIN_BUILDING_HIT_COMMITMENT_KEYS = Object.freeze(
+  [...BOH_SIGNUP_ADMIN_COMMITMENT_KEYS, 'buildingHitSlots'].sort()
+);
 // Competition #12 slots, mirrored from js/competition-schedule.js.
 export const COMPETITION_BOH_SLOT_IDS = Object.freeze(['+8', '+12', '+14', '+20']);
 export const COMPETITION_EPIC_SLOT_IDS = Object.freeze(['+10', '+13', '+16', '+19']);
+// Competition #13 building-hit hours, mirrored from js/competition-schedule.js.
+export const COMPETITION_BUILDING_HIT_SLOT_IDS = Object.freeze(
+  Array.from({ length: 24 }, (_, hour) => `+${hour}`)
+);
 const REQUIRED_STAT_KEYS = Object.freeze([
   'totalCastlePower',
   'troopPower',
@@ -265,11 +273,11 @@ function textList(value, maximum, label, options = {}) {
 }
 
 /** An ordered, duplicate-free list of 1–4 slots from `allowed`. */
-function timeSlots(value, allowed, label) {
-  const list = textList(value, 8, label, { maxLength: 8 });
+function timeSlots(value, allowed, label, { min = 1 } = {}) {
+  const list = textList(value, allowed.length, label, { maxLength: 8 });
   const unique = [...new Set(list)];
   if (
-    !unique.length ||
+    unique.length < min ||
     unique.length > allowed.length ||
     unique.some((id) => !allowed.includes(id))
   ) {
@@ -364,6 +372,7 @@ export function readBohSignupAdminRequest(request) {
     !strictKeys(body.stats, BOH_SIGNUP_ADMIN_STAT_KEYS) ||
     !(
       strictKeys(body.commitment, BOH_SIGNUP_ADMIN_COMMITMENT_KEYS) ||
+      strictKeys(body.commitment, BOH_SIGNUP_ADMIN_BUILDING_HIT_COMMITMENT_KEYS) ||
       strictKeys(body.commitment, BOH_SIGNUP_ADMIN_LEGACY_COMMITMENT_KEYS)
     )
   ) {
@@ -449,11 +458,23 @@ export function readBohSignupAdminRequest(request) {
             COMPETITION_BOH_SLOT_IDS,
             'Pick at least one BoH time slot.'
           ),
+          // Competition #13 does not ask for Epic Showdown times.
           epicTimeSlots: timeSlots(
             body.commitment.epicTimeSlots,
             COMPETITION_EPIC_SLOT_IDS,
-            'Pick at least one Epic Showdown time slot.'
+            'Invalid Epic Showdown time slots.',
+            { min: 0 }
           ),
+          ...(body.commitment.buildingHitSlots !== undefined
+            ? {
+                buildingHitSlots: timeSlots(
+                  body.commitment.buildingHitSlots,
+                  COMPETITION_BUILDING_HIT_SLOT_IDS,
+                  'Invalid building-hit times.',
+                  { min: 0 }
+                ),
+              }
+            : {}),
           publicComparisonConsent: body.commitment.publicComparisonConsent === true,
         }
       : { fightingTimeIds: fightingTimes(body.commitment.fightingTimeIds) }),
@@ -542,6 +563,9 @@ export function buildBohAdminSubmissionDocument(input) {
         ? {
             bohTimeSlots: [...input.commitment.bohTimeSlots],
             epicTimeSlots: [...input.commitment.epicTimeSlots],
+            ...(input.commitment.buildingHitSlots
+              ? { buildingHitSlots: [...input.commitment.buildingHitSlots] }
+              : {}),
             publicComparisonConsent: input.commitment.publicComparisonConsent,
           }
         : {}),

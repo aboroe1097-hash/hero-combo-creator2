@@ -18,6 +18,7 @@ import { BOH_SCORING_PROFILES, getBohScoringProfile } from './all-star-boh-model
 import { readBohSignupFormValues, writeBohSignupFormValues } from './boh-signup-document.js';
 import {
   COMPETITION_BOH_SLOTS,
+  COMPETITION_BUILDING_HIT_SLOTS,
   COMPETITION_EPIC_SLOTS,
   slotToGameClock,
 } from './competition-schedule.js';
@@ -106,6 +107,10 @@ export function buildBohSignupAdminRequest(input = {}) {
     request.commitment.bohTimeSlots = stringList(commitment.bohTimeSlots);
     request.commitment.epicTimeSlots = stringList(commitment.epicTimeSlots);
     request.commitment.publicComparisonConsent = commitment.publicComparisonConsent === true;
+    // Competition #13: the hours the member can join building hits.
+    if (commitment.buildingHitSlots !== undefined) {
+      request.commitment.buildingHitSlots = stringList(commitment.buildingHitSlots);
+    }
   }
   if (input.submissionUid) request.submissionUid = String(input.submissionUid);
   return request;
@@ -163,6 +168,7 @@ export function readBohSignupAdminError(error, options = {}) {
 export const BOH_SIGNUP_SLOT_CATALOGS = Object.freeze({
   'commitment.bohTimeSlots': COMPETITION_BOH_SLOTS,
   'commitment.epicTimeSlots': COMPETITION_EPIC_SLOTS,
+  'commitment.buildingHitSlots': COMPETITION_BUILDING_HIT_SLOTS,
 });
 
 /** Adds `slot` at the end of the ordered list, or removes it if present. */
@@ -173,10 +179,24 @@ export function toggleOrderedSlot(list, slot, catalog = null) {
   return current.includes(value) ? current.filter((entry) => entry !== value) : [...current, value];
 }
 
-/** Reflects a picker's hidden list on its buttons (pressed state and rank). */
+/**
+ * Reflects a picker's hidden list on its buttons (pressed state and rank).
+ * A `[data-boh-slot-fill]` container gets one button per catalogue slot on
+ * first use, so long catalogues (the 24 building-hit hours) stay out of the
+ * page markup.
+ */
 export function syncBohSlotPicker(picker) {
   const input = picker?.querySelector?.('input[data-boh-list="true"]');
   if (!input) return [];
+  const fill = picker.querySelector('[data-boh-slot-fill]');
+  if (fill && !fill.children.length) {
+    fill.innerHTML = (BOH_SIGNUP_SLOT_CATALOGS[picker.dataset.bohSlotPicker] || [])
+      .map(
+        (slot) =>
+          `<button class="dash-boh-slot" type="button" data-boh-slot="${esc(slot)}" aria-pressed="false"><span class="dash-boh-slot-rank" data-boh-slot-rank aria-hidden="true"></span><span dir="ltr">${esc(slotToGameClock(slot))}</span></button>`
+      )
+      .join('');
+  }
   const order = stringList(input.value);
   picker.querySelectorAll('[data-boh-slot]').forEach((button) => {
     const rank = order.indexOf(button.dataset.bohSlot) + 1;
@@ -189,17 +209,16 @@ export function syncBohSlotPicker(picker) {
 
 /**
  * Why a request cannot be sent yet, as a catalogue key, or '' when it can.
- * Competition #12 entries need at least one BoH and one Epic Showdown slot; a
- * 2026 record edited here keeps its two classic fighting times instead.
+ * Competition entries need at least one BoH slot (Competition #13 asks no
+ * Epic Showdown times); a 2026 record edited here keeps its two classic
+ * fighting times instead.
  */
 export function bohSignupAdminSlotProblem(request) {
   const commitment = request?.commitment || {};
   if (commitment.bohTimeSlots === undefined && commitment.epicTimeSlots === undefined) {
     return stringList(commitment.fightingTimeIds).length === 2 ? '' : 'adminBohSignupErrorSlots';
   }
-  return stringList(commitment.bohTimeSlots).length && stringList(commitment.epicTimeSlots).length
-    ? ''
-    : 'adminBohSignupErrorSlots';
+  return stringList(commitment.bohTimeSlots).length ? '' : 'adminBohSignupErrorSlots';
 }
 
 function slotSummary(signup, t) {
@@ -219,6 +238,7 @@ function slotSummary(signup, t) {
   };
   addBadges('adminBohSignupSlotsBoh', 'BoH', commitment.bohTimeSlots);
   addBadges('adminBohSignupSlotsEpic', 'Epic', commitment.epicTimeSlots);
+  addBadges('adminBohSignupSlotsBuilding', 'Hits', commitment.buildingHitSlots);
   if (!badges.length) addBadges('adminBohSignupSlotsLegacy', 'Classic', commitment.fightingTimeIds);
   return badges.join('');
 }
@@ -437,10 +457,12 @@ export function createBohSignupAdminView(options = {}) {
     if (
       !stringList(commitment.bohTimeSlots).length &&
       !stringList(commitment.epicTimeSlots).length &&
+      !stringList(commitment.buildingHitSlots).length &&
       stringList(commitment.fightingTimeIds).length === 2
     ) {
       delete commitment.bohTimeSlots;
       delete commitment.epicTimeSlots;
+      delete commitment.buildingHitSlots;
       delete commitment.publicComparisonConsent;
     }
     const target = root.querySelector('#dashBohSignupTarget')?.value || '';

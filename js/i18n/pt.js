@@ -3543,14 +3543,16 @@ const pt = {
   adminCompPhaseClosed: 'Encerrada',
   adminBohSignupBohSlots: 'Horários de BoH por ordem de preferência',
   adminBohSignupEpicSlots: 'Horários de Epic Showdown por ordem de preferência',
+  adminBohSignupBuildingSlots: 'Horários de ataque a construções',
   adminBohSignupSlotsHelp:
     'Horário do jogo (UTC−2). Toque nos horários na ordem do membro; toque de novo para remover um.',
   adminBohSignupConsent:
     'O membro concordou em mostrar seus valores no painel público de crescimento',
-  adminBohSignupErrorSlots: 'Escolha pelo menos um horário de BoH e um de Epic Showdown.',
+  adminBohSignupErrorSlots: 'Escolha pelo menos um horário de BoH.',
   adminBohSignupSlotsColumn: 'Horários (horário do jogo)',
   adminBohSignupSlotsBoh: 'BoH {slots}',
   adminBohSignupSlotsEpic: 'Epic {slots}',
+  adminBohSignupSlotsBuilding: 'Ataques {slots}',
   adminBohSignupSlotsLegacy: 'Clássico {slots}',
   adminBohSignupConsentColumn: 'Painel de crescimento',
   adminBohSignupSourceColumn: 'Origem',

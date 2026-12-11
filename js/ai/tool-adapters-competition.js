@@ -15,6 +15,7 @@ import {
 } from './competition-status.js';
 import {
   COMPETITION_BOH_SLOTS,
+  COMPETITION_BUILDING_HIT_SLOTS,
   COMPETITION_EPIC_SLOTS,
   slotToGameClock,
 } from '../competition-schedule.js';
@@ -148,6 +149,7 @@ export function summarizeOwnSignup(raw) {
     activeTimes: {
       boh: slots(commitment.bohTimeSlots, COMPETITION_BOH_SLOTS),
       epic: slots(commitment.epicTimeSlots, COMPETITION_EPIC_SLOTS),
+      buildingHits: slots(commitment.buildingHitSlots, COMPETITION_BUILDING_HIT_SLOTS),
     },
     publicComparisonConsent: commitment.publicComparisonConsent === true,
   };

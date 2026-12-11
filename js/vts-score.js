@@ -716,12 +716,19 @@ export async function bootVtsScore(options = {}) {
    * Competition #12: schedule, phase gating and slot pickers
    * ---------------------------------------------------------------- */
 
+  // A picker whose fieldset the sign-up template removed is not mounted.
+  const slotPickerIds = {
+    boh: ['vtsScoreBohSlots', 'vtsScoreSignupBohSlots'],
+    epic: ['vtsScoreEpicSlots', 'vtsScoreSignupEpicSlots'],
+    buildingHits: ['vtsScoreBuildingSlots', 'vtsScoreSignupBuildingSlots'],
+  };
   for (const [key, catalog] of Object.entries(VTS_SCORE_SLOT_CATALOGS)) {
-    const fieldset = element(key === 'boh' ? 'vtsScoreBohSlots' : 'vtsScoreEpicSlots');
-    const input = element(key === 'boh' ? 'vtsScoreSignupBohSlots' : 'vtsScoreSignupEpicSlots');
-    const list = fieldset?.querySelector('[data-slot-list]');
+    const [fieldsetId, inputId] = slotPickerIds[key];
+    const input = element(inputId);
+    const list = element(fieldsetId)?.querySelector('[data-slot-list]');
     if (input && list) {
-      state.pickers[key] = mountSlotPicker({ list, input, catalog, text: i18n.text });
+      const ranked = key !== 'buildingHits';
+      state.pickers[key] = mountSlotPicker({ list, input, catalog, text: i18n.text, ranked });
     }
   }
 
@@ -1214,12 +1221,14 @@ export async function bootVtsScore(options = {}) {
       values.stats.deadTroopCounts = deadTroopCounts;
       Object.assign(values.stats, addDeadTroopPowerToStats(values.stats, deadTroopCounts));
     }
-    // At least one slot per event is required by the stored document; say
-    // which picker is empty before the write instead of a generic failure.
+    // Every picker the template shows needs at least one slot; say which one
+    // is empty before the write instead of a generic failure.
     for (const [key, path, message] of [
       ['boh', 'bohTimeSlots', 'signupErrorBohSlots'],
       ['epic', 'epicTimeSlots', 'signupErrorEpicSlots'],
+      ['buildingHits', 'buildingHitSlots', 'signupErrorBuildingSlots'],
     ]) {
+      if (key !== 'boh' && !signupTemplate[key]) continue;
       const slots = values?.commitment?.[path];
       if (!Array.isArray(slots) || !slots.length) {
         setStatus(i18n.text(message), 'error');
