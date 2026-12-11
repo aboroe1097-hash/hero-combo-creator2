@@ -1,10 +1,17 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.5";
+export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.6";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "16.7.6",
+    "date": "2026-12-11",
+    "highlights": [
+      "On desktop Eden season pages, the candidate stats in the vote panel now show two per row instead of five squeezed into the side column, so every tile is readable and each \"i\" info button can be tapped."
+    ]
+  },
   {
     "version": "16.7.5",
     "date": "2026-12-11",
@@ -88,18 +95,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
     "highlights": [
       "Restore existing X2 management vote results during publication by importing the legacy Sheet once when cloud results are missing; preserve reviewed imports and independent vote-count privacy.",
       "Stop publication with an actionable error if the import fails, and protect concurrent CSV edits and voting-season changes."
-    ]
-  },
-  {
-    "version": "16.6.17",
-    "date": "2026-10-11",
-    "highlights": [
-      "Add a prominent Start X8 season flow that creates isolated draft dashboards, uploads, voting controls and public Eden hubs without a deployment; future seasons use the same routes.",
-      "Reorganize VTS Admin around season work, alliance operations and Super Admin controls, with private previews and explicit publication status.",
-      "Publish complete cloud snapshots atomically, retain immutable publication revisions for rollback, and enforce archived-season protection in Firestore.",
-      "Fix authoritative role listing, Super Admin self-demotion, stale role authorization and session revocation on demotion.",
-      "Add versioned workspace backup/restore coverage, dry-run recovery, concurrent-edit protection, per-season scoring and management-vote CSV imports.",
-      "Add expiring operational notices and pause controls, error triage, durable error-report retries, scheduled availability checks and an administrator handover guide."
     ]
   }
 ].map((release) =>

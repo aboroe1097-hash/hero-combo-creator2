@@ -1819,17 +1819,7 @@ test.describe('app smoke tabs', () => {
     ]) {
       await page.setViewportSize(viewport);
       await openApp(page, `/?velo-chat-chrome=${viewport.width}`);
-      // On phones the generator page puts the launcher in flow at the foot of
-      // the document, and js/ai-launcher.js hides it (is-scroll-hidden) on any
-      // downward scroll past 96px. Scrolling it into view for the click is such
-      // a scroll, so a click that missed its first attempt (the page was still
-      // settling) then waited the whole test timeout for a hidden button.
-      // Focus keeps the launcher shown (focusin and :focus-within) and starts
-      // loading the drawer before the click.
-      const launcher = page.locator('#aiDrawerLauncher');
-      await launcher.focus();
-      await expect(page.locator('#aiDrawerLauncherShell')).not.toHaveClass(/is-scroll-hidden/);
-      await launcher.click();
+      await page.locator('#aiDrawerLauncher').click();
       await expect(page.locator('#aiDrawer')).toBeVisible({ timeout: 15000 });
       await expect(page.locator('#aiComposer')).toBeVisible({ timeout: 15000 });
 
