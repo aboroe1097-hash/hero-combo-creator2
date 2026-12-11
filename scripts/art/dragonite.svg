@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Dragonite">
+  <!-- Drawn stand-in for the Dragonite resource (the old dragonite.png was a
+       mis-cropped screenshot fragment). node scripts/art/render-dragonite.mjs
+       renders it to assets/dm/resources/dragonite.png at 128 px. Replace that
+       PNG with a clean in-game crop when one exists. -->
+  <ellipse cx="32" cy="55" rx="20" ry="4" fill="#0b1a33" opacity="0.45"/>
+  <polygon points="14,50 9,33 17,22 24,36 21,52" fill="#2b6cb0"/>
+  <polygon points="17,22 24,36 21,52 14,50 9,33" fill="none" stroke="#bfe3ff" stroke-width="1" stroke-linejoin="round" opacity="0.5"/>
+  <polygon points="17,22 20,30 24,36" fill="#90cdf4" opacity="0.7"/>
+  <polygon points="50,50 55,33 47,22 40,36 43,52" fill="#2c5282"/>
+  <polygon points="47,22 55,33 50,50 43,52 40,36" fill="none" stroke="#bfe3ff" stroke-width="1" stroke-linejoin="round" opacity="0.5"/>
+  <polygon points="47,22 44,30 40,36" fill="#90cdf4" opacity="0.6"/>
+  <polygon points="32,5 42,20 40,46 32,56 24,46 22,20" fill="#3182ce"/>
+  <polygon points="32,5 42,20 32,26 22,20" fill="#bee3f8"/>
+  <polygon points="22,20 32,26 32,56 24,46" fill="#4299e1"/>
+  <polygon points="42,20 32,26 32,56 40,46" fill="#2b6cb0"/>
+  <polygon points="32,5 42,20 40,46 32,56 24,46 22,20" fill="none" stroke="#e6f6ff" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="27,22 31,24 30,40 27,36" fill="#ebf8ff" opacity="0.55"/>
+  <circle cx="44" cy="13" r="1.6" fill="#ffffff"/>
+  <path d="M44 9v8M40 13h8" stroke="#ffffff" stroke-width="0.8" stroke-linecap="round" opacity="0.8"/>
+</svg>

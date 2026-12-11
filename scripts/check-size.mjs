@@ -381,7 +381,11 @@ const LIMITS = {
   // from 210 to 38. Gradients and clipped boxes were removed to pay for it, but
   // the 14 PDFs measure 1,982.5 KiB and the audited artifact is 33,793.4 KiB.
   // Retain roughly 17 KiB.
-  totalDeployBytes: 33810 * 1024,
+  // 16.7.4 vendors the 26 hero portraits that were hot-linked from ImgBB, which
+  // stalled for players (blank picker tiles): 160 px WebP, ~5 KB each, 127.6 KB
+  // in all, plus the redrawn Dragonite icon. The audited artifact measures
+  // 33,916.7 KiB. Retain roughly 13 KiB.
+  totalDeployBytes: 33930 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.
@@ -475,7 +479,8 @@ const LIMITS = {
   // chunks plus audit/settings and nine throne icon assets: measured 859 files;
   // retain two files of headroom.
   // 16.6.19 adds one shared, lazy Admin member-power editor chunk: 862 measured.
-  deployFileCount: 862,
+  // 16.7.4 adds the 26 vendored ImgBB hero portraits: 888 measured.
+  deployFileCount: 888,
   routeCssBytes: {
     'index.html': { desktop: 530 * 1024, mobile: 625 * 1024 },
     // The audited v14.2.15 profile route links 24,013 bytes of responsive

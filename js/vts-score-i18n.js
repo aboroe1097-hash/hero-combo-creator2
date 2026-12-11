@@ -1258,6 +1258,8 @@ const COMPETITION_COPY = Object.freeze({
       'Tick the box to confirm you checked the numbers read from your screenshot.',
     signupOcrFilled: 'Values filled from your screenshot. Check every number, then save.',
     signupCommitmentTitle: 'Active times and commitment',
+    signupEdenTitle: 'Eden roles and troops',
+    signupEdenHint: 'For Eden team planning. Separate several values with commas.',
     kicker: 'VTS 1097 · COMPETITION #13',
     title: 'Competition #13 · Growth challenge',
     intro:
@@ -1373,6 +1375,8 @@ const COMPETITION_COPY = Object.freeze({
     signupOcrConfirmRequired: 'ضع علامة للتأكيد أنك راجعت الأرقام المقروءة من لقطة الشاشة.',
     signupOcrFilled: 'تم ملء القيم من لقطة الشاشة. راجع كل رقم ثم احفظ.',
     signupCommitmentTitle: 'أوقات النشاط والالتزام',
+    signupEdenTitle: 'أدوار وقوات إيدن',
+    signupEdenHint: 'لتخطيط فرق إيدن. افصل بين القيم المتعددة بفواصل.',
     kicker: 'VTS 1097 · المسابقة رقم 13',
     title: 'المسابقة رقم 13 · تحدي النمو',
     intro:
@@ -1484,6 +1488,8 @@ const COMPETITION_COPY = Object.freeze({
       'Marca la casilla para confirmar que comprobaste los números leídos de tu captura.',
     signupOcrFilled: 'Valores rellenados desde tu captura. Comprueba cada número y guarda.',
     signupCommitmentTitle: 'Horas activas y compromiso',
+    signupEdenTitle: 'Roles y tropas para Eden',
+    signupEdenHint: 'Para planificar los equipos de Eden. Separa varios valores con comas.',
     kicker: 'VTS 1097 · COMPETICIÓN N.º 13',
     title: 'Competición n.º 13 · Desafío de crecimiento',
     intro:
@@ -1603,6 +1609,8 @@ const COMPETITION_COPY = Object.freeze({
       'Marque a caixa para confirmar que conferiu os números lidos da captura.',
     signupOcrFilled: 'Valores preenchidos a partir da captura. Confira cada número e salve.',
     signupCommitmentTitle: 'Horários ativos e compromisso',
+    signupEdenTitle: 'Funções e tropas para o Eden',
+    signupEdenHint: 'Para planejar as equipes do Eden. Separe vários valores com vírgulas.',
     kicker: 'VTS 1097 · COMPETIÇÃO Nº 13',
     title: 'Competição nº 13 · Desafio de crescimento',
     intro:
@@ -1722,6 +1730,9 @@ const COMPETITION_COPY = Object.freeze({
     signupOcrFilled:
       'Valeurs remplies depuis votre capture. Vérifiez chaque nombre, puis enregistrez.',
     signupCommitmentTitle: 'Horaires actifs et engagement',
+    signupEdenTitle: 'Rôles et troupes pour Eden',
+    signupEdenHint:
+      "Pour organiser les équipes d'Eden. Séparez plusieurs valeurs par des virgules.",
     kicker: 'VTS 1097 · COMPÉTITION NO 13',
     title: 'Compétition no 13 · Défi de croissance',
     intro:
@@ -1844,6 +1855,8 @@ const COMPETITION_COPY = Object.freeze({
       'Setze das Häkchen, um zu bestätigen, dass du die gelesenen Zahlen geprüft hast.',
     signupOcrFilled: 'Werte aus deinem Screenshot übernommen. Prüfe jede Zahl und speichere dann.',
     signupCommitmentTitle: 'Aktive Zeiten und Einsatz',
+    signupEdenTitle: 'Eden-Rollen und Truppen',
+    signupEdenHint: 'Für die Eden-Teamplanung. Mehrere Werte mit Kommas trennen.',
     kicker: 'VTS 1097 · WETTBEWERB NR. 13',
     title: 'Wettbewerb Nr. 13 · Wachstums-Challenge',
     intro:
@@ -1965,6 +1978,8 @@ const COMPETITION_COPY = Object.freeze({
     signupOcrFilled:
       'Vrijednosti su ispunjene iz tvoje snimke zaslona. Provjeri svaki broj, zatim spremi.',
     signupCommitmentTitle: 'Aktivna vremena i obveza',
+    signupEdenTitle: 'Uloge i postrojbe za Eden',
+    signupEdenHint: 'Za planiranje Eden timova. Više vrijednosti odvoji zarezima.',
     kicker: 'VTS 1097 · NATJECANJE #13',
     title: 'Natjecanje #13 · Izazov rasta',
     intro:
@@ -2082,6 +2097,8 @@ const COMPETITION_COPY = Object.freeze({
       'Centang kotak untuk mengonfirmasi bahwa kamu memeriksa angka yang dibaca dari tangkapan layar kamu.',
     signupOcrFilled: 'Nilai diisi dari tangkapan layar kamu. Periksa setiap angka, lalu simpan.',
     signupCommitmentTitle: 'Waktu aktif dan komitmen',
+    signupEdenTitle: 'Peran dan pasukan Eden',
+    signupEdenHint: 'Untuk perencanaan tim Eden. Pisahkan beberapa nilai dengan koma.',
     kicker: 'VTS 1097 · KOMPETISI #13',
     title: 'Kompetisi #13 · Tantangan pertumbuhan',
     intro:
@@ -2199,6 +2216,8 @@ const COMPETITION_COPY = Object.freeze({
       'Spunta la casella per confermare di aver controllato i numeri letti dal tuo screenshot.',
     signupOcrFilled: 'Valori compilati dal tuo screenshot. Controlla ogni numero, poi salva.',
     signupCommitmentTitle: 'Orari attivi e impegno',
+    signupEdenTitle: 'Ruoli e truppe per Eden',
+    signupEdenHint: 'Per organizzare le squadre di Eden. Separa più valori con virgole.',
     kicker: 'VTS 1097 · COMPETIZIONE N. 13',
     title: 'Competizione n. 13 · Sfida di crescita',
     intro:
@@ -2319,6 +2338,8 @@ const COMPETITION_COPY = Object.freeze({
     signupOcrConfirmRequired: '스크린샷에서 읽은 숫자를 확인했음을 확정하려면 확인란을 선택하세요.',
     signupOcrFilled: '스크린샷에서 값이 채워졌습니다. 모든 숫자를 확인한 후 저장하세요.',
     signupCommitmentTitle: '활동 시간 및 참여 의지',
+    signupEdenTitle: '에덴 역할과 병력',
+    signupEdenHint: '에덴 팀 편성용입니다. 여러 값은 쉼표로 구분하세요.',
     kicker: 'VTS 1097 · 대회 #13',
     title: '대회 #13 · 성장 챌린지',
     intro:
@@ -2432,6 +2453,8 @@ const COMPETITION_COPY = Object.freeze({
     signupOcrFilled:
       'Значения заполнены из вашего снимка. Проверьте каждое число, затем сохраните.',
     signupCommitmentTitle: 'Активное время и обязательства',
+    signupEdenTitle: 'Роли и войска для Эдема',
+    signupEdenHint: 'Для планирования команд Эдема. Несколько значений разделяйте запятыми.',
     kicker: 'VTS 1097 · СОРЕВНОВАНИЕ №13',
     title: 'Соревнование №13 · Конкурс роста',
     intro:
@@ -2550,6 +2573,8 @@ const COMPETITION_COPY = Object.freeze({
       'Ekran görüntüsünden okunan sayıları kontrol ettiğinizi onaylamak için kutuyu işaretleyin.',
     signupOcrFilled: 'Değerler ekran görüntünüzden dolduruldu. Her sayıyı kontrol edip kaydedin.',
     signupCommitmentTitle: 'Aktif saatler ve taahhüt',
+    signupEdenTitle: 'Eden rolleri ve birlikler',
+    signupEdenHint: 'Eden takım planlaması için. Birden fazla değeri virgülle ayırın.',
     kicker: 'VTS 1097 · YARIŞMA #13',
     title: 'Yarışma #13 · Gelişim mücadelesi',
     intro:
@@ -2664,6 +2689,8 @@ const COMPETITION_COPY = Object.freeze({
     signupOcrConfirmRequired: '勾选此框，以确认你已核对从截图读取的数字。',
     signupOcrFilled: '数值已从你的截图填入。检查每个数字，然后保存。',
     signupCommitmentTitle: '活跃时间与承诺',
+    signupEdenTitle: '伊甸角色与部队',
+    signupEdenHint: '用于伊甸分队规划。多个值请用逗号分隔。',
     kicker: 'VTS 1097 · 第 13 届竞赛',
     title: '第 13 届竞赛 · 成长挑战',
     intro:
