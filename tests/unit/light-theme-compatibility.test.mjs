@@ -174,7 +174,7 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   assert.match(sizeCheck, /entryCssBytes: 427 \* 1024/);
   assert.match(sizeCheck, /totalCssBytes: 1635 \* 1024/);
   // 33480 since 16.6.20: PDFs embed pinned fonts and measure the same everywhere.
-  assert.match(sizeCheck, /totalDeployBytes: 33480 \* 1024/);
+  assert.match(sizeCheck, /totalDeployBytes: 33520 \* 1024/);
   // 736 since the 2027 signup revival: sharing js/all-star-boh-model.js between
   // the member route, the admin dashboard and the AI public-data adapter emits
   // two chunks no single route owned before (measured 733 files, three spare).

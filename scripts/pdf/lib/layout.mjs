@@ -4,14 +4,51 @@
 // looks right on screen produces selectable, searchable PDF content. Charts are
 // CSS-width bars rather than canvas: no dependency, crisp at any zoom, and they
 // inherit the table's text metrics.
+//
+// The look follows the site's Frost & Flame identity (css/_tokens.css): a dark
+// header card carrying the VTS 1097 crest, Sora headings, a cyan-violet-fire rule,
+// navy table heads with gold labels, and print-safe (darkened) accents on the
+// white page so the sheets still print well on an office printer.
 
-import { PDF_FONT_STACK, pdfFontFaceCss } from './fonts.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { PDF_DISPLAY_STACK, PDF_FONT_STACK, pdfFontFaceCss } from './fonts.mjs';
 
-const ACCENT = '#4f46e5';
-const ACCENT_SOFT = '#eef2ff';
-const INK = '#0f172a';
-const MUTED = '#64748b';
-const RULE = '#dbe2ea';
+const REPO_ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+
+// Site tokens: --ff-surface, --ff-cyan, --ff-fire, --ff-gold.
+const NAVY = '#101827';
+const CYAN = '#7dd3fc';
+const FIRE = '#fb923c';
+const GOLD = '#f5c451';
+// Print-safe accents for text and fills on white paper (AA on #fff).
+const ACCENT = '#0e7490';
+const ACCENT_SOFT = '#ecfeff';
+const FIRE_INK = '#c2410c';
+const GOLD_INK = '#92600a';
+const INK = '#0b1324';
+const MUTED = '#56657d';
+const RULE = '#dbe3ee';
+const ZEBRA = '#f5f8fc';
+const GRADIENT = `linear-gradient(90deg, ${CYAN}, #a78bfa 55%, ${FIRE})`;
+// Solid fills: Chromium writes every CSS gradient as its own shading object,
+// which roughly doubled the PDFs; only the masthead keeps the site gradient.
+const BAR_FILL = '#0e7490';
+
+let cachedLogo = null;
+function crestDataUrl() {
+  if (cachedLogo !== null) return cachedLogo;
+  try {
+    // A 96 px baseline JPEG of images/logo.png: Chromium embeds JPEG as-is,
+    // where a WebP or PNG crest is re-encoded as a ~29 KiB raw image per PDF.
+    const bytes = fs.readFileSync(path.join(REPO_ROOT, 'scripts', 'pdf', 'assets', 'crest-96.jpg'));
+    cachedLogo = `data:image/jpeg;base64,${bytes.toString('base64')}`;
+  } catch {
+    cachedLogo = '';
+  }
+  return cachedLogo;
+}
 
 export function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, (char) => {
@@ -59,88 +96,129 @@ html, body { margin: 0; padding: 0; }
 code { font-family: inherit; font-size: .95em; }
 body {
   font-family: ${PDF_FONT_STACK};
-  font-size: 9.5pt;
-  line-height: 1.5;
+  font-size: 9.2pt;
+  line-height: 1.45;
   color: ${INK};
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
-.brandbar { height: 3pt; background: ${ACCENT}; margin: 0 0 2.5mm; }
-.brandline {
-  font-size: 7.5pt; color: ${MUTED}; margin: 0 0 4mm; letter-spacing: .01em;
+
+/* Header card: the site's dark surface with the crest, on page one only. */
+.masthead {
+  position: relative; overflow: hidden;
+  background: ${NAVY};
+  border-radius: 4mm; padding: 6mm 7mm 5.5mm; margin: 0 0 6mm; color: #eef4ff;
 }
-.brandline b { color: #3730a3; font-weight: 700; }
-.brandurl { color: ${MUTED}; }
+.masthead::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1.1mm;
+  background: ${GRADIENT};
+}
+.mast-top { display: flex; align-items: center; gap: 3.2mm; margin: 0 0 5mm; }
+.crest { width: 12mm; height: 12mm; border-radius: 50%; flex: none; }
+.mast-brand { font-family: ${PDF_DISPLAY_STACK}; font-size: 9pt; font-weight: 700; letter-spacing: .01em; }
+.mast-sub { font-size: 7.4pt; color: #9fb0cc; }
+.mast-sub b { color: ${GOLD}; font-weight: 600; }
 .eyebrow {
-  font-size: 7.5pt; font-weight: 600; letter-spacing: .09em; text-transform: uppercase;
-  color: ${ACCENT}; margin: 0 0 1.5mm;
+  font-family: ${PDF_DISPLAY_STACK}; font-size: 7.6pt; font-weight: 700; letter-spacing: .16em;
+  text-transform: uppercase; color: ${GOLD}; margin: 0 0 1.6mm;
 }
-h1 { font-size: 19pt; line-height: 1.15; margin: 0 0 2mm; letter-spacing: -.3pt; }
-.subtitle { font-size: 9.5pt; color: #475569; margin: 0 0 4mm; max-width: 165mm; }
-.meta { display: flex; flex-wrap: wrap; gap: 0 5mm; font-size: 8pt; color: ${MUTED}; margin: 0 0 6mm; }
-.meta span { white-space: nowrap; }
-.meta b { color: #334155; font-weight: 600; }
+h1 {
+  font-family: ${PDF_DISPLAY_STACK}; font-size: 20pt; line-height: 1.15; font-weight: 700;
+  margin: 0 0 2.2mm; color: #ffffff;
+}
+.subtitle { font-size: 9.4pt; color: #c8d4e8; margin: 0; max-width: 160mm; }
+.meta { display: flex; flex-wrap: wrap; gap: 1.6mm; margin: 4mm 0 0; }
+.meta span {
+  white-space: nowrap; font-size: 7.6pt; color: #c8d4e8; padding: .8mm 2.4mm;
+  border: .5pt solid rgba(159,176,204,.35); border-radius: 10mm; background: rgba(255,255,255,.05);
+}
+.meta b { color: #ffffff; font-weight: 600; }
 
 h2 {
-  font-size: 11pt; margin: 7mm 0 2.5mm; padding-bottom: 1.2mm;
-  border-bottom: .75pt solid ${RULE}; letter-spacing: -.1pt;
-  break-after: avoid;
+  font-family: ${PDF_DISPLAY_STACK}; font-size: 11.5pt; font-weight: 700; color: ${INK};
+  margin: 7mm 0 2.6mm; padding: 0 0 0 3mm; position: relative; break-after: avoid;
 }
-h3 { font-size: 9.5pt; margin: 4mm 0 1.5mm; color: #1e293b; break-after: avoid; }
+h2::before {
+  content: ''; position: absolute; left: 0; top: .9mm; bottom: .9mm; width: 1.1mm;
+  border-radius: 1mm; background: ${FIRE};
+}
+h3 {
+  font-family: ${PDF_DISPLAY_STACK}; font-size: 9.6pt; font-weight: 700; margin: 4mm 0 1.6mm;
+  color: #1e293b; break-after: avoid;
+}
 p { margin: 0 0 2.5mm; }
 section { break-inside: auto; }
+section.keep { break-inside: avoid; }
 
-table { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin: 0 0 3mm; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; margin: 0 0 2mm; }
+table.fixed { table-layout: fixed; }
 thead { display: table-header-group; }
 tr { break-inside: avoid; }
-th, td { padding: 1.5mm 2mm; border-bottom: .4pt solid ${RULE}; text-align: right; }
+th, td { padding: 1.2mm 2.4mm; text-align: left; vertical-align: middle; }
+td { border-bottom: .4pt solid ${RULE}; }
 th {
-  background: ${ACCENT_SOFT}; color: #3730a3; font-size: 7.5pt; font-weight: 700;
-  text-transform: uppercase; letter-spacing: .045em; border-bottom: .6pt solid #c7d2fe;
+  background: ${NAVY}; color: ${GOLD}; font-family: ${PDF_FONT_STACK}; font-size: 6.9pt;
+  font-weight: 600; text-transform: uppercase; letter-spacing: .09em; padding-top: 1.8mm; padding-bottom: 1.8mm;
 }
-th:first-child, td:first-child { text-align: left; }
-td.num, th.num { font-variant-numeric: tabular-nums; }
-tbody tr:nth-child(even) { background: #f8fafc; }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:nth-child(even) { background: ${ZEBRA}; }
 tbody td:first-child { font-weight: 600; }
 tfoot td {
-  font-weight: 700; background: #f1f5f9; border-top: .9pt solid #94a3b8; border-bottom: none;
+  font-family: ${PDF_DISPLAY_STACK}; font-weight: 700; background: ${ACCENT_SOFT};
+  border-top: .9pt solid ${ACCENT}; border-bottom: none; color: ${INK};
 }
 td.muted, .muted { color: ${MUTED}; font-weight: 400; }
-td.gap { color: #b45309; font-style: italic; font-weight: 400; }
-.subgroup td { background: #eef2ff; font-weight: 700; color: #3730a3; }
-
-.kpis { display: flex; flex-wrap: wrap; gap: 3mm; margin: 0 0 5mm; }
-.kpi {
-  flex: 1 1 30mm; border: .5pt solid ${RULE}; border-left: 2.5pt solid ${ACCENT};
-  border-radius: 2pt; padding: 2.5mm 3mm; background: #fff;
+td.gap { color: ${FIRE_INK}; font-style: italic; font-weight: 400; }
+.gap { color: ${FIRE_INK}; font-style: italic; font-weight: 400; }
+.subgroup td {
+  background: #e9eef6; font-family: ${PDF_DISPLAY_STACK}; font-weight: 700; color: ${INK};
+  font-size: 7.6pt; letter-spacing: .04em; text-transform: uppercase;
 }
-.kpi-label { font-size: 7pt; text-transform: uppercase; letter-spacing: .06em; color: ${MUTED}; }
+
+.chip {
+  display: inline-block; padding: .3mm 2mm; border-radius: 10mm; font-size: 7.4pt;
+  font-weight: 600; line-height: 1.5; white-space: nowrap;
+}
+.chip.gold { background: #fdf3d7; color: ${GOLD_INK}; border: .4pt solid #eacb7a; }
+.chip.cyan { background: ${ACCENT_SOFT}; color: ${ACCENT}; border: .4pt solid #a5e3ee; }
+.chip.plain { color: ${MUTED}; font-weight: 500; padding-left: 0; padding-right: 0; }
+.dot { display: inline-block; width: 1.8mm; height: 1.8mm; border-radius: 50%; margin-right: 1.4mm; vertical-align: .1mm; }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(28mm, 1fr)); gap: 2.6mm; margin: 0 0 5mm; }
+.kpi {
+  position: relative; overflow: hidden; border: .5pt solid ${RULE}; border-radius: 2.4mm;
+  padding: 3mm 3.2mm 2.6mm; background: #ffffff; break-inside: avoid;
+}
+.kpi::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: .9mm; background: ${ACCENT}; }
+.kpi-label { font-size: 6.8pt; text-transform: uppercase; letter-spacing: .1em; color: ${MUTED}; font-weight: 600; }
 .kpi-value {
-  font-size: 14pt; font-weight: 700; letter-spacing: -.4pt;
-  font-variant-numeric: tabular-nums; color: #1e1b4b;
+  font-family: ${PDF_DISPLAY_STACK}; font-size: 15pt; font-weight: 700; line-height: 1.25;
+  font-variant-numeric: tabular-nums; color: ${INK};
 }
 .kpi-hint { font-size: 7pt; color: ${MUTED}; }
 
-.bars { margin: 0 0 4mm; }
+.bars { margin: 0 0 4mm; padding: 3mm 3.5mm 1.6mm; border: .5pt solid ${RULE}; border-radius: 2.4mm; }
 .bar-row { display: flex; align-items: center; gap: 3mm; margin: 0 0 1.4mm; break-inside: avoid; }
-.bar-label { width: 34mm; font-size: 8pt; font-weight: 600; text-align: right; flex: none; }
-.bar-track { flex: 1 1 auto; background: #f1f5f9; height: 4.6mm; border-radius: 1pt; }
-.bar-fill { height: 100%; border-radius: 1pt; background: ${ACCENT}; }
+.bar-label { width: 38mm; font-size: 8pt; font-weight: 600; text-align: right; flex: none; }
+.bar-track { flex: 1 1 auto; background: #eef2f7; height: 3.8mm; border-radius: 2mm; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 2mm; background: ${BAR_FILL}; }
 .bar-value {
-  width: 24mm; font-size: 8pt; font-variant-numeric: tabular-nums; flex: none; color: #334155;
+  width: 22mm; font-size: 8pt; font-weight: 600; font-variant-numeric: tabular-nums; flex: none; color: ${INK};
 }
 
 .callout {
-  border: .5pt solid #fcd34d; background: #fffbeb; border-radius: 2pt;
-  padding: 2.5mm 3mm; margin: 0 0 3mm; font-size: 8.5pt; break-inside: avoid;
+  border: .5pt solid #eacb7a; border-left: 1.2mm solid ${GOLD}; background: #fffaeb; border-radius: 2mm;
+  padding: 2.6mm 3.2mm; margin: 0 0 3mm; font-size: 8.4pt; break-inside: avoid;
 }
-.callout.info { border-color: #bfdbfe; background: #eff6ff; }
-.callout strong { display: block; margin-bottom: .8mm; }
-.note { font-size: 7.5pt; color: ${MUTED}; margin: 1.5mm 0 4mm; }
-.sources { margin-top: 7mm; padding-top: 2.5mm; border-top: .5pt solid ${RULE}; }
-.sources h2 { margin-top: 0; border: none; padding-bottom: 0; }
-.sources ul { margin: 0; padding-left: 4mm; font-size: 8pt; color: #475569; }
-.sources li { margin-bottom: .8mm; }
+.callout.info { border-color: #a5e3ee; border-left-color: ${ACCENT}; background: ${ACCENT_SOFT}; }
+.callout strong { display: block; margin-bottom: .8mm; font-family: ${PDF_DISPLAY_STACK}; }
+.note { font-size: 7.4pt; color: ${MUTED}; margin: 1.4mm 0 4mm; }
+.sources {
+  margin-top: 8mm; padding: 3mm 3.5mm; border-radius: 2.4mm; background: #f3f6fa; break-inside: avoid;
+}
+.sources h2 { margin: 0 0 1.4mm; font-size: 9pt; }
+.sources ul { margin: 0; padding-left: 4mm; font-size: 7.8pt; color: #475569; }
+.sources li { margin-bottom: .6mm; }
 .pagebreak { break-before: page; }
 .avoid { break-inside: avoid; }
 `;
@@ -160,12 +238,38 @@ export function kpis(items) {
   return `<div class="kpis">${cards}</div>`;
 }
 
-// columns: [{ label, align?, render? }]
+/** A small pill for table cells. Tones: gold (paid, premium), cyan, plain. */
+export function chip(text, tone = 'plain') {
+  return `<span class="chip ${escapeHtml(tone)}">${escapeHtml(text)}</span>`;
+}
+
+// Troop colours mirror the hub sheets (js/hub-pdf/canvas-doc.js, light theme).
+const TROOP_COLORS = Object.freeze({
+  archer: '#1f7a45',
+  archers: '#1f7a45',
+  footman: '#a8412c',
+  footmen: '#a8412c',
+  cavalry: '#1f6ea8',
+  all: '#8a6d10',
+});
+
+/** A troop name with its colour dot, as on the site. */
+export function troop(name) {
+  const color = TROOP_COLORS[String(name || '').toLowerCase()];
+  if (!color) return escapeHtml(name || '—');
+  return `<span class="dot" style="background:${color}"></span>${escapeHtml(name)}`;
+}
+
+// columns: [{ label, align?, render?, className? }]
 // rows: array of arrays (raw values) or objects for custom render
-export function table({ columns, rows, footer, caption }) {
-  const head = columns
-    .map((c) => `<th class="${c.align === 'left' ? '' : 'num'}">${escapeHtml(c.label)}</th>`)
-    .join('');
+// widths: optional column widths (e.g. ['34%', '16%']) that fix the layout, so
+// repeated tables of the same shape line up from section to section.
+export function table({ columns, rows, footer, caption, widths }) {
+  const alignOf = (column) => (column.align === 'left' ? '' : 'num');
+  const head = columns.map((c) => `<th class="${alignOf(c)}">${escapeHtml(c.label)}</th>`).join('');
+  const colgroup = widths
+    ? `<colgroup>${widths.map((width) => `<col style="width:${escapeHtml(width)}">`).join('')}</colgroup>`
+    : '';
   const body = rows
     .map((row) => {
       if (row && row.__subgroup) {
@@ -177,10 +281,10 @@ export function table({ columns, rows, footer, caption }) {
         .map((column, index) => {
           const value = Array.isArray(row) ? row[index] : row[column.key];
           if (column.render) {
-            return `<td class="${column.className || 'num'}">${column.render(value, row)}</td>`;
+            return `<td class="${column.className ?? alignOf(column)}">${column.render(value, row)}</td>`;
           }
           const isNumeric = column.align !== 'left' && typeof value === 'number';
-          return `<td class="${isNumeric ? 'num' : column.align === 'left' ? '' : ''}">${
+          return `<td class="${alignOf(column)}">${
             value === null || value === undefined
               ? '<span class="gap">not supplied</span>'
               : escapeHtml(isNumeric ? formatNumber(value) : value)
@@ -194,7 +298,7 @@ export function table({ columns, rows, footer, caption }) {
     ? `<tfoot><tr>${footer
         .map(
           (cell, index) =>
-            `<td class="${index === 0 ? '' : 'num'}">${
+            `<td class="${index === 0 ? '' : alignOf(columns[index] || {})}">${
               cell === null || cell === undefined
                 ? '<span class="gap">not supplied</span>'
                 : escapeHtml(typeof cell === 'number' ? formatNumber(cell) : cell)
@@ -203,22 +307,21 @@ export function table({ columns, rows, footer, caption }) {
         .join('')}</tr></tfoot>`
     : '';
   const captionHtml = caption ? `<div class="note">${escapeHtml(caption)}</div>` : '';
-  return `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody>${footerRow}</table>${captionHtml}`;
+  return `<table class="${widths ? 'fixed' : ''}">${colgroup}<thead><tr>${head}</tr></thead><tbody>${body}</tbody>${footerRow}</table>${captionHtml}`;
 }
 
 // Simple horizontal bar chart. `items`: [{ label, value, display? }]
-export function bars({ items, formatter = formatNumber, color = ACCENT }) {
+export function bars({ items, formatter = formatNumber, color = null }) {
   const max = Math.max(...items.map((item) => Number(item.value) || 0), 1);
   const rows = items
     .map((item) => {
       const value = Number(item.value) || 0;
       const width = Math.max((value / max) * 100, value > 0 ? 1 : 0);
       const display = item.display ?? formatter(value);
+      const fill = color ? `;background:${color}` : '';
       return `<div class="bar-row">
       <div class="bar-label">${escapeHtml(item.label)}</div>
-      <div class="bar-track"><div class="bar-fill" style="width:${width.toFixed(
-        2
-      )}%;background:${color}"></div></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${width.toFixed(2)}%${fill}"></div></div>
       <div class="bar-value">${escapeHtml(display)}</div>
     </div>`;
     })
@@ -232,8 +335,10 @@ export function callout({ title, body, tone = 'warn' }) {
   </div>`;
 }
 
-export function section(title, inner) {
-  return `<section><h2>${escapeHtml(title)}</h2>${inner}</section>`;
+// `keep: true` holds a short section (heading, table and note) on one page
+// instead of splitting it with a lone header row at the bottom of a page.
+export function section(title, inner, { keep = false } = {}) {
+  return `<section${keep ? ' class="keep"' : ''}><h2>${escapeHtml(title)}</h2>${inner}</section>`;
 }
 
 // Assembles the full document. `sections` is an array of HTML strings.
@@ -244,29 +349,38 @@ export function renderDocument({ branding, eyebrow, title, subtitle, meta = [], 
         .join('')}</div>`
     : '';
   const generatedDate = branding.generatedAt.slice(0, 10);
-  const revision = branding.datasetRevision ? branding.datasetRevision : 'unversioned';
+  const datasetNote = [
+    branding.datasetRevision ? `revision ${escapeHtml(branding.datasetRevision)}` : '',
+    branding.verificationStatus ? escapeHtml(branding.verificationStatus) : '',
+  ]
+    .filter(Boolean)
+    .join(', ');
+  const crest = crestDataUrl();
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <title>${escapeHtml(title)}</title>
 <style>${styles()}</style></head>
 <body>
-<div class="brandbar"></div>
-<div class="brandline"><b>${escapeHtml(branding.displayName)}</b> v${escapeHtml(
-    branding.appVersion
-  )} <span class="brandurl">${escapeHtml(branding.siteUrl)}</span></div>
-${eyebrow ? `<div class="eyebrow">${escapeHtml(eyebrow)}</div>` : ''}
-<h1>${escapeHtml(title)}</h1>
-${subtitle ? `<p class="subtitle">${escapeHtml(subtitle)}</p>` : ''}
-${metaHtml}
+<header class="masthead">
+  <div class="mast-top">
+    ${crest ? `<img class="crest" src="${crest}" alt="">` : ''}
+    <div>
+      <div class="mast-brand">${escapeHtml(branding.displayName)}</div>
+      <div class="mast-sub"><b>v${escapeHtml(branding.appVersion)}</b> · ${escapeHtml(branding.siteUrl)}</div>
+    </div>
+  </div>
+  ${eyebrow ? `<div class="eyebrow">${escapeHtml(eyebrow)}</div>` : ''}
+  <h1>${escapeHtml(title)}</h1>
+  ${subtitle ? `<p class="subtitle">${escapeHtml(subtitle)}</p>` : ''}
+  ${metaHtml}
+</header>
 ${sections.join('\n')}
 <div class="sources">
   <h2>About this data</h2>
   <ul>
-    <li>Generated ${escapeHtml(generatedDate)} from the ${escapeHtml(
-      branding.siteName
-    )} dataset (revision ${escapeHtml(revision)}${
-      branding.verificationStatus ? `, ${escapeHtml(branding.verificationStatus)}` : ''
-    }).</li>
+    <li>Generated ${escapeHtml(generatedDate)} from the ${escapeHtml(branding.siteName)} dataset${
+      datasetNote ? ` (${datasetNote})` : ''
+    }.</li>
     <li>Community data may change with game updates. Verify against the live game before committing resources.</li>
   </ul>
 </div>
@@ -279,4 +393,6 @@ export const PALETTE = Object.freeze({
   ink: INK,
   muted: MUTED,
   rule: RULE,
+  fire: FIRE_INK,
+  gold: GOLD_INK,
 });

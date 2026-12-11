@@ -13,10 +13,12 @@ const BRAND_FONT = PDF_FONT_STACK;
 
 function footerTemplate(branding) {
   const brand = `${branding.displayName} v${branding.appVersion}`;
-  return `<div style="width:100%;font-family:${BRAND_FONT};font-size:6.8pt;color:#64748b;
+  // Chromium draws the footer in its own context: inline styles only.
+  return `<div style="width:100%;font-family:${BRAND_FONT};font-size:6.8pt;color:#56657d;
     padding:0 12mm;display:flex;justify-content:space-between;align-items:center;">
-    <span>${brand} &middot; ${branding.siteUrl}</span>
-    <span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span>
+    <span><span style="display:inline-block;width:5pt;height:5pt;border-radius:50%;margin-right:4pt;
+      background:#fb923c;-webkit-print-color-adjust:exact;"></span>${brand} &middot; ${branding.siteUrl}</span>
+    <span>Page <span class="pageNumber"></span> / <span class="totalPages"></span></span>
   </div>`;
 }
 
