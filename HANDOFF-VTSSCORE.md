@@ -126,10 +126,8 @@ support traffic.
 5. **Signup OCR accepts the game title as a player name** (§3.1) and ignores its own
    `inferred` warning. Guard `js/all-star-boh-ocr.js` / the signup submit path, and warn on
    duplicate `gameName` in the admin — duplicates silently block submission.
-6. **Three dead functions in `firestore.rules`** — `validAllStarBohStats`,
-   `validAllStarBohCommitment`, `validAllStarBohOcr` (from commit `400351f3`). Every deploy
-   warns about them. This file sits near Firestore's 1000-expression ceiling, so removing
-   them reclaims real headroom.
+6. ~~**Dead functions in `firestore.rules`**~~: removed in 16.7.7 (17 uncalled validators and
+   helpers).
 7. **Mapper Phase 6 and parts of Phase 7** — see §6.
 
 ---

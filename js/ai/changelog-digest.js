@@ -1,10 +1,17 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.6";
+export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.7";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "16.7.7",
+    "date": "2026-12-11",
+    "highlights": [
+      "Firestore rules updates are less likely to fail to deploy: 17 sign-up validators that no rule used any more were removed. Nothing changes for members or admins; the live sign-up checks are the same."
+    ]
+  },
   {
     "version": "16.7.6",
     "date": "2026-12-11",
@@ -89,14 +96,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "Improve season creation, publication recovery and website-health form spacing in both themes; label working previews accurately and move signups into alliance operations.",
       "Restore keyboard access to every admin tool group and skip unavailable leadership tabs; require confirmation before removing diagnostic reports.",
       "Rehearse season creation, management-results import, publication, operation conflicts and ordinary-Admin throne assignments in isolated browser fixtures."
-    ]
-  },
-  {
-    "version": "16.6.18",
-    "date": "2026-10-11",
-    "highlights": [
-      "Restore existing X2 management vote results during publication by importing the legacy Sheet once when cloud results are missing; preserve reviewed imports and independent vote-count privacy.",
-      "Stop publication with an actionable error if the import fails, and protect concurrent CSV edits and voting-season changes."
     ]
   }
 ].map((release) =>
