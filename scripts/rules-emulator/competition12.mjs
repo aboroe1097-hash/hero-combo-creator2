@@ -1,8 +1,9 @@
 // Behaviour check for the Competition #12 rules against the Firestore emulator.
 // Run: npx firebase emulators:exec --only firestore --project demo-comp12 \
 //   "node scripts/rules-emulator/competition12.mjs"
-// The member sign-up request runs within ~4-7 expressions of Firestore's
-// 1000-expression limit; re-run this after any change to the submission rules.
+// The member sign-up request runs within ~10-15 expressions of Firestore's
+// 1000-expression limit (operations config present, as in production); re-run
+// this after any change to the submission rules or the gates they call.
 import { initializeApp } from 'firebase/app';
 import {
   connectFirestoreEmulator,
@@ -34,6 +35,7 @@ function val(v) {
   if (v instanceof Date) return { timestampValue: v.toISOString() };
   if (typeof v === 'boolean') return { booleanValue: v };
   if (Number.isInteger(v)) return { integerValue: String(v) };
+  if (Array.isArray(v)) return { arrayValue: { values: v.map(val) } };
   return { stringValue: String(v) };
 }
 async function seed(path, data) {
@@ -65,13 +67,26 @@ function schedule(offsetsH) {
   return Object.fromEntries(keys.map((k, i) => [k, new Date(now + offsetsH[i] * H)]));
 }
 async function seedBase(offsets, flags = { open: true, acceptNewSignups: true }) {
+  // Production has an operations config, and reading it costs expressions on
+  // every member save. Without it here the budget below would be measured
+  // too low (16.7.5 passed this suite yet failed live).
+  await seed('vts_admin/operations_config', {
+    schemaVersion: 1,
+    notice: '',
+    readOnly: false,
+    disabledFeatures: [],
+    expiresAtMs: 0,
+    revision: 1,
+    updatedAtMs: Date.now(),
+    updatedBy: 'superadmin',
+  });
   await seed('boh_allstar_config/current', {
     activeSeason: SEASON,
     grantDurationMinutes: 720,
     scoringProfileId: 'all-star-boh-2027-v1',
     ...flags,
   });
-  for (const uid of ['m1', 'm2', 'm3', 'm4']) {
+  for (const uid of ['m1', 'm2', 'm3', 'm4', 'm5', 'm6']) {
     await seed(`boh_allstar_member_grants/${uid}`, {
       schemaVersion: 1,
       uid,
@@ -152,6 +167,8 @@ const m1 = client({ sub: 'm1', firebase: { sign_in_provider: 'anonymous' } });
 const m2 = client({ sub: 'm2', firebase: { sign_in_provider: 'anonymous' } });
 const m3 = client({ sub: 'm3', firebase: { sign_in_provider: 'anonymous' } });
 const m4 = client({ sub: 'm4', firebase: { sign_in_provider: 'anonymous' } });
+const m5 = client({ sub: 'm5', firebase: { sign_in_provider: 'anonymous' } });
+const m6 = client({ sub: 'm6', firebase: { sign_in_provider: 'anonymous' } });
 const anon = client({ sub: 'anon1', firebase: { sign_in_provider: 'anonymous' } });
 const admin = client({ sub: 'adm', admin: true, firebase: { sign_in_provider: 'password' } });
 const superadmin = client({
@@ -219,9 +236,9 @@ const heavyOcr = {
     dragonPower: 0.93,
   },
 };
-const heavyDoc = (createdAt, revision) => {
+const heavyDoc = (createdAt, revision, uid = 'm3') => {
   const document = buildBohSignupDocument({
-    uid: 'm3',
+    uid,
     seasonId: SEASON,
     values: heavyValues,
     ocr: heavyOcr,
@@ -248,16 +265,42 @@ const competition13Values = () => {
 await expectOk('a Competition #13 sign-up with building-hit hours saves', () =>
   setDoc(doc(m4, subPath('m4')), signupDoc('m4', serverTimestamp(), 1, competition13Values()))
 );
-await expectDenied('building-hit hours that are not a list are rejected', () => {
-  const d = signupDoc('m2', serverTimestamp(), 1, competition13Values());
-  d.commitment.buildingHitSlots = '+5';
-  return setDoc(doc(m2, subPath('m2')), d);
+// The heaviest OCR sign-up on the Competition #13 form: every building-hit
+// hour picked, on top of the worst-case OCR audit.
+const heavyCompetition13Doc = (uid = 'm5') => {
+  const v = { ...heavyValues, stats: { ...heavyValues.stats } };
+  v.commitment = {
+    ...heavyValues.commitment,
+    epicTimeSlots: [],
+    buildingHitSlots: Array.from({ length: 24 }, (_, hour) => `+${hour}`),
+  };
+  delete v.stats.deadTroopCounts;
+  const document = buildBohSignupDocument({
+    uid,
+    seasonId: SEASON,
+    values: v,
+    ocr: heavyOcr,
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  });
+  document.revision = 1;
+  return document;
+};
+await expectOk('the heaviest OCR Competition #13 sign-up with all 24 hours saves', () =>
+  setDoc(doc(m5, subPath('m5')), heavyCompetition13Doc())
+);
+const heavy13Stored = (await getDoc(doc(m5, subPath('m5')))).data();
+await expectOk('the heaviest OCR Competition #13 sign-up updates', () => {
+  const next = heavyCompetition13Doc();
+  next.createdAt = heavy13Stored.createdAt;
+  next.revision = 2;
+  return setDoc(doc(m5, subPath('m5')), next);
 });
-await expectDenied('repeated building-hit hours are rejected', () => {
-  const d = signupDoc('m2', serverTimestamp(), 1, competition13Values());
-  d.commitment.buildingHitSlots = ['+5', '+5'];
-  return setDoc(doc(m2, subPath('m2')), d);
-});
+// The worst-case OCR sign-up in the Competition #12 shape (dead troops) as a
+// create, not only as an update: the create path costs a few more expressions.
+await expectOk('the heaviest OCR sign-up saves as a new registration', () =>
+  setDoc(doc(m6, subPath('m6')), heavyDoc(serverTimestamp(), 1, 'm6'))
+);
 await expectDenied('an unknown commitment key is rejected', () => {
   const d = signupDoc('m2', serverTimestamp());
   d.commitment.favouriteColour = 'red';

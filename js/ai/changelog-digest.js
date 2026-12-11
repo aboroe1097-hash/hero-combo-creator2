@@ -9,6 +9,8 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
     "version": "16.7.6",
     "date": "2026-12-11",
     "highlights": [
+      "Competition #13 registrations save again. Since 16.7.5 the save was refused with \"Registration is closed right now, or your member access expired\" because the new building-hit hours pushed the server's checks over Firebase's limit. The checks are now lighter, with room to spare …",
+      "Reading the Power screenshot works on phones whose browser refused to decode it (\"The stats screenshot could not be decoded\").",
       "The VTS Admin exports show each member's building-hit hours and BoH times in game time (for example \"00:00, 12:00, 23:00\"): the sign-up and competition CSVs have a readable column next to each stored list, and the all-data export fills the Time column of each sign-up."
     ]
   },

@@ -225,7 +225,7 @@ test('a Competition #13 signup stores building-hit hours and no Epic Showdown ti
   assert.deepEqual(validateBohSignupDocument(document), []);
   const rules = readFileSync('firestore.rules', 'utf8');
   assert.match(rules, /'buildingHitSlots'/);
-  assert.match(rules, /function validCompetitionBuildingHitSlots\(/);
+
   // A Competition #12 signup without the hours keeps its exact keys.
   assert.equal('buildingHitSlots' in build({ values: signupValues() }).commitment, false);
   assert.deepEqual(
