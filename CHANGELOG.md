@@ -2,6 +2,10 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 16.7.7 - 2026-12-11
+
+- Firestore rules updates are less likely to fail to deploy: 17 sign-up validators that no rule used any more were removed. Nothing changes for members or admins; the live sign-up checks are the same.
+
 ## 16.7.6 - 2026-12-11
 
 - Competition #13 registrations save again. Since 16.7.5 the save was refused with "Registration is closed right now, or your member access expired" because the new building-hit hours pushed the server's checks over Firebase's limit. The checks are now lighter, with room to spare even for sign-ups filled from a screenshot.

@@ -94,6 +94,13 @@ npx firebase deploy --only "functions:<name>,functions:<name>" --project abocomb
 
 ## Incident log
 
+### 2026-12-11: Competition #13 sign-ups refused, then a release that would not compile
+
+- **Impact:** after 16.7.5, members could not save their Competition #13 registration. The page reported "Registration is closed right now, or your member access expired".
+- **Root cause:** the building-hit hour check pushed the member save past Firestore's 1000-expression limit. The emulator suite missed it because it did not seed `vts_admin/operations_config`, which production reads on every write. The suite now seeds it, and 16.7.6 trimmed the save.
+- **Deploy:** the 16.7.6 release PATCH answered `400 Ruleset is too complex to compile` even though the file was smaller than the live one. This is the same compile-budget edge as the incident below, surfacing as a 400 instead of a 503. Re-running the failed workflow job released it, and `rules:status` confirmed the match. Treat this 400 as retryable once before changing the rules.
+- **Headroom:** 16.7.7 removed the 17 uncalled functions that the entry below lists.
+
 ### 2026-09-28 to 2026-10-06: the 16.6.12 rules could not be uploaded (root cause of the 503s)
 
 - **Impact:** the 16.6.12 Firestore rules (complaints filed only through `fileComplaint`, retired throttle stamps, `phaseSyncPausedUntil` on the season config) were not live for over a week. Production stayed on the 2026-09-27 16:59 UTC ruleset, which still lets browsers create complaints directly. The Functions were deployed; `storage.rules` was also still on its 2026-09-23 version.
@@ -102,7 +109,7 @@ npx firebase deploy --only "functions:<name>,functions:<name>" --project abocomb
   - Padding the minimal ruleset with 150 KB of comments still compiled, so file size is not the trigger; rule complexity is. Stubbing any one third of the All-Star BoH published-overview/team/timeline/player validators let the full file compile, so no single rule is at fault: the whole ruleset sits at the edge of the compile budget, and attempts pass at random (1 in 10 for the 16.6.12 file).
   - Every `rulesets.create` that answered 503 had in fact created the ruleset (21 of 21 probe uploads were in the rulesets list afterwards). The CLI never gets that far: its `:test` pre-check hits the same timeout and it stops before uploading. That is why repeated `firebase deploy` attempts failed while an API upload works.
 - **Fix:** `npm run rules:upload` uploads through the API, treats a 503 as "check the list" rather than failure, and `npm run rules:release` then switches production. The Firestore rules section above now uses only those commands.
-- **Headroom:** the file also carries 17 functions that nothing calls (the retired per-field submission validators `validAllStarBohStats`, `validAllStarBohCommitment`, `validAllStarBohOcr` and their helpers). Removing them cut the compile failure rate in a probe from 9 in 10 to about 1 in 2. Their removal needs the structural tests in `tests/unit/all-star-boh-security.test.mjs` that still assert their bodies to be retired at the same time, so it is follow-up work.
+- **Headroom:** the file also carries 17 functions that nothing calls (the retired per-field submission validators `validAllStarBohStats`, `validAllStarBohCommitment`, `validAllStarBohOcr` and their helpers). Removing them cut the compile failure rate in a probe from 9 in 10 to about 1 in 2. They were removed in 16.7.7, together with the structural tests that asserted their bodies.
 - **Note on the 2026-09-23 entry below:** that "about a day" outage was the same compile-time ceiling, not a Google-side incident; it cleared when attempts happened to compile in time.
 
 ### 2026-09-23 to 2026-09-24: Firestore rules deploy returned 503 for about a day
