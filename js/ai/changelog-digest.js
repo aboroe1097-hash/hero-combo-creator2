@@ -1,10 +1,19 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.1";
+export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.2";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "16.7.2",
+    "date": "2026-12-11",
+    "highlights": [
+      "The ready-made PDFs on the downloads page match the site: a dark header with the VTS 1097 crest, the site's heading font, navy table heads with gold labels, coloured troop dots and a \"Paid\" badge. Text columns line up on the left, repeated tables keep the same column widths, sho…",
+      "X8 Lofty Legion research costs Courage Medals, not War Badges, and its costs were checked level by level against the community ROE TECH 2.0 sheet: Perfect Cooperation, Enhancement Master and Fighting Back levels 16 and 20, Steel Shield, Horse Armour and Gauntlets levels 28 and 2…",
+      "Dragon Blood Blessing unlocks at the start of Eden SX2; Raider Legion no longer needs to be maxed."
+    ]
+  },
   {
     "version": "16.7.1",
     "date": "2026-12-11",
@@ -90,13 +99,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
     "highlights": [
       "The Eden season page's Final Top 20 has a **Download poster** button that draws a designed share image: every winner with their reward group, reward tier (Guild Master or Core), headline score and a short breakdown (support work counts and bonus for Support Work, contribution ra…",
       "A Hall of Fame closes the Final Top 20 card and the poster: the players who gave up their premium reward this season (published forfeit adjustments), so the slot passed to the next player. A rank is shown only for someone who stepped aside inside the contribution reward window."
-    ]
-  },
-  {
-    "version": "16.6.13",
-    "date": "2026-09-30",
-    "highlights": [
-      "Fixed the admin dashboard crash when historical OCR leaderboard rows have blank or symbol-only player names. Unresolved rows retain their OCR totals without receiving conduct bonuses; valid player adjustments and strict adjustment-entry validation remain intact."
     ]
   }
 ].map((release) =>

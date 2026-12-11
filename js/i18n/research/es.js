@@ -178,7 +178,7 @@ export const researchContent = Object.freeze({
     },
     fc190e81: {
       name: 'Bendición de sangre de dragón',
-      unlockCondition: 'Desde el inicio de Eden SX2 y con Legión de saqueadores completada',
+      unlockCondition: 'Desde el inicio de Eden SX2',
       primaryResource: 'Insignias de guerra',
       pages: ['Fundamentos', 'Postura', 'Poder del dragón'],
     },

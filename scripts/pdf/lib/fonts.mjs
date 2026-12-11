@@ -7,7 +7,8 @@
 // Inter's web subsets lack (both OFL-1.1, pinned through @fontsource in the
 // lockfile) are inlined as data URLs, so every machine renders and subsets the
 // same glyphs. The fallback's unicode-range is dropped: its latin file holds
-// symbols (→ ★) that the published range does not declare.
+// symbols (→ ★) that the published range does not declare. Sora (OFL-1.1, also
+// pinned through @fontsource) matches the site's headings.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,9 +18,13 @@ const REPO_ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 
 const FONT_SOURCES = [
   { packageName: 'inter', stylesheets: ['400.css', '600.css', '700.css'] },
   { packageName: 'noto-sans-math', stylesheets: ['latin-400.css'], anyCodepoint: true },
+  // Sora is the site's display face (--ff-font-ui); the PDFs use it for titles,
+  // headings and figures only (one weight), so Chromium subsets just those glyphs.
+  { packageName: 'sora', stylesheets: ['latin-700.css'] },
 ];
 
 export const PDF_FONT_STACK = "'Inter', 'Noto Sans Math', sans-serif";
+export const PDF_DISPLAY_STACK = "'Sora', 'Inter', 'Noto Sans Math', sans-serif";
 
 function inlineStylesheet(packageDir, stylesheet, anyCodepoint) {
   const css = fs

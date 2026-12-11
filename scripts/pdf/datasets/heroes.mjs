@@ -2,11 +2,33 @@
 // js/skins-db.js (23 skins, 3 tiers with verified star-up costs).
 
 import { loadSiteModule } from '../lib/env.mjs';
-import { bars, callout, formatNumber, kpis, section, table } from '../lib/layout.mjs';
+import {
+  bars,
+  callout,
+  chip,
+  escapeHtml,
+  formatNumber,
+  kpis,
+  section,
+  table,
+  troop,
+} from '../lib/layout.mjs';
 
 // Mirrors HERO_ATLAS_ALL_SEASONS in js/state.js, which cannot be imported here
 // because it reads DOM elements at module scope.
 const SEASON_ORDER = Object.freeze(['S0', 'S1', 'S2', 'S3', 'S4', 'X1', 'X2', 'X8', 'X10', 'X12']);
+
+// "Jeanne d'Arc Biography Skin" + type S -> "Biography (S)": the hero's name is
+// already in the first column, so repeating it only pushes the type off the row.
+function skinLabel(hero, skin) {
+  if (!skin) return '';
+  let name = String(skin.name || '').trim();
+  if (name.toLowerCase().startsWith(String(hero.name).toLowerCase())) {
+    name = name.slice(String(hero.name).length).trim();
+  }
+  name = name.replace(/\s+skin$/i, '').trim() || 'Skin';
+  return skin.type ? `${name} (${skin.type})` : name;
+}
 
 export async function heroesBySeason() {
   const { allHeroesData } = await loadSiteModule('js/heroes-data.js');
@@ -46,28 +68,36 @@ export async function heroesBySeason() {
     const free = inSeason.filter((hero) => accessOf(hero) === 'Free');
     const paid = inSeason.filter((hero) => accessOf(hero) === 'Paid');
     const ordered = [...free, ...paid];
+    const skinned = inSeason.filter((hero) => skinOf(hero)).length;
     return section(
       `${season} · ${inSeason.length} heroes (${free.length} free, ${paid.length} paid)`,
       table({
+        widths: ['33%', '19%', '15%', '33%'],
         columns: [
           { label: 'Hero', align: 'left' },
-          { label: 'Troop', align: 'left' },
-          { label: 'Access', align: 'left' },
-          { label: 'Skin', align: 'left' },
+          { label: 'Troop', align: 'left', render: (value) => troop(value) },
+          {
+            label: 'Access',
+            align: 'left',
+            render: (value) => chip(value, value === 'Paid' ? 'gold' : 'plain'),
+          },
+          {
+            label: 'Skin',
+            align: 'left',
+            render: (value) => (value ? escapeHtml(value) : chip('No skin', 'plain')),
+          },
         ],
-        rows: ordered.map((hero) => {
-          const skin = skinOf(hero);
-          return [
-            hero.name,
-            hero.Type || '—',
-            accessOf(hero),
-            skin ? `${skin.name} (${skin.type || 'type unknown'})` : 'No skin',
-          ];
-        }),
-        caption: inSeason.some((hero) => skinOf(hero))
-          ? `${inSeason.filter((hero) => skinOf(hero)).length} of ${inSeason.length} heroes in this season have a skin.`
-          : `No hero in ${season} has a skin.`,
-      })
+        rows: ordered.map((hero) => [
+          hero.name,
+          hero.Type || '—',
+          accessOf(hero),
+          skinLabel(hero, skinOf(hero)),
+        ]),
+        caption: skinned
+          ? `${skinned} of ${inSeason.length} heroes in this season have a skin.`
+          : `No hero in ${season} has a skin yet.`,
+      }),
+      { keep: true }
     );
   });
 
@@ -78,9 +108,8 @@ export async function heroesBySeason() {
     subtitle:
       'Every hero grouped by the season they are recruited under, showing free against paid access and whether a skin exists.',
     meta: [
-      { label: 'Heroes', value: String(totals.heroes) },
-      { label: 'Seasons', value: String(seasons.length) },
-      { label: 'With a skin', value: String(totals.withSkin) },
+      { label: 'Seasons', value: `${seasons[0]}–${seasons[seasons.length - 1]}` },
+      { label: 'Skins', value: String(Object.keys(heroSkins).length) },
     ],
     sections: [
       kpis([

@@ -173,7 +173,7 @@ const trees = Object.freeze({
   },
   fc190e81: {
     name: 'Благословение крови дракона',
-    unlockCondition: 'С начала Eden SX2 + полностью прокачанный «Легион рейдеров»',
+    unlockCondition: 'С начала Eden SX2',
     primaryResource: 'Боевые знаки',
     pages: ['Основы', 'Боевые стойки', 'Сила дракона'],
   },

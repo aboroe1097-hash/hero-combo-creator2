@@ -1,6 +1,6 @@
 {
   "name": "hero-combo-creator",
-  "version": "16.7.1",
+  "version": "16.7.2",
   "description": "Rise of Castles / Rise of Empires - RoC VTS Toolkit & Specialization Calculator",
   "private": true,
   "type": "module",
@@ -68,6 +68,7 @@
     "@eslint/js": "^10.0.1",
     "@fontsource/inter": "^5.3.0",
     "@fontsource/noto-sans-math": "^5.3.0",
+    "@fontsource/sora": "^5.3.1",
     "@playwright/test": "^1.64.0",
     "acorn": "^8.19.0",
     "autoprefixer": "^10.6.2",

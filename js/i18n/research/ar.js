@@ -176,7 +176,7 @@ export const researchContent = Object.freeze({
     },
     fc190e81: {
       name: 'بركة دم التنين',
-      unlockCondition: 'بداية Eden SX2 + إكمال فيلق المغيرين بالكامل',
+      unlockCondition: 'بداية Eden SX2',
       primaryResource: 'شارات الحرب',
       pages: ['الأساس', 'وضعية القتال', 'قوة التنين'],
     },

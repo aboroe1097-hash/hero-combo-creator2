@@ -206,7 +206,7 @@ export const researchContent = Object.freeze({
     },
     "fc190e81": {
       "name": "Benedizione del sangue di drago",
-      "unlockCondition": "Dall'inizio di Eden SX2 + Legione incursori al massimo",
+      "unlockCondition": "Dall'inizio di Eden SX2",
       "primaryResource": "Distintivo di guerra",
       "pages": [
         "Fondamenta",

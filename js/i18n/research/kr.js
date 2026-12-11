@@ -167,7 +167,7 @@ export const researchContent = {
     },
     fc190e81: {
       name: '용혈의 축복',
-      unlockCondition: 'Eden SX2 시작 및 습격 군단 만렙 달성',
+      unlockCondition: 'Eden SX2 시작',
       primaryResource: '전쟁 배지',
       pages: ['기초', '태세', '용의 힘'],
     },

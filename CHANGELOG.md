@@ -2,6 +2,12 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 16.7.2 - 2026-12-11
+
+- The ready-made PDFs on the downloads page match the site: a dark header with the VTS 1097 crest, the site's heading font, navy table heads with gold labels, coloured troop dots and a "Paid" badge. Text columns line up on the left, repeated tables keep the same column widths, short sections stay on one page, and skin names no longer repeat the hero's name.
+- X8 Lofty Legion research costs Courage Medals, not War Badges, and its costs were checked level by level against the community ROE TECH 2.0 sheet: Perfect Cooperation, Enhancement Master and Fighting Back levels 16 and 20, Steel Shield, Horse Armour and Gauntlets levels 28 and 29, and the Grand Expansion level 11 were corrected.
+- Dragon Blood Blessing unlocks at the start of Eden SX2; Raider Legion no longer needs to be maxed.
+
 ## 16.7.1 - 2026-12-11
 
 - On phones, the Velo button at the bottom of the home tab no longer hides itself as you scroll down to it.
