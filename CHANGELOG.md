@@ -2,6 +2,10 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 16.7.8 - 2026-12-11
+
+- On desktop Eden season pages, the candidate stats in the vote panel now show two per row instead of five squeezed into the side column, so every tile is readable and each "i" info button can be tapped.
+
 ## 16.7.7 - 2026-12-11
 
 - Firestore rules updates are less likely to fail to deploy: 17 sign-up validators that no rule used any more were removed. Nothing changes for members or admins; the live sign-up checks are the same.
