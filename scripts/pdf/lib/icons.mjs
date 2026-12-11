@@ -24,6 +24,7 @@ export const ICON_SOURCES = Object.freeze({
   cm: 'images/CM.png',
   wb: 'images/WB.png',
   gems: `${DM}/resources/gems.png`,
+  dragonite: `${DM}/resources/dragonite.png`,
   'super-dragonite': `${DM}/resources/super-dragonite.png`,
   'dm-weapon': `${DM}/equipment/dragon-master/weapon.png`,
   'dm-helmet': `${DM}/equipment/dragon-master/helmet.png`,
@@ -55,14 +56,10 @@ export const ICON_SOURCES = Object.freeze({
   'eden-capital': 'assets/eden-reference/icons/user-capital-marker.webp',
 });
 
-// Icons without a usable picture yet. Once a crop lands at the path, refresh-icons
-// picks it up and the PDFs show it in place of the drawn token.
-// - Skin cost items: the site has slots for these crops (assets/skins/items/README.md)
-//   but no files yet.
-// - Dragonite: assets/dm/resources/dragonite.png is a mis-cropped fragment, so the
-//   PDFs draw a "DR" token until a clean crop is saved as dragonite-icon.png.
+// Skin cost items: the site has slots for these crops (assets/skins/items/README.md)
+// but no files yet. Once a crop lands, refresh-icons picks it up and the PDFs show
+// it in place of the drawn token.
 export const OPTIONAL_ICON_SOURCES = Object.freeze({
-  dragonite: `${DM}/resources/dragonite-icon.png`,
   'skin-epic-hero-medal': 'assets/skins/items/epic-hero-medal.webp',
   'skin-legendary-hero-medal': 'assets/skins/items/legendary-hero-medal.webp',
   'skin-seasonal-legendary-hero-medal': 'assets/skins/items/seasonal-legendary-hero-medal.webp',
