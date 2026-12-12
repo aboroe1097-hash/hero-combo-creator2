@@ -877,9 +877,10 @@ test('service worker precaches a complete, version-stamped app shell', () => {
   // maintained like every other entry page, which brings that route's shell
   // assets with it (/css/_tokens.css, /css/account-chip.css, /css/vts-score.css,
   // /js/account-chip-bootstrap.js, /js/vts-score.js): 67 entries, and the page
-  // itself joins the other entry pages in the shell. Keep a measured margin
-  // without letting the shell grow unbounded.
-  assert.ok(urls.length <= 68, `expected bounded app shell, found ${urls.length} URLs`);
+  // itself joins the other entry pages in the shell. 16.7.10 adds the Panelo
+  // stylesheet and the Appearance panel script (70 entries). Keep a measured
+  // margin without letting the shell grow unbounded.
+  assert.ok(urls.length <= 70, `expected bounded app shell, found ${urls.length} URLs`);
   assert.ok(urls.includes('/vtsscore.html'));
   assert.ok(urls.some((url) => url.startsWith('/js/vts-score.js?v=')));
   assert.ok(urls.includes('/index.html'));

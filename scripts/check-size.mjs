@@ -83,7 +83,9 @@ const LIMITS = {
   // css/_tokens.css measured 431,155 -> 428,135 bytes on the locked toolchain.
   // The ceiling drops by the verified reclaim (430 -> 427 KiB) so the reclaim
   // cannot be silently re-spent; the absolute reserve stays roughly 9 KiB.
-  entryCssBytes: 427 * 1024,
+  // 16.7.10: the Panelo look (css/panelo-v16.css, one cascade layer that
+  // restyles every shared surface) measures 445.2 KiB; retain ~1.8 KiB.
+  entryCssBytes: 447 * 1024,
   // Specialization Towers, Alliance View, Skin Atlas, and All-Star BoH stay
   // route-isolated behind dynamic imports. The combined graph now includes the
   // canonical tower research corpus, Skin Atlas data, secure BoH client,
@@ -390,7 +392,8 @@ const LIMITS = {
   // in all, plus the redrawn Dragonite icon. The audited artifact measures
   // 33,916.7 KiB. Retain roughly 13 KiB.
   // 16.7.9 (combo sheet columns, admin signup view): 33,942.8 KiB. Retain ~7 KiB.
-  totalDeployBytes: 33950 * 1024,
+  // 16.7.10 (Panelo look and the Appearance panel): 33,982.0 KiB. Retain ~8 KiB.
+  totalDeployBytes: 33990 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.
@@ -485,7 +488,9 @@ const LIMITS = {
   // retain two files of headroom.
   // 16.6.19 adds one shared, lazy Admin member-power editor chunk: 862 measured.
   // 16.7.4 adds the 26 vendored ImgBB hero portraits: 888 measured.
-  deployFileCount: 888,
+  // 16.7.10 adds js/ui-appearance.js (the Appearance panel), copied as a
+  // classic script.
+  deployFileCount: 889,
   routeCssBytes: {
     'index.html': { desktop: 530 * 1024, mobile: 625 * 1024 },
     // The audited v14.2.15 profile route links 24,013 bytes of responsive
@@ -545,7 +550,8 @@ const LIMITS = {
     // measured 691.9 / 788.5 KiB. Raise mobile by the measured minimum.
     // 16.6.11: the "No dead values" admin chip adds two rules; measured
     // 692.1 KiB desktop. Raise desktop by the measured minimum.
-    'admin.html': { desktop: 693 * 1024, mobile: 789 * 1024 },
+    // 16.7.10: the shared Panelo layer measures 716.0 / 812.1 KiB; retain ~2 KiB.
+    'admin.html': { desktop: 718 * 1024, mobile: 814 * 1024 },
     // Eden used to carry every admin dashboard style, because it imports
     // ocr-dashboard.css for weighted-contribution detail; 16.0.14 had lifted the
     // ceiling to 806/909 KiB for admin-only rules alone. 16.0.15 moves the
@@ -556,15 +562,17 @@ const LIMITS = {
     // 16.5.4: 44px footer and retry-button touch targets: 664.1 KiB desktop.
     // 16.6.2: the Smart Generate gradient button measures 665.2 / 761.8 KiB
     // on Eden X1 after build. These ceilings retain under 1 KiB of headroom.
-    'eden-x1.html': { desktop: 666 * 1024, mobile: 762 * 1024 },
+    // 16.7.10: the shared Panelo layer measures 687.3 / 783.4 KiB; retain ~1.7 KiB.
+    'eden-x1.html': { desktop: 689 * 1024, mobile: 785 * 1024 },
     // Eden X2 is the same page shell and the same module graph as Eden X1, so
     // it inherits the audited Eden budget rather than getting its own.
     // 16.6.2: same shared-stylesheet growth as eden-x1.html.
-    'eden-x2.html': { desktop: 666 * 1024, mobile: 762 * 1024 },
-    'eden-season.html': { desktop: 666 * 1024, mobile: 762 * 1024 },
+    'eden-x2.html': { desktop: 689 * 1024, mobile: 785 * 1024 },
+    'eden-season.html': { desktop: 689 * 1024, mobile: 785 * 1024 },
     // Arcade measures 437.3/530.0 KiB with the audited 14.2.8 shared graph;
     // retain less than 2 KiB of route-specific headroom.
-    'arcade.html': { desktop: 463 * 1024, mobile: 585 * 1024 },
+    // 16.7.10: the shared Panelo layer measures 479.7 KiB desktop; retain ~1.3 KiB.
+    'arcade.html': { desktop: 481 * 1024, mobile: 585 * 1024 },
     // The Battle saved-profile checklist lifts the audited standalone route to
     // 54.9 KiB on desktop and mobile; retain roughly 1 KiB of headroom.
     // The account chip stylesheet lifts the standalone Battle route to 57.5 KiB.

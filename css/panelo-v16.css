@@ -1,0 +1,953 @@
+/* =============================================================
+   Panelo layer (16.7.10).
+
+   A calmer dashboard skin modelled on the free Panelo UI patterns
+   (https://www.paneloui.com/components): flat cards with 1px borders,
+   segmented tabs, outline chips, one accent colour, and quiet shadows.
+   No Panelo source is copied; the app is plain HTML/CSS, so the patterns
+   are reimplemented on the existing markup.
+
+   Scope: everything is gated on :root[data-ui-style='panelo'], which
+   js/theme-prepaint.js sets before first paint unless the player picked
+   the Classic look in the Appearance panel (js/ui-appearance.js).
+
+   The whole file sits in one cascade layer. A layered !important beats
+   every unlayered !important regardless of specificity, which is the only
+   reliable way to restyle the legacy chips and buttons that already use
+   !important. Normal (non-important) declarations in this layer would
+   lose, so every override below is marked !important on purpose.
+   ============================================================= */
+
+@layer panelo {
+  :root[data-ui-style='panelo'] {
+    --pn-accent: var(--pn-accent-user, #38bdf8);
+    --pn-accent-fg: var(--pn-accent-user-fg, #04121f);
+    --pn-bg: #080c13;
+    --pn-bg-2: #0b1019;
+    --pn-card: #0f141e;
+    --pn-card-2: #131a26;
+    --pn-muted: #171f2d;
+    --pn-hover: rgba(148, 163, 184, 0.08);
+    --pn-border: rgba(148, 163, 184, 0.16);
+    --pn-border-strong: rgba(148, 163, 184, 0.3);
+    --pn-fg: #e7ecf3;
+    --pn-fg-2: #c2ccda;
+    --pn-fg-muted: #8f9bb0;
+    --pn-accent-ink: var(--pn-accent);
+    --pn-accent-soft: color-mix(in srgb, var(--pn-accent) 15%, transparent);
+    --pn-accent-line: color-mix(in srgb, var(--pn-accent) 46%, transparent);
+    --pn-ring: 0 0 0 3px color-mix(in srgb, var(--pn-accent) 32%, transparent);
+    --pn-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --pn-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px -16px rgba(0, 0, 0, 0.7);
+    --pn-r-sm: 6px;
+    --pn-r-md: 8px;
+    --pn-r-lg: 10px;
+    --pn-r-xl: 14px;
+    --pn-gap: 1rem;
+    --pn-pad: 1.25rem;
+    --pn-control-h: 2.25rem;
+
+    /* Retune the shared V14 tokens so every tool, restyled or not, picks
+       up the flatter surfaces and the chosen accent. */
+    --ff-bg: var(--pn-bg) !important;
+    --ff-bg-deep: var(--pn-bg) !important;
+    --ff-surface: var(--pn-card) !important;
+    --ff-surface-subtle: var(--pn-bg-2) !important;
+    --ff-surface-raised: var(--pn-card-2) !important;
+    --ff-panel: var(--pn-card) !important;
+    --ff-panel-strong: var(--pn-card) !important;
+    --ff-panel-translucent: var(--pn-card) !important;
+    --ff-panel-translucent-strong: var(--pn-card) !important;
+    --ff-surface-hover: var(--pn-hover) !important;
+    --ff-surface-selected: var(--pn-accent-soft) !important;
+    --ff-control: var(--pn-bg-2) !important;
+    --ff-control-hover: var(--pn-muted) !important;
+    --ff-border: var(--pn-border) !important;
+    --ff-border-subtle: var(--pn-border) !important;
+    --ff-border-strong: var(--pn-border-strong) !important;
+    --ff-border-hover: var(--pn-accent-line) !important;
+    --ff-hairline: var(--pn-border) !important;
+    --ff-text: var(--pn-fg) !important;
+    --ff-text-supporting: var(--pn-fg-2) !important;
+    --ff-text-dim: var(--pn-fg-muted) !important;
+    --ff-action: var(--pn-accent) !important;
+    --ff-action-hover: color-mix(in srgb, var(--pn-accent) 82%, white) !important;
+    --ff-on-accent: var(--pn-accent-fg) !important;
+    --ff-gradient-primary: linear-gradient(var(--pn-accent), var(--pn-accent)) !important;
+    --ff-shadow-low: var(--pn-shadow-sm) !important;
+    --ff-shadow-card: var(--pn-shadow) !important;
+    --ff-shadow-lift: var(--pn-shadow) !important;
+    --ff-shadow-glow: 0 0 0 1px var(--pn-accent-line) !important;
+    --brand-glow: transparent !important;
+    --ff-radius-control: var(--pn-r-md) !important;
+    --ff-radius-card: var(--pn-r-xl) !important;
+    --radius-panel: var(--pn-r-xl) !important;
+    --body-bg: var(--pn-bg) !important;
+    --dot-grid: transparent !important;
+  }
+
+  :root[data-ui-style='panelo'][data-theme='light'] {
+    --pn-bg: #f5f6f8;
+    --pn-bg-2: #f9fafb;
+    --pn-card: #ffffff;
+    --pn-card-2: #fbfcfd;
+    --pn-muted: #eef1f5;
+    --pn-hover: rgba(15, 23, 42, 0.045);
+    --pn-border: rgba(15, 23, 42, 0.1);
+    --pn-border-strong: rgba(15, 23, 42, 0.2);
+    --pn-fg: #0f172a;
+    --pn-fg-2: #334155;
+    --pn-fg-muted: #5b6b82;
+    --pn-accent-ink: color-mix(in srgb, var(--pn-accent) 58%, #0f172a);
+    --pn-accent-soft: color-mix(in srgb, var(--pn-accent) 14%, white);
+    --pn-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+    --pn-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px -14px rgba(15, 23, 42, 0.18);
+  }
+
+  :root[data-ui-style='panelo'][data-ui-density='compact'] {
+    --pn-gap: 0.65rem;
+    --pn-pad: 0.85rem;
+    --pn-control-h: 2rem;
+  }
+
+  /* The admin dashboard re-declares its own palette on its root. */
+  :root[data-ui-style='panelo'] #ocrDashboardRoot {
+    --ff-void: var(--pn-bg) !important;
+    --ff-deep: var(--pn-bg) !important;
+    --ff-glass: var(--pn-card) !important;
+    --ff-glass-raised: var(--pn-card-2) !important;
+    --ff-hairline: var(--pn-border) !important;
+    --ff-text: var(--pn-fg) !important;
+    --ff-text-dim: var(--pn-fg-muted) !important;
+    --ff-cyan: var(--pn-accent) !important;
+    --ff-grad-primary: linear-gradient(var(--pn-accent), var(--pn-accent)) !important;
+    --ff-grad-celestial: linear-gradient(var(--pn-accent), var(--pn-accent)) !important;
+    --ff-r-card: var(--pn-r-xl) !important;
+    --ff-r-chip: var(--pn-r-md) !important;
+  }
+
+  :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-card,
+  :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-login-card {
+    border-color: var(--pn-border) !important;
+    background: var(--pn-card) !important;
+    box-shadow: var(--pn-shadow-sm) !important;
+    backdrop-filter: none !important;
+  }
+
+  :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-btn,
+  :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-subtab-btn {
+    border-radius: var(--pn-r-md) !important;
+    box-shadow: none !important;
+  }
+
+  :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-btn-primary,
+  :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-subtab-btn.dash-subtab-active {
+    border-color: var(--pn-accent) !important;
+    background: var(--pn-accent) !important;
+    color: var(--pn-accent-fg) !important;
+  }
+
+  :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-btn-primary:hover {
+    background: color-mix(in srgb, var(--pn-accent) 88%, black) !important;
+  }
+
+  :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-input {
+    border-color: var(--pn-border) !important;
+    border-radius: var(--pn-r-md) !important;
+    background: var(--pn-bg-2) !important;
+  }
+
+  /* Form fields switch colours with the theme at once (a fading dark field
+     under light text is unreadable for 0.3s); only focus is animated. */
+  :root[data-ui-style='panelo'] input,
+  :root[data-ui-style='panelo'] select,
+  :root[data-ui-style='panelo'] textarea {
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease !important;
+  }
+
+  :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-input:focus {
+    border-color: var(--pn-accent) !important;
+    box-shadow: var(--pn-ring) !important;
+  }
+
+  :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-kpi-icon {
+    border: 1px solid var(--pn-border) !important;
+    border-radius: var(--pn-r-lg) !important;
+  }
+
+  :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-kpi-value {
+    font-family: var(--ff-font-ui) !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  /* Admin and Eden standalone headers: the brand block is a quiet card too. */
+  :root[data-ui-style='panelo'] .admin-command-brand {
+    border: 1px solid var(--pn-border) !important;
+    border-radius: var(--pn-r-lg) !important;
+    background: var(--pn-bg-2) !important;
+    box-shadow: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .admin-command-brand::before,
+  :root[data-ui-style='panelo'] .admin-command-brand::after,
+  :root[data-ui-style='panelo'] .admin-command-actions::before,
+  :root[data-ui-style='panelo'] .admin-command-actions::after {
+    content: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .admin-shell-kicker,
+  :root[data-ui-style='panelo'] .admin-shell-team {
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    color: var(--pn-fg-muted) !important;
+  }
+
+  /* ---------- Page canvas ---------- */
+  :root[data-ui-style='panelo'] body {
+    background: var(--pn-bg) !important;
+    background-image: none !important;
+    color: var(--pn-fg) !important;
+  }
+
+  :root[data-ui-style='panelo'] h1,
+  :root[data-ui-style='panelo'] h2,
+  :root[data-ui-style='panelo'] h3,
+  :root[data-ui-style='panelo'] .section-heading,
+  :root[data-ui-style='panelo'] .sub-section-heading {
+    font-family: var(--ff-font-ui) !important;
+    letter-spacing: -0.01em !important;
+    text-shadow: none !important;
+  }
+
+  /* ---------- Header: one flat card ---------- */
+  :root[data-ui-style='panelo'] .command-header,
+  :root[data-ui-style='panelo'] .admin-command-header {
+    clip-path: none !important;
+    border: 1px solid var(--pn-border) !important;
+    border-radius: var(--pn-r-xl) !important;
+    background: var(--pn-card) !important;
+    box-shadow: var(--pn-shadow-sm) !important;
+  }
+
+  :root[data-ui-style='panelo'] .command-header::before,
+  :root[data-ui-style='panelo'] .command-header::after,
+  :root[data-ui-style='panelo'] .admin-command-header::before,
+  :root[data-ui-style='panelo'] .admin-command-header::after,
+  :root[data-ui-style='panelo'] .tool-nav-inner::before,
+  :root[data-ui-style='panelo'] .tool-nav-inner::after {
+    content: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .command-actions,
+  :root[data-ui-style='panelo'] .admin-command-actions {
+    clip-path: none !important;
+    border-color: var(--pn-border) !important;
+    border-radius: var(--pn-r-lg) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .version-ribbon,
+  :root[data-ui-style='panelo'] .command-kicker,
+  :root[data-ui-style='panelo'] .boot-kicker,
+  :root[data-ui-style='panelo'] .maintenance-kicker,
+  :root[data-ui-style='panelo'] .skin-meta-kicker {
+    clip-path: none !important;
+    border: 1px solid var(--pn-border) !important;
+    border-radius: 9999px !important;
+    background: var(--pn-muted) !important;
+    color: var(--pn-fg-2) !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .main-logo,
+  :root[data-ui-style='panelo'] .dual-glow-logo {
+    filter: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Header controls share one outline-button look. */
+  :root[data-ui-style='panelo'] .global-game-clock,
+  :root[data-ui-style='panelo'] .language-menu-button,
+  :root[data-ui-style='panelo'] .cmdk-trigger,
+  :root[data-ui-style='panelo'] #themeToggle,
+  :root[data-ui-style='panelo'] #installAppBtn,
+  :root[data-ui-style='panelo'] .ui-appearance-trigger {
+    border: 1px solid var(--pn-border) !important;
+    border-radius: var(--pn-r-md) !important;
+    background: var(--pn-card) !important;
+    color: var(--pn-fg-2) !important;
+    box-shadow: var(--pn-shadow-sm) !important;
+  }
+
+  :root[data-ui-style='panelo'] .global-game-clock:hover,
+  :root[data-ui-style='panelo'] .language-menu-button:hover,
+  :root[data-ui-style='panelo'] .cmdk-trigger:hover,
+  :root[data-ui-style='panelo'] #themeToggle:hover,
+  :root[data-ui-style='panelo'] .ui-appearance-trigger:hover {
+    background: var(--pn-muted) !important;
+    color: var(--pn-fg) !important;
+  }
+
+  :root[data-ui-style='panelo'] .cmdk-trigger-kbd {
+    border: 1px solid var(--pn-border) !important;
+    border-radius: var(--pn-r-sm) !important;
+    background: var(--pn-muted) !important;
+    color: var(--pn-fg-muted) !important;
+  }
+
+  /* ---------- Primary navigation: sidebar-style items in a card ---------- */
+  :root[data-ui-style='panelo'] .tool-nav-inner {
+    clip-path: none !important;
+    border: 1px solid var(--pn-border) !important;
+    border-radius: var(--pn-r-xl) !important;
+    background: var(--pn-card) !important;
+    box-shadow: var(--pn-shadow-sm) !important;
+  }
+
+  :root[data-ui-style='panelo'] .tab-pill {
+    clip-path: none !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--pn-r-md) !important;
+    background: transparent !important;
+    color: var(--pn-fg-muted) !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .tab-pill::before,
+  :root[data-ui-style='panelo'] .tab-pill::after {
+    background: none !important;
+    box-shadow: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .tab-pill:hover {
+    background: var(--pn-hover) !important;
+    color: var(--pn-fg) !important;
+  }
+
+  :root[data-ui-style='panelo'] .tab-pill-active,
+  :root[data-ui-style='panelo'] .tab-pill[aria-current='page'] {
+    border-color: var(--pn-border) !important;
+    background: var(--pn-muted) !important;
+    color: var(--pn-fg) !important;
+    box-shadow: inset 0 -2px 0 var(--pn-accent) !important;
+  }
+
+  :root[data-ui-style='panelo'] .tab-pill-active svg {
+    color: var(--pn-accent-ink) !important;
+  }
+
+  :root[data-ui-style='panelo'] .tab-badge,
+  :root[data-ui-style='panelo'] .vts-hub-subtab [data-subtool-badge],
+  :root[data-ui-style='panelo'] .selected-count-badge,
+  :root[data-ui-style='panelo'] .skin-count-badge {
+    clip-path: none !important;
+    border: 1px solid var(--pn-border) !important;
+    border-radius: 9999px !important;
+    background: var(--pn-card) !important;
+    color: var(--pn-fg-2) !important;
+    box-shadow: none !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em !important;
+  }
+
+  :root[data-ui-style='panelo'] .tab-badge-new {
+    border-color: var(--pn-accent-line) !important;
+    background: var(--pn-accent-soft) !important;
+    color: var(--pn-accent-ink) !important;
+  }
+
+  :root[data-ui-style='panelo'] .tab-scroll-btn {
+    border: 1px solid var(--pn-border) !important;
+    border-radius: var(--pn-r-md) !important;
+    background: var(--pn-card) !important;
+    color: var(--pn-fg-2) !important;
+  }
+
+  /* ---------- Hub sub-tabs: a segmented control ---------- */
+  :root[data-ui-style='panelo'] .vts-hub-subtabs {
+    gap: 4px !important;
+    padding: 4px !important;
+    border: 1px solid var(--pn-border) !important;
+    border-radius: var(--pn-r-lg) !important;
+    background: var(--pn-muted) !important;
+    box-shadow: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .vts-hub-subtab {
+    clip-path: none !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--pn-r-md) !important;
+    background: transparent !important;
+    color: var(--pn-fg-muted) !important;
+    box-shadow: none !important;
+    font-weight: 500 !important;
+  }
+
+  :root[data-ui-style='panelo'] .vts-hub-subtab:hover {
+    color: var(--pn-fg) !important;
+  }
+
+  :root[data-ui-style='panelo'] .vts-hub-subtab.active {
+    border-color: var(--pn-border) !important;
+    background: var(--pn-card) !important;
+    color: var(--pn-fg) !important;
+    box-shadow: var(--pn-shadow-sm) !important;
+    font-weight: 600 !important;
+  }
+
+  :root[data-ui-style='panelo'] .vts-hub-subtab.active::after,
+  :root[data-ui-style='panelo'] .vts-hub-subtab.active::before {
+    background: var(--pn-accent) !important;
+    box-shadow: none !important;
+  }
+
+  /* ---------- Cards and panels ---------- */
+  :root[data-ui-style='panelo'] [data-core-tool] {
+    border: 1px solid var(--pn-border) !important;
+    border-radius: var(--pn-r-xl) !important;
+    background: var(--pn-card) !important;
+    box-shadow: var(--pn-shadow-sm) !important;
+  }
+
+  :root[data-ui-style='panelo'] [data-core-tool]::before {
+    content: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .core-tool-header {
+    border-bottom-color: var(--pn-border) !important;
+  }
+
+  :root[data-ui-style='panelo'] .section-intro-text,
+  :root[data-ui-style='panelo'] .seo-intro {
+    color: var(--pn-fg-muted) !important;
+  }
+
+  :root[data-ui-style='panelo'] .tab-panel > .vts-hub-subtab-panel,
+  :root[data-ui-style='panelo'] .core-tool-workspace,
+  :root[data-ui-style='panelo'] .tool-filter-panel,
+  :root[data-ui-style='panelo'] .tool-filter-block,
+  :root[data-ui-style='panelo'] .gen-results-section,
+  :root[data-ui-style='panelo'] .skin-meta-panel,
+  :root[data-ui-style='panelo'] .skin-meta-row,
+  :root[data-ui-style='panelo'] .loading-status-container,
+  :root[data-ui-style='panelo'] .maintenance-card,
+  :root[data-ui-style='panelo'] .admin-page-panel,
+  :root[data-ui-style='panelo'] .arcade-card,
+  :root[data-ui-style='panelo'] .youtube-playlist-card {
+    clip-path: none !important;
+    border-color: var(--pn-border) !important;
+    background-image: none !important;
+    box-shadow: var(--pn-shadow-sm) !important;
+  }
+
+  :root[data-ui-style='panelo'] .tool-filter-panel {
+    border-radius: var(--pn-r-xl) !important;
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  :root[data-ui-style='panelo'] .tool-filter-block,
+  :root[data-ui-style='panelo'] .core-tool-workspace,
+  :root[data-ui-style='panelo'] .gen-results-section,
+  :root[data-ui-style='panelo'] .skin-meta-panel,
+  :root[data-ui-style='panelo'] .admin-page-panel,
+  :root[data-ui-style='panelo'] .arcade-card,
+  :root[data-ui-style='panelo'] .youtube-playlist-card,
+  :root[data-ui-style='panelo'] .maintenance-card,
+  :root[data-ui-style='panelo'] .loading-status-container {
+    border: 1px solid var(--pn-border) !important;
+    border-radius: var(--pn-r-xl) !important;
+    background-color: var(--pn-card) !important;
+  }
+
+  :root[data-ui-style='panelo'] .tool-filter-block::before,
+  :root[data-ui-style='panelo'] .tool-filter-block::after,
+  :root[data-ui-style='panelo'] .core-tool-workspace::before,
+  :root[data-ui-style='panelo'] .core-tool-workspace::after {
+    content: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .arcade-card:hover,
+  :root[data-ui-style='panelo'] .youtube-playlist-card:hover {
+    border-color: var(--pn-border-strong) !important;
+    background-color: var(--pn-card-2) !important;
+  }
+
+  /* Card titles read as small muted labels, like Panelo's stat cards. */
+  :root[data-ui-style='panelo'] .tool-filter-block > label,
+  :root[data-ui-style='panelo'] .tool-filter-block > h3,
+  :root[data-ui-style='panelo'] .tool-filter-block > p:first-child,
+  :root[data-ui-style='panelo'] .tool-filter-block .filter-label,
+  :root[data-ui-style='panelo'] .arcade-card-tag {
+    color: var(--pn-fg-muted) !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .core-tool-header h2,
+  :root[data-ui-style='panelo'] .gen-select-title {
+    color: var(--pn-fg) !important;
+    font-weight: 600 !important;
+  }
+
+  :root[data-ui-style='panelo'] .season-catchup-hint,
+  :root[data-ui-style='panelo'] .gen-skin-nudge {
+    clip-path: none !important;
+    border: 1px solid var(--pn-border) !important;
+    border-radius: var(--pn-r-lg) !important;
+    background: var(--pn-bg-2) !important;
+    box-shadow: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .season-catchup-badge,
+  :root[data-ui-style='panelo'] .hero-origin-tag,
+  :root[data-ui-style='panelo'] .research-card-buffs,
+  :root[data-ui-style='panelo'] .research-card-max {
+    clip-path: none !important;
+    border-radius: var(--pn-r-sm) !important;
+  }
+
+  /* ---------- Chips: outline toggles, solid accent when on ---------- */
+  :root[data-ui-style='panelo'] .filter-pill,
+  :root[data-ui-style='panelo'] .heroes-filter-pill,
+  :root[data-ui-style='panelo'] .hero-tab-season,
+  :root[data-ui-style='panelo'] .tech-season-btn,
+  :root[data-ui-style='panelo'] .research-quick-btn,
+  :root[data-ui-style='panelo'] .loyalty-preset-btn,
+  :root[data-ui-style='panelo'] .season-select-all {
+    clip-path: none !important;
+    transform: none !important;
+    border: 1px solid var(--pn-border) !important;
+    border-radius: var(--pn-r-md) !important;
+    background: var(--pn-card) !important;
+    color: var(--pn-fg-2) !important;
+    box-shadow: var(--pn-shadow-sm) !important;
+    text-shadow: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .filter-pill span,
+  :root[data-ui-style='panelo'] .filter-pill *,
+  :root[data-ui-style='panelo'] .filter-pill::before,
+  :root[data-ui-style='panelo'] .filter-pill::after {
+    color: inherit !important;
+    transform: none !important;
+    background: none !important;
+    clip-path: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .filter-pill:hover,
+  :root[data-ui-style='panelo'] .heroes-filter-pill:hover,
+  :root[data-ui-style='panelo'] .hero-tab-season:hover,
+  :root[data-ui-style='panelo'] .tech-season-btn:hover,
+  :root[data-ui-style='panelo'] .research-quick-btn:hover,
+  :root[data-ui-style='panelo'] .loyalty-preset-btn:hover,
+  :root[data-ui-style='panelo'] .season-select-all:hover {
+    border-color: var(--pn-border-strong) !important;
+    background: var(--pn-muted) !important;
+    color: var(--pn-fg) !important;
+  }
+
+  :root[data-ui-style='panelo'] .filter-pill:has(input:checked),
+  :root[data-ui-style='panelo'] .filter-pill.active,
+  :root[data-ui-style='panelo'] .heroes-filter-pill.active,
+  :root[data-ui-style='panelo'] .hero-tab-season.active,
+  :root[data-ui-style='panelo'] .tech-season-btn.active,
+  :root[data-ui-style='panelo'] .research-quick-btn.active,
+  :root[data-ui-style='panelo'] .loyalty-preset-btn.active,
+  :root[data-ui-style='panelo'] .season-select-all.active {
+    border-color: var(--pn-accent-line) !important;
+    background: var(--pn-accent-soft) !important;
+    color: var(--pn-accent-ink) !important;
+    box-shadow: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .filter-pill:has(input:checked) span,
+  :root[data-ui-style='panelo'] .filter-pill.active span {
+    color: var(--pn-accent-ink) !important;
+  }
+
+  :root[data-ui-style='panelo'] .filter-pill:focus-within,
+  :root[data-ui-style='panelo'] .vts-hub-subtab:focus-visible,
+  :root[data-ui-style='panelo'] .tab-pill:focus-visible {
+    outline: none !important;
+    box-shadow: var(--pn-ring) !important;
+  }
+
+  /* ---------- Buttons: one primary, the rest outline ---------- */
+  :root[data-ui-style='panelo'] .gen-big-btn,
+  :root[data-ui-style='panelo'] .selection-action-btn,
+  :root[data-ui-style='panelo'] #genResetFiltersBtn,
+  :root[data-ui-style='panelo'] #genClearAllBtn,
+  :root[data-ui-style='panelo'] .gen-skin-nudge-actions button,
+  :root[data-ui-style='panelo'] .modal-btn {
+    clip-path: none !important;
+    transform: none !important;
+    border: 1px solid var(--pn-border) !important;
+    border-radius: var(--pn-r-md) !important;
+    background: var(--pn-card) !important;
+    color: var(--pn-fg) !important;
+    box-shadow: var(--pn-shadow-sm) !important;
+    text-shadow: none !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    font-weight: 600 !important;
+  }
+
+  :root[data-ui-style='panelo'] .gen-big-btn::before,
+  :root[data-ui-style='panelo'] .gen-big-btn::after,
+  :root[data-ui-style='panelo'] .selection-action-btn::before,
+  :root[data-ui-style='panelo'] .selection-action-btn::after {
+    content: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .gen-big-btn:hover,
+  :root[data-ui-style='panelo'] .selection-action-btn:hover,
+  :root[data-ui-style='panelo'] #genResetFiltersBtn:hover,
+  :root[data-ui-style='panelo'] #genClearAllBtn:hover,
+  :root[data-ui-style='panelo'] .gen-skin-nudge-actions button:hover,
+  :root[data-ui-style='panelo'] .modal-btn:hover {
+    background: var(--pn-muted) !important;
+    border-color: var(--pn-border-strong) !important;
+  }
+
+  :root[data-ui-style='panelo'] .gen-big-btn--generate,
+  :root[data-ui-style='panelo'] .selection-action-btn--select {
+    border-color: var(--pn-accent) !important;
+    background: var(--pn-accent) !important;
+    color: var(--pn-accent-fg) !important;
+  }
+
+  :root[data-ui-style='panelo'] .gen-big-btn--generate:hover,
+  :root[data-ui-style='panelo'] .selection-action-btn--select:hover {
+    border-color: var(--pn-accent) !important;
+    background: color-mix(in srgb, var(--pn-accent) 88%, black) !important;
+  }
+
+  :root[data-ui-style='panelo'] .gen-big-btn:focus-visible,
+  :root[data-ui-style='panelo'] .selection-action-btn:focus-visible,
+  :root[data-ui-style='panelo'] .modal-btn:focus-visible {
+    outline: none !important;
+    box-shadow: var(--pn-ring) !important;
+  }
+
+  /* ---------- Inputs ---------- */
+  :root[data-ui-style='panelo'] .hero-search-input,
+  :root[data-ui-style='panelo'] #mainContent input[type='search'],
+  :root[data-ui-style='panelo'] #mainContent input[type='text'],
+  :root[data-ui-style='panelo'] #mainContent input[type='number'],
+  :root[data-ui-style='panelo'] #mainContent select,
+  :root[data-ui-style='panelo'] #mainContent textarea {
+    border: 1px solid var(--pn-border) !important;
+    border-radius: var(--pn-r-md) !important;
+    background: var(--pn-bg-2) !important;
+    color: var(--pn-fg) !important;
+    box-shadow: var(--pn-shadow-sm) !important;
+  }
+
+  :root[data-ui-style='panelo'] .hero-search-input:focus,
+  :root[data-ui-style='panelo'] #mainContent input:focus-visible,
+  :root[data-ui-style='panelo'] #mainContent select:focus-visible,
+  :root[data-ui-style='panelo'] #mainContent textarea:focus-visible {
+    outline: none !important;
+    border-color: var(--pn-accent) !important;
+    box-shadow: var(--pn-ring) !important;
+  }
+
+  /* ---------- Toggle switch ---------- */
+  :root[data-ui-style='panelo'] .toggle-slider {
+    border: 1px solid var(--pn-border) !important;
+    background: var(--pn-muted) !important;
+    box-shadow: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .toggle-switch input:checked + .toggle-slider {
+    border-color: var(--pn-accent) !important;
+    background: var(--pn-accent) !important;
+  }
+
+  /* ---------- Hero picker cards ---------- */
+  :root[data-ui-style='panelo'] .generator-card,
+  :root[data-ui-style='panelo'] .hero-card,
+  :root[data-ui-style='panelo'] .combo-slot,
+  :root[data-ui-style='panelo'] .generated-combo-card,
+  :root[data-ui-style='panelo'] .saved-combo-display {
+    clip-path: none !important;
+    border: 1px solid var(--pn-border) !important;
+    border-radius: var(--pn-r-lg) !important;
+    background: var(--pn-card) !important;
+    box-shadow: var(--pn-shadow-sm) !important;
+  }
+
+  :root[data-ui-style='panelo'] .generator-card:hover,
+  :root[data-ui-style='panelo'] .hero-card:hover,
+  :root[data-ui-style='panelo'] .generated-combo-card:hover {
+    border-color: var(--pn-border-strong) !important;
+    transform: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .generator-card-selected {
+    border-color: var(--pn-accent) !important;
+    background: var(--pn-accent-soft) !important;
+    box-shadow: 0 0 0 1px var(--pn-accent) !important;
+  }
+
+  /* ---------- Tables: dense, quiet header, row hover ---------- */
+  :root[data-ui-style='panelo'] #mainContent table,
+  :root[data-ui-style='panelo'] .admin-page-main table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+  }
+
+  :root[data-ui-style='panelo'] #mainContent thead th,
+  :root[data-ui-style='panelo'] .admin-page-main thead th {
+    border-bottom: 1px solid var(--pn-border) !important;
+    background: var(--pn-bg-2) !important;
+    color: var(--pn-fg-muted) !important;
+    font-weight: 500 !important;
+    text-shadow: none !important;
+  }
+
+  :root[data-ui-style='panelo'] #mainContent tbody tr:hover > td,
+  :root[data-ui-style='panelo'] .admin-page-main tbody tr:hover > td {
+    background: var(--pn-hover) !important;
+  }
+
+  :root[data-ui-style='panelo'] #mainContent tbody td,
+  :root[data-ui-style='panelo'] .admin-page-main tbody td {
+    border-color: var(--pn-border) !important;
+  }
+
+  /* ---------- Footer ---------- */
+  :root[data-ui-style='panelo'] .roc-footer,
+  :root[data-ui-style='panelo'] .standalone-footer-v14 {
+    border-top: 1px solid var(--pn-border) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}
+
+/* ---------- Appearance panel (js/ui-appearance.js) ----------
+   Unlayered on purpose: it must render the same in both looks. */
+.ui-appearance-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid rgba(159, 176, 204, 0.22);
+  border-radius: 10px;
+  background: rgba(15, 24, 39, 0.86);
+  color: #c8d4e8;
+  cursor: pointer;
+}
+
+.ui-appearance-trigger svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+/* Phones: share the language row instead of adding a third header row. */
+@media (max-width: 640px) {
+  #app .app-control-row:has(.ui-appearance-trigger) .lang-select-wrapper {
+    grid-column: 1 / 5;
+  }
+
+  #app .app-control-row .ui-appearance-trigger {
+    grid-column: 5;
+    grid-row: 2;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Narrow phones drop the clock column, leaving four 44px columns. */
+@media (max-width: 370px) {
+  #app .app-control-row:has(.ui-appearance-trigger) .lang-select-wrapper {
+    grid-column: 1 / 4;
+  }
+
+  #app .app-control-row .ui-appearance-trigger {
+    grid-column: 4;
+  }
+}
+
+.ui-appearance-panel {
+  position: fixed;
+  z-index: 2147483000;
+  width: min(320px, calc(100vw - 24px));
+  padding: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 14px;
+  background: #0f141e;
+  color: #e7ecf3;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 18px 48px -12px rgba(0, 0, 0, 0.6);
+  font-family: var(--ff-font-ui);
+  font-size: 0.85rem;
+}
+
+[data-theme='light'] .ui-appearance-panel {
+  border-color: rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 18px 48px -12px rgba(15, 23, 42, 0.25);
+}
+
+.ui-appearance-panel[hidden] {
+  display: none;
+}
+
+.ui-appearance-title {
+  margin: 0 0 2px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.ui-appearance-subtitle {
+  margin: 0 0 14px;
+  color: #8f9bb0;
+  font-size: 0.78rem;
+}
+
+[data-theme='light'] .ui-appearance-subtitle,
+[data-theme='light'] .ui-appearance-label {
+  color: #5b6b82;
+}
+
+.ui-appearance-group + .ui-appearance-group {
+  margin-top: 14px;
+}
+
+.ui-appearance-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #8f9bb0;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.ui-appearance-segment {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 10px;
+  background: rgba(148, 163, 184, 0.08);
+}
+
+[data-theme='light'] .ui-appearance-segment {
+  border-color: rgba(15, 23, 42, 0.1);
+  background: #eef1f5;
+}
+
+.ui-appearance-segment button {
+  min-height: 2rem;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  opacity: 0.72;
+}
+
+.ui-appearance-segment button[aria-pressed='true'] {
+  border-color: rgba(148, 163, 184, 0.22);
+  background: #171f2d;
+  font-weight: 600;
+  opacity: 1;
+}
+
+[data-theme='light'] .ui-appearance-segment button[aria-pressed='true'] {
+  border-color: rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.ui-appearance-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ui-appearance-swatch {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.ui-appearance-swatch[aria-pressed='true'] {
+  border-color: currentColor;
+  box-shadow:
+    inset 0 0 0 2px #0f141e,
+    0 0 0 1px currentColor;
+}
+
+[data-theme='light'] .ui-appearance-swatch[aria-pressed='true'] {
+  box-shadow:
+    inset 0 0 0 2px #ffffff,
+    0 0 0 1px currentColor;
+}
+
+.ui-appearance-custom {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 0.75rem;
+}
+
+.ui-appearance-custom input[type='color'] {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ui-appearance-note {
+  margin: 14px 0 0;
+  color: #8f9bb0;
+  font-size: 0.72rem;
+}
+
+.ui-appearance-panel button:focus-visible,
+.ui-appearance-panel input:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.ui-appearance-custom[data-active='true'] input[type='color'] {
+  box-shadow: 0 0 0 2px currentColor;
+}

@@ -2,6 +2,11 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 16.7.10 - 2026-12-12
+
+- New look across the toolkit, inspired by modern dashboard design: flat cards with thin borders, calmer colours, cleaner headings, quieter header buttons, segmented hub tabs and filter chips that light up softly when selected. The Combo Generator, Heroes, Research, Eden pages, Arcade and VTS Admin all use it, in dark and light themes.
+- New Appearance button (palette icon) next to the theme toggle: pick Modern or Classic, choose an accent colour (five presets or any custom colour) and switch between comfortable and compact spacing. Your choice stays on this device; Classic brings back the previous look exactly.
+
 ## 16.7.9 - 2026-12-12
 
 - The Heroes & Combos sheet is now just the top combos, in four side-by-side columns: Mixed troops, Archers, Footmen and Cavalry. The roster summary table, the "Any troop" group and the skins pages are gone from the default sheet, Mixed has its own violet colour, and the header names the season range (for example "S0–X12") instead of "All seasons". The hero list and skins can still be added from the form.
