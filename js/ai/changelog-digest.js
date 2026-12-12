@@ -1,10 +1,19 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.9";
+export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.10";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "16.7.10",
+    "date": "2026-12-12",
+    "highlights": [
+      "Eden Hub: the Eden Playbook is now the first sub-tab and the landing page until the season's board is published. Clicking \"Current Season\" always opens now: before the public board is up it shows \"Eden X8 is underway\" (or \"coming soon\" while the season is still being set up) wit…",
+      "Eden Playbook: tick off each phase's tasks (remembered on this device), a progress ring shows how far you are with a \"Continue\" button to the next unfinished phase, and every phase has previous/next buttons. A new \"Season Strategy\" view turns the community Eden guide into a step…",
+      "Eden Operations Lab: a clear three-step flow (choose your role, start the next operation, fill in the planner). Pick Builder, Tiler or Attacker to see only your operations, an \"Up next\" card starts the next unfinished one, operations are grouped into Opening, Growth and War colu…"
+    ]
+  },
   {
     "version": "16.7.9",
     "date": "2026-12-12",
@@ -77,18 +86,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
     "date": "2026-12-11",
     "highlights": [
       "On phones, the Velo button at the bottom of the home tab no longer hides itself as you scroll down to it."
-    ]
-  },
-  {
-    "version": "16.7.0",
-    "date": "2026-12-10",
-    "highlights": [
-      "Rework PDF downloads into one searchable page: type to filter, pick a category, and every file shows its size, date and separate Download and Open buttons. Links to a single PDF and the current search are shareable, and an empty search offers a one-tap reset.",
-      "Redesign the PDF builder in every hub: options sit in one tidy card, short choices such as troop, access, detail and theme are one-tap buttons instead of dropdowns, and a \"Your PDF\" summary beside them updates as you choose. The ready-made PDFs link straight to their file on the…",
-      "Competition #13's one-month default closes sign-up on Tuesday at 23:59 game time, just before reset.",
-      "Velo 1.1 is easier to talk with and more creative: it reads quick, misspelled or mixed-language messages without asking you to rephrase, replies briefly to casual chat, and writes alliance posts such as rally calls, recruitment posts, welcomes and event reminders (with placehold…",
-      "VTS Admin moves \"Clear Active Workspace\" into a \"More\" menu with a clear warning, away from Upload, Export and Refresh.",
-      "Admin hit-value charts scale to the actual hits instead of putting every million-scale hit in a single \"100K+\" bar."
     ]
   }
 ].map((release) =>

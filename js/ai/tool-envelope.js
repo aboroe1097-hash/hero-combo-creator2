@@ -1,4 +1,4 @@
-export const DEFAULT_APP_VERSION = '16.7.9';
+export const DEFAULT_APP_VERSION = '16.7.10';
 
 function cleanWarnings(value) {
   if (!Array.isArray(value)) return [];

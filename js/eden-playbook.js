@@ -144,14 +144,68 @@ function escapeHtml(value) {
     .replaceAll("'", '&#39;');
 }
 
+// Ticked tasks are a per-viewer convenience: kept on this device so a member
+// can come back mid-season and pick up where they stopped.
+const TICKS_KEY = 'vts_eden_playbook_ticks_v1';
+const VIEWS = ['timeline', 'strategy', 'tips'];
+
+function readTicks() {
+  try {
+    const parsed = JSON.parse(globalThis.localStorage?.getItem(TICKS_KEY) || '{}');
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeTicks(ticks) {
+  try {
+    globalThis.localStorage?.setItem(TICKS_KEY, JSON.stringify(ticks));
+  } catch {
+    // Blocked storage only means ticks are not remembered next visit.
+  }
+}
+
+/** Done and total task counts, for one phase or the whole timeline. */
+export function playbookProgress(ticks, weeks = WEEKS) {
+  let done = 0;
+  let total = 0;
+  for (const week of weeks) {
+    for (const key of week.taskKeys) {
+      total += 1;
+      if (ticks[key] === true) done += 1;
+    }
+  }
+  return { done, total };
+}
+
+/** The first phase that still has an unticked task, or null when all are done. */
+export function nextPlaybookPhase(ticks, weeks = WEEKS) {
+  return weeks.find((week) => week.taskKeys.some((key) => ticks[key] !== true)) || null;
+}
+
 export function initEdenPlaybook(panel) {
   const root = panel.querySelector('[data-thunder-playbook]');
   if (!root) return;
-  let active = new URLSearchParams(location.hash.split('?')[1] || '').get('section') || WEEKS[0].id;
-  let view =
-    new URLSearchParams(location.hash.split('?')[1] || '').get('view') === 'tips'
-      ? 'tips'
-      : 'timeline';
+  const params = new URLSearchParams(location.hash.split('?')[1] || '');
+  let active = params.get('section') || WEEKS[0].id;
+  let view = VIEWS.includes(params.get('view')) ? params.get('view') : 'timeline';
+  let ticks = readTicks();
+  let strategy = null;
+  let strategyLoading = false;
+
+  const loadStrategy = async () => {
+    if (strategy || strategyLoading) return;
+    strategyLoading = true;
+    try {
+      const module = await import('./eden-strategy.js');
+      strategy = module.mountEdenStrategy(root.querySelector('[data-eden-strategy-root]'));
+    } catch (error) {
+      console.warn('[eden-playbook] Season Strategy failed to load', error);
+    } finally {
+      strategyLoading = false;
+    }
+  };
   const renderView = () => {
     root.querySelectorAll('[data-playbook-view]').forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.playbookView === view));
@@ -159,14 +213,30 @@ export function initEdenPlaybook(panel) {
     root.querySelectorAll('[data-playbook-flow]').forEach((flow) => {
       flow.hidden = flow.dataset.playbookFlow !== view;
     });
+    if (view === 'strategy') void loadStrategy();
+  };
+  const renderProgress = (t) => {
+    const host = root.querySelector('[data-playbook-progress]');
+    if (!host) return;
+    const { done, total } = playbookProgress(ticks);
+    const next = nextPlaybookPhase(ticks);
+    const percent = total ? Math.round((done / total) * 100) : 0;
+    const action = next
+      ? `<button type="button" class="thunder-progress-go" data-progress-go="${next.id}">${escapeHtml(t('edenPlaybookContinue', { phase: t(next.labelKey) }))} →</button>`
+      : `<p class="thunder-progress-done">${escapeHtml(t('edenPlaybookAllDone'))}</p>`;
+    host.innerHTML = `<p class="thunder-progress-title">${escapeHtml(t('edenPlaybookProgressTitle'))}</p><div class="thunder-progress-ring" style="--pct:${percent}"><b>${percent}%</b></div><p class="thunder-progress-count">${escapeHtml(t('edenPlaybookProgressCount', { done, total }))}</p>${action}<p class="thunder-progress-note">${escapeHtml(t('edenPlaybookProgressNote'))}${done ? ` <button type="button" class="thunder-progress-reset" data-progress-reset>${escapeHtml(t('edenPlaybookResetProgress'))}</button>` : ''}</p>`;
   };
   const render = () => {
     const t = copyFor(currentLanguage);
-    const week = WEEKS.find((entry) => entry.id === active) || WEEKS[0];
-    root.querySelector('.thunder-week-nav').innerHTML = WEEKS.map(
-      (entry) =>
-        `<button type="button" data-week="${entry.id}" aria-pressed="${entry.id === week.id}">${escapeHtml(t(entry.labelKey))}</button>`
-    ).join('');
+    const index = Math.max(
+      0,
+      WEEKS.findIndex((entry) => entry.id === active)
+    );
+    const week = WEEKS[index];
+    root.querySelector('.thunder-week-nav').innerHTML = WEEKS.map((entry) => {
+      const { done, total } = playbookProgress(ticks, [entry]);
+      return `<button type="button" data-week="${entry.id}" aria-pressed="${entry.id === week.id}"${done === total ? ' data-complete="true"' : ''}>${escapeHtml(t(entry.labelKey))}<small>${done}/${total}</small></button>`;
+    }).join('');
     const images = week.visuals
       .map((visual) =>
         typeof visual === 'number'
@@ -193,15 +263,42 @@ export function initEdenPlaybook(panel) {
           )
           .join('')}</div>`
       : '';
+    const previous = WEEKS[index - 1];
+    const next = WEEKS[index + 1];
+    const pager = `<nav class="thunder-pager">${previous ? `<button type="button" data-week="${previous.id}" data-pager="prev">${escapeHtml(t('edenPlaybookPrev', { phase: t(previous.labelKey) }))}</button>` : '<span></span>'}${next ? `<button type="button" data-week="${next.id}" data-pager="next">${escapeHtml(t('edenPlaybookNext', { phase: t(next.labelKey) }))}</button>` : ''}</nav>`;
     root.querySelector('.thunder-focus').innerHTML =
-      `<article data-tone="${week.tone}" id="playbook-${week.id}"><p>${escapeHtml(t('edenPlaybookFocusKicker'))}</p><h3>${escapeHtml(t(week.titleKey))}</h3><div class="thunder-explain"><div><b>${escapeHtml(t('edenPlaybookWhyTitle'))}</b><span>${escapeHtml(t(week.whyKey))}</span></div><div><b>${escapeHtml(t('edenPlaybookWatchTitle'))}</b><span>${escapeHtml(t(week.watchKey))}</span></div></div><ol>${week.taskKeys.map((taskKey) => `<li><button type="button" aria-pressed="false"><span>✓</span>${escapeHtml(t(taskKey))}</button></li>`).join('')}</ol>${toolLink}${phaseVisuals}</article>`;
+      `<article data-tone="${week.tone}" id="playbook-${week.id}"><p>${escapeHtml(t('edenPlaybookPhaseOf', { index: index + 1, total: WEEKS.length }))} · ${escapeHtml(t('edenPlaybookFocusKicker'))}</p><h3>${escapeHtml(t(week.titleKey))}</h3><div class="thunder-explain"><div><b>${escapeHtml(t('edenPlaybookWhyTitle'))}</b><span>${escapeHtml(t(week.whyKey))}</span></div><div><b>${escapeHtml(t('edenPlaybookWatchTitle'))}</b><span>${escapeHtml(t(week.watchKey))}</span></div></div><ol>${week.taskKeys.map((taskKey) => `<li><button type="button" data-task="${taskKey}" aria-pressed="${ticks[taskKey] === true}"><span>✓</span>${escapeHtml(t(taskKey))}</button></li>`).join('')}</ol>${toolLink}${phaseVisuals}${pager}</article>`;
+    renderProgress(t);
+  };
+  const openPhase = (id, { scroll = false } = {}) => {
+    active = id;
+    view = 'timeline';
+    history.replaceState(history.state, '', `#edenHub?subtab=playbook&section=${active}`);
+    render();
+    renderView();
+    if (scroll) {
+      const reduced = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+      root
+        .querySelector('.thunder-week-nav')
+        ?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    }
   };
   root.addEventListener('click', (event) => {
     const week = event.target.closest('[data-week]');
     if (week) {
-      active = week.dataset.week;
-      history.replaceState(history.state, '', `#edenHub?subtab=playbook&section=${active}`);
+      openPhase(week.dataset.week, { scroll: week.hasAttribute('data-pager') });
+      return;
+    }
+    const go = event.target.closest('[data-progress-go]');
+    if (go) {
+      openPhase(go.dataset.progressGo, { scroll: true });
+      return;
+    }
+    if (event.target.closest('[data-progress-reset]')) {
+      ticks = {};
+      writeTicks(ticks);
       render();
+      return;
     }
     const viewButton = event.target.closest('[data-playbook-view]');
     if (viewButton) {
@@ -212,12 +309,22 @@ export function initEdenPlaybook(panel) {
         `#edenHub?subtab=playbook&view=${view}&section=${active}`
       );
       renderView();
+      return;
     }
-    const task = event.target.closest('.thunder-focus li button');
-    if (task)
-      task.setAttribute('aria-pressed', String(task.getAttribute('aria-pressed') !== 'true'));
+    const task = event.target.closest('.thunder-focus [data-task]');
+    if (task) {
+      const key = task.dataset.task;
+      if (ticks[key] === true) delete ticks[key];
+      else ticks[key] = true;
+      writeTicks(ticks);
+      render();
+      root.querySelector(`.thunder-focus [data-task="${key}"]`)?.focus();
+    }
   });
-  window.addEventListener('vts:language-change', render);
+  window.addEventListener('vts:language-change', () => {
+    render();
+    void strategy?.refresh();
+  });
   render();
   renderView();
 }

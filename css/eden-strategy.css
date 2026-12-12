@@ -1,0 +1,511 @@
+/* Eden Playbook · Season Strategy view. Uses the playbook's --tp-* tokens. */
+.eden-strategy {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.eden-strategy-hero,
+.eden-strategy-section,
+.eden-strategy-finder {
+  min-width: 0;
+  border: 1px solid var(--tp-line);
+  border-radius: 18px;
+  background: var(--tp-panel);
+  padding: clamp(16px, 2.6vw, 26px);
+}
+
+.eden-strategy-hero {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(250, 204, 21, 0.12), transparent 50%),
+    linear-gradient(135deg, var(--tp-panel), var(--tp-bg));
+}
+
+.eden-strategy h3 {
+  margin: 0 0 6px;
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+}
+
+.eden-strategy-hero h3 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+
+.eden-strategy-hero p:last-child,
+.eden-strategy-lead,
+.eden-strategy-hint {
+  margin: 0 0 12px;
+  color: var(--tp-muted);
+  line-height: 1.55;
+}
+
+.eden-strategy-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.eden-strategy-jump > span {
+  color: var(--tp-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eden-strategy-jump button,
+.eden-strategy-milestones button {
+  border: 1px solid var(--tp-line);
+  border-radius: 999px;
+  background: var(--tp-bg);
+  color: var(--tp-text);
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.eden-strategy-jump button:hover,
+.eden-strategy-jump button:focus-visible,
+.eden-strategy-milestones button:hover,
+.eden-strategy-milestones button:focus-visible {
+  border-color: #38bdf8;
+}
+
+/* Loyalty finder */
+.eden-strategy-finder {
+  border-color: rgba(56, 189, 248, 0.45);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.12), transparent 50%),
+    var(--tp-panel);
+}
+
+.eden-strategy-input {
+  display: grid;
+  gap: 6px;
+  max-width: 260px;
+  font-weight: 700;
+}
+
+.eden-strategy-input input {
+  min-height: 48px;
+  border: 1px solid var(--tp-line);
+  border-radius: 12px;
+  background: var(--tp-bg);
+  color: var(--tp-text);
+  font: inherit;
+  font-size: 1.35rem;
+  font-weight: 800;
+  padding: 6px 14px;
+}
+
+.eden-strategy-hint {
+  margin-top: 8px;
+  font-size: 0.88rem;
+}
+
+.eden-strategy-milestones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 8px;
+}
+
+.eden-strategy-milestones button {
+  display: grid;
+  gap: 2px;
+  border-radius: 12px;
+  text-align: start;
+  padding: 8px 12px;
+}
+
+.eden-strategy-milestones button b {
+  font-size: 1rem;
+}
+
+.eden-strategy-milestones button span {
+  color: var(--tp-muted);
+  font-size: 0.78rem;
+}
+
+.eden-strategy-milestones button[aria-pressed='true'] {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.16);
+}
+
+.eden-strategy-finder-out {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.eden-strategy-finder-out > div {
+  display: grid;
+  gap: 4px;
+  border-radius: 14px;
+  padding: 12px 16px;
+  border: 1px solid;
+}
+
+.eden-strategy-finder-out small {
+  color: var(--tp-muted);
+  font-weight: 700;
+}
+
+.eden-strategy-finder-out b {
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+}
+
+.eden-strategy-finder-out .is-clean {
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(52, 211, 153, 0.1);
+}
+
+.eden-strategy-finder-out .is-force {
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.eden-strategy-next {
+  margin: 10px 0 0;
+  font-weight: 700;
+}
+
+/* Cards and grids */
+.eden-strategy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.eden-strategy-card {
+  min-width: 0;
+  border: 1px solid var(--tp-line);
+  border-radius: 14px;
+  background: var(--tp-bg);
+  padding: 14px 16px;
+}
+
+.eden-strategy-card h4,
+.eden-strategy-rung h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.eden-strategy ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-inline-start: 18px;
+  color: var(--tp-text);
+  line-height: 1.5;
+}
+
+.eden-strategy-steps {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eden-strategy-steps li {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  align-items: start;
+  gap: 10px;
+  line-height: 1.45;
+}
+
+.eden-strategy-steps b {
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+  text-align: center;
+  padding: 2px 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tile ladder */
+.eden-strategy-ladder {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eden-strategy-rung {
+  position: relative;
+  border: 1px solid var(--tp-line);
+  border-inline-start: 5px solid var(--rung, #64748b);
+  border-radius: 14px;
+  background: var(--tp-bg);
+  padding: 12px 16px;
+}
+
+.eden-strategy-rung[data-priority='start'] {
+  --rung: #38bdf8;
+}
+
+.eden-strategy-rung[data-priority='high'] {
+  --rung: #facc15;
+}
+
+.eden-strategy-rung[data-priority='goal'] {
+  --rung: #34d399;
+}
+
+.eden-strategy-rung[data-priority='low'] {
+  opacity: 0.88;
+}
+
+.eden-strategy-rung-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.eden-strategy-rung-head h4 {
+  margin: 0;
+}
+
+.eden-strategy-badge {
+  border-radius: 999px;
+  border: 1px solid var(--rung, var(--tp-line));
+  color: var(--rung, var(--tp-muted));
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 2px 10px;
+  text-transform: uppercase;
+}
+
+.eden-strategy-production {
+  margin: 4px 0 8px;
+  color: var(--tp-muted);
+  font-size: 0.88rem;
+}
+
+/* Playstyles */
+.eden-strategy-style-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.eden-strategy-style-tabs button {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  min-width: 0;
+  border: 1px solid var(--tp-line);
+  border-radius: 14px;
+  background: var(--tp-bg);
+  color: var(--tp-text);
+  font: inherit;
+  text-align: start;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.eden-strategy-style-tabs button > span {
+  font-size: 1.3rem;
+}
+
+.eden-strategy-style-tabs small {
+  color: var(--tp-muted);
+  font-size: 0.8rem;
+}
+
+.eden-strategy-style-tabs button[aria-selected='true'] {
+  border-color: #a78bfa;
+  background: rgba(167, 139, 250, 0.16);
+  box-shadow: 0 6px 18px rgba(167, 139, 250, 0.16);
+}
+
+.eden-strategy-style {
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  border-radius: 14px;
+  background: var(--tp-bg);
+  padding: 14px 16px;
+}
+
+.eden-strategy-target {
+  margin: 0 0 8px;
+  color: #c4b5fd;
+  font-weight: 800;
+}
+
+/* Tile table */
+.eden-strategy-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--tp-line);
+  border-radius: 14px;
+}
+
+.eden-strategy-table-wrap table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.eden-strategy-table-wrap th,
+.eden-strategy-table-wrap td {
+  border-bottom: 1px solid var(--tp-line);
+  padding: 8px 10px;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.eden-strategy-table-wrap thead th {
+  position: sticky;
+  top: 0;
+  background: var(--tp-bg);
+  color: var(--tp-muted);
+  font-size: 0.78rem;
+  text-align: end;
+}
+
+.eden-strategy-table-wrap tbody th {
+  text-align: center;
+}
+
+.eden-strategy-table-wrap tr.is-jump th,
+.eden-strategy-table-wrap tr.is-jump td:nth-of-type(5) {
+  color: #facc15;
+  font-weight: 800;
+}
+
+.eden-strategy-table-wrap tr.is-clean td:nth-of-type(6) {
+  background: rgba(52, 211, 153, 0.18);
+}
+
+.eden-strategy-table-wrap tr.is-clean th {
+  box-shadow: inset 4px 0 0 #34d399;
+}
+
+.eden-strategy-table-wrap tr.is-force td:nth-of-type(7) {
+  background: rgba(248, 113, 113, 0.2);
+}
+
+.eden-strategy-table-wrap tr.is-force th {
+  box-shadow: inset 4px 0 0 #f87171;
+}
+
+.eden-strategy-subhead {
+  margin: 16px 0 8px;
+}
+
+.eden-strategy-credit,
+.eden-strategy-note {
+  margin: 10px 0 0;
+  color: var(--tp-muted);
+  font-size: 0.85rem;
+}
+
+.eden-strategy-note {
+  text-align: center;
+}
+
+/* Tool links */
+.eden-strategy-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.eden-strategy-tool {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 60px;
+  border: 1px solid var(--tp-line);
+  border-radius: 14px;
+  background: var(--tp-bg);
+  color: var(--tp-text);
+  text-decoration: none;
+  padding: 10px 14px;
+}
+
+.eden-strategy-tool:hover,
+.eden-strategy-tool:focus-visible {
+  border-color: #38bdf8;
+}
+
+.eden-strategy-tool > span:first-child {
+  font-size: 1.3rem;
+}
+
+.eden-strategy-tool > span:last-child {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.eden-strategy-tool small {
+  color: var(--tp-muted);
+}
+
+[data-theme='light'] .eden-strategy-steps b {
+  color: #0b6ea8;
+}
+
+[data-theme='light'] .eden-strategy-target {
+  color: #6d28d9;
+}
+
+[data-theme='light'] .eden-strategy-table-wrap tr.is-jump th,
+[data-theme='light'] .eden-strategy-table-wrap tr.is-jump td:nth-of-type(5) {
+  color: #8a6508;
+}
+
+[data-theme='light'] .eden-strategy-rung[data-priority='high'] {
+  --rung: #b7791f;
+}
+
+[data-theme='light'] .eden-strategy-rung[data-priority='start'] {
+  --rung: #0b6ea8;
+}
+
+[data-theme='light'] .eden-strategy-rung[data-priority='goal'] {
+  --rung: #047857;
+}
+
+@media (max-width: 640px) {
+  .eden-strategy-finder-out {
+    grid-template-columns: 1fr;
+  }
+
+  .eden-strategy-style-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .eden-strategy-style-tabs small {
+    display: none;
+  }
+
+  .eden-strategy-jump {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .eden-strategy-jump button {
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eden-strategy * {
+    scroll-behavior: auto;
+  }
+}

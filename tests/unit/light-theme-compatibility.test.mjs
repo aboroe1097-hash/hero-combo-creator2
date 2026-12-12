@@ -168,16 +168,16 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 12128 since 16.6.20: the audit fixes measure 12121.1 KiB net of dead-code removal.
   // 12146 since 16.7.0: the downloads, PDF builder, admin and Velo 1.1 work measure 12140.4 KiB.
   // 12150 since 16.7.5: the building-hit hours question measures 12146.1 KiB.
-  // 12162 since 16.7.9: the combo sheet columns and admin signup view measure 12157.5 KiB.
-  assert.match(sizeCheck, /totalJsBytes: 12162 \* 1024/);
+  // 12310 since 16.7.10: the Eden Season Strategy view and its locale packs measure 12306.1 KiB.
+  assert.match(sizeCheck, /totalJsBytes: 12310 \* 1024/);
   // 427 since 16.5.0 Phase 0: removing the unconsumed .u-* utilities from
   // atmosphere.css and four dead compatibility tokens from _tokens.css measured
   // 431,155 -> 428,135 bytes, so the ceiling drops by the verified reclaim.
   assert.match(sizeCheck, /entryCssBytes: 427 \* 1024/);
   assert.match(sizeCheck, /totalCssBytes: 1635 \* 1024/);
   // 33480 since 16.6.20: PDFs embed pinned fonts and measure the same everywhere.
-  // 33950 since 16.7.9: the audited artifact measures 33,942.8 KiB.
-  assert.match(sizeCheck, /totalDeployBytes: 33950 \* 1024/);
+  // 34112 since 16.7.10: the audited artifact measures 34,106.2 KiB.
+  assert.match(sizeCheck, /totalDeployBytes: 34112 \* 1024/);
   // 736 since the 2027 signup revival: sharing js/all-star-boh-model.js between
   // the member route, the admin dashboard and the AI public-data adapter emits
   // two chunks no single route owned before (measured 733 files, three spare).
@@ -186,8 +186,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // and the shared game-time parser; raised by the minimum.
   // 16.5.13: +12 measured chunks for the lazy Velo tools, raised by the minimum.
   // 16.6.19 adds one shared lazy member-power editor chunk (862 measured);
-  // 16.7.4 adds the 26 vendored ImgBB hero portraits (888 measured).
-  assert.match(sizeCheck, /deployFileCount: 888/);
+  // 16.7.10 adds the lazy Season Strategy view and its locale packs (902 measured).
+  assert.match(sizeCheck, /deployFileCount: 902/);
   assert.match(sizeCheck, /'profile\.html': \{ desktop: 25 \* 1024, mobile: 25 \* 1024 \}/);
   assert.match(sizeCheck, /'arcade\.html': \{ desktop: 463 \* 1024, mobile: 585 \* 1024 \}/);
   assert.match(

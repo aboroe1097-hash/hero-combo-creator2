@@ -1,16 +1,26 @@
 <div id="edenMapRoot" class="eden-map-root" data-eden-loading-label="Loading Eden Map…">
   <nav class="vts-eden-subtab-bar" role="tablist" aria-label="VTS Eden Hub sections">
-    <!-- The current season appears only once an admin publishes its projection; eden-hub.js unhides this after that check succeeds. It leads the bar because it is what members come for during a season. -->
+    <!-- The Playbook leads the bar: it is useful on every day of every season. -->
+    <button
+      type="button"
+      class="vts-eden-subtab-btn active"
+      role="tab"
+      aria-selected="true"
+      data-eden-subtab="playbook"
+      data-eden-i18n="subTabPlaybook"
+    >
+      Eden Playbook
+    </button>
+    <!-- The current season: its published board, or a "season underway / coming soon" card until leadership publishes it. eden-hub.js adds the season name after the publication check. -->
     <button
       type="button"
       class="vts-eden-subtab-btn vts-eden-subtab-btn--season"
       role="tab"
       aria-selected="false"
       data-eden-subtab="season"
-      data-eden-i18n="subTabSeason"
-      hidden
+      data-subtool-badge="SOON" data-i18n-badge="badgeSoon"
     >
-      Current Season · Eden X2
+      Current Season
     </button>
     <button
       type="button"
@@ -47,24 +57,14 @@
     </button>
     <button
       type="button"
-      class="vts-eden-subtab-btn active"
+      class="vts-eden-subtab-btn"
       role="tab"
-      aria-selected="true"
+      aria-selected="false"
       data-eden-subtab="bounty"
       data-eden-i18n="subTabBounty"
       data-subtool-badge="NEW" data-i18n-badge="badgeNew"
     >
       Royal Bounty Eden X2
-    </button>
-    <button
-      type="button"
-      class="vts-eden-subtab-btn"
-      role="tab"
-      aria-selected="false"
-      data-eden-subtab="playbook"
-      data-subtool-badge="NEW" data-i18n-badge="badgeNew"
-    >
-      Eden Playbook
     </button>
     <button
       type="button"
@@ -1342,13 +1342,18 @@
       </div>
     </div>
   </div>
-  <div class="vts-eden-subtab-panel active" data-eden-subtab-panel="bounty" role="tabpanel">
+  <div class="vts-eden-subtab-panel" data-eden-subtab-panel="bounty" role="tabpanel" hidden>
     <div class="tab-loading">
       <div class="spinner"></div>
       <span>Loading…</span>
     </div>
   </div>
-  <div class="vts-eden-subtab-panel" data-eden-subtab-panel="playbook" role="tabpanel"></div>
+  <div class="vts-eden-subtab-panel active" data-eden-subtab-panel="playbook" role="tabpanel">
+    <div class="tab-loading">
+      <div class="spinner"></div>
+      <span>Loading…</span>
+    </div>
+  </div>
   <div class="vts-eden-subtab-panel" data-eden-subtab-panel="season" role="tabpanel" hidden></div>
   <div class="vts-eden-subtab-panel" data-eden-subtab-panel="previous" role="tabpanel"></div>
   <div class="vts-eden-subtab-panel" data-eden-subtab-panel="pdfs" role="tabpanel" hidden></div>

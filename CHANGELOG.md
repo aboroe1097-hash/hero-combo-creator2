@@ -2,6 +2,12 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 16.7.10 - 2026-12-12
+
+- Eden Hub: the Eden Playbook is now the first sub-tab and the landing page until the season's board is published. Clicking "Current Season" always opens now: before the public board is up it shows "Eden X8 is underway" (or "coming soon" while the season is still being set up) with shortcuts to the Playbook, Loyalty, Operations Lab and previous seasons, and the tab carries a SOON badge. Once the board is published the tab shows it as before.
+- Eden Playbook: tick off each phase's tasks (remembered on this device), a progress ring shows how far you are with a "Continue" button to the next unfinished phase, and every phase has previous/next buttons. A new "Season Strategy" view turns the community Eden guide into a step-by-step plan: a Loyalty finder (enter your Loyalty to see which tile level you can hold cleanly or force at 97%, and the next milestone), the first two weeks, the tile-level ladder (9 → 12 → 15/16), Tank / Fighter / Support playstyles, production, poison and empty plots, full tile and empty-plot tables, and links to the Building Costs and Tiling & Siege tools. Translated in every Eden language.
+- Eden Operations Lab: a clear three-step flow (choose your role, start the next operation, fill in the planner). Pick Builder, Tiler or Attacker to see only your operations, an "Up next" card starts the next unfinished one, operations are grouped into Opening, Growth and War columns with a one-line goal each, and the planner opens with a brief of the current operation's steps and a "Next operation" button. Your role and current operation are remembered.
+
 ## 16.7.9 - 2026-12-12
 
 - The Heroes & Combos sheet is now just the top combos, in four side-by-side columns: Mixed troops, Archers, Footmen and Cavalry. The roster summary table, the "Any troop" group and the skins pages are gone from the default sheet, Mixed has its own violet colour, and the header names the season range (for example "S0–X12") instead of "All seasons". The hero list and skins can still be added from the form.
