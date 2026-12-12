@@ -243,7 +243,10 @@ const LIMITS = {
   // copy) measures 12146.1 KiB. Retain ~4 KiB.
   // 16.7.9: the combo sheet's troop columns, the admin signup power/hours view
   // and its 12-locale copy measure 12157.5 KiB. Retain ~4.5 KiB.
-  totalJsBytes: 12162 * 1024,
+  // 16.7.10: the Eden Season Strategy view with its 12 lazy locale packs, the
+  // Playbook progress tracker and the Operations Lab flow measure 12306.1 KiB.
+  // Retain ~4 KiB.
+  totalJsBytes: 12310 * 1024,
   // Specialization Towers, Skin Atlas, and the player/Admin All-Star surfaces
   // ship as lazy CSS chunks without changing the primary route's initial CSS
   // graph. The touch-safe Specialization inspector, mobile command view, and
@@ -390,7 +393,9 @@ const LIMITS = {
   // in all, plus the redrawn Dragonite icon. The audited artifact measures
   // 33,916.7 KiB. Retain roughly 13 KiB.
   // 16.7.9 (combo sheet columns, admin signup view): 33,942.8 KiB. Retain ~7 KiB.
-  totalDeployBytes: 33950 * 1024,
+  // 16.7.10 (Eden Season Strategy, Playbook progress, Operations Lab flow):
+  // 34,106.2 KiB. Retain ~6 KiB.
+  totalDeployBytes: 34112 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.
@@ -485,7 +490,9 @@ const LIMITS = {
   // retain two files of headroom.
   // 16.6.19 adds one shared, lazy Admin member-power editor chunk: 862 measured.
   // 16.7.4 adds the 26 vendored ImgBB hero portraits: 888 measured.
-  deployFileCount: 888,
+  // 16.7.10 adds the lazy Season Strategy view, its stylesheet and 12 locale
+  // packs, and the Eden season card stylesheet: 902 measured.
+  deployFileCount: 902,
   routeCssBytes: {
     'index.html': { desktop: 530 * 1024, mobile: 625 * 1024 },
     // The audited v14.2.15 profile route links 24,013 bytes of responsive

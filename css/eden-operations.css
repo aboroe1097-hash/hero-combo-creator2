@@ -1412,3 +1412,368 @@ a.eden-ops-more-card:hover {
   color: var(--ops-muted);
   font-size: 0.74rem;
 }
+
+/* Guided flow: role → operation → planner. */
+.eden-ops-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.4rem 0 0.9rem;
+  padding: 0;
+  list-style: none;
+}
+
+.eden-ops-flow li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--ops-line);
+  border-radius: 0.85rem;
+  background: var(--ops-panel-2);
+}
+
+.eden-ops-flow b {
+  display: grid;
+  place-items: center;
+  flex: 0 0 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ops-accent) 22%, transparent);
+  color: var(--ops-text);
+  font-size: 0.78rem;
+}
+
+.eden-ops-flow li.is-done {
+  border-color: color-mix(in srgb, var(--ops-green) 45%, var(--ops-line));
+}
+
+.eden-ops-flow li.is-done b {
+  background: var(--ops-green);
+  color: var(--ops-bg);
+}
+
+.eden-ops-flow span {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.eden-ops-flow strong {
+  font-size: 0.85rem;
+}
+
+.eden-ops-flow small {
+  color: var(--ops-muted);
+  font-size: 0.74rem;
+  line-height: 1.35;
+}
+
+/* Role cards */
+.eden-ops-roles > p {
+  margin: 0.8rem 0 0.45rem;
+  color: var(--ops-muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.eden-ops-roles > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.eden-ops-roles button {
+  display: grid;
+  justify-items: start;
+  gap: 0.15rem;
+  min-width: 0;
+  min-height: 4.2rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--ops-line);
+  border-radius: 0.85rem;
+  background: var(--ops-panel-2);
+  color: var(--ops-text);
+  cursor: pointer;
+  font: inherit;
+  text-align: start;
+}
+
+.eden-ops-roles button > span {
+  font-size: 1.15rem;
+}
+
+.eden-ops-roles button strong {
+  font-size: 0.88rem;
+}
+
+.eden-ops-roles button small {
+  color: var(--ops-muted);
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+
+.eden-ops-roles button[aria-pressed='true'] {
+  border-color: var(--ops-accent);
+  background: color-mix(in srgb, var(--ops-accent) 14%, var(--ops-panel-2));
+  box-shadow: inset 0 -3px var(--ops-accent);
+}
+
+.eden-ops-roles button:focus-visible,
+.eden-ops-brief-close:focus-visible {
+  outline: 2px solid var(--ops-accent);
+  outline-offset: 2px;
+}
+
+/* Up next + overall progress */
+.eden-ops-next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-block: 0.75rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--ops-accent) 40%, var(--ops-line));
+  border-radius: 0.95rem;
+  background: color-mix(in srgb, var(--ops-accent) 8%, var(--ops-panel-2));
+}
+
+.eden-ops-next-copy {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.eden-ops-next-copy small {
+  color: var(--ops-accent);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eden-ops-next-copy > span {
+  color: var(--ops-muted);
+  font-size: 0.8rem;
+}
+
+.eden-ops-meter {
+  grid-column: 1 / -1;
+  height: 0.4rem;
+  border-radius: 1rem;
+  background: var(--ops-line);
+  overflow: hidden;
+}
+
+.eden-ops-meter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--ops-accent), var(--ops-green));
+}
+
+.eden-ops-meter-label {
+  grid-column: 1 / -1;
+  color: var(--ops-muted);
+  font-size: 0.74rem;
+}
+
+/* Board: one column per season stage */
+.eden-ops-stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.75rem;
+}
+
+.eden-ops-stage {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.65rem;
+  border: 1px solid var(--ops-line);
+  border-top: 3px solid var(--stage, var(--ops-accent));
+  border-radius: 0.95rem;
+  background: color-mix(in srgb, var(--stage, var(--ops-accent)) 5%, transparent);
+}
+
+.eden-ops-stage--opening {
+  --stage: var(--ops-green);
+}
+
+.eden-ops-stage--growth {
+  --stage: var(--ops-accent);
+}
+
+.eden-ops-stage--war {
+  --stage: var(--ops-red);
+}
+
+.eden-ops-stage > header {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.eden-ops-stage-num {
+  display: grid;
+  place-items: center;
+  flex: 0 0 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--stage);
+  color: var(--ops-bg);
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.eden-ops-stage h4 {
+  margin: 0;
+  color: var(--ops-text);
+  font-size: 0.92rem;
+}
+
+.eden-ops-stage header small,
+.eden-ops-stage-empty {
+  margin: 0;
+  color: var(--ops-muted);
+  font-size: 0.74rem;
+}
+
+.eden-ops-op > header .eden-ops-progress {
+  margin-inline-start: auto;
+}
+
+.eden-ops-op-goal {
+  margin: 0;
+  color: var(--ops-muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.eden-ops-op.is-current {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ops-accent) 45%, transparent);
+}
+
+/* Brief: the open operation, right above its planner */
+.eden-ops-brief {
+  margin-block: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--stage, var(--ops-accent)) 45%, var(--ops-line));
+  border-inline-start: 4px solid var(--stage, var(--ops-accent));
+  border-radius: 1rem;
+  background: var(--ops-panel);
+  scroll-margin-top: 5rem;
+}
+
+.eden-ops-brief--opening {
+  --stage: var(--ops-green);
+}
+
+.eden-ops-brief--growth {
+  --stage: var(--ops-accent);
+}
+
+.eden-ops-brief--war {
+  --stage: var(--ops-red);
+}
+
+.eden-ops-brief-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.eden-ops-brief-head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.eden-ops-brief-head small {
+  color: var(--stage, var(--ops-accent));
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eden-ops-brief-head h3 {
+  margin: 0.1rem 0 0.2rem;
+  color: var(--ops-text);
+  font-size: 1.1rem;
+}
+
+.eden-ops-brief-head h3:focus {
+  outline: none;
+}
+
+.eden-ops-brief-head p {
+  margin: 0;
+  color: var(--ops-muted);
+  font-size: 0.85rem;
+}
+
+.eden-ops-brief-close {
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid var(--ops-line);
+  border-radius: 0.7rem;
+  background: transparent;
+  color: var(--ops-muted);
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.eden-ops-brief-steps {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  margin-block: 0.7rem;
+}
+
+.eden-ops-brief-steps label {
+  border: 1px solid var(--ops-line);
+}
+
+.eden-ops-brief-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.eden-ops-brief.is-complete .eden-ops-progress {
+  background: color-mix(in srgb, var(--ops-green) 22%, transparent);
+}
+
+@media (max-width: 960px) {
+  .eden-ops-stages {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .eden-ops-roles > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .eden-ops-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .eden-ops-flow small {
+    display: none;
+  }
+
+  .eden-ops-next {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .eden-ops-next .eden-ops-primary {
+    justify-content: center;
+  }
+}

@@ -313,6 +313,63 @@ test('Eden hub discovers X8 and keeps both historical hubs without a redeploy', 
   );
 });
 
+test('Eden hub season tab explains an unpublished season instead of doing nothing', async ({
+  page,
+}) => {
+  await page.route('**/hub-soon-fixture.html', (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: `<div id="edenMapRoot">
+      <button data-eden-subtab="playbook">Playbook</button>
+      <button data-eden-subtab="season">Current season</button>
+      <button data-eden-subtab="loyalty">Loyalty</button>
+      <div data-eden-subtab-panel="playbook"></div>
+      <div data-eden-subtab-panel="season" hidden></div>
+      <div data-eden-subtab-panel="loyalty" hidden></div>
+    </div>`,
+    })
+  );
+  await page.route('**/js/firebase-eden.js*', (route) =>
+    route.fulfill({
+      contentType: 'text/javascript',
+      body: `export const initFirebase = () => ({ configured: true, app: {} });
+      export const ensureAnonymousAuth = async () => ({ uid: 'guest', isAnonymous: true });`,
+    })
+  );
+  await page.route('**/js/firebase-sdk.js*', (route) =>
+    route.fulfill({
+      contentType: 'text/javascript',
+      body: `export const importFirestoreLite = async () => ({
+      getFirestore: () => ({}), doc: (_db, path) => ({ path }),
+      getDoc: async ({ path }) => {
+        let data;
+        if (path === 'vts_admin/season_registry') data = { seasons: [
+          { id: 'season-x2', workspaceId: 'eden-x2', label: 'Eden X2', state: 'ended', startedAtMs: 1, endedAtMs: 2 },
+          { id: 'season-x8', workspaceId: 'eden-x8', label: 'Eden X8', state: 'active', startedAtMs: 3 },
+        ] };
+        return { exists: () => Boolean(data), data: () => data };
+      },
+    });`,
+    })
+  );
+  await page.goto('/hub-soon-fixture.html');
+  await page.evaluate(async () => (await import('/js/eden-hub.js')).bootEdenHub());
+  const current = page.locator('[data-eden-subtab="season"]');
+  await expect(current).toBeVisible();
+  await expect(current).toContainText('Eden X8');
+  await current.click();
+  const soon = page.locator('[data-eden-subtab-panel="season"] [data-eden-season-soon]');
+  await expect(soon).toBeVisible();
+  await expect(soon).toHaveAttribute('data-state', 'active');
+  await expect(soon).toContainText('Eden X8 is underway');
+  await expect(page.locator('[data-eden-subtab-panel="season"] iframe')).toHaveCount(0);
+  await soon.locator('[data-eden-soon-open="loyalty"]').click();
+  await expect(page.locator('[data-eden-subtab="loyalty"]')).toHaveAttribute(
+    'aria-selected',
+    'true'
+  );
+});
+
 for (const privacy of [
   { member: false, management: true },
   { member: true, management: false },

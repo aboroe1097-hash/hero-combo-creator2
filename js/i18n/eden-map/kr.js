@@ -97,6 +97,7 @@ export default {
     subTabMap: '에덴 지도',
     subTabLoyalty: '에덴 로열티',
     subTabOperations: '작전 연구소',
+    subTabPlaybook: '에덴 공략집',
     subTabBounty: '로열 바운티 Eden X2',
     subTabSeason: '현재 시즌 · {currentSeason}',
     subTabPrevious: '이전 시즌 · {previousSeason}',

@@ -2308,14 +2308,28 @@ test.describe('app smoke tabs', () => {
   test('lazy-loaded eden map, loyalty, and admin tabs render', async ({ page }) => {
     await openApp(page);
     await expectTab(page, '#tabEdenMap', '#edenMapSection', '#edenMapRoot');
-    // Royal Bounty is the Eden Hub landing page.
-    await expect(page.locator('[data-eden-subtab="bounty"]')).toHaveAttribute(
+    // The Eden Playbook is the Eden Hub landing page while no season board is
+    // published (the smoke run has no Firestore, so nothing is published).
+    await expect(page.locator('[data-eden-subtab="playbook"]')).toHaveAttribute(
       'aria-selected',
       'true'
     );
     await expect(
-      page.locator('[data-eden-subtab-panel="bounty"] .bounty-hero-title')
-    ).toContainText('Royal Bounty Eden X2');
+      page.locator('[data-eden-subtab-panel="playbook"] [data-playbook-progress]')
+    ).toBeVisible({
+      timeout: 15000,
+    });
+    // The season sub-tab is always openable; before a board is published it
+    // explains that the season is coming instead of doing nothing.
+    await page.locator('[data-eden-subtab="season"]').click();
+    await expect(page.locator('[data-eden-subtab-panel="season"]')).toBeVisible();
+    await expect(
+      page
+        .locator(
+          '[data-eden-subtab-panel="season"] [data-eden-season-soon], [data-eden-subtab-panel="season"] [data-eden-season-checking], [data-eden-subtab-panel="season"] iframe'
+        )
+        .first()
+    ).toBeVisible({ timeout: 15000 });
     // The existing map planner remains available as a sub-tab. The hub wires its
     // click listener when bootEdenHub() runs, which can land after this click on
     // a slow runner — a single click then silently does nothing and the map

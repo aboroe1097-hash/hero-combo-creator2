@@ -97,6 +97,7 @@ export default {
     subTabMap: 'Peta Eden',
     subTabLoyalty: 'Loyalitas Eden',
     subTabOperations: 'Lab Operasi',
+    subTabPlaybook: 'Panduan Eden',
     subTabBounty: 'Hadiah Kerajaan Eden X2',
     subTabSeason: 'Musim saat ini · {currentSeason}',
     subTabPrevious: 'Musim sebelumnya · {previousSeason}',

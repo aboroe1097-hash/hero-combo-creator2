@@ -1,0 +1,174 @@
+/* Current Season before its board is published: a short "underway / coming
+   soon" card that points at the tools that help right now. */
+.vts-eden-soon {
+  position: relative;
+  overflow: hidden;
+  max-width: 980px;
+  margin: var(--space-4) auto;
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid rgba(250, 204, 21, 0.28);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(250, 204, 21, 0.14), transparent 45%),
+    linear-gradient(160deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.96));
+}
+
+.vts-eden-soon[data-state='active'] {
+  border-color: rgba(52, 211, 153, 0.32);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(52, 211, 153, 0.14), transparent 45%),
+    linear-gradient(160deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.96));
+}
+
+.vts-eden-soon-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vts-eden-soon-pulse {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: #facc15;
+  color: #facc15;
+}
+
+/* The ring only scales and fades, so the pulse stays on the compositor. */
+.vts-eden-soon-pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: currentColor;
+  animation: vts-eden-soon-pulse 2s ease-out infinite;
+}
+
+.vts-eden-soon[data-state='active'] .vts-eden-soon-pulse {
+  background: #34d399;
+  color: #34d399;
+}
+
+@keyframes vts-eden-soon-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.vts-eden-soon-kicker {
+  margin: 0;
+  color: #fde68a;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.vts-eden-soon[data-state='active'] .vts-eden-soon-kicker {
+  color: #6ee7b7;
+}
+
+.vts-eden-soon h2 {
+  margin: 10px 0 8px;
+  color: #f8fafc;
+  font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+  line-height: 1.15;
+}
+
+.vts-eden-soon-body {
+  max-width: 62ch;
+  margin: 0 0 var(--space-4);
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.vts-eden-soon-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.vts-eden-soon-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 64px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.55);
+  color: #e2e8f0;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.vts-eden-soon-link:hover,
+.vts-eden-soon-link:focus-visible {
+  border-color: rgba(168, 85, 247, 0.55);
+  transform: translateY(-1px);
+}
+
+.vts-eden-soon-icon {
+  font-size: 1.35rem;
+  flex: none;
+}
+
+.vts-eden-soon-link > span:not(.vts-eden-soon-icon) {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.vts-eden-soon-link small {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.vts-eden-soon-link i {
+  font-style: normal;
+  color: var(--text-muted);
+}
+
+[data-theme='light'] .vts-eden-soon {
+  background: var(--ff-surface-soft);
+  border-color: var(--ff-border-hover);
+}
+
+[data-theme='light'] .vts-eden-soon h2,
+[data-theme='light'] .vts-eden-soon-link {
+  color: var(--ff-text-primary, var(--ff-text));
+}
+
+[data-theme='light'] .vts-eden-soon-kicker {
+  color: #a16207;
+}
+
+[data-theme='light'] .vts-eden-soon[data-state='active'] .vts-eden-soon-kicker {
+  color: #047857;
+}
+
+[data-theme='light'] .vts-eden-soon-link {
+  background: var(--ff-surface);
+  border-color: var(--ff-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vts-eden-soon-pulse::after {
+    animation: none;
+  }
+
+  .vts-eden-soon-link {
+    transition: none;
+  }
+}

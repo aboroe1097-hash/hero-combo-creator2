@@ -68,6 +68,12 @@ const boardFilter = { stage: 'all', role: 'all', query: '' };
 const openSteps = new Set();
 const BOARD_OPEN_KEY = 'vts_eden_operations_board_open';
 let boardOpen = true;
+// The viewer's role and the operation they are working through are per-viewer
+// conveniences, kept beside (not inside) the shareable plan.
+const ROLE_KEY = 'vts_eden_operations_role';
+const ACTIVE_OP_KEY = 'vts_eden_operations_active_op';
+const ROLE_ICONS = Object.freeze({ all: '✨', builder: '🏗️', tiler: '🧭', attacker: '⚔️' });
+let activeOpId = null;
 // Shared staffing counters: one alliance document, cached here so the lab still
 // reads with no connection. The plan's own fields stay in localStorage.
 let sharedCounts = {};
@@ -90,6 +96,23 @@ function writeBoardOpen(open) {
     globalThis.localStorage?.setItem(BOARD_OPEN_KEY, open ? '1' : '0');
   } catch {
     // Storage can be blocked; the board then simply opens by default.
+  }
+}
+
+function readPref(key) {
+  try {
+    return globalThis.localStorage?.getItem(key) || null;
+  } catch {
+    return null;
+  }
+}
+
+function writePref(key, value) {
+  try {
+    if (value == null) globalThis.localStorage?.removeItem(key);
+    else globalThis.localStorage?.setItem(key, value);
+  } catch {
+    // Blocked storage only means the choice is not remembered next visit.
   }
 }
 
@@ -531,6 +554,10 @@ function playbookWords(entry) {
   ].join(' ');
 }
 
+function opProgressLabel(progress) {
+  return `<span class="eden-ops-progress">✓ ${progress.done}/${progress.total}</span>`;
+}
+
 function renderPlaybook(entry) {
   const progress = checklistProgress(entry, state.checklist);
   const complete = progress.done === progress.total;
@@ -540,34 +567,96 @@ function renderPlaybook(entry) {
       return `<li><label><input type="checkbox" data-ops-check="${key}"${state.checklist[key] ? ' checked' : ''}><span>${escapeHtml(text(step))}</span></label></li>`;
     })
     .join('');
-  return `<article class="eden-ops-op${complete ? ' is-complete' : ''}${entry.tool === state.activeTool ? ' is-current' : ''}"><header><span class="eden-ops-op-icon" aria-hidden="true">${entry.icon}</span><h4>${escapeHtml(text(`op.${entry.id}.title`))}</h4></header><div class="eden-ops-tags"><span class="eden-ops-tag eden-ops-tag--${entry.stage}">${text(`stage.${entry.stage}`)}</span>${entry.roles.map((role) => `<span class="eden-ops-tag">${text(`role.${role}`)}</span>`).join('')}</div><details${openSteps.has(entry.id) ? ' open' : ''} data-ops-steps="${entry.id}"><summary><span>${text('step')}</span><span class="eden-ops-progress">✓ ${progress.done}/${progress.total}</span></summary><ol class="eden-ops-steps">${steps}</ol></details><div class="eden-ops-op-actions"><button type="button" class="eden-ops-primary" data-ops-tool="${entry.tool}" data-ops-open="${entry.id}">${toolName(entry.tool)}<span aria-hidden="true" class="eden-ops-arrow">→</span></button></div></article>`;
+  return `<article class="eden-ops-op${complete ? ' is-complete' : ''}${entry.id === activeOpId ? ' is-current' : ''}"><header><span class="eden-ops-op-icon" aria-hidden="true">${entry.icon}</span><h4>${escapeHtml(text(`op.${entry.id}.title`))}</h4>${opProgressLabel(progress)}</header><p class="eden-ops-op-goal">${escapeHtml(text(`op.${entry.id}.goal`))}</p><div class="eden-ops-tags">${entry.roles.map((role) => `<span class="eden-ops-tag">${text(`role.${role}`)}</span>`).join('')}</div><details${openSteps.has(entry.id) ? ' open' : ''} data-ops-steps="${entry.id}"><summary><span>${text('stepsToggle')}</span></summary><ol class="eden-ops-steps">${steps}</ol></details><div class="eden-ops-op-actions"><button type="button" class="eden-ops-primary" data-ops-tool="${entry.tool}" data-ops-open="${entry.id}">${toolName(entry.tool)}<span aria-hidden="true" class="eden-ops-arrow">→</span></button></div></article>`;
+}
+
+/** Operations for the chosen role, in season order, with overall progress. */
+function roleOperations() {
+  const entries = filterOperationPlaybooks({ role: boardFilter.role });
+  let done = 0;
+  let total = 0;
+  for (const entry of entries) {
+    const progress = checklistProgress(entry, state.checklist);
+    done += progress.done;
+    total += progress.total;
+  }
+  const next =
+    entries.find((entry) => {
+      const progress = checklistProgress(entry, state.checklist);
+      return progress.done < progress.total;
+    }) || null;
+  return { entries, done, total, next };
+}
+
+function renderFlow() {
+  const { done } = roleOperations();
+  const reached = [boardFilter.role !== 'all', Boolean(activeOpId), done > 0];
+  return `<ol class="eden-ops-flow">${[1, 2, 3]
+    .map(
+      (step, index) =>
+        `<li${reached[index] ? ' class="is-done"' : ''}><b aria-hidden="true">${reached[index] ? '✓' : step}</b><span><strong>${text(`flow${step}Title`)}</strong><small>${text(`flow${step}Desc`)}</small></span></li>`
+    )
+    .join('')}</ol>`;
+}
+
+function renderRolePicker() {
+  return `<div class="eden-ops-roles"><p id="edenOpsRoleQuestion">${text('roleQuestion')}</p><div role="group" aria-labelledby="edenOpsRoleQuestion">${[
+    'all',
+    ...EDEN_OPERATION_ROLES,
+  ]
+    .map(
+      (role) =>
+        `<button type="button" data-ops-role="${role}" aria-pressed="${boardFilter.role === role}"><span aria-hidden="true">${ROLE_ICONS[role]}</span><strong>${role === 'all' ? text('filterAll') : text(`role.${role}`)}</strong><small>${text(`roleHint.${role}`)}</small></button>`
+    )
+    .join('')}</div></div>`;
+}
+
+function renderUpNext() {
+  const { done, total, next } = roleOperations();
+  const percent = total ? Math.round((done / total) * 100) : 0;
+  const body = next
+    ? `<div class="eden-ops-next-copy"><small>${text('upNextKicker')}</small><strong><span aria-hidden="true">${next.icon}</span> ${escapeHtml(text(`op.${next.id}.title`))}</strong><span>${escapeHtml(text(`op.${next.id}.goal`))}</span></div><button type="button" class="eden-ops-primary" data-ops-tool="${next.tool}" data-ops-open="${next.id}">${text('upNextStart')}<span aria-hidden="true" class="eden-ops-arrow">→</span></button>`
+    : `<p class="eden-ops-next-copy">${text('allDone')}</p>`;
+  return `<div class="eden-ops-next">${body}<div class="eden-ops-meter" role="img" aria-label="${escapeHtml(text('progressAll', { done, total }))}"><span style="width:${percent}%"></span></div><small class="eden-ops-meter-label">${text('progressAll', { done, total })}</small></div>`;
 }
 
 function renderBoardList() {
-  const matches = filterOperationPlaybooks(boardFilter, playbookWords);
-  const count = `<p class="eden-ops-count" role="status">${matches.length}/${EDEN_OPERATION_PLAYBOOKS.length}</p>`;
+  const matches = filterOperationPlaybooks({ ...boardFilter, stage: 'all' }, playbookWords);
   if (!matches.length) {
-    return `${count}<div class="eden-ops-empty"><span aria-hidden="true">🔎</span><strong>${text('emptyTitle')}</strong><button type="button" data-ops-action="clear-filters">${text('reset')}</button></div>`;
+    return `<div class="eden-ops-empty"><span aria-hidden="true">🔎</span><strong>${text('emptyTitle')}</strong><button type="button" data-ops-action="clear-filters">${text('reset')}</button></div>`;
   }
-  return `${count}<div class="eden-ops-op-grid">${matches.map(renderPlaybook).join('')}</div>`;
-}
-
-function chipGroup(kind, label, values) {
-  return `<div class="eden-ops-chip-group" role="group" aria-label="${escapeHtml(label)}"><span>${label}</span>${[
-    'all',
-    ...values,
-  ]
-    .map(
-      (value) =>
-        `<button type="button" data-ops-${kind}="${value}" aria-pressed="${boardFilter[kind] === value}">${value === 'all' ? text('filterAll') : text(`${kind}.${value}`)}</button>`
-    )
-    .join('')}</div>`;
+  const columns = EDEN_OPERATION_STAGES.map((stage, index) => {
+    const entries = matches.filter((entry) => entry.stage === stage);
+    return `<section class="eden-ops-stage eden-ops-stage--${stage}"><header><span class="eden-ops-stage-num" aria-hidden="true">${index + 1}</span><div><h4>${text(`stage.${stage}`)}</h4><small>${text(`stageHint.${stage}`)}</small></div></header>${entries.length ? entries.map(renderPlaybook).join('') : `<p class="eden-ops-stage-empty">${text('emptyTitle')}</p>`}</section>`;
+  }).join('');
+  return `<p class="eden-ops-count" role="status">${matches.length}/${EDEN_OPERATION_PLAYBOOKS.length}</p><div class="eden-ops-stages">${columns}</div>`;
 }
 
 function renderBoard() {
   // A collapsible board: returning planners can fold it away and keep the
   // calculators near the top; the choice is a per-viewer convenience.
-  return `<details class="eden-ops-board" data-ops-board${boardOpen ? ' open' : ''}><summary><h3>${text('boardTitle')}</h3><span class="eden-ops-chevron" aria-hidden="true"></span></summary><div class="eden-ops-board-head"><label class="eden-ops-search"><span aria-hidden="true">⌕</span><input type="search" data-ops-search value="${escapeHtml(boardFilter.query)}" placeholder="${escapeHtml(text('searchLabel'))}…" aria-label="${escapeHtml(text('searchLabel'))}" autocomplete="off"></label><div class="eden-ops-filters">${chipGroup('stage', text('filterStage'), EDEN_OPERATION_STAGES)}${chipGroup('role', text('filterRole'), EDEN_OPERATION_ROLES)}</div></div><div class="eden-ops-board-list">${renderBoardList()}</div></details>`;
+  return `<details class="eden-ops-board" data-ops-board${boardOpen ? ' open' : ''}><summary><h3>${text('boardTitle')}</h3><span class="eden-ops-chevron" aria-hidden="true"></span></summary>${renderRolePicker()}${renderUpNext()}<div class="eden-ops-board-head"><label class="eden-ops-search"><span aria-hidden="true">⌕</span><input type="search" data-ops-search value="${escapeHtml(boardFilter.query)}" placeholder="${escapeHtml(text('searchLabel'))}…" aria-label="${escapeHtml(text('searchLabel'))}" autocomplete="off"></label></div><div class="eden-ops-board-list">${renderBoardList()}</div></details>`;
+}
+
+// The operation in progress sits right above its planner: what it is for, its
+// checklist, and the way on to the next one.
+function renderBrief() {
+  const entry = EDEN_OPERATION_PLAYBOOKS.find((candidate) => candidate.id === activeOpId);
+  if (!entry || entry.tool !== state.activeTool) return '';
+  const progress = checklistProgress(entry, state.checklist);
+  const { entries } = roleOperations();
+  const position = entries.findIndex((candidate) => candidate.id === entry.id);
+  const next = position >= 0 ? entries[position + 1] : null;
+  const steps = entry.steps
+    .map((step, index) => {
+      const key = `${entry.id}.${index}`;
+      return `<li><label><input type="checkbox" data-ops-check="${key}"${state.checklist[key] ? ' checked' : ''}><span>${escapeHtml(text(step))}</span></label></li>`;
+    })
+    .join('');
+  const nextButton = next
+    ? `<button type="button" class="eden-ops-primary" data-ops-tool="${next.tool}" data-ops-open="${next.id}">${text('nextOp')}: ${escapeHtml(text(`op.${next.id}.title`))}<span aria-hidden="true" class="eden-ops-arrow">→</span></button>`
+    : '';
+  return `<section class="eden-ops-brief eden-ops-brief--${entry.stage}${progress.done === progress.total ? ' is-complete' : ''}" aria-labelledby="edenOpsBriefTitle"><div class="eden-ops-brief-head"><span class="eden-ops-op-icon" aria-hidden="true">${entry.icon}</span><div><small>${text('briefKicker')} · ${text(`stage.${entry.stage}`)}</small><h3 id="edenOpsBriefTitle" tabindex="-1">${escapeHtml(text(`op.${entry.id}.title`))}</h3><p>${escapeHtml(text(`op.${entry.id}.goal`))}</p></div><button type="button" class="eden-ops-brief-close" data-ops-action="close-brief" aria-label="${escapeHtml(text('briefClose'))}">×</button></div><ol class="eden-ops-steps eden-ops-brief-steps">${steps}</ol><div class="eden-ops-brief-foot">${opProgressLabel(progress)}${nextButton}</div></section>`;
 }
 
 // Hub-wide labels ("VTS Eden Hub", the "SOON" badge) come from the site
@@ -603,7 +692,11 @@ function focusSelector() {
   if (active.matches('.eden-ops-tool-nav [data-ops-tool]'))
     return `.eden-ops-tool-nav [data-ops-tool="${active.dataset.opsTool}"]`;
   const attribute = FOCUS_ATTRIBUTES.find((name) => active.hasAttribute(name));
-  return attribute ? `[${attribute}="${active.getAttribute(attribute)}"]` : null;
+  if (!attribute) return null;
+  // The brief repeats the open operation's checkboxes; keep focus in the copy
+  // the viewer was using.
+  const scope = active.closest('.eden-ops-brief') ? '.eden-ops-brief ' : '';
+  return `${scope}[${attribute}="${active.getAttribute(attribute)}"]`;
 }
 
 function render() {
@@ -618,10 +711,11 @@ function render() {
     siege: renderSiege,
   }[state.activeTool];
   mount.innerHTML = `<div class="eden-ops-shell">
-    <header class="eden-ops-hero"><div><p class="eden-ops-kicker">${text('eyebrow')}</p><h2>${text('title')}</h2><p>${text('intro')}</p><ol class="eden-ops-how"><li>${text('how1')}</li><li>${text('how2')}</li><li>${text('how3')}</li></ol><span>${text('advisory')}</span></div><div class="eden-ops-plan-actions"><button data-ops-action="share">${text('share')}</button><button data-ops-action="export">${text('export')}</button><button data-ops-action="import">${text('import')}</button><button data-ops-action="reset">${text('reset')}</button><input data-ops-import type="file" accept="application/json,.json" hidden></div></header>
+    <header class="eden-ops-hero"><div><p class="eden-ops-kicker">${text('eyebrow')}</p><h2>${text('title')}</h2><p>${text('intro')}</p>${renderFlow()}<span>${text('advisory')}</span></div><div class="eden-ops-plan-actions"><button data-ops-action="share">${text('share')}</button><button data-ops-action="export">${text('export')}</button><button data-ops-action="import">${text('import')}</button><button data-ops-action="reset">${text('reset')}</button><input data-ops-import type="file" accept="application/json,.json" hidden></div></header>
     ${renderBoard()}
     <nav class="eden-ops-tool-nav" role="tablist" aria-label="${text('toolNavLabel')}">${TOOL_META.map((tool) => `<button type="button" role="tab" aria-selected="${tool.id === state.activeTool}" class="${tool.id === state.activeTool ? 'active' : ''}" data-ops-tool="${tool.id}"><span aria-hidden="true">${tool.icon}</span>${text(tool.key)}</button>`).join('')}</nav>
     <div class="eden-ops-live sr-only" role="status" aria-live="polite"></div>
+    ${renderBrief()}
     ${renderer()}
     ${renderMoreTools()}
     ${renderSources()}
@@ -807,17 +901,28 @@ function bindEvents() {
       state.activeTool = tool.dataset.opsTool;
       writeEdenOperationsState(state);
       updateHashTool(state.activeTool);
-      if (tool.dataset.opsOpen) openSteps.add(tool.dataset.opsOpen);
+      if (tool.dataset.opsOpen) {
+        activeOpId = tool.dataset.opsOpen;
+        writePref(ACTIVE_OP_KEY, activeOpId);
+      }
       render();
-      // Opening from a card moves focus (and the view) to the planner's tab.
-      if (tool.dataset.opsOpen)
-        mount.querySelector(`.eden-ops-tool-nav [data-ops-tool="${state.activeTool}"]`)?.focus();
+      // Opening an operation moves focus (and the view) to its brief, right
+      // above the planner it uses.
+      if (tool.dataset.opsOpen) {
+        const heading = mount.querySelector('#edenOpsBriefTitle');
+        const reduced = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+        heading
+          ?.closest('.eden-ops-brief')
+          ?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+        heading?.focus({ preventScroll: true });
+      }
       return;
     }
     const filter = event.target.closest('[data-ops-stage], [data-ops-role]');
     if (filter) {
       const kind = filter.hasAttribute('data-ops-stage') ? 'stage' : 'role';
       boardFilter[kind] = filter.getAttribute(`data-ops-${kind}`);
+      if (kind === 'role') writePref(ROLE_KEY, boardFilter.role === 'all' ? null : boardFilter.role);
       render();
       return;
     }
@@ -848,8 +953,15 @@ function bindEvents() {
     }
     const action = event.target.closest('[data-ops-action]')?.dataset.opsAction;
     if (!action) return;
+    if (action === 'close-brief') {
+      activeOpId = null;
+      writePref(ACTIVE_OP_KEY, null);
+      render();
+      return;
+    }
     if (action === 'clear-filters') {
       Object.assign(boardFilter, { stage: 'all', role: 'all', query: '' });
+      writePref(ROLE_KEY, null);
       render();
       mount.querySelector('[data-ops-search]')?.focus();
       return;
@@ -961,6 +1073,10 @@ export function initEdenOperations(root = document.getElementById('edenOperation
   root.dataset.edenOperationsBooted = '1';
   state = readShareState();
   boardOpen = readBoardOpen();
+  const storedRole = readPref(ROLE_KEY);
+  if (EDEN_OPERATION_ROLES.includes(storedRole)) boardFilter.role = storedRole;
+  const storedOp = readPref(ACTIVE_OP_KEY);
+  if (EDEN_OPERATION_PLAYBOOKS.some((entry) => entry.id === storedOp)) activeOpId = storedOp;
   sharedCounts = readCachedSharedCounts();
   lastSyncedCounts = sharedCounts;
   pendingSharedDeltas = {};
@@ -975,6 +1091,17 @@ export function initEdenOperations(root = document.getElementById('edenOperation
   void ensureCopy().then(() => booted && render());
   void connectSharedCounts();
   window.addEventListener('pagehide', stopSharedCountsSync);
+  // Links from elsewhere in the hub (the Playbook's strategy tools) name a
+  // planner in the hash; follow them even though the lab is already open.
+  window.addEventListener('hashchange', () => {
+    const params = new URLSearchParams(window.location.hash.split('?')[1] || '');
+    const tool = params.get('tool');
+    if (params.get('subtab') !== 'operations' || tool === state.activeTool) return;
+    if (!TOOL_META.some((entry) => entry.id === tool)) return;
+    state.activeTool = tool;
+    writeEdenOperationsState(state);
+    render();
+  });
   window.addEventListener('edenLanguageUpdate', () => booted && render());
   window.addEventListener('vts:language-change', async () => {
     await ensureCopy();

@@ -1,4 +1,5 @@
 import { normalizeEdenWorkspaceId, isPublishedEdenProjection } from './eden-workspaces.js';
+import { defaultEdenSeasonLabel } from './eden-seasons.js';
 
 // Generic routes must never silently become the legacy X1 dashboard.
 export function resolvePublicEdenWorkspace({ workspace = '', search = '', pathname = '' } = {}) {
@@ -65,4 +66,25 @@ export function resolvePublicEdenCatalog(registry, pointer, publishedIds = []) {
         : null,
     archives: entries.filter((entry) => entry.workspaceId !== pointerId),
   };
+}
+
+// The season members are playing before leadership publishes its board: the
+// newest registry season that has not ended (running or still in preparation),
+// or a pointer to a workspace the registry does not list yet. Nothing is
+// returned once a season is published, because the hub then shows that board.
+export function resolveUpcomingEdenSeason(registry, pointer, current = null) {
+  if (current) return null;
+  const seasons = registry?.seasons || [];
+  const pending = [...seasons].reverse().find((entry) => entry.state !== 'ended');
+  if (pending) {
+    return {
+      label: String(pending.label || defaultEdenSeasonLabel(pending.id)),
+      state: pending.state === 'active' ? 'active' : 'draft',
+    };
+  }
+  const pointerId = normalizeEdenWorkspaceId(pointer?.workspaceId);
+  if (pointerId && !seasons.some((entry) => entry.workspaceId === pointerId)) {
+    return { label: String(pointer?.label || `Eden X${pointerId.slice(6)}`), state: 'draft' };
+  }
+  return null;
 }
