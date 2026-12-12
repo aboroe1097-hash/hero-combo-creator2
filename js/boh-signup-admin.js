@@ -22,6 +22,7 @@ import {
   COMPETITION_EPIC_SLOTS,
   slotToGameClock,
 } from './competition-schedule.js';
+import { CURRENT_COMPETITION, signupFormat } from './competition-current.js';
 import { deadTroopPowerFromCounts } from './dead-troops.js';
 
 export const BOH_SIGNUP_ADMIN_ENDPOINT =
@@ -238,9 +239,126 @@ function slotSummary(signup, t) {
   };
   addBadges('adminBohSignupSlotsBoh', 'BoH', commitment.bohTimeSlots);
   addBadges('adminBohSignupSlotsEpic', 'Epic', commitment.epicTimeSlots);
-  addBadges('adminBohSignupSlotsBuilding', 'Hits', commitment.buildingHitSlots);
-  if (!badges.length) addBadges('adminBohSignupSlotsLegacy', 'Classic', commitment.fightingTimeIds);
-  return badges.join('');
+  if (!badges.length && !stringList(commitment.buildingHitSlots).length) {
+    addBadges('adminBohSignupSlotsLegacy', 'Classic', commitment.fightingTimeIds);
+  }
+  const chips = badges.length ? `<div class="dash-boh-slot-chips">${badges.join('')}</div>` : '';
+  return chips + buildingHitStrip(commitment.buildingHitSlots, t);
+}
+
+/**
+ * Building-hit hours as one 24-cell strip (00 … 23 game time) instead of up
+ * to 24 chips: a member who picked most of the day stays one line tall.
+ */
+function buildingHitStrip(slots, t) {
+  const chosen = new Set(stringList(slots));
+  if (!chosen.size) return '';
+  const clocks = COMPETITION_BUILDING_HIT_SLOTS.filter((slot) => chosen.has(slot)).map((slot) =>
+    slotToGameClock(slot)
+  );
+  const label = t(
+    'adminBohSignupHitsHours',
+    { count: clocks.length },
+    `Building hits · ${clocks.length} h`
+  );
+  const cells = COMPETITION_BUILDING_HIT_SLOTS.map((slot) => {
+    const clock = slotToGameClock(slot);
+    const on = chosen.has(slot);
+    return `<span class="dash-boh-hour${on ? ' is-on' : ''}" title="${esc(clock)}">${esc(
+      clock.slice(0, 2)
+    )}</span>`;
+  }).join('');
+  return `<div class="dash-boh-hits" role="img" aria-label="${esc(
+    `${label}: ${clocks.join(', ')}`
+  )}"><span class="dash-boh-hits-label">${esc(label)}</span><span class="dash-boh-hours">${cells}</span></div>`;
+}
+
+const POWER_PARTS = Object.freeze([
+  ['troopPower', 'adminBohSignupPowerTroop', 'Troops'],
+  ['heroCombatPower', 'adminBohSignupPowerHero', 'Heroes'],
+  ['technologyPower', 'adminBohSignupPowerTech', 'Tech'],
+  ['buildingPower', 'adminBohSignupPowerBuilding', 'Buildings'],
+  ['dragonPower', 'adminBohSignupPowerDragon', 'Dragon'],
+  ['unitSpecialtyPower', 'adminBohSignupPowerSpecialty', 'Specialty'],
+]);
+
+/** 1234567890 → "1.23B", 412345678 → "412.3M": the game's own shorthand. */
+export function compactPower(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number) || number <= 0) return '';
+  const units = [
+    [1e9, 'B'],
+    [1e6, 'M'],
+    [1e3, 'K'],
+  ];
+  for (const [size, suffix] of units) {
+    if (number >= size) {
+      const scaled = number / size;
+      const digits = scaled >= 100 ? 1 : 2;
+      return `${Number(scaled.toFixed(digits))}${suffix}`;
+    }
+  }
+  return String(Math.round(number));
+}
+
+function signupStats(signup) {
+  return signup?.confirmedStats || signup?.stats || null;
+}
+
+function totalPowerOf(signup) {
+  const value = Number(signupStats(signup)?.totalCastlePower);
+  return Number.isFinite(value) && value > 0 ? value : 0;
+}
+
+function powerCell(signup, t) {
+  const stats = signupStats(signup) || {};
+  const total = compactPower(stats.totalCastlePower);
+  if (!total) {
+    return `<span class="dash-boh-power-missing">${esc(
+      t('adminBohSignupPowerMissing', {}, 'No powers yet')
+    )}</span>`;
+  }
+  const parts = POWER_PARTS.map(([field, key, fallback]) => {
+    const value = compactPower(stats[field]);
+    if (!value) return '';
+    return `<span class="dash-boh-power-part"><span>${esc(t(key, {}, fallback))}</span><b>${esc(
+      value
+    )}</b></span>`;
+  }).join('');
+  return `<div class="dash-boh-power"><strong class="dash-boh-power-total" title="${esc(
+    Number(stats.totalCastlePower).toLocaleString('en-US')
+  )}">${esc(total)}</strong>${parts ? `<div class="dash-boh-power-parts">${parts}</div>` : ''}</div>`;
+}
+
+/** One line over the table: how many signed up and how strong the field is. */
+function signupSummary(signups, t) {
+  const powers = signups.map(totalPowerOf).filter(Boolean);
+  const average = powers.length
+    ? compactPower(powers.reduce((sum, value) => sum + value, 0) / powers.length)
+    : '—';
+  const publicCount = signups.filter(
+    (signup) => signup?.commitment?.publicComparisonConsent === true
+  ).length;
+  const vars = { count: signups.length, average, public: publicCount };
+  return `<p class="dash-boh-signup-summary">${esc(
+    t(
+      'adminBohSignupSummaryLine',
+      vars,
+      `${signups.length} signups · average power ${average} · ${publicCount} on the public board`
+    )
+  )}</p>`;
+}
+
+/**
+ * Whether the dead-troop reminder applies: the current competition's
+ * template may not ask for dead troops at all (Competition #13 does not), and
+ * then a missing value is expected rather than something to chase.
+ */
+export function bohSignupAsksDeadTroops(seasonId) {
+  if (seasonId && seasonId === CURRENT_COMPETITION.seasonId) {
+    return signupFormat(CURRENT_COMPETITION.signupFormat).deadTroops === true;
+  }
+  return true;
 }
 
 function consentBadge(signup, t) {
@@ -267,13 +385,19 @@ export function renderBohSignupProfileOptions(selectedId) {
   }).join('');
 }
 
-export function renderBohSignupRows(signups, t, { superadmin = false } = {}) {
+export function renderBohSignupRows(signups, t, { superadmin = false, deadTroops = true } = {}) {
   if (!Array.isArray(signups) || !signups.length) {
     return `<div class="dash-empty">${esc(
       t('adminBohSignupListEmpty', {}, 'No signups yet in this season.')
     )}</div>`;
   }
-  const rows = signups
+  // Strongest first, so leadership reads the field the way teams are built;
+  // signups without powers keep their stored order at the end.
+  const ordered = signups
+    .map((signup, index) => ({ signup, index }))
+    .sort((a, b) => totalPowerOf(b.signup) - totalPowerOf(a.signup) || a.index - b.index)
+    .map(({ signup }) => signup);
+  const rows = ordered
     .map((signup) => {
       const name = esc(signup.gameName || signup.submissionUid);
       // Who added the row, not how the numbers got in: a member who typed the
@@ -284,30 +408,42 @@ export function renderBohSignupRows(signups, t, { superadmin = false } = {}) {
         signup.adminEntry?.memberOwned !== true &&
         Boolean(signup.updatedBy) &&
         signup.updatedBy !== signup.uid;
-      // A comparison needs the dead-troop component: member editors that were
-      // left untouched save an all-zero map, hand-filed rows save none at all,
-      // and both understate the player until leadership chases the values.
-      const statsSource = signup?.confirmedStats || signup?.stats || null;
-      const deadPower = deadTroopPowerFromCounts(statsSource?.deadTroopCounts);
-      const missingDead = deadPower === null || deadPower <= 0;
+      // A comparison needs the dead-troop component when the template asks
+      // for it: member editors that were left untouched save an all-zero map,
+      // hand-filed rows save none at all, and both understate the player.
+      const deadPower = deadTroopPowerFromCounts(signupStats(signup)?.deadTroopCounts);
+      const missingDead = deadTroops && (deadPower === null || deadPower <= 0);
+      const level = Number(signupStats(signup)?.rocLevel);
+      const meta = [
+        Number.isFinite(level) && level > 0
+          ? t('adminBohSignupLevel', { level }, `Lv ${level}`)
+          : '',
+        byLeadership
+          ? t('adminBohSignupManualChip', {}, 'Added by leadership')
+          : t('adminBohSignupMemberChip', {}, 'Member form'),
+        t(
+          'adminBohSignupRevisionShort',
+          { revision: signup.revision ?? '' },
+          `Rev. ${signup.revision ?? ''}`
+        ),
+      ].filter(Boolean);
       const slots = slotSummary(signup, t);
       return `<tr>
-        <th scope="row">${name}${
+        <th scope="row" class="dash-boh-player-cell"><span class="dash-boh-player-name">${name}</span><span class="dash-boh-player-meta">${esc(
+          meta.join(' · ')
+        )}</span>${
           missingDead
-            ? `<br><span class="dash-boh-dead-missing">${esc(
+            ? `<span class="dash-boh-dead-missing">${esc(
                 t('adminBohSignupDeadMissing', {}, 'No dead values')
               )}</span>`
             : ''
         }</th>
-        <td>${esc(String(signup.revision ?? ''))}</td>
+        <td class="dash-boh-power-cell">${powerCell(signup, t)}</td>
         <td class="dash-boh-slots-cell">${slots || '—'}</td>
         <td>${consentBadge(signup, t)}</td>
-        <td>${
-          byLeadership
-            ? esc(t('adminBohSignupManualChip', {}, 'Added by leadership'))
-            : esc(t('adminBohSignupMemberChip', {}, 'Member form'))
-        }</td>
-        <td class="dash-boh-actions-cell"><button class="dash-btn" type="button" data-boh-signup-power="${esc(signup.submissionUid)}">Submit powers / screenshot</button>${
+        <td class="dash-boh-actions-cell"><button class="dash-btn" type="button" data-boh-signup-power="${esc(
+          signup.submissionUid
+        )}">${esc(t('adminBohSignupSubmitPower', {}, 'Submit powers / screenshot'))}</button>${
           // A member's own signup carries fields the admin form cannot show, so
           // only rows leadership added by hand can be edited from here.
           byLeadership
@@ -327,13 +463,12 @@ export function renderBohSignupRows(signups, t, { superadmin = false } = {}) {
       </tr>`;
     })
     .join('');
-  return `<div class="dash-table-wrap"><table class="dash-table">
+  return `${signupSummary(signups, t)}<div class="dash-table-wrap"><table class="dash-table dash-boh-signup-table">
     <thead><tr>
       <th scope="col">${esc(t('adminBohSignupGameName', {}, 'Game name'))}</th>
-      <th scope="col">${esc(t('adminBohSignupRevision', {}, 'Revision'))}</th>
+      <th scope="col">${esc(t('adminBohSignupPowerColumn', {}, 'Power'))}</th>
       <th scope="col">${esc(t('adminBohSignupSlotsColumn', {}, 'Times (game time)'))}</th>
       <th scope="col">${esc(t('adminBohSignupConsentColumn', {}, 'Growth board'))}</th>
-      <th scope="col">${esc(t('adminBohSignupSourceColumn', {}, 'Source'))}</th>
       <th scope="col">${esc(t('adminBohSignupActions', {}, 'Actions'))}</th>
     </tr></thead>
     <tbody>${rows}</tbody>
@@ -415,7 +550,10 @@ export function createBohSignupAdminView(options = {}) {
     renderConfig(root, snapshot);
     const list = root.querySelector('#dashBohSignupsList');
     if (list) {
-      list.innerHTML = renderBohSignupRows(state.signups, t, { superadmin: state.superadmin });
+      list.innerHTML = renderBohSignupRows(state.signups, t, {
+        superadmin: state.superadmin,
+        deadTroops: bohSignupAsksDeadTroops(state.season),
+      });
       let toolbar = root.querySelector('[data-boh-signup-exports]');
       if (!toolbar) {
         toolbar = document.createElement('section');

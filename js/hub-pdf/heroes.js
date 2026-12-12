@@ -21,8 +21,10 @@ export const COMBO_COUNTS = Object.freeze(['5', '10', '20', 'all']);
 
 // Troop filter value -> the roster's Type value.
 const TROOP_TYPE = Object.freeze({ archer: 'Archers', footman: 'Footmen', cavalry: 'Cavalry' });
-// Combo groups in print order. 'universal' = every hero is an any-troop hero.
-const COMBO_GROUPS = Object.freeze(['archer', 'footman', 'cavalry', 'universal', 'mixed']);
+// Combo groups. 'universal' = every hero is an any-troop hero: those lanes rank
+// far below the rest, so the sheet prints only the four troop columns below.
+const COMBO_GROUPS = Object.freeze(['mixed', 'archer', 'footman', 'cavalry', 'universal']);
+const PRINTED_COMBO_GROUPS = Object.freeze(['mixed', 'archer', 'footman', 'cavalry']);
 
 function seasonSortKey(season) {
   const match = /^([A-Z]+)(\d+)$/.exec(String(season || ''));
@@ -44,7 +46,7 @@ export function defaultHeroChoices() {
     seasons: heroSeasons(),
     troop: 'all',
     access: 'all',
-    include: ['list', 'combos', 'skins'],
+    include: ['combos'],
     comboCount: '10',
     skinLanes: false,
   };
@@ -111,8 +113,7 @@ export function groupCombos(choices, heroes = allHeroesData, combos = rankedComb
   for (const combo of eligibleCombos(choices, heroes, combos)) {
     groups.get(comboTroopGroup(combo, heroByName)).push(combo);
   }
-  const wanted =
-    !choices.troop || choices.troop === 'all' ? COMBO_GROUPS : [choices.troop, 'universal'];
+  const wanted = !choices.troop || choices.troop === 'all' ? PRINTED_COMBO_GROUPS : [choices.troop];
   const limit = choices.comboCount === 'all' ? Infinity : Number(choices.comboCount) || 10;
   return wanted.map((group) => ({
     group,
@@ -192,46 +193,7 @@ export function buildHeroesDocument(rawChoices, copy, settings = {}) {
 
   const sections = [];
 
-  // 1. Roster summary per season.
-  const summaryRows = seasons.map((season) => {
-    const inSeason = heroes.filter((hero) => hero.season === season);
-    return [
-      season,
-      inSeason.length,
-      inSeason.filter((hero) => accessOf(hero) === 'free').length,
-      inSeason.filter((hero) => accessOf(hero) === 'paid').length,
-      inSeason.filter((hero) => heroSkins[hero.name]?.length).length,
-    ];
-  });
-  sections.push({
-    role: 'roster',
-    title: copy.secRoster,
-    blocks: [
-      paragraph(interpolate(copy.heroesMatchCount, { n: heroes.length })),
-      table(
-        [
-          textCol(copy.colSeason),
-          numCol(copy.colHeroes),
-          numCol(copy.accessFree),
-          numCol(copy.accessPaid),
-          numCol(copy.colWithSkin),
-        ],
-        summaryRows,
-        {
-          footer: [
-            copy.docTotal,
-            heroes.length,
-            heroes.filter((hero) => accessOf(hero) === 'free').length,
-            heroes.filter((hero) => accessOf(hero) === 'paid').length,
-            heroes.filter((hero) => heroSkins[hero.name]?.length).length,
-          ],
-          caption: copy.heroesTroopNote,
-        }
-      ),
-    ],
-  });
-
-  // 2. Hero list with the Atlas details.
+  // 1. Hero list with the Atlas details.
   if (include.has('list')) {
     const columns = [
       textCol(copy.colHero),
@@ -319,7 +281,7 @@ export function buildHeroesDocument(rawChoices, copy, settings = {}) {
     }
   }
 
-  // 3. Top combos per troop from the Combo Generator ranking.
+  // 2. Top combos per troop from the Combo Generator ranking.
   if (include.has('combos')) {
     const portraitByName = new Map(heroes.map((hero) => [hero.name, hero.imageUrl]));
     const groups = groupCombos(choices);
@@ -353,6 +315,10 @@ export function buildHeroesDocument(rawChoices, copy, settings = {}) {
             {
               presentation: 'hero-combos',
               troop: group,
+              // The sheet draws the troops as side-by-side columns headed by
+              // the troop name and this count.
+              heading: troopLabel(copy, group),
+              count: interpolate(copy.shownOf, { shown: combos.length, total }),
               portraits: combos.map((combo) =>
                 combo.heroes.map((name) => portraitByName.get(name))
               ),
@@ -368,7 +334,7 @@ export function buildHeroesDocument(rawChoices, copy, settings = {}) {
     });
   }
 
-  // 4. Skins of the selected heroes and the tier star-up costs.
+  // 3. Skins of the selected heroes and the tier star-up costs.
   if (include.has('skins')) {
     const skinRows = heroes.flatMap((hero) =>
       (heroSkins[hero.name] || []).map((skin) => [
@@ -426,7 +392,10 @@ export function buildHeroesDocument(rawChoices, copy, settings = {}) {
   const choiceRows = [
     {
       label: copy.heroesSeasons,
-      value: allSeasons ? copy.allSeasons : seasons.join(', ') || copy.docNone,
+      // The sheet header names the range ("S0–X12") rather than "All seasons".
+      value: allSeasons
+        ? `${seasons[0]}–${seasons[seasons.length - 1]}`
+        : seasons.join(', ') || copy.docNone,
     },
     { label: copy.heroesTroop, value: troopLabel(copy, choices.troop) },
     {

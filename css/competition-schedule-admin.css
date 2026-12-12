@@ -215,7 +215,7 @@
 }
 #ocrDashboardRoot .dash-boh-dead-missing {
   display: inline-block;
-  margin-top: 2px;
+  margin-top: 4px;
   padding: 1px 6px;
   border: 1px solid color-mix(in srgb, var(--ff-gold, #d4a017) 45%, transparent);
   border-radius: 999px;
@@ -223,6 +223,112 @@
   color: var(--ff-gold, #d4a017);
   font-size: 0.7rem;
   font-weight: 700;
+}
+/* Signups list: player, power, times, board, actions. */
+#ocrDashboardRoot .dash-boh-signup-summary {
+  margin: 4px 0 10px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+#ocrDashboardRoot .dash-boh-signup-table td,
+#ocrDashboardRoot .dash-boh-signup-table th[scope='row'] {
+  vertical-align: middle;
+  padding-block: 10px;
+}
+#ocrDashboardRoot .dash-boh-player-cell {
+  min-width: 150px;
+}
+#ocrDashboardRoot .dash-boh-player-name {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--text);
+  text-transform: none;
+  letter-spacing: 0;
+}
+#ocrDashboardRoot .dash-boh-player-meta {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#ocrDashboardRoot .dash-boh-power-cell {
+  min-width: 190px;
+}
+#ocrDashboardRoot .dash-boh-power-total {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ff-cyan, var(--brand));
+  font-variant-numeric: tabular-nums;
+}
+#ocrDashboardRoot .dash-boh-power-parts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 2px 10px;
+  margin-top: 4px;
+  justify-content: start;
+}
+#ocrDashboardRoot .dash-boh-power-part {
+  display: inline-flex;
+  gap: 4px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+#ocrDashboardRoot .dash-boh-power-part b {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+#ocrDashboardRoot .dash-boh-power-missing {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+#ocrDashboardRoot .dash-boh-slot-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+#ocrDashboardRoot .dash-boh-slot-chips .dash-boh-slot-badge {
+  margin: 0;
+  border-color: color-mix(in srgb, var(--ff-cyan, var(--brand)) 45%, var(--border));
+  color: var(--text);
+}
+#ocrDashboardRoot .dash-boh-hits {
+  display: grid;
+  gap: 3px;
+}
+#ocrDashboardRoot .dash-boh-hits-label {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+#ocrDashboardRoot .dash-boh-hours {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(15px, 1fr));
+  gap: 2px;
+  max-width: 480px;
+}
+#ocrDashboardRoot .dash-boh-hour {
+  display: grid;
+  place-items: center;
+  height: 18px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--text-muted) 10%, transparent);
+  color: color-mix(in srgb, var(--text-muted) 70%, transparent);
+  font-size: 0.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#ocrDashboardRoot .dash-boh-hour.is-on {
+  background: color-mix(in srgb, var(--ff-gold, #d4a017) 80%, transparent);
+  color: #1b1200;
 }
 #ocrDashboardRoot .dash-boh-consent {
   display: inline-block;
@@ -241,6 +347,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  align-items: center;
 }
 @media (max-width: 768px) {
   #ocrDashboardRoot .dash-comp-schedule-meta,

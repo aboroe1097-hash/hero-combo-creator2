@@ -37,7 +37,7 @@ export const SHEET_PALETTES = Object.freeze({
       footman: '#ef9c89',
       cavalry: '#86c5f4',
       universal: '#f3cf80',
-      mixed: '#f3cf80',
+      mixed: '#b9a2f7',
     },
   }),
   light: Object.freeze({
@@ -56,7 +56,7 @@ export const SHEET_PALETTES = Object.freeze({
       footman: '#a8412c',
       cavalry: '#1f6ea8',
       universal: '#8a6d10',
-      mixed: '#8a6d10',
+      mixed: '#6a4bc4',
     },
   }),
 });
@@ -370,6 +370,117 @@ class Sheet {
     return this.y;
   }
 
+  /**
+   * Troop groups side by side: one column per troop, headed by the troop name
+   * and its count, with that troop's combos stacked as cards down the column.
+   * A column that runs past the page carries on under a repeated header.
+   */
+  comboColumns(groups) {
+    const palette = this.palette;
+    const count = groups.length;
+    const gap = 10;
+    const columnWidth = (this.width - gap * (count - 1)) / count;
+    const headerHeight = 26;
+    const cardGap = 5;
+    const size = Math.min(42, Math.floor((columnWidth - 22) / 3));
+    const portraitGap = Math.max(3, Math.min(6, (columnWidth - 16 - size * 3) / 2));
+    const cardHeight = 22 + size + 22;
+    const columnX = (index) =>
+      this.rtl
+        ? this.left + this.width - columnWidth - index * (columnWidth + gap)
+        : this.left + index * (columnWidth + gap);
+
+    const drawHeaders = () => {
+      const top = this.ensure(headerHeight + cardHeight);
+      const { ctx } = this;
+      groups.forEach((group, index) => {
+        const x = columnX(index);
+        const tone = palette.troops[group.troop] || palette.accent;
+        ctx.fillStyle = palette.raised;
+        roundRect(ctx, x, top, columnWidth, headerHeight - 4, 6);
+        ctx.fill();
+        ctx.fillStyle = tone;
+        roundRect(ctx, x, top, 4, headerHeight - 4, 2);
+        ctx.fill();
+        ctx.font = font(800, 11);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = tone;
+        const countText = String(group.count || '');
+        ctx.font = font(600, 8);
+        const countWidth = Math.min(ctx.measureText(countText).width, columnWidth / 2);
+        ctx.font = font(800, 11);
+        ctx.fillText(
+          ellipsize(ctx, group.heading || '', columnWidth - countWidth - 22),
+          x + 11,
+          top + 15
+        );
+        ctx.font = font(600, 8);
+        ctx.fillStyle = palette.muted;
+        ctx.textAlign = 'right';
+        ctx.fillText(ellipsize(ctx, countText, columnWidth / 2), x + columnWidth - 8, top + 15);
+        ctx.textAlign = 'left';
+      });
+      this.y = top + headerHeight;
+    };
+
+    const drawCard = (combo, x, y, tone) => {
+      const { ctx } = this;
+      ctx.fillStyle = palette.surface;
+      roundRect(ctx, x, y, columnWidth, cardHeight, 7);
+      ctx.fill();
+      ctx.strokeStyle = palette.line;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.fillStyle = tone;
+      roundRect(ctx, x + 7, y + 6, 24, 14, 4);
+      ctx.fill();
+      ctx.fillStyle = palette.onAccent;
+      ctx.font = font(800, 9);
+      ctx.textAlign = 'center';
+      ctx.fillText(ellipsize(ctx, `#${combo.rank ?? ''}`, 22), x + 19, y + 16);
+      ctx.font = font(800, 11);
+      ctx.fillStyle = palette.text;
+      ctx.textAlign = 'right';
+      ctx.fillText(ellipsize(ctx, String(combo.score ?? ''), 50), x + columnWidth - 8, y + 17);
+      ctx.textAlign = 'left';
+
+      const total = size * 3 + portraitGap * 2;
+      const startX = x + (columnWidth - total) / 2;
+      (combo.heroes || []).slice(0, 3).forEach((hero, heroIndex) => {
+        const px = startX + heroIndex * (size + portraitGap);
+        const py = y + 24;
+        drawPortrait(ctx, combo.portraits?.[heroIndex], px, py, size, palette);
+        if (combo.skins?.[heroIndex]) drawSkinBadge(ctx, px + size - 4, py + 4, palette);
+        ctx.font = font(600, 7.5);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = palette.text;
+        wrapLines(ctx, hero, size + portraitGap - 1, 2).forEach((line, lineIndex) => {
+          ctx.fillText(line, px + size / 2, py + size + 9 + lineIndex * 8.5);
+        });
+        ctx.textAlign = 'left';
+      });
+    };
+
+    const rows = Math.max(0, ...groups.map((group) => group.combos.length));
+    drawHeaders();
+    for (let row = 0; row < rows; row += 1) {
+      if (this.y + cardHeight > this.bottom) {
+        this.newPage();
+        drawHeaders();
+      }
+      const top = this.y;
+      groups.forEach((group, index) => {
+        const combo = group.combos[row];
+        if (!combo) return;
+        drawCard(combo, columnX(index), top, palette.troops[group.troop] || palette.accent);
+      });
+      this.y = top + cardHeight + cardGap;
+    }
+    this.y += 4;
+    return this.y;
+  }
+
   /** Hero entries in three columns: portrait, name, the key stats. */
   heroEntries(rows, portraits = []) {
     const palette = this.palette;
@@ -554,6 +665,21 @@ function comboEntries(table) {
   }));
 }
 
+/** Combos tables as troop columns, with portraits resolved and skin marks in place. */
+function drawComboColumns(sheet, blocks, images) {
+  sheet.comboColumns(
+    blocks.map((block) => ({
+      troop: block.troop,
+      heading: block.heading || '',
+      count: block.count || '',
+      combos: comboEntries(block).map((entry) => ({
+        ...entry,
+        portraits: entry.portraits.map((href) => images.get(href) || null),
+      })),
+    }))
+  );
+}
+
 /** Group a combos table into rows of four, with the skin marks in place. */
 function drawComboTable(sheet, table, images) {
   const entries = comboEntries(table);
@@ -657,6 +783,15 @@ export function renderHubPages({
         sheet.dataTable(block.columns || [], block.rows, { footer: block.footer });
         sheet.y += 6;
       }
+    }
+    // Several troop groups of combos print as side-by-side columns.
+    if (subs.length > 1 && subs.every(({ block }) => block.presentation === 'hero-combos')) {
+      drawComboColumns(
+        sheet,
+        subs.map(({ block }) => block),
+        images
+      );
+      continue;
     }
     for (const { block, title } of subs) {
       const tone = block.troop ? palette.troops[block.troop] : palette.accent;

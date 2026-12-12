@@ -18672,11 +18672,42 @@ html[dir='rtl'] .gen-buttons-row {
    have different information density and responsive behavior.
    ============================================================= */
 
+/* Seasons take a full-width row (heading inline, catch-up notes in one row
+   under the pills); paid/free, troops and skins share the row below instead
+   of each filling half the panel beside the tall season block. */
 #generatorSection .generator-filter-panel {
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr) minmax(0, 1fr) !important;
   gap: var(--space-2) !important;
   padding: var(--space-2) !important;
   overflow: visible !important;
+}
+
+#generatorSection .generator-filter-panel > .tool-filter-block.tool-filter-block--season {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-3);
+}
+
+#generatorSection .generator-filter-panel > .tool-filter-block.tool-filter-block--season > h3 {
+  margin: 0 !important;
+  white-space: nowrap;
+}
+
+#generatorSection .generator-filter-panel > .tool-filter-block--season > .season-filter-strip {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#generatorSection .generator-filter-panel > .tool-filter-block.tool-filter-block--skin {
+  grid-column: auto;
+}
+
+#generatorSection .generator-filter-panel > .tool-filter-block--season > .season-catchup-hint {
+  flex: 1 1 100%;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  margin-top: var(--space-2);
 }
 
 #generatorSection .generator-filter-panel > .tool-filter-block {

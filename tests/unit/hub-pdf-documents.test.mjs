@@ -12,6 +12,7 @@ import {
   eligibleCombos,
   filterHeroes,
   groupCombos,
+  comboTroopGroup,
   heroSeasons,
 } from '../../js/hub-pdf/heroes.js';
 import {
@@ -88,7 +89,10 @@ test('skin marks follow the skin-lane choice, hero by hero', () => {
 });
 
 test('the hero list and the skins table carry a portrait for every row', () => {
-  const doc = buildHeroesDocument({ ...defaultHeroChoices(), seasons: ['S1'] }, en);
+  const doc = buildHeroesDocument(
+    { ...defaultHeroChoices(), seasons: ['S1'], include: ['list', 'combos', 'skins'] },
+    en
+  );
   const blocks = doc.sections.flatMap((section) => section.blocks || []);
   const list = blocks.find((block) => block.presentation === 'hero-list');
   assert.equal(list.portraits.length, list.rows.length);
@@ -140,26 +144,6 @@ test('hero filters follow season, troop and access choices', () => {
   assert.ok(heroSeasons().indexOf('X2') < heroSeasons().indexOf('X10'));
 });
 
-test('the hero roster summary totals the rows it lists', () => {
-  const choices = { ...defaultHeroChoices(), seasons: ['S0', 'S1', 'X8'] };
-  const doc = buildHeroesDocument(choices, en);
-  const summary = firstTable(sectionByTitle(doc, en.secRoster).blocks);
-  const rows = tableRows(summary);
-  assert.deepEqual(
-    rows.map((row) => row[0]),
-    ['S0', 'S1', 'X8']
-  );
-  for (let column = 1; column < summary.columns.length; column += 1) {
-    assert.equal(
-      summary.footer[column],
-      rows.reduce((sum, row) => sum + row[column], 0),
-      `${summary.columns[column].label} total`
-    );
-  }
-  assert.equal(summary.footer[1], filterHeroes(choices).length);
-  assert.equal(summary.footer[2] + summary.footer[3], summary.footer[1]);
-});
-
 test('heroes the Atlas has no record for show unknown placement, not a made-up value', () => {
   const missing = allHeroesData.find((hero) => !heroesExtendedData[hero.name]);
   assert.ok(missing, 'fixture: at least one roster hero has no Atlas record');
@@ -194,13 +178,18 @@ test('top combos come from the generator ranking and react to the choices', () =
   const archer = groupCombos({ ...base, troop: 'archer', comboCount: 'all' });
   assert.deepEqual(
     archer.map((group) => group.group),
-    ['archer', 'universal']
+    ['archer']
   );
-  const total = groupCombos({ ...base, comboCount: 'all' }).reduce(
-    (sum, group) => sum + group.combos.length,
-    0
+  const groups = groupCombos({ ...base, comboCount: 'all' });
+  assert.deepEqual(
+    groups.map((group) => group.group),
+    ['mixed', 'archer', 'footman', 'cavalry'],
+    'the sheet prints the four troop columns, without the any-troop lanes'
   );
-  assert.equal(total, combos.length, 'every eligible combo lands in exactly one troop group');
+  const heroByName = new Map(allHeroesData.map((hero) => [hero.name, hero]));
+  const printable = combos.filter((combo) => comboTroopGroup(combo, heroByName) !== 'universal');
+  const total = groups.reduce((sum, group) => sum + group.combos.length, 0);
+  assert.equal(total, printable.length, 'every printed combo lands in exactly one troop column');
   assert.ok(rankedCombos.length >= combos.length);
 });
 
@@ -208,9 +197,14 @@ test('hero sections follow the include choices and the detail level', () => {
   const summary = buildHeroesDocument({ ...defaultHeroChoices(), include: ['combos'] }, en);
   assert.deepEqual(
     summary.sections.map((section) => section.title),
-    [en.secRoster, en.secCombos]
+    [en.secCombos]
   );
-  const full = buildHeroesDocument(defaultHeroChoices(), en, { detail: 'full' });
+  assert.deepEqual(defaultHeroChoices().include, ['combos'], 'the report is combos by default');
+  const full = buildHeroesDocument(
+    { ...defaultHeroChoices(), include: ['list', 'combos', 'skins'] },
+    en,
+    { detail: 'full' }
+  );
   assert.ok(sectionByTitle(full, en.secSkills), 'full detail adds hero skills');
   assert.ok(sectionByTitle(full, en.secHeroList).subsections.length > 1, 'grouped by season');
 });
