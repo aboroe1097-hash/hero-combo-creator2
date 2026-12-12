@@ -241,7 +241,9 @@ const LIMITS = {
   // locales) bring it to 12140.4 KiB. Retain ~6 KiB.
   // 16.7.5: the building-hit hours question (page, admin, model, 13-locale
   // copy) measures 12146.1 KiB. Retain ~4 KiB.
-  totalJsBytes: 12150 * 1024,
+  // 16.7.9: the combo sheet's troop columns, the admin signup power/hours view
+  // and its 12-locale copy measure 12157.5 KiB. Retain ~4.5 KiB.
+  totalJsBytes: 12162 * 1024,
   // Specialization Towers, Skin Atlas, and the player/Admin All-Star surfaces
   // ship as lazy CSS chunks without changing the primary route's initial CSS
   // graph. The touch-safe Specialization inspector, mobile command view, and
@@ -387,7 +389,8 @@ const LIMITS = {
   // stalled for players (blank picker tiles): 160 px WebP, ~5 KB each, 127.6 KB
   // in all, plus the redrawn Dragonite icon. The audited artifact measures
   // 33,916.7 KiB. Retain roughly 13 KiB.
-  totalDeployBytes: 33930 * 1024,
+  // 16.7.9 (combo sheet columns, admin signup view): 33,942.8 KiB. Retain ~7 KiB.
+  totalDeployBytes: 33950 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.

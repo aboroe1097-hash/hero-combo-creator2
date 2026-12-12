@@ -1,10 +1,19 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.8";
+export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.9";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "16.7.9",
+    "date": "2026-12-12",
+    "highlights": [
+      "The Heroes & Combos sheet is now just the top combos, in four side-by-side columns: Mixed troops, Archers, Footmen and Cavalry. The roster summary table, the \"Any troop\" group and the skins pages are gone from the default sheet, Mixed has its own violet colour, and the header na…",
+      "VTS Admin signups list: each player shows their total power with a troops / heroes / tech / buildings / dragon / specialty breakdown, their level and how they signed up; the list is sorted strongest first with a one-line summary (signups, average power, public-board count). Buil…",
+      "Combo Generator: the filter header is tighter. Seasons take one row with their catch-up notes underneath, and Paid/Free, Troops and Skins share the row below instead of leaving large empty boxes."
+    ]
+  },
   {
     "version": "16.7.8",
     "date": "2026-12-11",
@@ -80,18 +89,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "Velo 1.1 is easier to talk with and more creative: it reads quick, misspelled or mixed-language messages without asking you to rephrase, replies briefly to casual chat, and writes alliance posts such as rally calls, recruitment posts, welcomes and event reminders (with placehold…",
       "VTS Admin moves \"Clear Active Workspace\" into a \"More\" menu with a clear warning, away from Upload, Export and Refresh.",
       "Admin hit-value charts scale to the actual hits instead of putting every million-scale hit in a single \"100K+\" bar."
-    ]
-  },
-  {
-    "version": "16.6.20",
-    "date": "2026-11-28",
-    "highlights": [
-      "Prepare Competition #13: VtsScore, the growth board, Velo and VTS Admin name Competition #13 in every language, and a superadmin starts a fresh competition-13 season so #12's signups stay separate. The schedule panel adds a one-month default; members unlock again once the new se…",
-      "Require a signed-in Admin for screenshot OCR; the OCR service no longer accepts requests from any visitor, and its rate limit now holds across all servers.",
-      "Shared Eden map links can no longer inject page content through guild, team, time, note or plan names; existing saved plans are cleaned on load.",
-      "Each browser can cast Eden ballots under at most three member names per season, and Admin vote review flags ballots from a browser that voted under several names or whose account plays under a different name.",
-      "Royal Bounty figures and Throne icons now fall back correctly when an image fails to load.",
-      "A hub tab tapped while the page is still starting now opens once the app is ready."
     ]
   }
 ].map((release) =>

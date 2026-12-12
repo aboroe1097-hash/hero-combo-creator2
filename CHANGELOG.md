@@ -2,6 +2,12 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 16.7.9 - 2026-12-12
+
+- The Heroes & Combos sheet is now just the top combos, in four side-by-side columns: Mixed troops, Archers, Footmen and Cavalry. The roster summary table, the "Any troop" group and the skins pages are gone from the default sheet, Mixed has its own violet colour, and the header names the season range (for example "S0–X12") instead of "All seasons". The hero list and skins can still be added from the form.
+- VTS Admin signups list: each player shows their total power with a troops / heroes / tech / buildings / dragon / specialty breakdown, their level and how they signed up; the list is sorted strongest first with a one-line summary (signups, average power, public-board count). Building-hit hours are a compact 24-hour strip instead of a chip per hour, and the "No dead values" flag only appears when the competition's form asks for dead troops (Competition #13 does not).
+- Combo Generator: the filter header is tighter. Seasons take one row with their catch-up notes underneath, and Paid/Free, Troops and Skins share the row below instead of leaving large empty boxes.
+
 ## 16.7.8 - 2026-12-11
 
 - On desktop Eden season pages, the candidate stats in the vote panel now show two per row instead of five squeezed into the side column, so every tile is readable and each "i" info button can be tapped.

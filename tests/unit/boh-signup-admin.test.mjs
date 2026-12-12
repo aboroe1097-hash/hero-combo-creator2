@@ -15,12 +15,15 @@ import {
   bohSignupAdminSlotProblem,
   buildBohSignupAdminRequest,
   deleteBohSignup,
+  bohSignupAsksDeadTroops,
+  compactPower,
   renderBohSignupRows,
   isGrowthBoardVisible,
   saveBohSignupSeasonConfig,
   saveGrowthBoardVisibility,
   toggleOrderedSlot,
 } from '../../js/boh-signup-admin.js';
+import { CURRENT_COMPETITION } from '../../js/competition-current.js';
 import { COMPETITION_BOH_SLOTS } from '../../js/competition-schedule.js';
 import {
   BOH_SIGNUP_REQUIRED_DOCUMENT_KEYS,
@@ -895,7 +898,7 @@ test('the signup list shows each signup’s slots in order and its consent', () 
   assert.match(html, /class="dash-boh-consent is-public">Public board</);
   assert.match(html, /class="dash-boh-consent">Private</);
   assert.match(html, /Times \(game time\)/);
-  assert.match(html, />Source</);
+  assert.match(html, />Power</);
 });
 
 test('the signup list renders an edit action per row', () => {
@@ -931,7 +934,7 @@ test('the signup list renders an edit action per row', () => {
   assert.doesNotMatch(renderBohSignupRows(signups, t), /data-boh-signup-delete/);
   assert.match(html, /Bil\./);
   assert.match(html, /MalakAbo/);
-  assert.match(html, /<td>2<\/td>/);
+  assert.match(html, /Rev\. 2/);
   assert.equal(
     renderBohSignupRows([], (key) => key).includes('dash-empty'),
     true,
@@ -991,8 +994,68 @@ test('the signup list flags rows whose dead-troop values were never entered', ()
   );
   // The untouched editor saves an all-zero map and a hand-filed row saves
   // none: both understate the player, so both are flagged.
-  assert.match(html, /NoDead<br><span class="dash-boh-dead-missing">No dead values<\/span>/);
-  assert.doesNotMatch(html, /HasDead<br><span class="dash-boh-dead-missing">/);
+  const rowOf = (markup, name) =>
+    markup.split('<tr>').find((row) => row.includes(`>${name}</span>`)) || '';
+  assert.match(rowOf(html, 'NoDead'), /class="dash-boh-dead-missing">No dead values</);
+  assert.doesNotMatch(rowOf(html, 'HasDead'), /dash-boh-dead-missing/);
+  // A template that never asks for dead troops (Competition #13) shows no flag.
+  const quiet = renderBohSignupRows(
+    [{ submissionUid: 'u1', uid: 'u1', gameName: 'NoDead', revision: 1 }],
+    (key, _vars, fallback) => fallback || key,
+    { deadTroops: false }
+  );
+  assert.doesNotMatch(quiet, /dash-boh-dead-missing/);
+  assert.equal(bohSignupAsksDeadTroops(CURRENT_COMPETITION.seasonId), false);
+  assert.equal(bohSignupAsksDeadTroops('competition-12'), true);
+});
+
+test('the signup list shows powers, sorts by total power and draws the building-hit hours', () => {
+  const t = (key, _vars, fallback) => fallback || key;
+  const html = renderBohSignupRows(
+    [
+      {
+        submissionUid: 'weak',
+        uid: 'weak',
+        gameName: 'Weak',
+        revision: 1,
+        stats: { totalCastlePower: 412_345_678, troopPower: 150_000_000, rocLevel: 28 },
+        commitment: { bohTimeSlots: ['+8'], buildingHitSlots: ['+0', '+12', '+23'] },
+      },
+      { submissionUid: 'none', uid: 'none', gameName: 'NoPowers', revision: 1 },
+      {
+        submissionUid: 'strong',
+        uid: 'strong',
+        gameName: 'Strong',
+        revision: 3,
+        stats: { totalCastlePower: 1_234_567_890, heroCombatPower: 220_000_000 },
+        commitment: { publicComparisonConsent: true },
+      },
+    ],
+    t
+  );
+  const order = ['Strong', 'Weak', 'NoPowers'].map((name) => html.indexOf(`>${name}</span>`));
+  assert.ok(order.every((index) => index > 0));
+  assert.deepEqual(
+    [...order].sort((a, b) => a - b),
+    order,
+    'strongest first, no powers last'
+  );
+  assert.match(html, /class="dash-boh-power-total"[^>]*>1\.23B</);
+  assert.match(html, /class="dash-boh-power-total"[^>]*>412\.3M</);
+  assert.match(html, /<span>Troops<\/span><b>150M<\/b>/);
+  assert.match(html, /<span>Heroes<\/span><b>220M<\/b>/);
+  assert.match(html, /No powers yet/);
+  assert.match(html, /Lv 28 · Member form · Rev\. 1/);
+  // 24 hour cells per strip, the chosen ones lit, in game time.
+  const strip = html.slice(html.indexOf('dash-boh-hours'));
+  assert.equal((strip.match(/class="dash-boh-hour/g) || []).length, 24);
+  assert.equal((strip.match(/class="dash-boh-hour is-on"/g) || []).length, 3);
+  assert.match(html, /aria-label="Building hits · 3 h: 00:00, 12:00, 23:00"/);
+  assert.doesNotMatch(html, /Hits 00:00/, 'the hours are a strip, not one chip each');
+  assert.match(html, /3 signups · average power 823\.5M · 1 on the public board/);
+  assert.equal(compactPower(999), '999');
+  assert.equal(compactPower(15_500), '15.5K');
+  assert.equal(compactPower(0), '');
 });
 
 test('the growth-board switch merges one flag and defaults to shown', async () => {
