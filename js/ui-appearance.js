@@ -1,0 +1,295 @@
+// Appearance panel (16.7.10), modelled on Panelo UI's free Appearance Settings
+// pattern: pick the Modern (Panelo) or Classic look, an accent colour and a
+// density. Choices live in localStorage and js/theme-prepaint.js applies them
+// before first paint; this file only renders the panel and updates them live.
+(function installAppearancePanel(global) {
+  'use strict';
+
+  var doc = global.document;
+  if (!doc || doc.getElementById('uiAppearanceTrigger')) return;
+
+  var STORAGE = { style: 'vts_ui_style', accent: 'vts_ui_accent', density: 'vts_ui_density' };
+  var DEFAULT_ACCENT = '#38bdf8';
+  var SWATCHES = [
+    ['sky', '#38bdf8'],
+    ['violet', '#a78bfa'],
+    ['emerald', '#34d399'],
+    ['amber', '#fbbf24'],
+    ['rose', '#fb7185'],
+  ];
+
+  // Self-contained copy so the panel needs no change to the core catalogs.
+  var COPY = {
+    en: ['Appearance', 'Choose how the toolkit looks on this device.', 'Look', 'Modern', 'Classic', 'Accent color', 'Custom', 'Density', 'Comfortable', 'Compact', 'Accent and density apply to the Modern look.', 'Sky', 'Violet', 'Emerald', 'Amber', 'Rose'],
+    es: ['Apariencia', 'Elige cómo se ve la herramienta en este dispositivo.', 'Estilo', 'Moderno', 'Clásico', 'Color de acento', 'Personalizado', 'Densidad', 'Cómoda', 'Compacta', 'El acento y la densidad se aplican al estilo Moderno.', 'Cielo', 'Violeta', 'Esmeralda', 'Ámbar', 'Rosa'],
+    pt: ['Aparência', 'Escolha como a ferramenta aparece neste dispositivo.', 'Estilo', 'Moderno', 'Clássico', 'Cor de destaque', 'Personalizada', 'Densidade', 'Confortável', 'Compacta', 'Destaque e densidade valem para o estilo Moderno.', 'Céu', 'Violeta', 'Esmeralda', 'Âmbar', 'Rosa'],
+    de: ['Darstellung', 'Lege fest, wie das Toolkit auf diesem Gerät aussieht.', 'Stil', 'Modern', 'Klassisch', 'Akzentfarbe', 'Eigene', 'Dichte', 'Bequem', 'Kompakt', 'Akzent und Dichte gelten für den modernen Stil.', 'Himmel', 'Violett', 'Smaragd', 'Bernstein', 'Rose'],
+    fr: ['Apparence', 'Choisissez l’apparence de l’outil sur cet appareil.', 'Style', 'Moderne', 'Classique', 'Couleur d’accent', 'Personnalisée', 'Densité', 'Confortable', 'Compacte', 'L’accent et la densité s’appliquent au style Moderne.', 'Ciel', 'Violet', 'Émeraude', 'Ambre', 'Rose'],
+    hr: ['Izgled', 'Odaberite kako alat izgleda na ovom uređaju.', 'Stil', 'Moderni', 'Klasični', 'Boja naglaska', 'Prilagođena', 'Gustoća', 'Udobna', 'Zbijena', 'Naglasak i gustoća vrijede za moderni stil.', 'Nebo', 'Ljubičasta', 'Smaragdna', 'Jantar', 'Ružičasta'],
+    tr: ['Görünüm', 'Aracın bu cihazda nasıl görüneceğini seçin.', 'Stil', 'Modern', 'Klasik', 'Vurgu rengi', 'Özel', 'Yoğunluk', 'Rahat', 'Sıkı', 'Vurgu ve yoğunluk Modern stilde geçerlidir.', 'Gök', 'Mor', 'Zümrüt', 'Kehribar', 'Gül'],
+    ru: ['Внешний вид', 'Выберите, как инструмент выглядит на этом устройстве.', 'Стиль', 'Современный', 'Классический', 'Акцентный цвет', 'Свой', 'Плотность', 'Свободная', 'Компактная', 'Акцент и плотность действуют в современном стиле.', 'Небо', 'Фиолетовый', 'Изумруд', 'Янтарь', 'Роза'],
+    id: ['Tampilan', 'Pilih tampilan alat ini di perangkat ini.', 'Gaya', 'Modern', 'Klasik', 'Warna aksen', 'Kustom', 'Kepadatan', 'Nyaman', 'Ringkas', 'Aksen dan kepadatan berlaku untuk gaya Modern.', 'Langit', 'Ungu', 'Zamrud', 'Amber', 'Mawar'],
+    zh: ['外观', '选择此设备上工具的显示方式。', '风格', '现代', '经典', '强调色', '自定义', '密度', '舒适', '紧凑', '强调色和密度仅适用于现代风格。', '天蓝', '紫罗兰', '翡翠', '琥珀', '玫瑰'],
+    ar: ['المظهر', 'اختر شكل الأداة على هذا الجهاز.', 'النمط', 'حديث', 'كلاسيكي', 'لون التمييز', 'مخصص', 'الكثافة', 'مريحة', 'مضغوطة', 'يُطبَّق لون التمييز والكثافة على النمط الحديث.', 'سماوي', 'بنفسجي', 'زمردي', 'كهرماني', 'وردي'],
+    kr: ['화면 설정', '이 기기에서 도구가 보이는 방식을 선택하세요.', '스타일', '모던', '클래식', '강조 색상', '사용자 지정', '밀도', '여유', '촘촘', '강조 색상과 밀도는 모던 스타일에 적용됩니다.', '하늘', '보라', '에메랄드', '앰버', '로즈'],
+    it: ['Aspetto', 'Scegli come appare lo strumento su questo dispositivo.', 'Stile', 'Moderno', 'Classico', 'Colore di accento', 'Personalizzato', 'Densità', 'Comoda', 'Compatta', 'Accento e densità valgono per lo stile Moderno.', 'Cielo', 'Viola', 'Smeraldo', 'Ambra', 'Rosa'],
+  };
+  var KEYS = ['title', 'subtitle', 'look', 'modern', 'classic', 'accent', 'custom', 'density', 'comfortable', 'compact', 'note', 'sky', 'violet', 'emerald', 'amber', 'rose'];
+
+  function currentLanguage() {
+    var lang = '';
+    try {
+      lang = global.localStorage.getItem('vts_hero_lang') || '';
+    } catch (e) {
+      lang = '';
+    }
+    if (!COPY[lang]) lang = (doc.documentElement.getAttribute('lang') || 'en').slice(0, 2).toLowerCase();
+    if (lang === 'ko') lang = 'kr';
+    return COPY[lang] ? lang : 'en';
+  }
+
+  function t(key) {
+    return COPY[currentLanguage()][KEYS.indexOf(key)] || COPY.en[KEYS.indexOf(key)];
+  }
+
+  function read(key) {
+    try {
+      return global.localStorage.getItem(STORAGE[key]);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function write(key, value) {
+    try {
+      if (value === null) global.localStorage.removeItem(STORAGE[key]);
+      else global.localStorage.setItem(STORAGE[key], value);
+    } catch (e) {
+      // The choice still applies for this visit.
+    }
+  }
+
+  function accentForeground(hex) {
+    var channel = function (offset) {
+      var c = parseInt(hex.slice(offset, offset + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    };
+    var luminance = 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
+    return luminance > 0.3 ? '#04121f' : '#ffffff';
+  }
+
+  function state() {
+    var accent = read('accent');
+    return {
+      style: read('style') === 'classic' ? 'classic' : 'panelo',
+      accent: /^#[0-9a-f]{6}$/i.test(accent || '') ? accent.toLowerCase() : DEFAULT_ACCENT,
+      density: read('density') === 'compact' ? 'compact' : 'comfortable',
+    };
+  }
+
+  function apply(next) {
+    var root = doc.documentElement;
+    root.setAttribute('data-ui-style', next.style);
+    if (next.density === 'compact') root.setAttribute('data-ui-density', 'compact');
+    else root.removeAttribute('data-ui-density');
+    if (next.accent === DEFAULT_ACCENT) {
+      root.style.removeProperty('--pn-accent-user');
+      root.style.removeProperty('--pn-accent-user-fg');
+    } else {
+      root.style.setProperty('--pn-accent-user', next.accent);
+      root.style.setProperty('--pn-accent-user-fg', accentForeground(next.accent));
+    }
+  }
+
+  function el(tag, attrs, children) {
+    var node = doc.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (name) {
+      if (name === 'text') node.textContent = attrs[name];
+      else node.setAttribute(name, attrs[name]);
+    });
+    (children || []).forEach(function (child) {
+      node.appendChild(child);
+    });
+    return node;
+  }
+
+  var trigger = el('button', {
+    id: 'uiAppearanceTrigger',
+    type: 'button',
+    class: 'ui-appearance-trigger',
+    'aria-haspopup': 'dialog',
+    'aria-expanded': 'false',
+    'aria-controls': 'uiAppearancePanel',
+  });
+  trigger.innerHTML =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
+    '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.9 1.4-1.8l-.4-1a1.6 1.6 0 0 1 1.5-2.2H17a4 4 0 0 0 4-4c0-5-4-9-9-9Z"/>' +
+    '<circle cx="7.5" cy="11" r="1.2" fill="currentColor" stroke="none"/><circle cx="10.5" cy="7.2" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="7.8" r="1.2" fill="currentColor" stroke="none"/></svg>';
+
+  var panel = el('div', {
+    id: 'uiAppearancePanel',
+    class: 'ui-appearance-panel',
+    role: 'dialog',
+    'aria-modal': 'false',
+    'aria-labelledby': 'uiAppearanceTitle',
+    hidden: '',
+  });
+
+  function segment(name, options, selected, onPick) {
+    var group = el('div', { class: 'ui-appearance-segment', role: 'group', 'data-ui-setting': name });
+    options.forEach(function (option) {
+      var button = el('button', {
+        type: 'button',
+        'data-value': option,
+        'aria-pressed': String(option === selected),
+        text: t(option === 'panelo' ? 'modern' : option),
+      });
+      button.addEventListener('click', function () {
+        onPick(option);
+      });
+      group.appendChild(button);
+    });
+    return group;
+  }
+
+  function render() {
+    var current = state();
+    var labelId = function (name) {
+      return 'uiAppearance' + name + 'Label';
+    };
+    panel.textContent = '';
+    panel.appendChild(el('p', { id: 'uiAppearanceTitle', class: 'ui-appearance-title', text: t('title') }));
+    panel.appendChild(el('p', { class: 'ui-appearance-subtitle', text: t('subtitle') }));
+
+    var lookGroup = el('div', { class: 'ui-appearance-group' }, [
+      el('span', { id: labelId('Look'), class: 'ui-appearance-label', text: t('look') }),
+    ]);
+    var look = segment('style', ['panelo', 'classic'], current.style, function (value) {
+      write('style', value === 'classic' ? 'classic' : null);
+      update();
+    });
+    look.setAttribute('aria-labelledby', labelId('Look'));
+    lookGroup.appendChild(look);
+    panel.appendChild(lookGroup);
+
+    var swatches = el('div', { class: 'ui-appearance-swatches', role: 'group', 'aria-labelledby': labelId('Accent') });
+    var matchedPreset = false;
+    SWATCHES.forEach(function (swatch) {
+      var pressed = swatch[1] === current.accent;
+      if (pressed) matchedPreset = true;
+      var button = el('button', {
+        type: 'button',
+        class: 'ui-appearance-swatch',
+        style: '--swatch:' + swatch[1],
+        'data-accent': swatch[1],
+        'aria-label': t(swatch[0]),
+        title: t(swatch[0]),
+        'aria-pressed': String(pressed),
+      });
+      button.addEventListener('click', function () {
+        write('accent', swatch[1] === DEFAULT_ACCENT ? null : swatch[1]);
+        update();
+      });
+      swatches.appendChild(button);
+    });
+    var picker = el('input', {
+      type: 'color',
+      value: current.accent,
+      'aria-label': t('custom'),
+      'data-accent-custom': '',
+    });
+    picker.addEventListener('change', function () {
+      write('accent', picker.value.toLowerCase());
+      update();
+    });
+    var customLabel = el('label', { class: 'ui-appearance-custom' }, [picker]);
+    customLabel.appendChild(doc.createTextNode(t('custom')));
+    if (!matchedPreset) customLabel.setAttribute('data-active', 'true');
+    swatches.appendChild(customLabel);
+    panel.appendChild(
+      el('div', { class: 'ui-appearance-group' }, [
+        el('span', { id: labelId('Accent'), class: 'ui-appearance-label', text: t('accent') }),
+        swatches,
+      ])
+    );
+
+    var densityGroup = el('div', { class: 'ui-appearance-group' }, [
+      el('span', { id: labelId('Density'), class: 'ui-appearance-label', text: t('density') }),
+    ]);
+    var density = segment('density', ['comfortable', 'compact'], current.density, function (value) {
+      write('density', value === 'compact' ? 'compact' : null);
+      update();
+    });
+    density.setAttribute('aria-labelledby', labelId('Density'));
+    densityGroup.appendChild(density);
+    panel.appendChild(densityGroup);
+    panel.appendChild(el('p', { class: 'ui-appearance-note', text: t('note') }));
+
+    trigger.setAttribute('aria-label', t('title'));
+    trigger.setAttribute('title', t('title'));
+  }
+
+  function update() {
+    apply(state());
+    var focusedValue = doc.activeElement && panel.contains(doc.activeElement)
+      ? doc.activeElement.getAttribute('data-value') || doc.activeElement.getAttribute('data-accent')
+      : null;
+    render();
+    if (focusedValue) {
+      var again = panel.querySelector('[data-value="' + focusedValue + '"], [data-accent="' + focusedValue + '"]');
+      if (again) again.focus();
+    }
+  }
+
+  function position() {
+    var box = trigger.getBoundingClientRect();
+    var width = panel.offsetWidth || 320;
+    var left = Math.min(Math.max(12, box.right - width), global.innerWidth - width - 12);
+    panel.style.top = Math.round(box.bottom + 8) + 'px';
+    panel.style.left = Math.round(Math.max(12, left)) + 'px';
+  }
+
+  function open() {
+    render();
+    panel.hidden = false;
+    trigger.setAttribute('aria-expanded', 'true');
+    position();
+    var first = panel.querySelector('button[aria-pressed="true"]');
+    if (first) first.focus();
+  }
+
+  function close(returnFocus) {
+    if (panel.hidden) return;
+    panel.hidden = true;
+    trigger.setAttribute('aria-expanded', 'false');
+    if (returnFocus) trigger.focus();
+  }
+
+  trigger.addEventListener('click', function () {
+    if (panel.hidden) open();
+    else close(false);
+  });
+  doc.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !panel.hidden) close(true);
+  });
+  doc.addEventListener('pointerdown', function (event) {
+    if (!panel.hidden && !panel.contains(event.target) && !trigger.contains(event.target)) close(false);
+  });
+  global.addEventListener('resize', function () {
+    if (!panel.hidden) position();
+  });
+
+  function mount() {
+    var themeToggle = doc.getElementById('themeToggle');
+    if (!themeToggle || !themeToggle.parentNode) return;
+    themeToggle.parentNode.insertBefore(trigger, themeToggle.nextSibling);
+    doc.body.appendChild(panel);
+    render();
+    new MutationObserver(function () {
+      render();
+    }).observe(doc.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
+
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', mount, { once: true });
+  else mount();
+})(window);

@@ -87,6 +87,7 @@ const copyFiles = [
   'js/loader-v14.js',
   'js/shell-v14.js',
   'js/standalone-language-v14.js',
+  'js/ui-appearance.js',
 ];
 const copyDest = {
   'public/404.html': '404.html',
@@ -103,6 +104,7 @@ const copyDest = {
   'js/loader-v14.js': 'js/loader-v14.js',
   'js/shell-v14.js': 'js/shell-v14.js',
   'js/standalone-language-v14.js': 'js/standalone-language-v14.js',
+  'js/ui-appearance.js': 'js/ui-appearance.js',
 };
 
 function copyRecursive(src, dest) {
