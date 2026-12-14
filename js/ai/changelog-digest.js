@@ -1,17 +1,25 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.10";
+export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.11";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
   {
-    "version": "16.7.10",
-    "date": "2026-12-12",
+    "version": "16.7.11",
+    "date": "2026-12-14",
     "highlights": [
       "Eden Hub: the Eden Playbook is now the first sub-tab and the landing page until the season's board is published. Clicking \"Current Season\" always opens now: before the public board is up it shows \"Eden X8 is underway\" (or \"coming soon\" while the season is still being set up) wit…",
       "Eden Playbook: tick off each phase's tasks (remembered on this device), a progress ring shows how far you are with a \"Continue\" button to the next unfinished phase, and every phase has previous/next buttons. A new \"Season Strategy\" view turns the community Eden guide into a step…",
       "Eden Operations Lab: a clear three-step flow (choose your role, start the next operation, fill in the planner). Pick Builder, Tiler or Attacker to see only your operations, an \"Up next\" card starts the next unfinished one, operations are grouped into Opening, Growth and War colu…"
+    ]
+  },
+  {
+    "version": "16.7.10",
+    "date": "2026-12-12",
+    "highlights": [
+      "New look across the toolkit, inspired by modern dashboard design: flat cards with thin borders, calmer colours, cleaner headings, quieter header buttons, segmented hub tabs and filter chips that light up softly when selected. The Combo Generator, Heroes, Research, Eden pages, Ar…",
+      "New Appearance button (palette icon) next to the theme toggle: pick Modern or Classic, choose an accent colour (five presets or any custom colour) and switch between comfortable and compact spacing. Your choice stays on this device; Classic brings back the previous look exactly."
     ]
   },
   {
@@ -79,13 +87,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "The ready-made PDFs on the downloads page match the site: a dark header with the VTS 1097 crest, the site's heading font, navy table heads with gold labels, coloured troop dots and a \"Paid\" badge. Text columns line up on the left, repeated tables keep the same column widths, sho…",
       "X8 Lofty Legion research costs Courage Medals, not War Badges, and its costs were checked level by level against the community ROE TECH 2.0 sheet: Perfect Cooperation, Enhancement Master and Fighting Back levels 16 and 20, Steel Shield, Horse Armour and Gauntlets levels 28 and 2…",
       "Dragon Blood Blessing unlocks at the start of Eden SX2; Raider Legion no longer needs to be maxed."
-    ]
-  },
-  {
-    "version": "16.7.1",
-    "date": "2026-12-11",
-    "highlights": [
-      "On phones, the Velo button at the bottom of the home tab no longer hides itself as you scroll down to it."
     ]
   }
 ].map((release) =>

@@ -366,6 +366,31 @@
   }
 })();
 
+// Panelo look (16.7.10): style, accent and density chosen in the Appearance
+// panel (js/ui-appearance.js). Applied before paint so neither look flashes.
+(function applyStoredAppearanceBeforePaint() {
+  try {
+    var root = document.documentElement;
+    var style = localStorage.getItem('vts_ui_style');
+    root.setAttribute('data-ui-style', style === 'classic' ? 'classic' : 'panelo');
+    if (localStorage.getItem('vts_ui_density') === 'compact') {
+      root.setAttribute('data-ui-density', 'compact');
+    }
+    var accent = localStorage.getItem('vts_ui_accent') || '';
+    if (/^#[0-9a-f]{6}$/i.test(accent)) {
+      var channel = function (offset) {
+        var c = parseInt(accent.slice(offset, offset + 2), 16) / 255;
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      };
+      var luminance = 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
+      root.style.setProperty('--pn-accent-user', accent);
+      root.style.setProperty('--pn-accent-user-fg', luminance > 0.3 ? '#04121f' : '#ffffff');
+    }
+  } catch (e) {
+    // Sandboxed storage keeps the default Panelo look.
+  }
+})();
+
 (function applyEmbeddedStateBeforePaint() {
   try {
     if (

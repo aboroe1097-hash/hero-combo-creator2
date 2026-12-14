@@ -173,11 +173,14 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 427 since 16.5.0 Phase 0: removing the unconsumed .u-* utilities from
   // atmosphere.css and four dead compatibility tokens from _tokens.css measured
   // 431,155 -> 428,135 bytes, so the ceiling drops by the verified reclaim.
-  assert.match(sizeCheck, /entryCssBytes: 427 \* 1024/);
-  assert.match(sizeCheck, /totalCssBytes: 1635 \* 1024/);
+  // 447 since 16.7.10: the Panelo look's shared layer measures 445.2 KiB.
+  assert.match(sizeCheck, /entryCssBytes: 447 \* 1024/);
+  // 1641 since 16.7.11: the Panelo layer and Season Strategy styles measure 1637.4 KiB.
+  assert.match(sizeCheck, /totalCssBytes: 1641 \* 1024/);
   // 33480 since 16.6.20: PDFs embed pinned fonts and measure the same everywhere.
-  // 34112 since 16.7.10: the audited artifact measures 34,106.2 KiB.
-  assert.match(sizeCheck, /totalDeployBytes: 34112 \* 1024/);
+  // 33990 since 16.7.10: the Panelo look and Appearance panel measure 33,982.0 KiB.
+  // 34152 since 16.7.11: the Eden Season Strategy release measures 34,147.9 KiB.
+  assert.match(sizeCheck, /totalDeployBytes: 34152 \* 1024/);
   // 736 since the 2027 signup revival: sharing js/all-star-boh-model.js between
   // the member route, the admin dashboard and the AI public-data adapter emits
   // two chunks no single route owned before (measured 733 files, three spare).
@@ -186,10 +189,12 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // and the shared game-time parser; raised by the minimum.
   // 16.5.13: +12 measured chunks for the lazy Velo tools, raised by the minimum.
   // 16.6.19 adds one shared lazy member-power editor chunk (862 measured);
-  // 16.7.10 adds the lazy Season Strategy view and its locale packs (902 measured).
-  assert.match(sizeCheck, /deployFileCount: 902/);
+  // 16.7.4 adds the 26 vendored ImgBB hero portraits (888 measured).
+  // 16.7.10 adds js/ui-appearance.js (889 measured).
+  // 16.7.11 adds the lazy Season Strategy view and its locale packs (903 measured).
+  assert.match(sizeCheck, /deployFileCount: 903/);
   assert.match(sizeCheck, /'profile\.html': \{ desktop: 25 \* 1024, mobile: 25 \* 1024 \}/);
-  assert.match(sizeCheck, /'arcade\.html': \{ desktop: 463 \* 1024, mobile: 585 \* 1024 \}/);
+  assert.match(sizeCheck, /'arcade\.html': \{ desktop: 481 \* 1024, mobile: 585 \* 1024 \}/);
   assert.match(
     sizeCheck,
     /'battle-simulator\.html': \{ desktop: 67 \* 1024, mobile: 67 \* 1024 \}/
