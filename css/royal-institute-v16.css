@@ -15,6 +15,7 @@
   --ri-gold: #f4cb4d;
   --ri-success: var(--rv-success, #5eead4);
   --ri-radius: var(--rv-radius, 18px);
+  --ri-section-radius: 16px;
   margin: 0 0 18px;
   color: var(--ri-text);
 }
@@ -301,7 +302,7 @@
   display: grid;
   gap: 8px;
   border: 1px solid var(--ri-border);
-  border-radius: 14px;
+  border-radius: var(--ri-section-radius);
   background: var(--ri-surface-soft);
   padding: 10px;
 }
@@ -322,6 +323,7 @@
 .ri-section-head p {
   color: var(--ri-muted);
   font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .ri-section-actions {
@@ -346,7 +348,8 @@
   grid-template-columns: 26px minmax(0, 1fr) auto minmax(92px, auto);
   align-items: center;
   gap: 8px;
-  border-radius: 10px;
+  /* Concentric with the section: its radius minus the 10px inset. */
+  border-radius: max(4px, calc(var(--ri-section-radius) - 10px));
   padding: 6px 4px;
 }
 
@@ -485,6 +488,7 @@
   --ri-accent-soft: var(--pn-accent-soft);
   --ri-gold: var(--pn-accent-ink);
   --ri-radius: var(--pn-r-xl);
+  --ri-section-radius: var(--pn-r-lg);
 }
 
 :root[data-ui-style='panelo'] .ri-panel {
@@ -516,9 +520,9 @@
   display: grid;
   gap: 10px;
   border: 1px solid var(--ri-border-strong);
-  border-radius: 14px;
+  border-radius: var(--ri-section-radius);
   background: var(--ri-accent-soft);
-  padding: 12px;
+  padding: 8px;
 }
 
 .ri-sss header {
@@ -555,7 +559,8 @@
   align-content: start;
   gap: 6px;
   border: 1px solid var(--ri-border);
-  border-radius: 12px;
+  /* Concentric with the board: its radius minus the 8px inset. */
+  border-radius: max(4px, calc(var(--ri-section-radius) - 8px));
   background: var(--ri-surface);
   padding: 10px;
 }

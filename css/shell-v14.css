@@ -1940,23 +1940,30 @@ body.shell-more-open #app .tool-nav-inner {
   mix-blend-mode: normal;
 }
 
+/* 17.0.0: both states stay on screen and crossfade, and the panel's size
+   change rides the shared spring, so a switch never snaps or slides. */
+::view-transition-group(vts-panel) {
+  animation-duration: var(--vts-spring-duration, 420ms);
+  animation-timing-function: var(--vts-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
 ::view-transition-old(vts-panel) {
-  animation: none;
-  opacity: 0;
+  animation: fx-panel-out 160ms linear both;
 }
 
 ::view-transition-new(vts-panel) {
-  animation: fx-panel-in 180ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
+  animation: fx-panel-in 200ms linear both;
+}
+
+@keyframes fx-panel-out {
+  to {
+    opacity: 0;
+  }
 }
 
 @keyframes fx-panel-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
 
@@ -1967,6 +1974,8 @@ body.shell-more-open #app .tool-nav-inner {
     animation: none !important;
   }
 
+  ::view-transition-group(vts-panel),
+  ::view-transition-old(vts-panel),
   ::view-transition-new(vts-panel) {
     animation: none !important;
   }

@@ -398,6 +398,9 @@ const visualSurfaces = [
       await expect(page.locator('.research-season-max').first()).toContainText('Complete all', {
         timeout: 15000,
       });
+      // The Royal Institute panel loads on its own just above the tech list.
+      // Wait for it so it cannot mount mid-screenshot and move the list.
+      await expect(page.locator('#royalInstituteRoot .ri-panel')).toBeVisible({ timeout: 15000 });
       await expect(page.locator('.research-card-max').first()).toContainText('Complete tree', {
         timeout: 15000,
       });

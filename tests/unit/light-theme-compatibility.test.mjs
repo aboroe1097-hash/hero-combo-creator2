@@ -186,8 +186,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 34152 since 16.7.11: the Eden Season Strategy release measures 34,147.9 KiB.
   // 34236 since 16.7.12: the wider Panelo look and Admin sidebar measure 34,231.6 KiB.
   // 34326 since 17.0.0: the season-start release measures 34,322.3 KiB in CI.
-  // 34348 since 17.0.1: the interface polish adds 21.5 KiB (about 34,343.8 KiB in CI).
-  assert.match(sizeCheck, /totalDeployBytes: 34348 \* 1024/);
+  // 34352 since 17.0.1: the interface polish adds 22.7 KiB over the motion pass.
+  assert.match(sizeCheck, /totalDeployBytes: 34352 \* 1024/);
   // 736 since the 2027 signup revival: sharing js/all-star-boh-model.js between
   // the member route, the admin dashboard and the AI public-data adapter emits
   // two chunks no single route owned before (measured 733 files, three spare).
@@ -200,9 +200,10 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 16.7.10 adds js/ui-appearance.js (889 measured).
   // 16.7.11 adds the lazy Season Strategy view and its locale packs (903 measured).
   // 16.7.12 adds the Admin sidebar script and the shared Panelo page stylesheets (906 measured).
-  // 17.0.0 adds the lazy Royal Institute chunk and its stylesheet (908 measured).
-  // 17.0.1 adds the lazy interface-polish chunk and a shared motion-policy chunk (910).
-  assert.match(sizeCheck, /deployFileCount: 910/);
+  // 17.0.0 adds the lazy Royal Institute chunk and its stylesheet (908), and the
+  // motion pass splits the shared view-swap helper into two chunks (910 measured).
+  // 17.0.1 adds the lazy interface-polish chunk (911).
+  assert.match(sizeCheck, /deployFileCount: 911/);
   // 16.7.12: the six standalone pages load the Panelo layer and its page rules.
   assert.match(sizeCheck, /'profile\.html': \{ desktop: 67 \* 1024, mobile: 67 \* 1024 \}/);
   assert.match(sizeCheck, /'arcade\.html': \{ desktop: 488 \* 1024, mobile: 585 \* 1024 \}/);
