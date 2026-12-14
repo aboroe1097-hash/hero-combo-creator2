@@ -20,6 +20,18 @@ async function openApp(page) {
   await expect(page.locator('#tabHeroesCombos')).toBeVisible();
   await expect(page.locator('#generatorSection')).toBeVisible();
   await expect(page.locator('.quick-tour-overlay')).toHaveCount(0);
+  // window.stop() aborts any module still loading. The asset recovery in
+  // theme-prepaint.js reads an aborted import as a broken deploy and reloads the
+  // page once, so some runs screenshotted a half-loaded second page with an
+  // empty hero grid. Let the page finish loading, then set the recovery's own
+  // "already reloaded" flag so the stop below can't trigger a reload.
+  await page.waitForLoadState('load');
+  await page.evaluate(() => {
+    window.VTS_ASSET_RECOVERY?.markBootComplete?.();
+    const prepaint = [...document.scripts].find((script) => /theme-prepaint/.test(script.src));
+    const buildId = (prepaint && new URL(prepaint.src).searchParams.get('v')) || 'dev';
+    sessionStorage.setItem(`vts_asset_recovery:${location.pathname}:${buildId}`, '1');
+  });
   await page.evaluate(() => window.stop());
 }
 
@@ -54,9 +66,18 @@ test.describe('visual regression', () => {
   test('combo generator default layout', async ({ page }) => {
     await openApp(page);
     await expect(page.locator('#generatorHeroes .generator-card').first()).toBeVisible({ timeout: 15000 });
-    await page.locator('#generatorHeroes').scrollIntoViewIfNeeded();
     await page.waitForTimeout(500);
     await page.evaluate(() => window.stop());
+    // Park the grid's top edge at a fixed point in the viewport. The grid is
+    // taller than the window, so scrollIntoViewIfNeeded left it wherever the
+    // content above happened to end, and the clip below was cut at the bottom of
+    // the window (184px tall on some runs, 520px on others). Content above can
+    // still settle after a scroll, so scroll again until the grid stays put.
+    await expect.poll(() => page.locator('#generatorHeroes').evaluate(async (grid) => {
+      window.scrollTo({ top: window.scrollY + grid.getBoundingClientRect().top - 300, behavior: 'instant' });
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      return Math.round(grid.getBoundingClientRect().top);
+    }), { timeout: 10000 }).toBe(300);
     const box = await page.locator('#generatorHeroes').boundingBox();
     expect(box).not.toBeNull();
     const screenshot = await page.screenshot({
