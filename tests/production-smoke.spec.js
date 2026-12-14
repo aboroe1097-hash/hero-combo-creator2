@@ -188,6 +188,12 @@ test('verified Pages artifact loads standalone pages, lazy chunks, and its servi
     localStorage.setItem('vts_maintenance_bypass', '1');
     localStorage.setItem('vts_intro_v1_seen', '1');
     localStorage.setItem('vts_eden_dataset', 'season5');
+    // The lazy-chunk check below reads Resource Timing, which by default keeps
+    // only the first 250 entries and silently drops the rest. Opening seven
+    // tools (the hero list alone loads many portraits) passes that, and the
+    // Eden map chunk, loaded last, was the one dropped after 17.0.0 added two
+    // small shared startup chunks. Raise the cap so every request is recorded.
+    performance.setResourceTimingBufferSize(5000);
   });
   expect(localServiceWorker).toContain("'/specialization-towers.html'");
 
