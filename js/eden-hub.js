@@ -33,9 +33,9 @@ import {
 import { mountHubPdfPanel } from './hub-pdf-tab.js';
 import { normalizeUnknownEdenHubSubtab, resolveEdenHubInitialRoute } from './eden-hub-routing.js';
 
-const LOYALTY_SRC = 'tabs/loyalty.html?v=20261214_053845';
-const BOUNTY_SRC = 'tabs/bounty-guide.html?v=20261214_053845';
-const PLAYBOOK_SRC = 'tabs/eden-playbook.html?v=20261214_053845';
+const LOYALTY_SRC = 'tabs/loyalty.html?v=20261214_062515';
+const BOUNTY_SRC = 'tabs/bounty-guide.html?v=20261214_062515';
+const PLAYBOOK_SRC = 'tabs/eden-playbook.html?v=20261214_062515';
 let currentPublicSeason = null;
 // The season being played before its board is published (label and state).
 let upcomingSeason = null;
@@ -122,7 +122,7 @@ function refreshMapViewport() {
   requestAnimationFrame(() => {
     // Use the same module identity as the planner boot. A different query
     // string creates a second module instance with no canvas state to refresh.
-    import('./eden-map.js?v=20261214_053845')
+    import('./eden-map.js?v=20261214_062515')
       .then((module) => module.refreshEdenMapViewport?.())
       .catch(() => {
         /* Eden map boot reports its own load errors. */
@@ -174,7 +174,7 @@ async function loadLoyalty(root, panel) {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     panel.innerHTML = await response.text();
     localizeFragment(panel);
-    const module = await import('./loyalty-spa.js?v=20261214_053845');
+    const module = await import('./loyalty-spa.js?v=20261214_062515');
     module.initLoyaltyCalculator?.();
     loyaltyLoaded = true;
   } catch (error) {
@@ -468,7 +468,7 @@ async function loadBounty(panel) {
     const response = await fetch(BOUNTY_SRC);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     panel.innerHTML = await response.text();
-    const module = await import('./bounty-guide.js?v=20261214_053845');
+    const module = await import('./bounty-guide.js?v=20261214_062515');
     const mount = panel.querySelector('#bountyGuideRoot');
     if (mount) module.renderBountyGuide(mount);
     bountyLoaded = true;

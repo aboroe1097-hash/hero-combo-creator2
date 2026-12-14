@@ -288,7 +288,9 @@ const LIMITS = {
   // to 1629.9 KiB; retain roughly 5 KiB without changing entry CSS limits.
   // 16.7.11: the Panelo layer plus the Season Strategy and season card
   // stylesheets measure 1637.4 KiB; retain ~3.6 KiB.
-  totalCssBytes: 1641 * 1024,
+  // 16.7.12: Panelo rules for six more pages, the loaders and the Admin
+  // sidebar measure 1715.1 KiB; retain ~3.9 KiB.
+  totalCssBytes: 1719 * 1024,
   // The 16.0.0 token-authority commit retires 39 per-rule light overrides and
   // consolidates the dashboard/Eden token blocks; total CSS measures 1429.6
   // KiB locally. Admin and Eden routes each shed roughly 0.3-0.5 kB while the
@@ -400,7 +402,9 @@ const LIMITS = {
   // 16.7.10 (Panelo look and the Appearance panel): 33,982.0 KiB. Retain ~8 KiB.
   // 16.7.11 (Eden Season Strategy, Playbook progress, Operations Lab flow):
   // 34,147.9 KiB. Retain ~4 KiB.
-  totalDeployBytes: 34152 * 1024,
+  // 16.7.12 (Panelo look on six more pages, loaders, Admin sidebar):
+  // 34,231.6 KiB. Retain ~4 KiB.
+  totalDeployBytes: 34236 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.
@@ -498,12 +502,16 @@ const LIMITS = {
   // 16.7.10 adds js/ui-appearance.js (the Appearance panel), copied as a
   // classic script. 16.7.11 adds the lazy Season Strategy view, its stylesheet
   // and 12 locale packs, and the Eden season card stylesheet: 903 measured.
-  deployFileCount: 903,
+  // 16.7.12 adds the Admin sidebar script and the hashed Panelo stylesheets
+  // that the six newly styled pages share: 906 measured.
+  deployFileCount: 906,
   routeCssBytes: {
     'index.html': { desktop: 530 * 1024, mobile: 625 * 1024 },
     // The audited v14.2.15 profile route links 24,013 bytes of responsive
     // Account/Profile CSS; keep a focused 25 KiB ceiling.
-    'profile.html': { desktop: 25 * 1024, mobile: 25 * 1024 },
+    // 16.7.12: the shared Panelo layer, its page rules and the Appearance
+    // panel styles (~41 KiB minified) measure 65.7 KiB; retain ~1.3 KiB.
+    'profile.html': { desktop: 67 * 1024, mobile: 67 * 1024 },
     // Alliance View reuses the Admin/Eden design system. The shared Strife
     // Hall of Honor and the phone node inspector expand shared app.css. Admin
     // measures 630.8/723.7 KiB and Eden 747.3/840.1 KiB after minification.
@@ -559,7 +567,9 @@ const LIMITS = {
     // 16.6.11: the "No dead values" admin chip adds two rules; measured
     // 692.1 KiB desktop. Raise desktop by the measured minimum.
     // 16.7.10: the shared Panelo layer measures 716.0 / 812.1 KiB; retain ~2 KiB.
-    'admin.html': { desktop: 718 * 1024, mobile: 814 * 1024 },
+    // 16.7.12: the Admin sidebar stylesheet plus the shared loader, motion and
+    // icon rules measure 731.1 / 827.2 KiB; retain ~1.9 KiB.
+    'admin.html': { desktop: 733 * 1024, mobile: 829 * 1024 },
     // Eden used to carry every admin dashboard style, because it imports
     // ocr-dashboard.css for weighted-contribution detail; 16.0.14 had lifted the
     // ceiling to 806/909 KiB for admin-only rules alone. 16.0.15 moves the
@@ -571,28 +581,36 @@ const LIMITS = {
     // 16.6.2: the Smart Generate gradient button measures 665.2 / 761.8 KiB
     // on Eden X1 after build. These ceilings retain under 1 KiB of headroom.
     // 16.7.10: the shared Panelo layer measures 687.3 / 783.4 KiB; retain ~1.7 KiB.
-    'eden-x1.html': { desktop: 689 * 1024, mobile: 785 * 1024 },
+    // 16.7.12: the shared Panelo loader, motion and icon rules measure
+    // 693.9 / 790.0 KiB; retain ~1 KiB.
+    'eden-x1.html': { desktop: 695 * 1024, mobile: 791 * 1024 },
     // Eden X2 is the same page shell and the same module graph as Eden X1, so
     // it inherits the audited Eden budget rather than getting its own.
     // 16.6.2: same shared-stylesheet growth as eden-x1.html.
-    'eden-x2.html': { desktop: 689 * 1024, mobile: 785 * 1024 },
-    'eden-season.html': { desktop: 689 * 1024, mobile: 785 * 1024 },
+    'eden-x2.html': { desktop: 695 * 1024, mobile: 791 * 1024 },
+    'eden-season.html': { desktop: 695 * 1024, mobile: 791 * 1024 },
     // Arcade measures 437.3/530.0 KiB with the audited 14.2.8 shared graph;
     // retain less than 2 KiB of route-specific headroom.
     // 16.7.10: the shared Panelo layer measures 479.7 KiB desktop; retain ~1.3 KiB.
-    'arcade.html': { desktop: 481 * 1024, mobile: 585 * 1024 },
+    // 16.7.12: the shared Panelo loader, motion and icon rules measure 486.3 KiB
+    // desktop; retain ~1.7 KiB.
+    'arcade.html': { desktop: 488 * 1024, mobile: 585 * 1024 },
     // The Battle saved-profile checklist lifts the audited standalone route to
     // 54.9 KiB on desktop and mobile; retain roughly 1 KiB of headroom.
     // The account chip stylesheet lifts the standalone Battle route to 57.5 KiB.
     // 16.5.2: the shared standalone footer and tool-shell styles (~7.6 KiB)
     // bring the route to 65.1 KiB; retain roughly 1.5 KiB.
-    'battle-simulator.html': { desktop: 67 * 1024, mobile: 67 * 1024 },
+    // 16.7.12: the shared Panelo layer and page rules measure 107.5 KiB;
+    // retain ~1.5 KiB.
+    'battle-simulator.html': { desktop: 109 * 1024, mobile: 109 * 1024 },
     // Specialization Towers is route-isolated and loads only shared tokens plus
     // its responsive progression workspace. Keep a focused per-route ceiling;
     // aggregate artifact budgets are recalibrated from the production build.
     // 16.5.2: the shared standalone footer and tool-shell styles plus the
     // wrapping desktop header measure 87.8 KiB; retain roughly 1 KiB.
-    'specialization-towers.html': { desktop: 89 * 1024, mobile: 89 * 1024 },
+    // 16.7.12: the shared Panelo layer and page rules measure 127.2 KiB;
+    // retain ~1.8 KiB.
+    'specialization-towers.html': { desktop: 129 * 1024, mobile: 129 * 1024 },
     // VtsScore now hosts the member season registration as well as the score
     // upload, so it gets a budget line of its own: tokens, account chip and
     // css/vts-score.css measure 21.5 KiB on both viewports. The registration
@@ -603,17 +621,23 @@ const LIMITS = {
     // 16.6.6: the growth board breaks out of the form column on wide windows
     // (min(1100px, 100vw - 48px)) and measures 32.1 KiB; the cap moves by the
     // measured minimum.
-    'vtsscore.html': { desktop: 33 * 1024, mobile: 33 * 1024 },
+    // 16.7.12: the shared Panelo layer and page rules measure 74.6 KiB;
+    // retain ~1.4 KiB.
+    'vtsscore.html': { desktop: 76 * 1024, mobile: 76 * 1024 },
     // Community Downloads is a static list page: shared tokens plus the download
     // grid stylesheet, and no game data is loaded. Keep the same focused shape.
-    'downloads.html': { desktop: 40 * 1024, mobile: 40 * 1024 },
+    // 16.7.12: the shared Panelo layer and page rules measure 68.9 KiB;
+    // retain ~1.1 KiB.
+    'downloads.html': { desktop: 70 * 1024, mobile: 70 * 1024 },
     // Measured from the 16.5.0 production build: 26,810 bytes desktop and
     // 125,788 bytes mobile, including the responsive mobile stylesheet.
     // 16.5.4 fun pass (tower tiers, modes, results screen): 33.5 KiB desktop
     // and 130.2 KiB mobile; retain under 1 KiB.
     // 16.5.10 combat depth (feats panel, wave-omen chooser, phone build-picker
     // fix): 37.1 KiB desktop and 133.8 KiB mobile; retain about 1 KiB.
-    'eden-siege.html': { desktop: 38 * 1024, mobile: 135 * 1024 },
+    // 16.7.12: the shared Panelo layer and page rules measure 79.3 / 175.4 KiB;
+    // retain ~1.7 KiB.
+    'eden-siege.html': { desktop: 81 * 1024, mobile: 177 * 1024 },
   },
   // Measured from the same build, including the route entry and both initial
   // three.js / siege chunks and the two standalone scripts: 698,236 bytes.
@@ -625,7 +649,9 @@ const LIMITS = {
     // combat pass can land before its own measured lift is recorded.
     // 16.5.10 combat depth (roles, omens, aim, feats): 729.2 KiB; retain about
     // 4 KiB for the R3 draft/reactions pass.
-    'eden-siege.html': { desktop: 738 * 1024, mobile: 738 * 1024 },
+    // 16.7.12: the Appearance panel script (16 KiB) measures 752.0 KiB;
+    // retain ~2 KiB.
+    'eden-siege.html': { desktop: 754 * 1024, mobile: 754 * 1024 },
   },
 };
 
