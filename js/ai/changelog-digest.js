@@ -1,20 +1,31 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.1";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.2";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
   {
-    "version": "17.0.1",
+    "version": "17.0.2",
     "date": "2026-12-14",
     "highlights": [
       "Interface polish with two small animation libraries, Motion (its Web Animations build) and Ola. Every effect is short, runs only while it plays, and is switched off by \"reduce motion\", Save-Data and background tabs.",
       "Messages at the bottom of the screen spring in, and the ones already showing slide up to make room instead of jumping; when one leaves, the rest glide into the gap. A message no longer disappears while you point at it or tab into it (for example the Undo button), and screen read…",
-      "Changing tools in the top bar, the glowing underline travels from the old tab to the new one instead of blinking across. When the bar has to scroll to show the new tab, the underline simply appears as before.",
-      "The main action buttons (Generate, Random, Smart, Download, the selection buttons, the dialog buttons, Save, Image, Clear and the hub cards) spring back with a small bounce when you let go, on top of the press they already had.",
-      "The soft glow that follows your mouse over hub cards and the hero detail card, and the card's small tilt, now ease toward the pointer instead of snapping to it.",
+      "Changing tools in the top bar, the underline travels from the old tab to the new one instead of blinking across. When the bar has to scroll to show the new tab, the underline simply appears as before.",
+      "The main action buttons (Generate, Random, Smart, Download, the selection buttons, the dialog buttons, Save, Image, Clear and the hub's section buttons) spring back with a small bounce when you let go, on top of the press they already had.",
+      "The soft light that follows your mouse over hub cards and the hero detail card, and the card's small tilt, now ease toward the pointer instead of snapping to it.",
       "The animation code loads after the page is ready, so it never slows the first screen."
+    ]
+  },
+  {
+    "version": "17.0.1",
+    "date": "2026-12-14",
+    "highlights": [
+      "Royal Institute has its own tab now, next to Research, so the regular research list no longer has it mixed in. This also fixes the Show/Hide button that didn't work: the button is gone, because the tab itself is how you open and leave the Royal Institute.",
+      "Royal Institute is drawn like the game's Royal Tech screen: a golden ring with the four sections as cards around a glowing orb (each with its % done), the two books as cards underneath, and each section as a map of round nodes on a starry background instead of a table. Tap a nod…",
+      "Artifacts look more like the game's artifact screen: five round slots at the top (Sword of Judgment with how much you've built, Shield of Trial, and three locked slots) with a gold banner naming the open artifact and its type.",
+      "Shield of Trial is now a node map instead of a table: each stage's emblem node sits on the centre line with its soulstone nodes fanned out beside it, and tapping a node shows what the sheet records for it (name, effect, permanent attribute, cost by level and notes). Nodes the sh…",
+      "Everything new is translated into all 13 languages."
     ]
   },
   {
@@ -85,13 +96,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "Competition #13 registrations save again. Since 16.7.5 the save was refused with \"Registration is closed right now, or your member access expired\" because the new building-hit hours pushed the server's checks over Firebase's limit. The checks are now lighter, with room to spare …",
       "Reading the Power screenshot works on phones whose browser refused to decode it (\"The stats screenshot could not be decoded\").",
       "The VTS Admin exports show each member's building-hit hours and BoH times in game time (for example \"00:00, 12:00, 23:00\"): the sign-up and competition CSVs have a readable column next to each stored list, and the all-data export fills the Time column of each sign-up."
-    ]
-  },
-  {
-    "version": "16.7.5",
-    "date": "2026-12-11",
-    "highlights": [
-      "Competition #13 registration no longer asks the Eden roles, troops and heroes questions or the Epic Showdown times. Instead it asks which hours suit you to join building hits, from +0 to +23 game time; pick as many as you like. The new question is translated in every language, a…"
     ]
   }
 ].map((release) =>

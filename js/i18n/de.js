@@ -2007,6 +2007,7 @@ const de = {
   tabClassDevelopment: 'Klassenentwicklung',
   hubPdfsTab: 'PDFs',
   hubBuildingsTab: 'Gebäude',
+  hubRoyalTab: 'Königliches Institut',
   hubClassRoadmapTab: 'Fahrpläne',
   youtubeChoosePlaylist: 'Wähle eine Playlist',
   youtubeFeatured: 'Empfohlene Playlist',

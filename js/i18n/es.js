@@ -1973,6 +1973,7 @@ const es = {
   tabClassDevelopment: 'Desarrollo de clases',
   hubPdfsTab: 'PDF',
   hubBuildingsTab: 'Edificios',
+  hubRoyalTab: 'Instituto Real',
   hubClassRoadmapTab: 'Rutas',
   youtubeChoosePlaylist: 'Elige una lista de reproducción',
   youtubeFeatured: 'Lista destacada',

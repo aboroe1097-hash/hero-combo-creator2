@@ -2355,6 +2355,7 @@ const en = {
   tabClassDevelopment: 'Class Development Hub',
   hubPdfsTab: 'PDFs',
   hubBuildingsTab: 'Buildings',
+  hubRoyalTab: 'Royal Institute',
   hubClassRoadmapTab: 'Roadmaps',
   youtubeChoosePlaylist: 'Choose a playlist',
   youtubeFeatured: 'Featured playlist',

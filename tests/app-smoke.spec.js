@@ -398,9 +398,14 @@ const visualSurfaces = [
       await expect(page.locator('.research-season-max').first()).toContainText('Complete all', {
         timeout: 15000,
       });
-      // The Royal Institute panel loads on its own just above the tech list.
-      // Wait for it so it cannot mount mid-screenshot and move the list.
-      await expect(page.locator('#royalInstituteRoot .ri-panel')).toBeVisible({ timeout: 15000 });
+      // Section headings in the list are sticky, so where they land in a
+      // screenshot taller than the screen depends on the exact scroll offset.
+      // Hold them in their normal place so the picture compares the cards,
+      // not the scroll.
+      await page.addStyleTag({
+        content:
+          '#techListContainer .research-game-section-heading { position: static !important; }',
+      });
       await expect(page.locator('.research-card-max').first()).toContainText('Complete tree', {
         timeout: 15000,
       });
@@ -2032,6 +2037,15 @@ test.describe('app smoke tabs', () => {
       '#heroesSection .heroes-layout'
     );
     await expectTab(page, '[data-hub-subtab="research"]', '#researchSection', '#techListContainer');
+    // The Royal Institute has its own sub-tab now, so the research list never shows it.
+    await expect(page.locator('#researchSection #royalInstituteRoot')).toHaveCount(0);
+    await page.locator('[data-hub-subtab="royal"]').click();
+    await expect(page.locator('#researchTowersRoyalSection')).toBeVisible({ timeout: 15000 });
+    await expect(page.locator('#royalInstituteRoot .ri-orrery')).toBeVisible({ timeout: 15000 });
+    const firstNode = page.locator('#royalInstituteRoot .ri-map-node').first();
+    await firstNode.click();
+    await expect(firstNode).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#royalInstituteRoot .ri-node')).toBeVisible();
   });
 
   test('Skins sub-tab deep link preserves localization and mobile layout', async ({ page }) => {

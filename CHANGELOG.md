@@ -2,14 +2,22 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
-## 17.0.1 - 2026-12-14
+## 17.0.2 - 2026-12-14
 
 - Interface polish with two small animation libraries, Motion (its Web Animations build) and Ola. Every effect is short, runs only while it plays, and is switched off by "reduce motion", Save-Data and background tabs.
 - Messages at the bottom of the screen spring in, and the ones already showing slide up to make room instead of jumping; when one leaves, the rest glide into the gap. A message no longer disappears while you point at it or tab into it (for example the Undo button), and screen readers now announce messages as they appear.
-- Changing tools in the top bar, the glowing underline travels from the old tab to the new one instead of blinking across. When the bar has to scroll to show the new tab, the underline simply appears as before.
-- The main action buttons (Generate, Random, Smart, Download, the selection buttons, the dialog buttons, Save, Image, Clear and the hub cards) spring back with a small bounce when you let go, on top of the press they already had.
-- The soft glow that follows your mouse over hub cards and the hero detail card, and the card's small tilt, now ease toward the pointer instead of snapping to it.
+- Changing tools in the top bar, the underline travels from the old tab to the new one instead of blinking across. When the bar has to scroll to show the new tab, the underline simply appears as before.
+- The main action buttons (Generate, Random, Smart, Download, the selection buttons, the dialog buttons, Save, Image, Clear and the hub's section buttons) spring back with a small bounce when you let go, on top of the press they already had.
+- The soft light that follows your mouse over hub cards and the hero detail card, and the card's small tilt, now ease toward the pointer instead of snapping to it.
 - The animation code loads after the page is ready, so it never slows the first screen.
+
+## 17.0.1 - 2026-12-14
+
+- Royal Institute has its own tab now, next to Research, so the regular research list no longer has it mixed in. This also fixes the Show/Hide button that didn't work: the button is gone, because the tab itself is how you open and leave the Royal Institute.
+- Royal Institute is drawn like the game's Royal Tech screen: a golden ring with the four sections as cards around a glowing orb (each with its % done), the two books as cards underneath, and each section as a map of round nodes on a starry background instead of a table. Tap a node to see its effect, set its level and see what the next level and the rest cost. Lines between nodes follow the sheet's node order, since the sheet doesn't record the in-game links.
+- Artifacts look more like the game's artifact screen: five round slots at the top (Sword of Judgment with how much you've built, Shield of Trial, and three locked slots) with a gold banner naming the open artifact and its type.
+- Shield of Trial is now a node map instead of a table: each stage's emblem node sits on the centre line with its soulstone nodes fanned out beside it, and tapping a node shows what the sheet records for it (name, effect, permanent attribute, cost by level and notes). Nodes the sheet hasn't named yet are dimmed with a "?".
+- Everything new is translated into all 13 languages.
 
 ## 17.0.0 - 2026-12-14
 

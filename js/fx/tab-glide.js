@@ -1,5 +1,5 @@
 /**
- * Gliding tab underline for the main tool navigation (17.0.1 polish).
+ * Gliding tab underline for the main tool navigation (17.0.2 polish).
  *
  * When the active tool changes, the glowing underline travels from the old tab
  * to the new one on a soft spring instead of blinking across. A temporary,

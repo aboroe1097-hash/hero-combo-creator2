@@ -1,5 +1,5 @@
 /**
- * Shared spring motion for the 17.0.1 interface polish.
+ * Shared spring motion for the 17.0.2 interface polish.
  *
  * One small wrapper around Motion's WAAPI-only `animate` (motion/mini) and its
  * `spring` generator, so every effect in this pass shares the same feel and the

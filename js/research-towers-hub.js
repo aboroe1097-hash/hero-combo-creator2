@@ -4,12 +4,14 @@
 // The hub hosts three sub-tabs inside #researchTowersSection:
 //   - towers:   the Specialization Towers path planner (default landing)
 //   - research: the tech research tracker
+//   - royal:    the Royal Institute (Royal Tech books), kept apart from the
+//               regular research list (js/royal-institute.js, loaded on open)
 //   - artifact: the Artifact tracker
 //   - buildings: the Castle 26–30 / all-buildings upgrade planner
 //                (js/building-upgrades.js, also mounted in Planners ▸ Castle)
 //   - pdfs:     the PDF document builder (form loaded on first open)
 //
-// Buildings and PDFs have no markup in index.html, which has no byte headroom:
+// Royal Institute, Buildings and PDFs have no markup in index.html, which has no byte headroom:
 // their buttons and panels are added at boot (js/hub-pdf-tab.js).
 // Both were top-level tabs before. Their sections keep their original ids
 // (#specializationSection, #researchSection) so every existing deep link,
@@ -22,6 +24,7 @@ import { createHubTabButton, createHubTabPanel, mountHubPdfPanel } from './hub-p
 export const RESEARCH_TOWERS_SUBTABS = Object.freeze([
   'towers',
   'research',
+  'royal',
   'artifact',
   'buildings',
   'pdfs',
@@ -33,6 +36,9 @@ export const RESEARCH_TOWERS_TAB_ALIASES = Object.freeze({
   specialization: 'towers',
   towers: 'towers',
   research: 'research',
+  royal: 'royal',
+  royalinstitute: 'royal',
+  'royal-institute': 'royal',
   artifact: 'artifact',
   artifacts: 'artifact',
   buildings: 'buildings',
@@ -40,6 +46,15 @@ export const RESEARCH_TOWERS_TAB_ALIASES = Object.freeze({
 });
 
 const ADDED_SUBTABS = Object.freeze([
+  {
+    name: 'royal',
+    i18nKey: 'hubRoyalTab',
+    fallback: 'Royal Institute',
+    id: 'researchTowersTabRoyal',
+    panelId: 'researchTowersRoyalSection',
+    // Sits right after Research rather than at the end of the bar.
+    after: 'research',
+  },
   {
     name: 'buildings',
     i18nKey: 'hubBuildingsTab',
@@ -57,6 +72,7 @@ const ADDED_SUBTABS = Object.freeze([
 ]);
 
 let buildingsMounted = false;
+let royalMounted = false;
 
 let booted = false;
 let activeSubtab = RESEARCH_TOWERS_DEFAULT_SUBTAB;
@@ -92,38 +108,53 @@ function addSubtabs(root) {
   if (!bar) return;
   for (const tab of ADDED_SUBTABS) {
     if (bar.querySelector(`[data-hub-subtab="${tab.name}"]`)) continue;
-    bar.append(
-      createHubTabButton({
-        ...tab,
-        attribute: 'hubSubtab',
-        className: 'vts-hub-subtab',
-        controls: tab.panelId,
-      })
-    );
-    root.append(
-      createHubTabPanel({
-        id: tab.panelId,
-        attribute: 'hubSubtabPanel',
-        name: tab.name,
-        className: 'vts-hub-subtab-panel',
-        labelledBy: tab.id,
-      })
-    );
+    const button = createHubTabButton({
+      ...tab,
+      attribute: 'hubSubtab',
+      className: 'vts-hub-subtab',
+      controls: tab.panelId,
+    });
+    const panel = createHubTabPanel({
+      id: tab.panelId,
+      attribute: 'hubSubtabPanel',
+      name: tab.name,
+      className: 'vts-hub-subtab-panel',
+      labelledBy: tab.id,
+    });
+    const afterButton = tab.after && bar.querySelector(`[data-hub-subtab="${tab.after}"]`);
+    const afterPanel = tab.after && root.querySelector(`[data-hub-subtab-panel="${tab.after}"]`);
+    if (afterButton) afterButton.after(button);
+    else bar.append(button);
+    if (afterPanel) afterPanel.after(panel);
+    else root.append(panel);
   }
-  bar.classList.replace('vts-hub-subtabs--3', 'vts-hub-subtabs--5');
-  // Five-across layout (two-across on phones, the last tab full width). It
+  bar.classList.remove('vts-hub-subtabs--3', 'vts-hub-subtabs--5');
+  bar.classList.add('vts-hub-subtabs--6');
+  // Six-across layout (three-across on tablets, two-across on phones). It
   // lives with the hub rather than in the shared stylesheet, whose per-route
   // CSS budgets have no room.
-  if (!document.getElementById('vtsHubSubtabs5Style')) {
+  if (!document.getElementById('vtsHubSubtabs6Style')) {
     const style = document.createElement('style');
-    style.id = 'vtsHubSubtabs5Style';
+    style.id = 'vtsHubSubtabs6Style';
     style.textContent =
-      '.vts-hub-subtabs--5{grid-template-columns:repeat(5,minmax(0,1fr))}' +
-      '@media (max-width:1100px){.vts-hub-subtabs--5 .vts-hub-subtab{white-space:normal}}' +
-      '@media (max-width:640px){.vts-hub-subtabs--5{grid-template-columns:repeat(2,minmax(0,1fr))}' +
-      '.vts-hub-subtabs--5>:last-child{grid-column:1/-1}}';
+      '.vts-hub-subtabs--6{grid-template-columns:repeat(6,minmax(0,1fr))}' +
+      '@media (max-width:1100px){.vts-hub-subtabs--6{grid-template-columns:repeat(3,minmax(0,1fr))}' +
+      '.vts-hub-subtabs--6 .vts-hub-subtab{white-space:normal}}' +
+      '@media (max-width:640px){.vts-hub-subtabs--6{grid-template-columns:repeat(2,minmax(0,1fr))}}';
     document.head.append(style);
   }
+}
+
+// The Royal Institute loads into its own tab the first time it opens.
+function mountRoyal(panel) {
+  if (!panel || royalMounted) return;
+  royalMounted = true;
+  import('./royal-institute.js')
+    .then((module) => module.mountRoyalInstitute(panel))
+    .catch((error) => {
+      royalMounted = false;
+      console.warn('[research-towers-hub] Royal Institute failed to load', error);
+    });
 }
 
 // The Buildings planner is the same module Planners ▸ Castle mounts; it gets
@@ -168,6 +199,7 @@ export function openResearchTowersSubtab(name, { notify = true } = {}) {
   const root = document.getElementById('researchTowersSection');
   if (!root) return '';
   applySubtab(root, subtab);
+  if (subtab === 'royal') mountRoyal(document.getElementById('researchTowersRoyalSection'));
   if (subtab === 'buildings')
     mountBuildings(document.getElementById('researchTowersBuildingsSection'));
   if (subtab === 'pdfs') {

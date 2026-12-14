@@ -1,7 +1,7 @@
 // js/hub-pdf-tab.js
 // Small helpers the hub controllers share to add sub-tabs that index.html has no
-// byte headroom for (the hub "PDFs" tab and the Research & Towers "Buildings"
-// tab). Only the button and an empty panel are created here; the PDF form, its
+// byte headroom for (the hub "PDFs" tab and the Research & Towers "Royal
+// Institute" and "Buildings" tabs). Only the button and an empty panel are created here; the PDF form, its
 // document builders and their data load from mountHubPdfPanel's dynamic import
 // the first time the tab opens.
 
@@ -11,6 +11,7 @@ import { currentLanguage } from './state.js';
 const ICONS = Object.freeze({
   pdfs: 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6',
   buildings: 'M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6',
+  royal: 'M4 19h16M5 16 3.5 7l5 4L12 5l3.5 6 5-4L19 16z',
 });
 
 /** Label from the canonical catalog, like the hubs' other lazily added copy. */

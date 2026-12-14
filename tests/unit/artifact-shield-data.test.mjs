@@ -39,6 +39,13 @@ test('blank sheet levels stay blank, not guessed', () => {
 
 test('the artifact tab switches between the Sword and the Shield record', () => {
   assert.match(appSource, /data-artifact-action="slot"/);
+  // Five slots like the game's screen: two artifacts and three locked ones.
+  assert.match(appSource, /LOCKED_SLOTS = 3/);
+  assert.match(appSource, /t\('slotLocked'\)/);
+  // The Shield is drawn as a node map, not a list of rows.
+  assert.match(appSource, /data-artifact-action="shield-node"/);
+  assert.match(appSource, /class="artifact-shield-links"/);
+  assert.doesNotMatch(appSource, /artifact-record-row/);
   assert.match(appSource, /vts_artifact_slot_v1/);
   assert.match(appSource, /summarizeShieldOfTrialRecord/);
   assert.match(appSource, /recordNotRecorded/);

@@ -2005,6 +2005,7 @@ const fr = {
   tabClassDevelopment: 'Développement de classe',
   hubPdfsTab: 'PDF',
   hubBuildingsTab: 'Bâtiments',
+  hubRoyalTab: 'Institut royal',
   hubClassRoadmapTab: 'Feuilles de route',
   youtubeChoosePlaylist: 'Choisissez une playlist',
   youtubeFeatured: 'Playlist à la une',
