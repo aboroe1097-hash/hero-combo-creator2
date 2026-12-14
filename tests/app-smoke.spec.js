@@ -401,6 +401,14 @@ const visualSurfaces = [
       // The Royal Institute panel loads on its own just above the tech list.
       // Wait for it so it cannot mount mid-screenshot and move the list.
       await expect(page.locator('#royalInstituteRoot .ri-panel')).toBeVisible({ timeout: 15000 });
+      // Section headings in the list are sticky, so where they land in a
+      // screenshot taller than the screen depends on the exact scroll offset,
+      // which the panel above can still nudge as it settles. Hold them in
+      // their normal place so the picture compares the cards, not the scroll.
+      await page.addStyleTag({
+        content:
+          '#techListContainer .research-game-section-heading { position: static !important; }',
+      });
       await expect(page.locator('.research-card-max').first()).toContainText('Complete tree', {
         timeout: 15000,
       });
