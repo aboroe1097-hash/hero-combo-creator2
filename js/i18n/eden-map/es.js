@@ -97,6 +97,7 @@ export default {
     subTabMap: 'Mapa de Edén',
     subTabLoyalty: 'Lealtad de Edén',
     subTabOperations: 'Laboratorio de operaciones',
+    subTabPlaybook: 'Guía de Eden',
     subTabBounty: 'Recompensa Real Eden X2',
     subTabSeason: 'Temporada actual · {currentSeason}',
     subTabPrevious: 'Temporadas anteriores · {previousSeason}',

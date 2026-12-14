@@ -168,18 +168,19 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 12128 since 16.6.20: the audit fixes measure 12121.1 KiB net of dead-code removal.
   // 12146 since 16.7.0: the downloads, PDF builder, admin and Velo 1.1 work measure 12140.4 KiB.
   // 12150 since 16.7.5: the building-hit hours question measures 12146.1 KiB.
-  // 12162 since 16.7.9: the combo sheet columns and admin signup view measure 12157.5 KiB.
-  assert.match(sizeCheck, /totalJsBytes: 12162 \* 1024/);
+  // 12310 since 16.7.10: the Eden Season Strategy view and its locale packs measure 12306.1 KiB.
+  assert.match(sizeCheck, /totalJsBytes: 12310 \* 1024/);
   // 427 since 16.5.0 Phase 0: removing the unconsumed .u-* utilities from
   // atmosphere.css and four dead compatibility tokens from _tokens.css measured
   // 431,155 -> 428,135 bytes, so the ceiling drops by the verified reclaim.
   // 447 since 16.7.10: the Panelo look's shared layer measures 445.2 KiB.
   assert.match(sizeCheck, /entryCssBytes: 447 \* 1024/);
-  assert.match(sizeCheck, /totalCssBytes: 1635 \* 1024/);
+  // 1641 since 16.7.11: the Panelo layer and Season Strategy styles measure 1637.4 KiB.
+  assert.match(sizeCheck, /totalCssBytes: 1641 \* 1024/);
   // 33480 since 16.6.20: PDFs embed pinned fonts and measure the same everywhere.
-  // 33950 since 16.7.9: the audited artifact measures 33,942.8 KiB.
   // 33990 since 16.7.10: the Panelo look and Appearance panel measure 33,982.0 KiB.
-  assert.match(sizeCheck, /totalDeployBytes: 33990 \* 1024/);
+  // 34152 since 16.7.11: the Eden Season Strategy release measures 34,147.9 KiB.
+  assert.match(sizeCheck, /totalDeployBytes: 34152 \* 1024/);
   // 736 since the 2027 signup revival: sharing js/all-star-boh-model.js between
   // the member route, the admin dashboard and the AI public-data adapter emits
   // two chunks no single route owned before (measured 733 files, three spare).
@@ -190,7 +191,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 16.6.19 adds one shared lazy member-power editor chunk (862 measured);
   // 16.7.4 adds the 26 vendored ImgBB hero portraits (888 measured).
   // 16.7.10 adds js/ui-appearance.js (889 measured).
-  assert.match(sizeCheck, /deployFileCount: 889/);
+  // 16.7.11 adds the lazy Season Strategy view and its locale packs (903 measured).
+  assert.match(sizeCheck, /deployFileCount: 903/);
   assert.match(sizeCheck, /'profile\.html': \{ desktop: 25 \* 1024, mobile: 25 \* 1024 \}/);
   assert.match(sizeCheck, /'arcade\.html': \{ desktop: 481 \* 1024, mobile: 585 \* 1024 \}/);
   assert.match(

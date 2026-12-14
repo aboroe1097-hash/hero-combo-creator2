@@ -245,7 +245,10 @@ const LIMITS = {
   // copy) measures 12146.1 KiB. Retain ~4 KiB.
   // 16.7.9: the combo sheet's troop columns, the admin signup power/hours view
   // and its 12-locale copy measure 12157.5 KiB. Retain ~4.5 KiB.
-  totalJsBytes: 12162 * 1024,
+  // 16.7.10: the Eden Season Strategy view with its 12 lazy locale packs, the
+  // Playbook progress tracker and the Operations Lab flow measure 12306.1 KiB.
+  // Retain ~4 KiB.
+  totalJsBytes: 12310 * 1024,
   // Specialization Towers, Skin Atlas, and the player/Admin All-Star surfaces
   // ship as lazy CSS chunks without changing the primary route's initial CSS
   // graph. The touch-safe Specialization inspector, mobile command view, and
@@ -283,7 +286,9 @@ const LIMITS = {
   // presentation measure 1616.9 KiB total; retain roughly 8 KiB.
   // The two-flow DrThunder guide and its responsive topic/table layouts audit
   // to 1629.9 KiB; retain roughly 5 KiB without changing entry CSS limits.
-  totalCssBytes: 1635 * 1024,
+  // 16.7.11: the Panelo layer plus the Season Strategy and season card
+  // stylesheets measure 1637.4 KiB; retain ~3.6 KiB.
+  totalCssBytes: 1641 * 1024,
   // The 16.0.0 token-authority commit retires 39 per-rule light overrides and
   // consolidates the dashboard/Eden token blocks; total CSS measures 1429.6
   // KiB locally. Admin and Eden routes each shed roughly 0.3-0.5 kB while the
@@ -393,7 +398,9 @@ const LIMITS = {
   // 33,916.7 KiB. Retain roughly 13 KiB.
   // 16.7.9 (combo sheet columns, admin signup view): 33,942.8 KiB. Retain ~7 KiB.
   // 16.7.10 (Panelo look and the Appearance panel): 33,982.0 KiB. Retain ~8 KiB.
-  totalDeployBytes: 33990 * 1024,
+  // 16.7.11 (Eden Season Strategy, Playbook progress, Operations Lab flow):
+  // 34,147.9 KiB. Retain ~4 KiB.
+  totalDeployBytes: 34152 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.
@@ -489,8 +496,9 @@ const LIMITS = {
   // 16.6.19 adds one shared, lazy Admin member-power editor chunk: 862 measured.
   // 16.7.4 adds the 26 vendored ImgBB hero portraits: 888 measured.
   // 16.7.10 adds js/ui-appearance.js (the Appearance panel), copied as a
-  // classic script.
-  deployFileCount: 889,
+  // classic script. 16.7.11 adds the lazy Season Strategy view, its stylesheet
+  // and 12 locale packs, and the Eden season card stylesheet: 903 measured.
+  deployFileCount: 903,
   routeCssBytes: {
     'index.html': { desktop: 530 * 1024, mobile: 625 * 1024 },
     // The audited v14.2.15 profile route links 24,013 bytes of responsive

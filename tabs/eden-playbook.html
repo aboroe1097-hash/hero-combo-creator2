@@ -7,12 +7,8 @@
         A simple interactive route from preparation day to higher tiles, stronger loyalty, and your
         alliance role.
       </p>
-      <div class="thunder-hero-tags">
-        <span data-i18n="edenPlaybookTagInteractive">Interactive</span
-        ><span data-i18n="edenPlaybookTagMobile">Mobile ready</span
-        ><span data-i18n="edenPlaybookTagRoutes">Original routes</span>
-      </div>
     </div>
+    <aside class="thunder-progress" data-playbook-progress aria-live="polite"></aside>
   </header>
   <aside class="thunder-credit">
     <span class="thunder-credit-mark" aria-hidden="true">DT</span>
@@ -26,6 +22,10 @@
       <strong data-i18n="edenPlaybookViewTimeline">📅 Day-by-Day</strong
       ><span data-i18n="edenPlaybookViewTimelineHint">What to do and when</span>
     </button>
+    <button type="button" data-playbook-view="strategy" aria-pressed="false">
+      <strong data-i18n="edenPlaybookViewStrategy">🗺️ Season Strategy</strong
+      ><span data-i18n="edenPlaybookViewStrategyHint">Loyalty targets, tile ladder, playstyles</span>
+    </button>
     <button type="button" data-playbook-view="tips" aria-pressed="false">
       <strong data-i18n="edenPlaybookViewTips">🧭 Eden Tips &amp; Guides</strong
       ><span data-i18n="edenPlaybookViewTipsHint">Strategies by topic and role</span>
@@ -34,6 +34,14 @@
   <div data-playbook-flow="timeline">
     <nav class="thunder-week-nav" aria-label="Playbook timeline" data-i18n-aria="edenPlaybookWeekNavAria"></nav>
     <section class="thunder-focus" aria-live="polite"></section>
+  </div>
+  <div data-playbook-flow="strategy" hidden>
+    <div data-eden-strategy-root>
+      <div class="tab-loading">
+        <div class="spinner"></div>
+        <span data-i18n="edenPlaybookStrategyLoading">Loading Season Strategy…</span>
+      </div>
+    </div>
   </div>
   <div data-playbook-flow="tips" hidden>
     <section class="thunder-guide-intro">

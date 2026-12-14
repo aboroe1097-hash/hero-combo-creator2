@@ -125,6 +125,11 @@
   display: block;
 }
 
+/* The pill's own display rule used to beat the hidden attribute. */
+.vts-eden-subtab-btn[hidden] {
+  display: none;
+}
+
 /* =============================================================
    Research & Towers Hub Sub-Tab Bar
    -------------------------------------------------------------

@@ -97,6 +97,7 @@ export default {
     subTabMap: 'Карта Эдема',
     subTabLoyalty: 'Верность Эдема',
     subTabOperations: 'Лаборатория операций',
+    subTabPlaybook: 'Гайд по Eden',
     subTabBounty: 'Королевская награда Eden X2',
     subTabSeason: 'Текущий сезон · {currentSeason}',
     subTabPrevious: 'Прошлые сезоны · {previousSeason}',

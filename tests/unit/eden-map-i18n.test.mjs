@@ -223,11 +223,11 @@ test('season sub-tabs name their season from the workspace registry', async () =
 });
 
 test('the Eden hub lands on the season being played', () => {
-  // Royal Bounty used to be the landing tab. The season is now the landing tab
-  // when one is published, and the wait for that answer is bounded so an
-  // unreachable Firestore leaves the hub on Royal Bounty rather than blank.
+  // The season is the landing tab when one is published, and the wait for that
+  // answer is bounded so an unreachable Firestore leaves the hub on the
+  // Playbook (the first sub-tab) rather than blank.
   const hub = readFileSync(new URL('../../js/eden-hub.js', import.meta.url), 'utf8');
-  assert.match(hub, /openIntent\('bounty'\);/);
+  assert.match(hub, /openIntent\('playbook'\);/);
   assert.match(hub, /if \(!available \|\| userPickedSubtab\) return;/);
   assert.match(hub, /openIntent\('season'\);/);
   // The upgrade must yield to a visitor's own choice. Waiting for the check
@@ -253,17 +253,15 @@ test('the Eden hub lands on the season being played', () => {
   // An unknown ?subtab= is cleared from the address bar on boot and on hashchange.
   assert.equal((hub.match(/clearUnknownSubtabHash\(\);/g) || []).length, 2);
   assert.match(hub, /resolveEdenHubInitialRoute\(\s*requested,\s*clicked,\s*window\.history\s*\)/);
-  assert.match(hub, /const SEASON_LINK_TIMEOUT_MS = 8000;/);
+  // The season sub-tab is always openable: before a board is published it
+  // shows the "season underway / coming soon" card, and a season or vote link
+  // waits inside the panel for the publication check instead of bouncing.
   assert.match(
     hub,
-    /if \(intent === 'season' \|\| intent === 'vote'\) \{\s*if \(!openIntent\(intent, \{ scroll: true \}\)\) openSeasonIntentWhenPublished\(intent\);/
+    /if \(intent === 'season' \|\| intent === 'vote'\) \{[\s\S]*?openIntent\(intent, \{ scroll: true \}\);\s*\}/
   );
-  assert.match(hub, /if \(useCurrentSeasonDefault\) \{[\s\S]*?openIntent\('season'\);/);
-  // A shared link carries no history state, so it still opens what it names.
-  assert.match(hub, /window\.history\.state\?\.\[SUBTAB_CLICK_STATE_KEY\]/);
-  // Publication switches to a registered workspace, rather than pinning X2.
-  assert.match(hub, /getDoc\(doc\(db, 'vts_admin\/public_season'\)\)/);
-  assert.match(hub, /getDoc\(doc\(db, SEASON_REGISTRY_PATH\)\)/);
-  assert.match(hub, /resolvePublicEdenCatalog\(registry, pointer, checks\)/);
-  assert.match(hub, /edenWorkspacePublicUrl\(currentPublicSeason\.workspaceId/);
+  assert.match(hub, /current\.hidden = false;/);
+  assert.match(hub, /function renderSeasonSoon\(panel\)/);
+  assert.match(hub, /resolveUpcomingEdenSeason\(/);
+  assert.doesNotMatch(hub, /openSeasonIntentWhenPublished/);
 });

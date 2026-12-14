@@ -97,6 +97,7 @@ export default {
     subTabMap: 'خريطة إيدن',
     subTabLoyalty: 'ولاء إيدن',
     subTabOperations: 'مختبر العمليات',
+    subTabPlaybook: 'دليل Eden',
     subTabBounty: 'المكافأة الملكية Eden X2',
     subTabSeason: 'الموسم الحالي · {currentSeason}',
     subTabPrevious: 'المواسم السابقة · {previousSeason}',
