@@ -894,22 +894,24 @@
 
     :root[data-ui-style='panelo'] .vts-loader.is-indeterminate .vts-loader__trail-fill,
     :root[data-ui-style='panelo'] .vts-loader.is-indeterminate .dash-connecting-bar-fill {
-      animation: pn-glide 1.25s cubic-bezier(0.45, 0, 0.25, 1) infinite !important;
+      animation: pn-glide 1.25s linear infinite !important;
     }
 
+    /* 17.0.0: a plain fade, no slide. Card lists render still, so a filter
+       or a re-render never replays an entrance on every card. */
     :root[data-ui-style='panelo'] .vts-loader.is-complete .vts-loader__stage {
-      animation: pn-rise 0.2s ease-out both !important;
+      animation: pn-rise 0.2s linear both !important;
     }
 
-    :root[data-ui-style='panelo'] .animate-fade-in {
-      animation: pn-rise 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both !important;
+    :root[data-ui-style='panelo'] .animate-fade-in,
+    :root[data-ui-style='panelo'] #messageBox > div {
+      animation: pn-rise 0.2s linear both !important;
     }
 
     :root[data-ui-style='panelo'] .generator-card,
     :root[data-ui-style='panelo'] .hero-card,
-    :root[data-ui-style='panelo'] .generated-combo-card,
-    :root[data-ui-style='panelo'] #messageBox > div {
-      animation: pn-rise 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) both !important;
+    :root[data-ui-style='panelo'] .generated-combo-card {
+      animation: none !important;
     }
 
     :root[data-ui-style='panelo']
@@ -922,7 +924,7 @@
         .modal-btn
       ):active:not(:disabled) {
       transform: scale(0.98) !important;
-      transition: transform 0.08s ease !important;
+      transition: transform 0.08s linear !important;
     }
   }
 
@@ -1210,10 +1212,5 @@
 @keyframes pn-rise {
   from {
     opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }

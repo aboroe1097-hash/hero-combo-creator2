@@ -21,6 +21,7 @@ import { currentLanguage } from './state.js';
 import { generatorSelectedHeroes } from './state.js';
 import { analyzeHeroMechanics } from './specialization-hero-plans.js';
 import { escapeHtml } from './utils.js';
+import { swapPanel } from './fx/view-swap.js';
 import '../css/artifact-v14.css';
 
 const artifact = ARTIFACT_DATABASE[0];
@@ -700,10 +701,14 @@ function bindEvents() {
 
     if (action === 'view') setView(button.dataset.view);
     if (action === 'slot') {
-      setSlot(button.dataset.slot);
-      root
-        .querySelector(`.artifact-rail [data-slot="${CSS.escape(slot)}"]`)
-        ?.focus({ preventScroll: true });
+      // Crossfade between the two artifacts instead of snapping between them.
+      const nextSlot = button.dataset.slot;
+      swapPanel(root, () => {
+        setSlot(nextSlot);
+        root
+          .querySelector(`.artifact-rail [data-slot="${CSS.escape(slot)}"]`)
+          ?.focus({ preventScroll: true });
+      });
       return;
     }
     if (action === 'select-node') {

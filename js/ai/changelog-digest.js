@@ -14,7 +14,7 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "Royal Institute, new in the Research tab: the Glorious Gala and Vanguard's Arrival books from the community \"Royal Tech + Tech + Artifact + Dragon\" workbook by Ivan & CrazyDD (ΜΟΛΩΝ ΛΑΒΕ). Set your level on each node to see what's left per section and per book; every section mat…",
       "Vanguard's Arrival shows the SSS unlock path for each troop type: nodes that max at level 5 at level 2, nodes that max at level 10 at level 5, then the unlock node, which is 27,794 Fearless Medals from zero, as the sheet says. One button sets the path without lowering any level …",
       "The Artifacts tab and the Royal Institute link to the Eden Playbook by Thunder for planning the first tiles of the season.",
-      "Everything new is translated into all 13 languages; names and effects from the sheets keep their English game terms."
+      "The Royal Institute is easy to find your way around: each book is a card showing what's left and how far along you are, Vanguard's Arrival opens with an SSS board (one card per troop type with its cost and a Set unlock path button), a row of section buttons shows one section at …"
     ]
   },
   {
