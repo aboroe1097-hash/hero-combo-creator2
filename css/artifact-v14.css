@@ -1,5 +1,6 @@
 /* Artifact planner (Sword of Judgment, and the Shield of Trial record).
-   Layout (16.7.13): an artifact rail to switch artifacts, a compact header and
+   Layout (17.0.1): a rail of five round slots like the game's artifact screen
+   with a gold name banner, the Shield of Trial drawn as a node map, a compact header and
    stat strip, a toolbar (view, search, hero path), then the board beside a
    sticky inspector, and the permanent bonuses below. Surfaces are flat panels
    with one gold accent; Panelo maps the same tokens onto its own palette.
@@ -1273,87 +1274,184 @@
 }
 
 /* ── Artifact rail ──────────────────────────────────────────────────── */
+/* Five slots like the game's artifact screen: round gems with a % badge, the
+   last three locked, and a gold name banner under them for the open one. */
 .artifact-rail {
-  display: flex;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 16px;
   margin-bottom: 16px;
-  border-bottom: 1px solid var(--artifact-line);
-  padding-bottom: 12px;
+  border: 1px solid var(--artifact-border);
+  border-radius: var(--artifact-radius);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(244 203 77 / 12%), transparent 62%),
+    linear-gradient(180deg, #1a1610, #0d0f14);
+  padding: 14px 16px 12px;
+}
+
+.artifact-rail-slots {
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 2.4vw, 18px);
+  grid-column: 1 / -1;
   overflow-x: auto;
+  padding: 6px 4px 2px;
   scrollbar-width: thin;
 }
 
 .artifact-rail-slot {
-  display: flex;
-  flex: 0 1 300px;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  border: 1px solid var(--artifact-line);
-  border-radius: var(--artifact-radius);
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: clamp(54px, 14vw, 72px);
+  aspect-ratio: 1;
+  border: 2px solid rgb(232 207 101 / 34%);
+  border-radius: 50%;
   color: var(--artifact-text);
-  background: var(--artifact-panel);
-  padding: 8px 12px;
-  text-align: start;
+  background: radial-gradient(circle at 50% 38%, #2a2f3c, #12151c 70%);
+  box-shadow: inset 0 0 0 3px rgb(0 0 0 / 35%);
+  padding: 0;
   transition:
     border-color 0.15s,
-    background-color 0.15s;
+    box-shadow 0.15s,
+    transform 0.15s;
 }
 
-.artifact-rail-slot:hover {
-  border-color: var(--artifact-border);
+button.artifact-rail-slot:hover {
+  border-color: rgb(244 203 77 / 70%);
+  transform: translateY(-1px);
 }
 
 .artifact-rail-slot.is-active {
   border-color: var(--artifact-gold);
-  background: var(--artifact-panel-raised);
-  box-shadow: inset 0 -3px 0 var(--artifact-gold);
+  box-shadow:
+    inset 0 0 0 3px rgb(0 0 0 / 35%),
+    0 0 0 3px rgb(244 203 77 / 18%),
+    0 0 18px rgb(244 203 77 / 45%);
 }
 
-.artifact-rail-slot img,
-.artifact-rail-glyph {
+.artifact-rail-slot:focus-visible {
+  outline: 3px solid #56b7ff;
+  outline-offset: 3px;
+}
+
+.artifact-rail-gem {
   display: grid;
-  flex: none;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  /* Concentric with the slot: inner radius = slot radius minus its 8px inset. */
-  border-radius: max(4px, calc(var(--artifact-radius) - 8px));
-  background: rgb(0 0 0 / 18%);
+  width: 72%;
+  height: 72%;
+}
+
+.artifact-rail-gem img {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  padding: 3px;
-  font-size: 1.3rem;
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 60%));
 }
 
-.artifact-rail-slot > span:last-child {
+.artifact-rail-glyph,
+.artifact-rail-gem > svg {
   display: grid;
-  min-width: 0;
+  place-items: center;
+  width: 100%;
+  height: 100%;
 }
 
-.artifact-rail-slot strong {
-  overflow: hidden;
-  font-size: 0.92rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.artifact-rail-glyph svg,
+.artifact-rail-gem > svg,
+.artifact-hero-glyph svg {
+  width: 78%;
+  height: 78%;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.artifact-rail-slot small {
-  overflow: hidden;
-  color: var(--artifact-muted);
-  font-size: 0.72rem;
+.artifact-rail-glyph {
+  color: #9fc9ff;
+}
+
+.artifact-rail-glyph svg path:first-child {
+  fill: rgb(108 184 255 / 22%);
+}
+
+.artifact-rail-badge {
+  position: absolute;
+  inset-block-start: -6px;
+  inset-inline-end: -8px;
+  min-width: 2.4em;
+  border: 1px solid rgb(232 207 101 / 55%);
+  border-radius: 999px;
+  color: #1b1405;
+  background: linear-gradient(180deg, #ffe08a, #c99525);
+  padding: 1px 6px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.4;
   font-variant-numeric: tabular-nums;
-  text-overflow: ellipsis;
+}
+
+.artifact-rail-slot.is-partial .artifact-rail-badge {
+  color: #e8f3ff;
+  background: linear-gradient(180deg, #4b8fd6, #23558f);
+}
+
+.artifact-rail-slot.is-locked {
+  border-style: dashed;
+  border-color: rgb(255 255 255 / 16%);
+  color: rgb(255 255 255 / 38%);
+  background: radial-gradient(circle at 50% 38%, #1c1f27, #0c0e12 70%);
+}
+
+.artifact-rail-slot.is-locked .artifact-rail-gem {
+  width: 46%;
+  height: 46%;
+}
+
+.artifact-rail-lock-text {
+  position: absolute;
+  inset-block-end: -18px;
+  color: var(--artifact-muted);
+  font-size: 0.62rem;
   white-space: nowrap;
 }
 
-.artifact-rail-slot.is-partial small {
-  color: var(--artifact-blue);
+.artifact-rail-banner {
+  display: grid;
+  justify-items: center;
+  margin-top: 14px;
+  border-block: 1px solid rgb(244 203 77 / 45%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(157 109 22 / 45%) 25%,
+    rgb(157 109 22 / 45%) 75%,
+    transparent
+  );
+  padding: 6px 12px;
+  text-align: center;
+}
+
+.artifact-rail-banner strong {
+  color: #ffe9a8;
+  font-size: 1.02rem;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 70%);
+}
+
+.artifact-rail-banner span {
+  color: var(--artifact-muted);
+  font-size: 0.74rem;
 }
 
 .artifact-hero-glyph {
   display: grid;
   place-items: center;
-  font-size: 1.9rem;
+  color: #9fc9ff;
 }
 
 /* Calmer panels: one border colour, the accent kept for state. */
@@ -1371,9 +1469,8 @@
 }
 
 .artifact-rail-link {
-  flex: 0 1 240px;
-  align-self: center;
-  margin-inline-start: auto;
+  grid-column: 1 / -1;
+  justify-self: center;
   color: var(--artifact-gold);
   font-size: 0.78rem;
   font-weight: 700;
@@ -1385,61 +1482,157 @@
   outline-offset: 2px;
 }
 
-/* ── Shield of Trial record ─────────────────────────────────────────── */
-.artifact-record {
+/* ── Shield of Trial map ────────────────────────────────────────────── */
+/* Drawn like the game's artifact trees: stages stack from the bottom up, gold
+   emblem nodes on the spine and silver soulstone nodes fanned out beside them,
+   over a dark field with a faint shield crest. Nodes the sheet has not named yet
+   are dim and dashed. */
+.artifact-game-layout.is-shield .artifact-board {
+  padding: 8px;
+}
+
+.artifact-shield-map {
+  position: relative;
+  height: var(--shield-map-height, 960px);
+  overflow: hidden;
+  /* Concentric with the board: its radius minus the 8px inset. */
+  border-radius: max(4px, calc(var(--artifact-radius) - 8px));
+  background:
+    radial-gradient(1px 1px at 12% 18%, rgb(255 255 255 / 55%), transparent),
+    radial-gradient(1px 1px at 78% 32%, rgb(255 255 255 / 45%), transparent),
+    radial-gradient(1px 1px at 36% 64%, rgb(255 255 255 / 40%), transparent),
+    radial-gradient(1px 1px at 88% 82%, rgb(255 255 255 / 45%), transparent),
+    radial-gradient(ellipse at 50% 50%, rgb(60 96 150 / 30%), transparent 70%),
+    linear-gradient(180deg, #0b1220, #07090f);
+  isolation: isolate;
+}
+
+.artifact-shield-emblem {
+  position: absolute;
+  inset: 6% 14%;
+  z-index: -1;
   display: grid;
-  gap: 12px;
+  place-items: center;
+  color: rgb(159 201 255 / 9%);
+  pointer-events: none;
 }
 
-.artifact-record-stage > ul {
+.artifact-shield-emblem svg {
+  width: 100%;
+  height: 100%;
+  fill: rgb(108 184 255 / 5%);
+  stroke: currentcolor;
+  stroke-width: 0.4;
+}
+
+.artifact-shield-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.artifact-shield-links line {
+  vector-effect: non-scaling-stroke;
+  stroke: rgb(232 207 101 / 34%);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.artifact-shield-node {
+  --size: clamp(38px, 9vw, 48px);
+  position: absolute;
+  top: var(--node-y);
+  left: var(--node-x);
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-  gap: 8px;
+  justify-items: center;
+  gap: 3px;
+  border: 0;
+  background: none;
+  padding: 0;
+  transform: translate(-50%, calc(var(--size) / -2));
 }
 
-.artifact-record-row {
+.artifact-shield-disc {
   display: grid;
-  align-content: start;
-  gap: 8px;
-  min-width: 0;
-  border: 1px solid var(--artifact-line);
-  border-radius: var(--artifact-radius-sm);
-  background: var(--artifact-panel);
-  padding: 10px 12px;
-  font-size: 0.84rem;
-  line-height: 1.4;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border: 2px solid #c9d3e2;
+  border-radius: 50%;
+  color: rgb(230 238 250 / 70%);
+  background: radial-gradient(circle at 38% 32%, #dfe7f3, #7d8ba1 55%, #3b4556);
+  box-shadow:
+    inset 0 0 0 3px rgb(0 0 0 / 28%),
+    0 2px 8px rgb(0 0 0 / 55%);
+  font-weight: 800;
+  transition:
+    box-shadow 0.15s,
+    transform 0.15s;
 }
 
-.artifact-record-row.is-core {
-  border-inline-start: 3px solid var(--artifact-gold);
+.artifact-shield-node.is-core {
+  --size: clamp(48px, 11vw, 60px);
 }
 
-.artifact-record-row.is-unrecorded {
+.artifact-shield-node.is-core .artifact-shield-disc {
+  border-color: #ffe08a;
+  /* A shield-shaped crest rather than a round disc. */
+  border-radius: 28% 28% 50% 50% / 22% 22% 60% 60%;
+  background: radial-gradient(circle at 38% 32%, #fff1bf, #d8a93a 55%, #6f4b0c);
+}
+
+.artifact-shield-node.is-unrecorded .artifact-shield-disc {
   border-style: dashed;
-  background: transparent;
+  border-color: rgb(201 211 226 / 45%);
+  color: rgb(230 238 250 / 60%);
+  background: radial-gradient(circle at 50% 40%, #252c39, #12161f 70%);
+  box-shadow: none;
 }
 
-.artifact-record-row.is-unrecorded strong {
+.artifact-shield-node.is-core.is-unrecorded .artifact-shield-disc {
+  border-color: rgb(255 224 138 / 45%);
+}
+
+.artifact-shield-node:hover .artifact-shield-disc {
+  box-shadow:
+    inset 0 0 0 3px rgb(0 0 0 / 28%),
+    0 0 12px rgb(159 201 255 / 55%);
+}
+
+.artifact-shield-node.is-selected .artifact-shield-disc {
+  box-shadow:
+    0 0 0 3px #56b7ff,
+    0 0 18px rgb(86 183 255 / 60%);
+}
+
+.artifact-shield-node:focus-visible {
+  outline: none;
+}
+
+.artifact-shield-node:focus-visible .artifact-shield-disc {
+  outline: 3px solid #56b7ff;
+  outline-offset: 3px;
+}
+
+.artifact-shield-code {
+  border-radius: 999px;
+  color: #e9eef7;
+  background: rgb(0 0 0 / 55%);
+  padding: 0 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.artifact-shield-node.is-core .artifact-shield-code {
+  color: #ffe9a8;
+}
+
+.artifact-shield-detail.is-unrecorded h2 {
   color: var(--artifact-muted);
-  font-weight: 600;
   font-style: italic;
-}
-
-.artifact-record-row > header {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 10px;
-}
-
-.artifact-record-title {
-  display: grid;
-  min-width: 0;
-}
-
-.artifact-record-title small {
-  color: var(--artifact-muted);
-  font-size: 0.7rem;
 }
 
 .artifact-record-label {
@@ -1486,11 +1679,14 @@
   font-size: 0.9rem;
 }
 
-@media (max-width: 520px) {
-  .artifact-rail-slot {
-    flex-basis: 230px;
+@media (prefers-reduced-motion: reduce) {
+  .artifact-rail-slot,
+  .artifact-shield-disc {
+    transition: none;
   }
+}
 
+@media (max-width: 520px) {
   .artifact-record-costs ul {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
@@ -1540,10 +1736,19 @@
   color: var(--artifact-red);
 }
 
+:root[data-ui-style='panelo'] .artifact-rail {
+  border-color: var(--pn-border, rgb(0 0 0 / 10%));
+  background: var(--pn-card, #fff);
+}
+
+:root[data-ui-style='panelo'] .artifact-rail-banner strong {
+  color: var(--pn-fg, #1c1c1a);
+  text-shadow: none;
+}
+
 :root[data-ui-style='panelo'] .artifact-rail-slot.is-active {
   border-color: var(--pn-accent, #b7791f);
-  background: var(--pn-accent-soft, var(--artifact-panel-raised));
-  box-shadow: none;
+  box-shadow: 0 0 0 3px var(--pn-accent-soft, rgb(183 121 31 / 20%));
 }
 
 :root[data-ui-style='panelo'] .artifact-view-switch button[aria-pressed='true'] {
@@ -1551,8 +1756,6 @@
   background: var(--pn-accent, #b7791f);
 }
 
-:root[data-ui-style='panelo'] .artifact-rail-slot img,
-:root[data-ui-style='panelo'] .artifact-rail-glyph,
 :root[data-ui-style='panelo'] .artifact-hero-icon {
   border-color: var(--pn-border, rgb(0 0 0 / 10%));
   background: var(--pn-card-2, #fafaf9);

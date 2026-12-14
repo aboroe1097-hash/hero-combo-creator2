@@ -1948,6 +1948,7 @@ const id = {
   tabClassDevelopment: 'Pengembangan Kelas',
   hubPdfsTab: 'PDF',
   hubBuildingsTab: 'Bangunan',
+  hubRoyalTab: 'Institut Kerajaan',
   hubClassRoadmapTab: 'Peta jalan',
   youtubeChoosePlaylist: 'Pilih daftar putar',
   youtubeFeatured: 'Daftar putar unggulan',

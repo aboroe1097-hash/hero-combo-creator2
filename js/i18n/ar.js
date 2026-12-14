@@ -1915,6 +1915,7 @@ const ar = {
   tabClassDevelopment: 'مركز تطوير الفئات',
   hubPdfsTab: 'ملفات PDF',
   hubBuildingsTab: 'المباني',
+  hubRoyalTab: 'المعهد الملكي',
   hubClassRoadmapTab: 'المسارات',
   youtubeChoosePlaylist: 'اختر قائمة تشغيل',
   youtubeFeatured: 'قائمة التشغيل المميزة',

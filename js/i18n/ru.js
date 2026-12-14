@@ -1941,6 +1941,7 @@ const ru = {
   tabClassDevelopment: 'Развитие класса',
   hubPdfsTab: 'PDF',
   hubBuildingsTab: 'Здания',
+  hubRoyalTab: 'Королевский институт',
   hubClassRoadmapTab: 'Дорожные карты',
   youtubeChoosePlaylist: 'Выберите плейлист',
   youtubeFeatured: 'Рекомендуемый плейлист',

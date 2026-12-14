@@ -251,7 +251,10 @@ const LIMITS = {
   // 17.0.0: the Royal Institute books (data, panel and 13-locale pack), the
   // Shield of Trial record and the artifact rail measure 12377.4 KiB.
   // Retain ~4.6 KiB.
-  totalJsBytes: 12382 * 1024,
+  // 17.0.1: the Royal Institute tab with its orrery and node maps, the
+  // five-slot artifact rail and the Shield of Trial node map measure
+  // 12393.0 KiB. Retain ~4 KiB.
+  totalJsBytes: 12397 * 1024,
   // Specialization Towers, Skin Atlas, and the player/Admin All-Star surfaces
   // ship as lazy CSS chunks without changing the primary route's initial CSS
   // graph. The touch-safe Specialization inspector, mobile command view, and
@@ -295,7 +298,9 @@ const LIMITS = {
   // sidebar measure 1715.1 KiB; retain ~3.9 KiB.
   // 17.0.0: the Royal Institute panel and the artifact rail and record styles
   // measure 1727.0 KiB; retain ~4 KiB.
-  totalCssBytes: 1731 * 1024,
+  // 17.0.1: the Royal Tech orrery, node map and book cards, the round artifact
+  // slots and the Shield of Trial map measure 1739.2 KiB; retain ~4 KiB.
+  totalCssBytes: 1743 * 1024,
   // The 16.0.0 token-authority commit retires 39 per-rule light overrides and
   // consolidates the dashboard/Eden token blocks; total CSS measures 1429.6
   // KiB locally. Admin and Eden routes each shed roughly 0.3-0.5 kB while the
@@ -411,7 +416,9 @@ const LIMITS = {
   // 34,231.6 KiB. Retain ~4 KiB.
   // 17.0.0 (Royal Institute with book cards, SSS board and section switcher,
   // Shield of Trial, artifact rail): 34,322.3 KiB in CI. Retain ~4 KiB.
-  totalDeployBytes: 34326 * 1024,
+  // 17.0.1 (Royal Institute tab, Royal Tech node maps, Shield of Trial map,
+  // five-slot artifact rail): 34,346.9 KiB in CI. Retain ~4 KiB.
+  totalDeployBytes: 34351 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.

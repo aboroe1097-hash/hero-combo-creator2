@@ -29,8 +29,6 @@ const EN = Object.freeze({
   sheetNote: 'From the sheet',
   englishNote: "Node names and effects keep the sheet's English game terms.",
   source: 'Data: {workbook} by {credit}, read {date}.',
-  toggleShow: 'Show Royal Institute',
-  toggleHide: 'Hide Royal Institute',
   sssTitle: 'SSS unlock path',
   sssCost: '{total} from zero · {left} left',
   sssDone: 'SSS unlocked for this troop type',
@@ -40,10 +38,12 @@ const EN = Object.freeze({
   sssRows:
     "SSS units are row-specific: 3 per troop type, and this season's can only go in the 1st row.",
   playbookLink: 'New season? Plan your first tiles with the Eden Playbook by Thunder.',
-  allSections: 'All sections',
   sectionsLabel: 'Show a section',
   sssNeed: 'SSS needs Lv {level}',
   bookTotal: '{total} to max',
+  graphLabel: '{name} research map',
+  graphHint:
+    "Tap a node to see its effect and set your level. Lines follow the sheet's node order.",
 });
 
 const PACKS = Object.freeze({
@@ -74,8 +74,6 @@ const PACKS = Object.freeze({
     sheetNote: 'من الجدول',
     englishNote: 'أسماء العقد وتأثيراتها تبقى بمصطلحات اللعبة الإنجليزية كما في الجدول.',
     source: 'البيانات: {workbook} من إعداد {credit}، قُرئت في {date}.',
-    toggleShow: 'إظهار المعهد الملكي',
-    toggleHide: 'إخفاء المعهد الملكي',
     sssTitle: 'مسار فتح SSS',
     sssCost: '{total} من الصفر · متبقٍ {left}',
     sssDone: 'تم فتح SSS لهذا النوع من القوات',
@@ -84,10 +82,11 @@ const PACKS = Object.freeze({
       'العقد التي حدها الأقصى 5 تحتاج المستوى 2، والتي حدها 10 تحتاج المستوى 5، ثم عقدة الفتح.',
     sssRows: 'وحدات SSS خاصة بالصف: 3 لكل نوع قوات، ووحدات هذا الموسم تُوضع في الصف الأول فقط.',
     playbookLink: 'موسم جديد؟ خطّط لأول مربعاتك مع دليل Eden Playbook من Thunder.',
-    allSections: 'كل الأقسام',
     sectionsLabel: 'عرض قسم',
     sssNeed: 'SSS يحتاج المستوى {level}',
     bookTotal: '{total} حتى الحد الأقصى',
+    graphLabel: 'خريطة أبحاث {name}',
+    graphHint: 'اضغط على عقدة لترى تأثيرها وتحدد مستواك. الخطوط تتبع ترتيب العقد في الجدول.',
   }),
   de: Object.freeze({
     title: 'Königliches Institut',
@@ -116,8 +115,6 @@ const PACKS = Object.freeze({
     sheetNote: 'Aus der Tabelle',
     englishNote: 'Knotennamen und Effekte behalten die englischen Spielbegriffe der Tabelle.',
     source: 'Daten: {workbook} von {credit}, gelesen am {date}.',
-    toggleShow: 'Königliches Institut anzeigen',
-    toggleHide: 'Königliches Institut ausblenden',
     sssTitle: 'SSS-Freischaltpfad',
     sssCost: '{total} ab null · noch {left}',
     sssDone: 'SSS für diese Truppenart freigeschaltet',
@@ -127,10 +124,12 @@ const PACKS = Object.freeze({
     sssRows:
       'SSS-Einheiten sind reihengebunden: 3 pro Truppenart, und die dieser Saison passen nur in die 1. Reihe.',
     playbookLink: 'Neue Saison? Plane deine ersten Felder mit dem Eden Playbook von Thunder.',
-    allSections: 'Alle Abschnitte',
     sectionsLabel: 'Abschnitt anzeigen',
     sssNeed: 'SSS braucht St. {level}',
     bookTotal: '{total} bis Maximum',
+    graphLabel: 'Forschungskarte {name}',
+    graphHint:
+      'Tippe auf einen Knoten, um seinen Effekt zu sehen und deine Stufe einzustellen. Die Linien folgen der Reihenfolge im Sheet.',
   }),
   es: Object.freeze({
     title: 'Instituto Real',
@@ -159,8 +158,6 @@ const PACKS = Object.freeze({
     sheetNote: 'De la hoja',
     englishNote: 'Los nombres y efectos de los nodos conservan los términos en inglés de la hoja.',
     source: 'Datos: {workbook} de {credit}, leídos el {date}.',
-    toggleShow: 'Mostrar Instituto Real',
-    toggleHide: 'Ocultar Instituto Real',
     sssTitle: 'Ruta de desbloqueo SSS',
     sssCost: '{total} desde cero · faltan {left}',
     sssDone: 'SSS desbloqueado para este tipo de tropa',
@@ -171,10 +168,12 @@ const PACKS = Object.freeze({
       'Las unidades SSS son de fila fija: 3 por tipo de tropa, y las de esta temporada solo van en la 1.ª fila.',
     playbookLink:
       '¿Nueva temporada? Planifica tus primeras casillas con el Eden Playbook de Thunder.',
-    allSections: 'Todas las secciones',
     sectionsLabel: 'Mostrar una sección',
     sssNeed: 'SSS necesita Nv {level}',
     bookTotal: '{total} hasta el máximo',
+    graphLabel: 'Mapa de investigación de {name}',
+    graphHint:
+      'Toca un nodo para ver su efecto y fijar tu nivel. Las líneas siguen el orden de los nodos de la hoja.',
   }),
   fr: Object.freeze({
     title: 'Institut royal',
@@ -203,8 +202,6 @@ const PACKS = Object.freeze({
     sheetNote: 'Selon la feuille',
     englishNote: 'Les noms et effets des nœuds gardent les termes anglais du jeu de la feuille.',
     source: 'Données : {workbook} par {credit}, lues le {date}.',
-    toggleShow: 'Afficher l’Institut royal',
-    toggleHide: 'Masquer l’Institut royal',
     sssTitle: 'Chemin de déblocage SSS',
     sssCost: '{total} depuis zéro · reste {left}',
     sssDone: 'SSS débloqué pour ce type de troupe',
@@ -215,10 +212,12 @@ const PACKS = Object.freeze({
       'Les unités SSS sont liées à une rangée : 3 par type de troupe, et celles de cette saison ne vont qu’en 1re rangée.',
     playbookLink:
       'Nouvelle saison ? Planifiez vos premières cases avec l’Eden Playbook de Thunder.',
-    allSections: 'Toutes les sections',
     sectionsLabel: 'Afficher une section',
     sssNeed: 'SSS demande niv. {level}',
     bookTotal: '{total} jusqu’au max',
+    graphLabel: 'Carte de recherche {name}',
+    graphHint:
+      'Touchez un nœud pour voir son effet et régler votre niveau. Les lignes suivent l’ordre des nœuds de la feuille.',
   }),
   hr: Object.freeze({
     title: 'Kraljevski institut',
@@ -247,8 +246,6 @@ const PACKS = Object.freeze({
     sheetNote: 'Iz tablice',
     englishNote: 'Nazivi i učinci čvorova zadržavaju engleske pojmove iz tablice.',
     source: 'Podaci: {workbook}, autori {credit}, pročitano {date}.',
-    toggleShow: 'Prikaži Kraljevski institut',
-    toggleHide: 'Sakrij Kraljevski institut',
     sssTitle: 'Put otključavanja SSS',
     sssCost: '{total} od nule · preostalo {left}',
     sssDone: 'SSS otključan za ovu vrstu postrojbi',
@@ -258,10 +255,12 @@ const PACKS = Object.freeze({
     sssRows:
       'SSS jedinice vezane su uz red: 3 po vrsti postrojbi, a ovosezonske idu samo u 1. red.',
     playbookLink: 'Nova sezona? Isplaniraj prva polja uz Eden Playbook od Thundera.',
-    allSections: 'Svi odjeljci',
     sectionsLabel: 'Prikaži odjeljak',
     sssNeed: 'SSS traži R {level}',
     bookTotal: '{total} do maksimuma',
+    graphLabel: 'Karta istraživanja {name}',
+    graphHint:
+      'Dodirni čvor da vidiš njegov učinak i postaviš svoju razinu. Linije prate redoslijed čvorova u tablici.',
   }),
   id: Object.freeze({
     title: 'Institut Kerajaan',
@@ -290,8 +289,6 @@ const PACKS = Object.freeze({
     sheetNote: 'Dari sheet',
     englishNote: 'Nama dan efek node memakai istilah game bahasa Inggris dari sheet.',
     source: 'Data: {workbook} oleh {credit}, dibaca {date}.',
-    toggleShow: 'Tampilkan Institut Kerajaan',
-    toggleHide: 'Sembunyikan Institut Kerajaan',
     sssTitle: 'Jalur buka SSS',
     sssCost: '{total} dari nol · sisa {left}',
     sssDone: 'SSS terbuka untuk jenis pasukan ini',
@@ -301,10 +298,12 @@ const PACKS = Object.freeze({
     sssRows:
       'Unit SSS terikat baris: 3 per jenis pasukan, dan unit musim ini hanya bisa di baris ke-1.',
     playbookLink: 'Musim baru? Rencanakan petak pertamamu dengan Eden Playbook dari Thunder.',
-    allSections: 'Semua bagian',
     sectionsLabel: 'Tampilkan bagian',
     sssNeed: 'SSS butuh Lv {level}',
     bookTotal: '{total} sampai maks',
+    graphLabel: 'Peta riset {name}',
+    graphHint:
+      'Ketuk node untuk melihat efeknya dan mengatur levelmu. Garis mengikuti urutan node di sheet.',
   }),
   it: Object.freeze({
     title: 'Istituto Reale',
@@ -333,8 +332,6 @@ const PACKS = Object.freeze({
     sheetNote: 'Dal foglio',
     englishNote: 'Nomi ed effetti dei nodi mantengono i termini inglesi del foglio.',
     source: 'Dati: {workbook} di {credit}, letti il {date}.',
-    toggleShow: 'Mostra Istituto Reale',
-    toggleHide: 'Nascondi Istituto Reale',
     sssTitle: 'Percorso di sblocco SSS',
     sssCost: '{total} da zero · mancano {left}',
     sssDone: 'SSS sbloccato per questo tipo di truppa',
@@ -344,10 +341,12 @@ const PACKS = Object.freeze({
     sssRows:
       'Le unità SSS sono legate alla fila: 3 per tipo di truppa, e quelle di questa stagione vanno solo in 1ª fila.',
     playbookLink: 'Nuova stagione? Pianifica le prime caselle con l’Eden Playbook di Thunder.',
-    allSections: 'Tutte le sezioni',
     sectionsLabel: 'Mostra una sezione',
     sssNeed: 'SSS richiede Liv {level}',
     bookTotal: '{total} fino al massimo',
+    graphLabel: 'Mappa ricerca {name}',
+    graphHint:
+      'Tocca un nodo per vederne l’effetto e impostare il tuo livello. Le linee seguono l’ordine dei nodi del foglio.',
   }),
   kr: Object.freeze({
     title: '왕립 연구소',
@@ -376,8 +375,6 @@ const PACKS = Object.freeze({
     sheetNote: '시트 메모',
     englishNote: '노드 이름과 효과는 시트의 영어 게임 용어를 그대로 씁니다.',
     source: '데이터: {workbook}, 작성 {credit}, {date} 확인.',
-    toggleShow: '왕립 연구소 보기',
-    toggleHide: '왕립 연구소 숨기기',
     sssTitle: 'SSS 해금 경로',
     sssCost: '0부터 {total} · 남은 {left}',
     sssDone: '이 병종의 SSS 해금 완료',
@@ -387,10 +384,11 @@ const PACKS = Object.freeze({
     sssRows:
       'SSS 유닛은 열 전용입니다: 병종마다 3종이며, 이번 시즌 유닛은 1열에만 배치할 수 있습니다.',
     playbookLink: '새 시즌인가요? Thunder의 Eden Playbook으로 첫 타일을 계획하세요.',
-    allSections: '전체 구역',
     sectionsLabel: '구역 보기',
     sssNeed: 'SSS에 Lv {level} 필요',
     bookTotal: '최대까지 {total}',
+    graphLabel: '{name} 연구 지도',
+    graphHint: '노드를 눌러 효과를 보고 레벨을 설정하세요. 선은 시트의 노드 순서를 따릅니다.',
   }),
   pt: Object.freeze({
     title: 'Instituto Real',
@@ -419,8 +417,6 @@ const PACKS = Object.freeze({
     sheetNote: 'Da planilha',
     englishNote: 'Nomes e efeitos dos nós mantêm os termos em inglês da planilha.',
     source: 'Dados: {workbook} por {credit}, lidos em {date}.',
-    toggleShow: 'Mostrar Instituto Real',
-    toggleHide: 'Ocultar Instituto Real',
     sssTitle: 'Caminho de desbloqueio SSS',
     sssCost: '{total} do zero · faltam {left}',
     sssDone: 'SSS desbloqueado para este tipo de tropa',
@@ -431,10 +427,12 @@ const PACKS = Object.freeze({
       'Unidades SSS são de fileira fixa: 3 por tipo de tropa, e as desta temporada só vão na 1ª fileira.',
     playbookLink:
       'Nova temporada? Planeje seus primeiros quadrados com o Eden Playbook do Thunder.',
-    allSections: 'Todas as seções',
     sectionsLabel: 'Mostrar uma seção',
     sssNeed: 'SSS precisa Nv {level}',
     bookTotal: '{total} até o máximo',
+    graphLabel: 'Mapa de pesquisa de {name}',
+    graphHint:
+      'Toque num nó para ver o efeito e definir o seu nível. As linhas seguem a ordem dos nós da planilha.',
   }),
   ru: Object.freeze({
     title: 'Королевский институт',
@@ -463,8 +461,6 @@ const PACKS = Object.freeze({
     sheetNote: 'Из таблицы',
     englishNote: 'Названия и эффекты узлов сохраняют английские игровые термины из таблицы.',
     source: 'Данные: {workbook}, авторы {credit}, прочитано {date}.',
-    toggleShow: 'Показать Королевский институт',
-    toggleHide: 'Скрыть Королевский институт',
     sssTitle: 'Путь открытия SSS',
     sssCost: '{total} с нуля · осталось {left}',
     sssDone: 'SSS открыт для этого рода войск',
@@ -474,10 +470,12 @@ const PACKS = Object.freeze({
     sssRows:
       'Отряды SSS привязаны к ряду: по 3 на род войск, а отряды этого сезона ставятся только в 1-й ряд.',
     playbookLink: 'Новый сезон? Спланируйте первые клетки по Eden Playbook от Thunder.',
-    allSections: 'Все разделы',
     sectionsLabel: 'Показать раздел',
     sssNeed: 'Для SSS нужен ур. {level}',
     bookTotal: '{total} до максимума',
+    graphLabel: 'Карта исследований: {name}',
+    graphHint:
+      'Нажмите на узел, чтобы увидеть эффект и задать уровень. Линии идут в порядке узлов из таблицы.',
   }),
   tr: Object.freeze({
     title: 'Kraliyet Enstitüsü',
@@ -506,8 +504,6 @@ const PACKS = Object.freeze({
     sheetNote: 'Tablodan',
     englishNote: 'Düğüm adları ve etkileri tablodaki İngilizce oyun terimlerini korur.',
     source: 'Veri: {workbook}, hazırlayan {credit}, okunma {date}.',
-    toggleShow: 'Kraliyet Enstitüsünü göster',
-    toggleHide: 'Kraliyet Enstitüsünü gizle',
     sssTitle: 'SSS açma yolu',
     sssCost: 'Sıfırdan {total} · kalan {left}',
     sssDone: 'Bu birlik türü için SSS açıldı',
@@ -517,10 +513,12 @@ const PACKS = Object.freeze({
     sssRows:
       'SSS birlikleri sıraya özeldir: birlik türü başına 3 tane, ve bu sezonunkiler yalnızca 1. sıraya girer.',
     playbookLink: "Yeni sezon mu? İlk karelerini Thunder'ın Eden Playbook rehberiyle planla.",
-    allSections: 'Tüm bölümler',
     sectionsLabel: 'Bölüm göster',
     sssNeed: 'SSS için Sv {level} gerekir',
     bookTotal: 'Maksa kadar {total}',
+    graphLabel: '{name} araştırma haritası',
+    graphHint:
+      'Etkisini görmek ve seviyeni ayarlamak için bir düğüme dokun. Çizgiler tablodaki düğüm sırasını izler.',
   }),
   zh: Object.freeze({
     title: '皇家研究院',
@@ -548,8 +546,6 @@ const PACKS = Object.freeze({
     sheetNote: '表格备注',
     englishNote: '节点名称和效果保留表格中的英文游戏术语。',
     source: '数据：{workbook}，作者 {credit}，读取于 {date}。',
-    toggleShow: '显示皇家研究院',
-    toggleHide: '隐藏皇家研究院',
     sssTitle: 'SSS 解锁路线',
     sssCost: '从零起 {total} · 还需 {left}',
     sssDone: '此兵种已解锁 SSS',
@@ -557,10 +553,11 @@ const PACKS = Object.freeze({
     sssHint: '满级 5 的节点需 2 级，满级 10 的节点需 5 级，然后是解锁节点。',
     sssRows: 'SSS 部队按排位区分：每个兵种 3 种，本赛季的只能放在第 1 排。',
     playbookLink: '新赛季？用 Thunder 的 Eden Playbook 规划你的第一批地块。',
-    allSections: '全部区域',
     sectionsLabel: '显示区域',
     sssNeed: 'SSS 需要 Lv {level}',
     bookTotal: '满级还需 {total}',
+    graphLabel: '{name} 研究图',
+    graphHint: '点击节点查看效果并设置你的等级。连线按表格中的节点顺序绘制。',
   }),
 });
 

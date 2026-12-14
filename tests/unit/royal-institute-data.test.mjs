@@ -26,6 +26,7 @@ const cssSource = readFileSync(
   'utf8'
 );
 const researchSource = readFileSync(new URL('../../js/app-research.js', import.meta.url), 'utf8');
+const hubSource = readFileSync(new URL('../../js/research-towers-hub.js', import.meta.url), 'utf8');
 
 test('Royal Institute has both books from the community workbook', () => {
   assert.deepEqual(
@@ -98,13 +99,20 @@ test('Royal Institute copy covers all thirteen app locales', () => {
   assert.match(royalInstituteText('levels', { done: 2, total: 9 }, 'en'), /2 of 9/);
 });
 
-test('Royal Institute panel is accessible, local-only, and mounted from research', () => {
-  assert.match(appSource, /aria-expanded/);
+test('Royal Institute has its own hub tab, apart from the research list', () => {
+  assert.match(hubSource, /'research',\s*'royal',/);
+  assert.match(hubSource, /import\('\.\/royal-institute\.js'\)/);
+  assert.doesNotMatch(researchSource, /royal-institute/);
+  // The old show/hide toggle is gone, so a saved "hidden" state can't hide the tab.
+  assert.doesNotMatch(appSource, /ri-toggle|vts_royal_institute_open_v1/);
+});
+
+test('Royal Institute panel is accessible and local-only', () => {
+  assert.match(appSource, /aria-pressed/);
   assert.match(appSource, /role="progressbar"/);
   assert.match(appSource, /window\.confirm/);
   assert.match(appSource, /vts:language-change/);
   assert.doesNotMatch(appSource, /queueAccountSync/);
-  assert.match(researchSource, /import\('\.\/royal-institute\.js'\)/);
   assert.match(cssSource, /\[data-theme='light'\] \.ri-host/);
   assert.match(cssSource, /:focus-visible/);
   assert.match(cssSource, /prefers-reduced-motion/);
@@ -112,14 +120,17 @@ test('Royal Institute panel is accessible, local-only, and mounted from research
   assert.doesNotMatch(cssSource, /transition:\s*all/);
 });
 
-test('Royal Institute panel has book cards, a section switcher, and an SSS board', () => {
+test('Royal Institute draws book cards, an orrery, a node map, and an SSS board', () => {
   assert.match(appSource, /data-ri-action="show-section"/);
+  assert.match(appSource, /data-ri-action="select-node"/);
+  assert.match(appSource, /class="ri-map-links"/);
+  assert.match(cssSource, /\.ri-orrery/);
+  assert.match(cssSource, /\.ri-map-node/);
   assert.match(appSource, /vts_royal_institute_section_v1/);
   assert.match(appSource, /class="ri-sss-cards"/);
   assert.match(appSource, /data-ri-action="sss-path"/);
   assert.match(appSource, /t\('sssNeed'/);
   assert.match(appSource, /t\('bookTotal'/);
-  assert.match(cssSource, /\.ri-section-nav/);
   assert.match(cssSource, /\[dir='rtl'\] \.ri-node\.is-sss-short/);
 });
 

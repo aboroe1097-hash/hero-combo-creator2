@@ -1923,6 +1923,7 @@ const kr = {
   tabClassDevelopment: '클래스 성장 허브',
   hubPdfsTab: 'PDF',
   hubBuildingsTab: '건물',
+  hubRoyalTab: '왕립 연구소',
   hubClassRoadmapTab: '로드맵',
   youtubeChoosePlaylist: '재생목록 선택',
   youtubeFeatured: '추천 재생목록',

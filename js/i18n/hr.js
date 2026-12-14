@@ -70,6 +70,7 @@ const hr = Object.freeze({
   arcadeSiegeMapShip: 'Transportni brod',
   hubPdfsTab: 'PDF-ovi',
   hubBuildingsTab: 'Zgrade',
+  hubRoyalTab: 'Kraljevski institut',
   hubClassRoadmapTab: 'Planovi razvoja',
   tabAi: 'Razgovaraj s Velom',
   tabStrife: 'Strife over Dragon',

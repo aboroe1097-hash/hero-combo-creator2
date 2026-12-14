@@ -34,10 +34,22 @@ const SLOT_STORAGE_KEY = 'vts_artifact_slot_v1';
 // The artifacts this season, in the order the game shows them. Only the Sword
 // has a full tree; the Shield shows what its community sheet records so far.
 const SLOTS = Object.freeze([
-  Object.freeze({ id: 'sword-of-judgment', name: 'Sword of Judgment', icon: RESOURCE_ICONS.RGE }),
-  // No in-game art for the Shield is in the repo yet, so it shows a plain glyph.
-  Object.freeze({ id: 'shield-of-trial', name: 'Shield of Trial', icon: null }),
+  Object.freeze({
+    id: 'sword-of-judgment',
+    name: 'Sword of Judgment',
+    icon: RESOURCE_ICONS.RGE,
+    type: 'typeMight',
+  }),
+  // No in-game art for the Shield is in the repo yet, so it shows a drawn crest.
+  Object.freeze({
+    id: 'shield-of-trial',
+    name: 'Shield of Trial',
+    icon: null,
+    type: 'typeResistance',
+  }),
 ]);
+// The game's artifact screen has five slots; the last three are still locked.
+const LOCKED_SLOTS = 3;
 
 // Positions mirror the in-game Redemption Grail tree shown in the source sheet.
 // Parents describe visual paths only; the source does not publish prerequisite rules.
@@ -93,6 +105,7 @@ let eventsBound = false;
 let languageBound = false;
 let centerSelectedNode = false;
 let slot = SLOTS[0].id;
+let shieldCode = '1';
 
 function heroPathPlan() {
   const heroes = [...generatorSelectedHeroes].slice(0, 6);
@@ -203,19 +216,28 @@ function setSlot(next) {
   render();
 }
 
+const SHIELD_CREST = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4 5.5v6.2c0 4.6 3.3 8.3 8 9.8 4.7-1.5 8-5.2 8-9.8V5.5z"/><path d="M12 6.5v11M7.5 10.5h9"/></svg>`;
+const LOCK_GLYPH = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>`;
+
 function railMarkup(completionPercent) {
-  return `<nav class="artifact-rail" aria-label="${escapeHtml(t('railLabel'))}">
-    ${SLOTS.map((entry, index) => {
-      const active = entry.id === slot;
-      const status =
-        index === 0
-          ? t('slotBuilt', { percent: Math.round(completionPercent) })
-          : `${t('slotPartial')} · ${t('slotSecond')}`;
-      return `<button type="button" class="artifact-rail-slot${active ? ' is-active' : ''}${index === 0 ? '' : ' is-partial'}" data-artifact-action="slot" data-slot="${entry.id}" aria-pressed="${active}">
-        ${entry.icon ? `<img src="${escapeHtml(entry.icon)}" alt="" aria-hidden="true" />` : '<span class="artifact-rail-glyph" aria-hidden="true">🛡</span>'}
-        <span><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(status)}</small></span>
+  const active = SLOTS.find((entry) => entry.id === slot) || SLOTS[0];
+  const slots = SLOTS.map((entry, index) => {
+    const on = entry.id === slot;
+    const status =
+      index === 0 ? t('slotBuilt', { percent: Math.round(completionPercent) }) : t('slotPartial');
+    return `<button type="button" class="artifact-rail-slot${on ? ' is-active' : ''}${index === 0 ? '' : ' is-partial'}" data-artifact-action="slot" data-slot="${entry.id}" aria-pressed="${on}" aria-label="${escapeHtml(`${entry.name}, ${status}`)}">
+        <span class="artifact-rail-gem">${entry.icon ? `<img src="${escapeHtml(entry.icon)}" alt="" aria-hidden="true" />` : `<span class="artifact-rail-glyph">${SHIELD_CREST}</span>`}</span>
+        <span class="artifact-rail-badge" translate="no" aria-hidden="true">${index === 0 ? `${Math.round(completionPercent)}%` : '?'}</span>
       </button>`;
-    }).join('')}
+  }).join('');
+  const locked = Array.from(
+    { length: LOCKED_SLOTS },
+    () =>
+      `<span class="artifact-rail-slot is-locked" role="img" aria-label="${escapeHtml(t('slotLocked'))}"><span class="artifact-rail-gem">${LOCK_GLYPH}</span><span class="artifact-rail-lock-text" aria-hidden="true">${escapeHtml(t('slotLocked'))}</span></span>`
+  ).join('');
+  return `<nav class="artifact-rail" aria-label="${escapeHtml(t('railLabel'))}">
+    <div class="artifact-rail-slots">${slots}${locked}</div>
+    <div class="artifact-rail-banner"><strong>${escapeHtml(active.name)}</strong><span>${escapeHtml(t('slotType', { type: t(active.type) }))}</span></div>
     <a class="artifact-rail-link" href="#edenHub?subtab=playbook">${escapeHtml(t('playbookLink'))}</a>
   </nav>`;
 }
@@ -234,26 +256,98 @@ function shieldCostsMarkup(entry) {
   return `<div class="artifact-record-costs"><span class="artifact-record-label">${escapeHtml(t('recordCosts'))}</span><ul>${cells}</ul></div>`;
 }
 
-function shieldRowMarkup(entry) {
+const SHIELD_ROW_HEIGHT = 150;
+
+// The sheet lists each stage as one emblem node and the soulstone nodes under
+// it, with no positions. So the map stacks the stages from the bottom up, like
+// the game's trees, puts each emblem node on the spine and fans its soulstone
+// nodes out to both sides. Lines follow that grouping only: the sheet has no
+// unlock order, so the map claims none.
+function shieldLayout() {
+  const groups = SHIELD_OF_TRIAL_RECORD;
+  const height = groups.length * SHIELD_ROW_HEIGHT + 60;
+  const yOf = (index, offset = 0) =>
+    Number(
+      (
+        ((height - 30 - (index + 0.5) * SHIELD_ROW_HEIGHT + offset * SHIELD_ROW_HEIGHT) / height) *
+        100
+      ).toFixed(2)
+    );
+  const points = [];
+  const links = [];
+  let previousCore = null;
+  groups.forEach((group, index) => {
+    const core = group.rows.find((entry) => !entry.code.includes('.'));
+    const corePoint = { x: 50, y: yOf(index) };
+    if (core) points.push({ entry: core, ...corePoint, core: true });
+    const anchor = core ? corePoint : previousCore;
+    if (core && previousCore) links.push([previousCore, corePoint]);
+    group.rows
+      .filter((entry) => entry !== core)
+      .forEach((entry, order) => {
+        const side = order % 2 === 0 ? -1 : 1;
+        const rank = Math.floor(order / 2);
+        // First pair above the spine, second below, third level and furthest
+        // out, so no line runs through another node.
+        const point = {
+          x: 50 + side * (16 + rank * 12),
+          y: yOf(index, [-0.25, 0.25, 0][rank] ?? 0),
+        };
+        points.push({ entry, ...point, core: false });
+        if (anchor) links.push([anchor, point]);
+      });
+    if (core) previousCore = corePoint;
+  });
+  return { height, points, links };
+}
+
+function shieldNodeMarkup({ entry, x, y, core }) {
+  const selected = entry.code === shieldCode;
+  const named = Boolean(entry.name);
+  const label = `${entry.code}, ${entry.name || t('recordNotRecorded')}`;
+  return `<button type="button" class="artifact-shield-node${core ? ' is-core' : ''}${named ? '' : ' is-unrecorded'}${selected ? ' is-selected' : ''}" style="--node-x:${x}%;--node-y:${y}%" data-artifact-action="shield-node" data-shield-code="${escapeHtml(entry.code)}" aria-pressed="${selected}" aria-label="${escapeHtml(label)}" title="${escapeHtml(entry.name || t('recordNotRecorded'))}">
+      <span class="artifact-shield-disc" aria-hidden="true">${named ? '' : '?'}</span>
+      <span class="artifact-shield-code" translate="no" aria-hidden="true">${escapeHtml(entry.code)}</span>
+    </button>`;
+}
+
+function shieldDetailMarkup() {
+  const rows = SHIELD_OF_TRIAL_RECORD.flatMap((group) => group.rows);
+  const entry = rows.find((row) => row.code === shieldCode) || rows[0];
   const resource = SHIELD_OF_TRIAL_RESOURCES[entry.resource];
   const core = !entry.code.includes('.');
-  return `<li class="artifact-record-row artifact-record-${entry.resource.toLowerCase()}${core ? ' is-core' : ''}${entry.name ? '' : ' is-unrecorded'}">
+  return `<article class="artifact-node-detail artifact-shield-detail${entry.name ? '' : ' is-unrecorded'}" aria-live="polite">
     <header>
-      <span class="artifact-row-code" translate="no">${escapeHtml(entry.code)}</span>
-      <span class="artifact-record-title"><strong>${escapeHtml(entry.name || t('recordNotRecorded'))}</strong><small translate="no">${escapeHtml(resource?.name || entry.resource)} (${escapeHtml(entry.resource)})</small></span>
-      ${resourceIcon(entry.resource === 'SJE' ? 'RGE' : 'AS', 'artifact-cost-icon')}
+      <span class="artifact-node-badge">${resourceIcon(entry.resource === 'SJE' ? 'RGE' : 'AS')}<span class="artifact-node-code" translate="no">${escapeHtml(entry.code)}</span></span>
+      <div>
+        <h2>${escapeHtml(entry.name || t('recordNotRecorded'))}</h2>
+        <p class="artifact-node-meta">${escapeHtml(t('recordStage', { n: entry.code.split('.')[0] }))} · <b translate="no">${escapeHtml(resource?.name || entry.resource)} (${escapeHtml(entry.resource)})</b></p>
+      </div>
     </header>
-    ${entry.buff ? `<p><span class="artifact-record-label">${escapeHtml(t('recordEffect'))}</span> ${escapeHtml(entry.buff)}</p>` : ''}
+    ${entry.buff ? `<div class="artifact-effects"><div class="artifact-effect${core ? ' is-next' : ''}"><span>${escapeHtml(t('recordEffect'))}</span><p>${escapeHtml(entry.buff)}</p></div></div>` : ''}
     ${entry.permanentAttribute ? `<p class="artifact-permanent"><strong>${escapeHtml(t('recordPermanent'))}:</strong> ${escapeHtml(entry.permanentAttribute)}</p>` : ''}
-    ${entry.name || Object.keys(entry.costsByLevel).length ? shieldCostsMarkup(entry) : ''}
+    ${shieldCostsMarkup(entry)}
     ${entry.note ? `<p class="artifact-record-note"><span class="artifact-record-label">${escapeHtml(t('recordNote'))}</span> ${escapeHtml(entry.note)}</p>` : ''}
-  </li>`;
+  </article>`;
+}
+
+function shieldMapMarkup() {
+  const { height, points, links } = shieldLayout();
+  const lines = links
+    .map(([from, to]) => `<line x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}" />`)
+    .join('');
+  return `<div class="artifact-shield-map" role="group" aria-label="${escapeHtml(t('recordMapLabel', { name: SLOTS[1].name }))}" style="--shield-map-height:${height}px">
+      <span class="artifact-shield-emblem" aria-hidden="true">${SHIELD_CREST}</span>
+      <svg class="artifact-shield-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>
+      ${points.map(shieldNodeMarkup).join('')}
+    </div>
+    <p class="artifact-legend">${escapeHtml(t('recordMapHint'))}</p>`;
 }
 
 function shieldMarkup(sword) {
   const summary = summarizeShieldOfTrialRecord();
   return `<header class="artifact-hero">
-      <span class="artifact-hero-icon artifact-hero-glyph" aria-hidden="true">🛡</span>
+      <span class="artifact-hero-icon artifact-hero-glyph" aria-hidden="true">${SHIELD_CREST}</span>
       <div class="artifact-hero-copy"><p class="artifact-kicker">${escapeHtml(t('recordKicker'))}</p><h1>${escapeHtml(SLOTS[1].name)}</h1><p>${escapeHtml(t('recordIntro'))}</p></div>
       <div class="artifact-primary-actions">
         <button type="button" data-artifact-action="slot" data-slot="${sword.id}">${escapeHtml(t('recordBack', { name: sword.name }))}</button>
@@ -277,15 +371,9 @@ function shieldMarkup(sword) {
         <p class="artifact-stat-value">${escapeHtml(t('recordProgress', { named: summary.named, rows: summary.rows, withCosts: summary.withCosts }))}</p></div>
       </article>
     </section>
-    <div class="artifact-record">
-      ${SHIELD_OF_TRIAL_RECORD.map(
-        (
-          group
-        ) => `<section class="artifact-list-stage artifact-record-stage" aria-label="${escapeHtml(t('recordStage', { n: group.group }))}">
-          <header><h3>${escapeHtml(t('recordStage', { n: group.group }))}</h3></header>
-          <ul>${group.rows.map(shieldRowMarkup).join('')}</ul>
-        </section>`
-      ).join('')}
+    <div class="artifact-game-layout is-tree is-shield">
+      <section class="artifact-board" aria-label="${escapeHtml(SLOTS[1].name)}">${shieldMapMarkup()}</section>
+      <aside class="artifact-inspector">${shieldDetailMarkup()}</aside>
     </div>
     <p class="artifact-source-note">${escapeHtml(
       t('recordSource', {
@@ -709,6 +797,19 @@ function bindEvents() {
           .querySelector(`.artifact-rail [data-slot="${CSS.escape(slot)}"]`)
           ?.focus({ preventScroll: true });
       });
+      return;
+    }
+    if (action === 'shield-node') {
+      shieldCode = button.dataset.shieldCode;
+      render();
+      root
+        .querySelector(
+          `[data-artifact-action="shield-node"][data-shield-code="${CSS.escape(shieldCode)}"]`
+        )
+        ?.focus({ preventScroll: true });
+      if (window.matchMedia('(max-width: 1000px)').matches) {
+        root.querySelector('.artifact-shield-detail')?.scrollIntoView({ block: 'nearest' });
+      }
       return;
     }
     if (action === 'select-node') {

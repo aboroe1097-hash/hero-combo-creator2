@@ -1934,6 +1934,7 @@ const tr = {
   tabClassDevelopment: 'Sınıf Geliştirme',
   hubPdfsTab: "PDF'ler",
   hubBuildingsTab: 'Binalar',
+  hubRoyalTab: 'Kraliyet Enstitüsü',
   hubClassRoadmapTab: 'Yol haritaları',
   youtubeChoosePlaylist: 'Bir çalma listesi seç',
   youtubeFeatured: 'Öne çıkan çalma listesi',
