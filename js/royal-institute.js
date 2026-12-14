@@ -25,11 +25,15 @@ import '../css/royal-institute-v16.css';
 
 const BOOK_KEY = 'vts_royal_institute_book_v1';
 const OPEN_KEY = 'vts_royal_institute_open_v1';
+const SECTION_KEY = 'vts_royal_institute_section_v1';
 
 let host = null;
 let levels = {};
 let bookId = ROYAL_INSTITUTE_BOOKS[0].id;
 let open = true;
+// The section shown per book ('all' or a section id), so a long book can be
+// read one section at a time.
+let sectionView = {};
 let bound = false;
 
 function locale() {
@@ -64,6 +68,17 @@ function load() {
   levels = parseRoyalInstituteProgress(readStorage(ROYAL_INSTITUTE_PROGRESS_KEY));
   bookId = getRoyalInstituteBook(readStorage(BOOK_KEY)).id;
   open = readStorage(OPEN_KEY) !== '0';
+  try {
+    const stored = JSON.parse(readStorage(SECTION_KEY) || '{}');
+    sectionView = stored && typeof stored === 'object' && !Array.isArray(stored) ? stored : {};
+  } catch {
+    sectionView = {};
+  }
+}
+
+function shownSection(book) {
+  const wanted = sectionView[book.id];
+  return book.sections.some((section) => section.id === wanted) ? wanted : 'all';
 }
 
 function save() {
@@ -104,18 +119,33 @@ function setSssPath(section) {
   save();
 }
 
-function sssMarkup(section, currency) {
-  const unlock = calculateSssUnlock(section, levels);
-  if (!unlock) return '';
-  const unit = currency ? ` ${currency}` : '';
-  return `<div class="ri-sss${unlock.done ? ' is-done' : ''}">
-    <div>
-      <strong>${escapeHtml(t('sssTitle'))}</strong>
-      <p>${escapeHtml(unlock.done ? t('sssDone') : t('sssCost', { total: `${fmt(unlock.total)}${unit}`, left: `${fmt(unlock.left)}${unit}` }))}</p>
-      <small>${escapeHtml(t('sssHint'))}</small>
-    </div>
-    <button type="button" data-ri-action="sss-path" data-ri-section="${escapeHtml(section.id)}" ${unlock.done ? 'disabled' : ''}>${escapeHtml(t('sssSet'))}</button>
-  </div>`;
+function unitOf(book) {
+  return book.currency ? ` ${book.currency}` : '';
+}
+
+/** One card per troop type that has an SSS unlock node, above the sections. */
+function sssBoardMarkup(book) {
+  const troops = book.sections.filter((section) => getSssUnlockTargets(section));
+  if (!troops.length) return '';
+  const unit = unitOf(book);
+  const cards = troops
+    .map((section) => {
+      const unlock = calculateSssUnlock(section, levels);
+      const percent = unlock.total > 0 ? ((unlock.total - unlock.left) / unlock.total) * 100 : 0;
+      const title = sectionTitle(section);
+      return `<li class="ri-sss-card${unlock.done ? ' is-done' : ''}">
+        <div class="ri-sss-card-head"><strong>${escapeHtml(title)}</strong><span>${Math.round(percent)}%</span></div>
+        ${progressBar(percent, `${t('sssTitle')}: ${title}`)}
+        <p>${escapeHtml(unlock.done ? t('sssDone') : t('sssCost', { total: `${fmt(unlock.total)}${unit}`, left: `${fmt(unlock.left)}${unit}` }))}</p>
+        <button type="button" data-ri-action="sss-path" data-ri-section="${escapeHtml(section.id)}" ${unlock.done ? 'disabled' : ''}>${escapeHtml(t('sssSet'))}</button>
+      </li>`;
+    })
+    .join('');
+  return `<section class="ri-sss" aria-labelledby="riSssTitle">
+    <header><h4 id="riSssTitle">${escapeHtml(t('sssTitle'))}</h4><p>${escapeHtml(t('sssHint'))}</p></header>
+    <ul class="ri-sss-cards">${cards}</ul>
+    <p class="ri-tip">${escapeHtml(t('sssRows'))}</p>
+  </section>`;
 }
 
 function sectionTitle(section) {
@@ -127,15 +157,19 @@ function progressBar(percent, label) {
   return `<div class="ri-meter" role="progressbar" aria-label="${escapeHtml(label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${value}"><span style="width:${value}%"></span></div>`;
 }
 
-function nodeRow(node) {
+function nodeRow(node, sssTarget) {
   const level = levelOf(node);
+  const sssShort = Boolean(sssTarget) && level < sssTarget;
   const maxed = level >= node.maxLevel;
   const next = node.costs[level] || 0;
   const left = node.costs.slice(level).reduce((sum, cost) => sum + cost, 0);
   const label = t('levelOf', { current: level, max: node.maxLevel });
-  return `<li class="ri-node${maxed ? ' is-maxed' : level > 0 ? ' is-progress' : ''}">
+  const sssBadge = sssTarget
+    ? `<em class="ri-sss-badge${sssShort ? '' : ' is-met'}">${sssShort ? '' : '✓ '}${escapeHtml(t('sssNeed', { level: sssTarget }))}</em>`
+    : '';
+  return `<li class="ri-node${maxed ? ' is-maxed' : level > 0 ? ' is-progress' : ''}${sssShort ? ' is-sss-short' : ''}">
     <span class="ri-node-number" translate="no">${node.number}</span>
-    <span class="ri-node-text"><strong>${escapeHtml(node.name)}</strong><small>${escapeHtml(node.buff)}</small></span>
+    <span class="ri-node-text"><strong>${escapeHtml(node.name)}</strong><small>${escapeHtml(node.buff)}</small>${sssBadge}</span>
     <span class="ri-node-stepper" role="group" aria-label="${escapeHtml(`${node.name}: ${label}`)}">
       <button type="button" data-ri-action="step" data-ri-node="${escapeHtml(node.id)}" data-ri-step="-1" aria-label="${escapeHtml(t('decrease', { name: node.name }))}" ${level === 0 ? 'disabled' : ''}>−</button>
       <input type="number" min="0" max="${node.maxLevel}" value="${level}" inputmode="numeric" data-ri-level="${escapeHtml(node.id)}" aria-label="${escapeHtml(label)}" />
@@ -150,7 +184,8 @@ function nodeRow(node) {
   </li>`;
 }
 
-function sectionMarkup(section, currency) {
+function sectionMarkup(section) {
+  const targets = getSssUnlockTargets(section) || {};
   const totals = calculateRoyalInstituteTotals(section.nodes, levels);
   const title = sectionTitle(section);
   return `<section class="ri-section" aria-label="${escapeHtml(title)}">
@@ -165,25 +200,45 @@ function sectionMarkup(section, currency) {
       </div>
     </header>
     ${progressBar(totals.percent, title)}
-    ${sssMarkup(section, currency)}
-    <ul class="ri-nodes">${section.nodes.map(nodeRow).join('')}</ul>
+    <ul class="ri-nodes">${section.nodes.map((node) => nodeRow(node, targets[node.id])).join('')}</ul>
   </section>`;
+}
+
+function bookCard(entry, active) {
+  const entryTotals = calculateRoyalInstituteTotals(getRoyalInstituteNodes(entry), levels);
+  const percent = Math.round(entryTotals.percent * 10) / 10;
+  return `<button type="button" class="ri-book-tab${active ? ' is-active' : ''}" data-ri-action="book" data-ri-book="${escapeHtml(entry.id)}" aria-pressed="${active}">
+    <span class="ri-book-name" translate="no">${escapeHtml(entry.name)}</span>
+    <span class="ri-book-meta">${escapeHtml(t('bookTotal', { total: `${fmt(entryTotals.remaining)}${unitOf(entry)}` }))}</span>
+    <span class="ri-book-bar" aria-hidden="true"><span style="width:${percent}%"></span></span>
+    <small>${Math.round(percent)}%</small>
+  </button>`;
+}
+
+function sectionNavMarkup(book, shown) {
+  const chip = (id, label, percent) =>
+    `<button type="button" class="ri-chip${shown === id ? ' is-active' : ''}" data-ri-action="show-section" data-ri-section="${escapeHtml(id)}" aria-pressed="${shown === id}">${escapeHtml(label)}${percent === null ? '' : ` <small>${Math.round(percent)}%</small>`}</button>`;
+  const chips = book.sections
+    .map((section) =>
+      chip(
+        section.id,
+        sectionTitle(section),
+        calculateRoyalInstituteTotals(section.nodes, levels).percent
+      )
+    )
+    .join('');
+  return `<nav class="ri-section-nav" aria-label="${escapeHtml(t('sectionsLabel'))}">${chip('all', t('allSections'), null)}${chips}</nav>`;
 }
 
 function render() {
   if (!host) return;
   const book = getRoyalInstituteBook(bookId);
   const totals = calculateRoyalInstituteTotals(getRoyalInstituteNodes(book), levels);
+  const shown = shownSection(book);
+  const sections = book.sections.filter((section) => shown === 'all' || section.id === shown);
   host.dir = locale() === 'ar' ? 'rtl' : 'ltr';
-  const tabs = ROYAL_INSTITUTE_BOOKS.map((entry) => {
-    const entryTotals = calculateRoyalInstituteTotals(getRoyalInstituteNodes(entry), levels);
-    const active = entry.id === book.id;
-    return `<button type="button" class="ri-book-tab${active ? ' is-active' : ''}" data-ri-action="book" data-ri-book="${escapeHtml(entry.id)}" aria-pressed="${active}">
-      <span translate="no">${escapeHtml(entry.name)}</span><small>${Math.round(entryTotals.percent)}%</small>
-    </button>`;
-  }).join('');
+  const tabs = ROYAL_INSTITUTE_BOOKS.map((entry) => bookCard(entry, entry.id === book.id)).join('');
   const notes = book.notes.map((note) => `<li>${escapeHtml(note)}</li>`).join('');
-  const hasSss = book.sections.some((section) => getSssUnlockTargets(section));
   host.innerHTML = `<section class="ri-panel${open ? ' is-open' : ''}" aria-labelledby="riTitle">
     <header class="ri-head">
       <div class="ri-head-copy">
@@ -204,9 +259,10 @@ function render() {
         <button type="button" class="ri-reset" data-ri-action="reset-book">${escapeHtml(t('resetBook'))}</button>
       </div>
       <p class="ri-currency">${escapeHtml(book.currency ? t('currency', { currency: book.currency }) : t('currencyUnknown'))}</p>
-      ${notes ? `<aside class="ri-notes"><strong>${escapeHtml(t('sheetNote'))}</strong><ul>${notes}</ul></aside>` : ''}
-      ${hasSss ? `<p class="ri-tip">${escapeHtml(t('sssRows'))}</p>` : ''}
-      <div class="ri-sections">${book.sections.map((section) => sectionMarkup(section, book.currency)).join('')}</div>
+      ${sssBoardMarkup(book)}
+      ${notes ? `<details class="ri-notes"><summary>${escapeHtml(t('sheetNote'))}</summary><ul>${notes}</ul></details>` : ''}
+      ${sectionNavMarkup(book, shown)}
+      <div class="ri-sections${shown === 'all' ? '' : ' is-single'}">${sections.map(sectionMarkup).join('')}</div>
       <p class="ri-source">${escapeHtml(t('englishNote'))} ${escapeHtml(t('source', { workbook: ROYAL_INSTITUTE_SOURCE.workbook, credit: ROYAL_INSTITUTE_SOURCE.credit, date: ROYAL_INSTITUTE_SOURCE.observed }))}</p>
     </div>
   </section>`;
@@ -266,8 +322,18 @@ function bind() {
       const section = findSection(button.dataset.riSection);
       if (!section) return;
       setSssPath(section);
+      render();
+      // The pressed button is now disabled, so keep focus on the SSS board.
+      host.querySelector('.ri-sss button:not(:disabled)')?.focus({ preventScroll: true });
+      return;
+    }
+    if (action === 'show-section') {
+      const book = getRoyalInstituteBook(bookId);
+      const target = button.dataset.riSection || 'all';
+      sectionView = { ...sectionView, [book.id]: target };
+      writeStorage(SECTION_KEY, JSON.stringify(sectionView));
       renderKeepingFocus(
-        `[data-ri-action="max-section"][data-ri-section="${CSS.escape(section.id)}"]`
+        `[data-ri-action="show-section"][data-ri-section="${CSS.escape(target)}"]`
       );
       return;
     }

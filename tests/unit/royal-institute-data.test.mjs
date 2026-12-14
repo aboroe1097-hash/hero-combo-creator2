@@ -112,6 +112,17 @@ test('Royal Institute panel is accessible, local-only, and mounted from research
   assert.doesNotMatch(cssSource, /transition:\s*all/);
 });
 
+test('Royal Institute panel has book cards, a section switcher, and an SSS board', () => {
+  assert.match(appSource, /data-ri-action="show-section"/);
+  assert.match(appSource, /vts_royal_institute_section_v1/);
+  assert.match(appSource, /class="ri-sss-cards"/);
+  assert.match(appSource, /data-ri-action="sss-path"/);
+  assert.match(appSource, /t\('sssNeed'/);
+  assert.match(appSource, /t\('bookTotal'/);
+  assert.match(cssSource, /\.ri-section-nav/);
+  assert.match(cssSource, /\[dir='rtl'\] \.ri-node\.is-sss-short/);
+});
+
 test("Vanguard's Arrival SSS unlock path costs what the sheet says per troop type", () => {
   const book = getRoyalInstituteBook('vanguards-arrival');
   const troopSections = book.sections.filter((section) => getSssUnlockTargets(section));

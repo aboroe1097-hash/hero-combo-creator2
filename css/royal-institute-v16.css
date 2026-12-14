@@ -123,22 +123,61 @@
 }
 
 .ri-host .ri-book-tab {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 44px;
+  gap: 4px 10px;
+  min-height: 64px;
+  border-radius: 14px;
+  padding: 10px 14px;
   text-align: start;
 }
 
-.ri-book-tab small {
+.ri-book-name {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.ri-book-meta {
+  grid-column: 1;
   color: var(--ri-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ri-book-bar {
+  grid-column: 1 / -1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ri-border);
+}
+
+.ri-book-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ri-accent);
+}
+
+.ri-book-tab small {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--ri-muted);
+  font-size: 0.95rem;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
 .ri-host .ri-book-tab.is-active {
   border-color: var(--ri-accent);
   background: var(--ri-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--ri-accent);
+}
+
+.ri-host .ri-book-tab.is-active small {
+  color: var(--ri-accent);
 }
 
 .ri-summary {
@@ -202,9 +241,53 @@
   line-height: 1.45;
 }
 
+.ri-notes summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.ri-notes summary:focus-visible {
+  outline: 3px solid var(--ri-accent);
+  outline-offset: 2px;
+}
+
 .ri-notes ul {
-  margin-top: 4px;
+  margin-top: 6px;
   color: var(--ri-muted);
+}
+
+/* Section switcher: one chip per section, plus "All sections". */
+.ri-section-nav {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 2px 6px;
+  scrollbar-width: thin;
+}
+
+.ri-host .ri-chip {
+  flex: 0 0 auto;
+  min-height: 34px;
+  border-radius: 999px;
+  padding: 2px 14px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.ri-chip small {
+  margin-inline-start: 4px;
+  color: var(--ri-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ri-host .ri-chip.is-active {
+  border-color: var(--ri-accent);
+  background: var(--ri-accent-soft);
+  color: var(--ri-accent);
+}
+
+.ri-sections.is-single {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .ri-sections {
@@ -412,44 +495,120 @@
   border-radius: var(--pn-r-md);
 }
 
+:root[data-ui-style='panelo'] .ri-host .ri-chip {
+  border-radius: 999px;
+}
+
+:root[data-ui-style='panelo'] .ri-host .ri-book-tab.is-active {
+  box-shadow: none;
+}
+
 :root[data-ui-style='panelo'] .ri-section,
-:root[data-ui-style='panelo'] .ri-stat {
+:root[data-ui-style='panelo'] .ri-stat,
+:root[data-ui-style='panelo'] .ri-sss,
+:root[data-ui-style='panelo'] .ri-sss-card,
+:root[data-ui-style='panelo'] .ri-host .ri-book-tab {
   border-radius: var(--pn-r-lg);
 }
 
-/* SSS unlock path (Vanguard's Arrival troop sections) */
+/* SSS unlock board (Vanguard's Arrival): one card per troop type. */
 .ri-sss {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 12px;
-  margin: 8px 0;
+  display: grid;
+  gap: 10px;
   border: 1px solid var(--ri-border-strong);
-  border-radius: 8px;
-  background: var(--ri-accent-soft, rgb(127 127 127 / 8%));
-  padding: 8px 10px;
-  font-size: 0.82rem;
+  border-radius: 14px;
+  background: var(--ri-accent-soft);
+  padding: 12px;
 }
 
-.ri-sss p,
-.ri-sss small {
-  display: block;
-  margin: 2px 0 0;
+.ri-sss header {
+  display: grid;
+  gap: 2px;
 }
 
-.ri-sss small,
+.ri-sss h4 {
+  font-size: 0.98rem;
+  font-weight: 800;
+}
+
+.ri-sss h4::before {
+  margin-inline-end: 6px;
+  color: var(--ri-gold);
+  content: '★';
+}
+
+.ri-sss header p,
 .ri-tip {
-  color: var(--ri-muted, inherit);
-}
-
-.ri-sss.is-done {
-  border-style: dashed;
-}
-
-.ri-tip {
-  margin: 6px 0;
+  color: var(--ri-muted);
   font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.ri-sss-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 8px;
+}
+
+.ri-sss-card {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  border: 1px solid var(--ri-border);
+  border-radius: 12px;
+  background: var(--ri-surface);
+  padding: 10px;
+}
+
+.ri-sss-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ri-sss-card-head span {
+  color: var(--ri-muted);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.ri-sss-card p {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ri-sss-card.is-done {
+  border-color: var(--ri-success);
+}
+
+.ri-sss-card.is-done .ri-meter span {
+  background: var(--ri-success);
+}
+
+.ri-sss-badge {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 3px;
+  border: 1px solid var(--ri-gold);
+  border-radius: 999px;
+  color: var(--ri-gold);
+  padding: 0 8px;
+  font-size: 0.7rem;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.ri-sss-badge.is-met {
+  border-color: var(--ri-border);
+  color: var(--ri-success);
+}
+
+.ri-node.is-sss-short {
+  box-shadow: inset 3px 0 0 var(--ri-gold);
+}
+
+[dir='rtl'] .ri-node.is-sss-short {
+  box-shadow: inset -3px 0 0 var(--ri-gold);
 }
 
 .ri-playbook {
