@@ -248,7 +248,10 @@ const LIMITS = {
   // 16.7.10: the Eden Season Strategy view with its 12 lazy locale packs, the
   // Playbook progress tracker and the Operations Lab flow measure 12306.1 KiB.
   // Retain ~4 KiB.
-  totalJsBytes: 12310 * 1024,
+  // 17.0.0: the Royal Institute books (data, panel and 13-locale pack), the
+  // Shield of Trial record and the artifact rail measure 12377.4 KiB.
+  // Retain ~4.6 KiB.
+  totalJsBytes: 12382 * 1024,
   // Specialization Towers, Skin Atlas, and the player/Admin All-Star surfaces
   // ship as lazy CSS chunks without changing the primary route's initial CSS
   // graph. The touch-safe Specialization inspector, mobile command view, and
@@ -290,7 +293,9 @@ const LIMITS = {
   // stylesheets measure 1637.4 KiB; retain ~3.6 KiB.
   // 16.7.12: Panelo rules for six more pages, the loaders and the Admin
   // sidebar measure 1715.1 KiB; retain ~3.9 KiB.
-  totalCssBytes: 1719 * 1024,
+  // 17.0.0: the Royal Institute panel and the artifact rail and record styles
+  // measure 1727.0 KiB; retain ~4 KiB.
+  totalCssBytes: 1731 * 1024,
   // The 16.0.0 token-authority commit retires 39 per-rule light overrides and
   // consolidates the dashboard/Eden token blocks; total CSS measures 1429.6
   // KiB locally. Admin and Eden routes each shed roughly 0.3-0.5 kB while the
@@ -404,7 +409,9 @@ const LIMITS = {
   // 34,147.9 KiB. Retain ~4 KiB.
   // 16.7.12 (Panelo look on six more pages, loaders, Admin sidebar):
   // 34,231.6 KiB. Retain ~4 KiB.
-  totalDeployBytes: 34236 * 1024,
+  // 17.0.0 (Royal Institute, Shield of Trial, artifact rail): 34,315.5 KiB.
+  // Retain ~4.5 KiB.
+  totalDeployBytes: 34320 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.
@@ -504,7 +511,8 @@ const LIMITS = {
   // and 12 locale packs, and the Eden season card stylesheet: 903 measured.
   // 16.7.12 adds the Admin sidebar script and the hashed Panelo stylesheets
   // that the six newly styled pages share: 906 measured.
-  deployFileCount: 906,
+  // 17.0.0 adds the lazy Royal Institute chunk and its stylesheet: 908 measured.
+  deployFileCount: 908,
   routeCssBytes: {
     'index.html': { desktop: 530 * 1024, mobile: 625 * 1024 },
     // The audited v14.2.15 profile route links 24,013 bytes of responsive

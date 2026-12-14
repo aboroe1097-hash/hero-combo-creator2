@@ -17,6 +17,9 @@ export const SEMVER_RE = /^(\d+)\.(\d+)\.(\d+)$/;
  */
 export const APPROVED_RELEASE_TRANSITIONS = Object.freeze({
   '16.5.0': '16.0.19',
+  // 17.0.0: the owner shipped the X8 season start (second artifact, Royal
+  // Institute, SSS unlock path) as a major release straight after 16.7.12.
+  '17.0.0': '16.7.12',
 });
 
 export function patchExceedsReleaseTrain(version) {

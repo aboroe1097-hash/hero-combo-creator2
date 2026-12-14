@@ -10,10 +10,14 @@ import {
   versionMismatch,
 } from '../../scripts/check-version-consistency.mjs';
 
-test('the approved 16.0.19 -> 16.5.0 transition is the only cadence exception', () => {
-  assert.deepEqual(APPROVED_RELEASE_TRANSITIONS, { '16.5.0': '16.0.19' });
+test('the approved 16.0.19 -> 16.5.0 and 16.7.12 -> 17.0.0 transitions are the only cadence exceptions', () => {
+  assert.deepEqual(APPROVED_RELEASE_TRANSITIONS, { '16.5.0': '16.0.19', '17.0.0': '16.7.12' });
   assert.equal(expectedPreviousVersion('16.5.0'), '16.0.19');
   assert.equal(cadenceFailure('16.5.0', '16.0.19'), null);
+  assert.equal(expectedPreviousVersion('17.0.0'), '16.7.12');
+  assert.equal(cadenceFailure('17.0.0', '16.7.12'), null);
+  assert.match(cadenceFailure('17.0.0', '16.7.11'), /must follow 16\.7\.12/);
+  assert.equal(expectedPreviousVersion('17.0.1'), '17.0.0');
 });
 
 test('a wrong predecessor or an arbitrary skip still fails', () => {
