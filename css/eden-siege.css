@@ -866,7 +866,7 @@
   font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent-cyan, #7dd3fc);
+  color: var(--ff-action-text, var(--accent-cyan, #7dd3fc));
 }
 
 .siege-tutorial ol {
@@ -1631,4 +1631,8 @@
 .siege-wing--fire.is-cooling,
 .siege-elements button.is-cooling {
   opacity: 0.45;
+}
+
+[data-theme='light'] .siege-stat--score strong {
+  color: #92600a;
 }

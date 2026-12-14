@@ -99,6 +99,12 @@
     --pn-fg-2: #334155;
     --pn-fg-muted: #5b6b82;
     --pn-accent-ink: color-mix(in srgb, var(--pn-accent) 58%, #0f172a);
+    /* The accent itself is too bright to read as text on white. Rules that
+       colour text with it ask for --ff-action-text first. */
+    --ff-action-text: var(--pn-accent-ink);
+    --ff-action-hover: color-mix(in srgb, var(--pn-accent) 88%, black) !important;
+    --brand-light: var(--pn-accent-ink) !important;
+    --status-info: var(--pn-accent-ink) !important;
     --pn-accent-soft: color-mix(in srgb, var(--pn-accent) 14%, white);
     --pn-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
     --pn-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px -14px rgba(15, 23, 42, 0.18);
@@ -914,6 +920,13 @@
       animation: none !important;
     }
 
+    /* Result cards start at opacity 0 and only their entrance animation shows
+       them, so switching it off has to restore the resting state as well. */
+    :root[data-ui-style='panelo'] .generated-combo-card {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
     :root[data-ui-style='panelo']
       :is(
         .gen-big-btn,
@@ -1054,6 +1067,76 @@
 
 .ui-appearance-panel[hidden] {
   display: none;
+}
+
+/* First-visit pointer under the trigger. */
+.ui-appearance-hint {
+  position: fixed;
+  z-index: 890;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 24px));
+  padding: 10px 10px 10px 14px;
+  border-radius: 12px;
+  background: #e7ecf3;
+  color: #0f172a;
+  box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.6);
+  font: 500 0.85rem/1.4 var(--ff-font-ui);
+}
+
+[dir='rtl'] .ui-appearance-hint {
+  padding: 10px 14px 10px 10px;
+}
+
+.ui-appearance-hint::before {
+  position: absolute;
+  top: -6px;
+  left: var(--hint-arrow, 50%);
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  content: '';
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.ui-appearance-hint p {
+  margin: 0;
+}
+
+.ui-appearance-hint button {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ui-appearance-hint button:focus-visible {
+  outline: 2px solid #0369a1;
+  outline-offset: 2px;
+}
+
+[data-theme='light'] .ui-appearance-hint {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+[data-theme='light'] .ui-appearance-hint button {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.ui-appearance-trigger.is-hinted {
+  outline: 2px solid var(--pn-accent, #38bdf8);
+  outline-offset: 2px;
 }
 
 .ui-appearance-title {

@@ -784,7 +784,7 @@ html.maintenance-mode .maintenance-preload {
 }
 .intro-team {
   margin: 0;
-  color: var(--ff-cyan, #7dd3fc);
+  color: var(--ff-action-text, var(--ff-cyan, #7dd3fc));
   font-size: 0.72rem;
   font-weight: 850;
   letter-spacing: 0.13em;
@@ -11000,7 +11000,7 @@ button:active,
 }
 [data-theme='light'] .tab-pill-active {
   background: #ffffff !important;
-  color: var(--brand) !important;
+  color: var(--ff-action-text, var(--brand)) !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
   border: 1px solid rgba(37, 99, 235, 0.15);
 }
@@ -11540,7 +11540,7 @@ button:active,
   background: rgba(203, 213, 225, 0.7) !important;
 }
 [data-theme='light'] .loyalty-presets-label {
-  color: #94a3b8 !important;
+  color: #64748b !important;
 }
 [data-theme='light'] #loyaltySection input,
 [data-theme='light'] #loyaltySection select {
@@ -17546,6 +17546,65 @@ body.admin-standalone-page .admin-footer .footer-section h4 {
   background: var(--surface-soft) !important;
 }
 
+/* Counters under a combo: the panels above turn light, so their text has to
+   turn dark with them. */
+[data-theme='light']
+  :is(
+    .counter-inline-title,
+    .counter-target-preview > span,
+    .counter-card-rank,
+    .counter-card-confidence,
+    .counter-card-reason,
+    .counter-card-reason span,
+    .counter-summary-badge
+  ) {
+  color: #8a3b0a;
+}
+
+[data-theme='light']
+  :is(.counter-card-confidence, .counter-card-reason, .counter-summary-badge) {
+  border-color: rgba(180, 83, 9, 0.4);
+  background: #fef3c7;
+}
+
+[data-theme='light'] .counter-summary-badge--empty {
+  border-color: #cbd5e1;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+[data-theme='light'] .counter-inline-copy strong {
+  color: #0f172a;
+}
+
+[data-theme='light']
+  :is(.counter-inline-copy small, .counter-empty-state, .counter-hero-chip .counter-hero-chip-name) {
+  color: #475569;
+}
+
+[data-theme='light'] :is(.counter-lineup-label, .counter-use-btn) {
+  color: #0e7490;
+}
+
+[data-theme='light'] .counter-card-score {
+  color: #1d4ed8;
+}
+
+[data-theme='light'] .counter-hero-chip {
+  border-color: #cbd5e1;
+  background: #ffffff;
+}
+
+/* Season and troop tags are coloured for the dark list. */
+[data-theme='light'] .rank-meta > :is(span:first-child, .rank-troop) {
+  filter: brightness(0.55);
+}
+
+[data-theme='light']
+  :is(.drag-hint-text, .combo-plus-icon, .eden-zoom-level, .eden-speed-val) {
+  color: #52617a;
+}
+
 /* =============================================================
    Folded light-theme generator/card polish.
    Folded here until the token-only light theme cleanup.
@@ -18325,7 +18384,7 @@ body.admin-standalone-page .admin-footer .footer-section h4 {
   background: rgba(34, 211, 238, 0.34) !important;
 }
 [data-theme='light'] .hero-card-badges .generator-skin-toggle.is-on .generator-skin-toggle-icon {
-  color: #f5f5f4 !important;
+  color: #7c2d12 !important;
   background: rgba(245, 158, 11, 0.28) !important;
 }
 [data-theme='light'] .eden-map-legend {
@@ -19532,7 +19591,7 @@ html[dir='rtl'] .gen-buttons-row {
 .spec-troop-pct {
   font-weight: 850;
   font-size: 0.95rem;
-  color: var(--spec-action);
+  color: var(--ff-action-text, var(--spec-action));
 }
 
 /* Overview: column banners */
@@ -19826,7 +19885,7 @@ html[dir='rtl'] .gen-buttons-row {
 .spec-legion-inspector-copy small {
   display: inline-block;
   margin-top: 0.35rem;
-  color: var(--spec-action);
+  color: var(--ff-action-text, var(--spec-action));
   font-size: 0.62rem;
 }
 .spec-legion-unlocked {
@@ -19901,7 +19960,7 @@ html[dir='rtl'] .gen-buttons-row {
   border-radius: 8px;
   border: 1px solid var(--spec-border);
   background: var(--spec-panel);
-  color: var(--spec-action);
+  color: var(--ff-action-text, var(--spec-action));
   font-size: 1.4rem;
   line-height: 1;
   cursor: pointer;
@@ -20050,7 +20109,7 @@ html[dir='rtl'] .gen-buttons-row {
   min-width: 0;
 }
 .spec-node-inspector-kicker {
-  color: var(--spec-action);
+  color: var(--ff-action-text, var(--spec-action));
   font-size: 0.61rem;
   font-weight: 850;
   letter-spacing: 0.07em;
@@ -20142,7 +20201,7 @@ html[dir='rtl'] .gen-buttons-row {
   flex: 0 0 auto;
   border: 1px solid var(--spec-action);
   border-radius: 50%;
-  color: var(--spec-action);
+  color: var(--ff-action-text, var(--spec-action));
   font-family: Georgia, serif;
   font-size: 0.72rem;
   font-weight: 900;
@@ -20153,7 +20212,7 @@ html[dir='rtl'] .gen-buttons-row {
   border: 1px solid color-mix(in srgb, var(--spec-action) 42%, transparent);
   border-radius: 6px;
   background: color-mix(in srgb, var(--spec-action) 14%, transparent);
-  color: var(--spec-action);
+  color: var(--ff-action-text, var(--spec-action));
   font-size: 0.67rem;
   font-weight: 850;
   cursor: pointer;
@@ -20658,7 +20717,7 @@ html[dir='rtl'] .gen-buttons-row {
   cursor: pointer;
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--spec-action);
+  color: var(--ff-action-text, var(--spec-action));
 }
 .spec-contrib-column summary strong {
   color: var(--spec-text-supporting);
@@ -20834,10 +20893,10 @@ html[dir='rtl'] .gen-buttons-row {
   border-color: var(--spec-border);
 }
 [data-theme='light'] .spec-contrib-count {
-  color: var(--spec-gold);
+  color: #8a5a12;
 }
 [data-theme='light'] .spec-contrib-column summary {
-  color: var(--spec-action);
+  color: var(--ff-action-text, var(--spec-action));
 }
 [data-theme='light'] .spec-contrib-column summary strong {
   color: var(--spec-text-dim);
@@ -21393,7 +21452,7 @@ html[dir='rtl'] .gen-buttons-row {
   border-radius: 8px;
   border: 1px solid color-mix(in srgb, var(--spec-action) 55%, transparent);
   background: color-mix(in srgb, var(--spec-action) 16%, var(--spec-panel));
-  color: var(--spec-action);
+  color: var(--ff-action-text, var(--spec-action));
   font-weight: 700;
   font-size: 0.76rem;
   cursor: pointer;

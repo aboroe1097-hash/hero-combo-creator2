@@ -138,6 +138,7 @@ function addSubtabs(root) {
     style.id = 'vtsHubSubtabs6Style';
     style.textContent =
       '.vts-hub-subtabs--6{grid-template-columns:repeat(6,minmax(0,1fr))}' +
+      '.vts-hub-subtabs--6 .vts-hub-subtab{padding-inline:6px}' +
       '@media (max-width:1100px){.vts-hub-subtabs--6{grid-template-columns:repeat(3,minmax(0,1fr))}' +
       '.vts-hub-subtabs--6 .vts-hub-subtab{white-space:normal}}' +
       '@media (max-width:640px){.vts-hub-subtabs--6{grid-template-columns:repeat(2,minmax(0,1fr))}}';

@@ -1719,6 +1719,10 @@
   font-size: 0.875rem;
 }
 
+[data-theme='light'] .generator-skin-label {
+  color: #334155;
+}
+
 .gen-select-title {
   color: #f1f5f9;
   font-size: 1.125rem;

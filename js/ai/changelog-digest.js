@@ -1,10 +1,22 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.1";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.2";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "17.0.2",
+    "date": "2026-12-14",
+    "highlights": [
+      "Combo Generator: generated combos show up again in the Modern look. The cards were there but stayed invisible, because Modern switched off the animation that fades them in.",
+      "Modern is the default look everywhere, including in browsers that block site storage. If you picked Classic yourself, you keep it.",
+      "New visitors get a small pointer at the Appearance button saying the look, color and spacing can be changed there. It shows once, in all 13 languages.",
+      "VTS Admin, Modern look: the Analysis Terminal is replaced by buttons for the tools used most: Upload Structures, Banners List, Pathers and Suggest Points. The activity log is still there, under Website health. Classic is unchanged.",
+      "VTS Admin: the activity log's sync status reads \"Live sync on\" instead of \"adminTerminalStatusLive\", and log entries read as words instead of code names.",
+      "Light theme: every page was checked in both looks for text you couldn't read. Fixed Class Development (dark text on dark cards), combo counters, the Royal Bounty header, accent-colored links, numbers and buttons, the Hero Atlas season and troop tags, and smaller labels in Materi…"
+    ]
+  },
   {
     "version": "17.0.1",
     "date": "2026-12-14",
@@ -84,13 +96,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "Competition #13 registrations save again. Since 16.7.5 the save was refused with \"Registration is closed right now, or your member access expired\" because the new building-hit hours pushed the server's checks over Firebase's limit. The checks are now lighter, with room to spare …",
       "Reading the Power screenshot works on phones whose browser refused to decode it (\"The stats screenshot could not be decoded\").",
       "The VTS Admin exports show each member's building-hit hours and BoH times in game time (for example \"00:00, 12:00, 23:00\"): the sign-up and competition CSVs have a readable column next to each stored list, and the all-data export fills the Time column of each sign-up."
-    ]
-  },
-  {
-    "version": "16.7.5",
-    "date": "2026-12-11",
-    "highlights": [
-      "Competition #13 registration no longer asks the Eden roles, troops and heroes questions or the Epic Showdown times. Instead it asks which hours suit you to join building hits, from +0 to +23 game time; pick as many as you like. The new question is translated in every language, a…"
     ]
   }
 ].map((release) =>

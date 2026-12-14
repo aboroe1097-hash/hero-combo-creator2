@@ -949,3 +949,12 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+[data-theme='light'] .bounty-hero {
+  background:
+    radial-gradient(ellipse 62% 90% at 50% 108%, var(--bounty-gold-soft), transparent 62%), #fffaf0;
+}
+
+[data-theme='light'] .bounty-hero-tier {
+  background: #ffffff;
+}

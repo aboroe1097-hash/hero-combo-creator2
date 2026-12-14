@@ -2,6 +2,16 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 17.0.2 - 2026-12-14
+
+- Combo Generator: generated combos show up again in the Modern look. The cards were there but stayed invisible, because Modern switched off the animation that fades them in.
+- Modern is the default look everywhere, including in browsers that block site storage. If you picked Classic yourself, you keep it.
+- New visitors get a small pointer at the Appearance button saying the look, color and spacing can be changed there. It shows once, in all 13 languages.
+- VTS Admin, Modern look: the Analysis Terminal is replaced by buttons for the tools used most: Upload Structures, Banners List, Pathers and Suggest Points. The activity log is still there, under Website health. Classic is unchanged.
+- VTS Admin: the activity log's sync status reads "Live sync on" instead of "adminTerminalStatusLive", and log entries read as words instead of code names.
+- Light theme: every page was checked in both looks for text you couldn't read. Fixed Class Development (dark text on dark cards), combo counters, the Royal Bounty header, accent-colored links, numbers and buttons, the Hero Atlas season and troop tags, and smaller labels in Materials, Towers, Battle Simulator and VTS Admin.
+- Artifacts: the MAX button is readable in the Modern dark look.
+
 ## 17.0.1 - 2026-12-14
 
 - Royal Institute has its own tab now, next to Research, so the regular research list no longer has it mixed in. This also fixes the Show/Hide button that didn't work: the button is gone, because the tab itself is how you open and leave the Royal Institute.

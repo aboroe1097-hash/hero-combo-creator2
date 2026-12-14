@@ -8,11 +8,22 @@
   --cd-line: color-mix(in srgb, var(--cd-ink) 14%, transparent);
   --cd-gold: #e5b74b;
   --cd-red: #dc625c;
+  --cd-surface: #181b22;
   display: grid;
   gap: 1.25rem;
   max-width: 1180px;
   margin: 0 auto;
   color: var(--cd-ink);
+}
+
+[data-theme='light'] .cd-shell {
+  --cd-surface: #ffffff;
+  --cd-gold: #b7791f;
+  --cd-red: #b91c1c;
+}
+
+[data-theme='light'] .cd-hero {
+  --cd-gold: #e5b74b;
 }
 
 .cd-hero {
@@ -57,7 +68,7 @@
 .cd-source {
   border: 1px solid var(--cd-line);
   border-radius: 1rem;
-  background: color-mix(in srgb, var(--surface-card, #181b22) 94%, transparent);
+  background: color-mix(in srgb, var(--cd-surface) 94%, transparent);
 }
 
 .cd-picker,
@@ -383,6 +394,10 @@
 
 .cd-source .cd-caution {
   color: #e9bd69;
+}
+
+[data-theme='light'] .cd-source .cd-caution {
+  color: #854d0e;
 }
 
 .cd-source a {

@@ -371,6 +371,8 @@
 (function applyStoredAppearanceBeforePaint() {
   try {
     var root = document.documentElement;
+    // Modern is the default, set first so blocked storage still gets it.
+    root.setAttribute('data-ui-style', 'panelo');
     var style = localStorage.getItem('vts_ui_style');
     root.setAttribute('data-ui-style', style === 'classic' ? 'classic' : 'panelo');
     if (localStorage.getItem('vts_ui_density') === 'compact') {

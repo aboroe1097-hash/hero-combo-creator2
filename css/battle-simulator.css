@@ -569,7 +569,7 @@ summary {
 
 .battle-run-option input:checked + span {
   border-color: color-mix(in srgb, var(--ff-action) 48%, var(--ff-border));
-  color: var(--ff-action);
+  color: var(--ff-action-text, var(--ff-action));
   background: color-mix(in srgb, var(--ff-action) 12%, var(--ff-control));
 }
 
@@ -2790,4 +2790,10 @@ summary:focus-visible {
     min-height: 44px;
     align-items: center;
   }
+}
+
+[data-theme='light']
+  :is(.battle-stat-node > summary, .battle-stat-equation-result, .battle-stat-source-row)
+  output {
+  color: color-mix(in srgb, var(--side-color) 55%, #0f172a);
 }
