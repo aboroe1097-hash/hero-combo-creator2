@@ -63,7 +63,7 @@
   font-size: 0.78rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ff-action, #7dd3fc);
+  color: var(--ff-action-text, var(--ff-action, #7dd3fc));
   margin: 0 0 0.6rem;
 }
 .downloads-header h1 {
@@ -424,7 +424,7 @@
   line-height: 1.7;
 }
 .downloads-footer a {
-  color: var(--ff-action, #7dd3fc);
+  color: var(--ff-action-text, var(--ff-action, #7dd3fc));
 }
 
 @media (max-width: 40rem) {

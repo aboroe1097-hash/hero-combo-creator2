@@ -1018,11 +1018,11 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
 .eden-x1-announcement-remaining-table td:first-child {
   width: 3rem;
-  color: var(--ff-cyan);
+  color: var(--ff-action-text, var(--ff-cyan));
 }
 
 [data-theme='light'] .eden-x1-announcement-remaining-table td:first-child {
-  color: var(--ff-action);
+  color: var(--ff-action-text, var(--ff-action));
 }
 
 .eden-x1-announcement-export {

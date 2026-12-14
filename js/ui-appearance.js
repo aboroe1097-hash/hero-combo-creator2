@@ -8,7 +8,7 @@
   var doc = global.document;
   if (!doc || doc.getElementById('uiAppearanceTrigger')) return;
 
-  var STORAGE = { style: 'vts_ui_style', accent: 'vts_ui_accent', density: 'vts_ui_density' };
+  var STORAGE = { style: 'vts_ui_style', accent: 'vts_ui_accent', density: 'vts_ui_density', hint: 'vts_ui_hint_seen' };
   var DEFAULT_ACCENT = '#38bdf8';
   var SWATCHES = [
     ['sky', '#38bdf8'],
@@ -35,6 +35,23 @@
     it: ['Aspetto', 'Scegli come appare lo strumento su questo dispositivo.', 'Stile', 'Moderno', 'Classico', 'Colore di accento', 'Personalizzato', 'Densità', 'Comoda', 'Compatta', 'Accento e densità valgono per lo stile Moderno.', 'Cielo', 'Viola', 'Smeraldo', 'Ambra', 'Rosa'],
   };
   var KEYS = ['title', 'subtitle', 'look', 'modern', 'classic', 'accent', 'custom', 'density', 'comfortable', 'compact', 'note', 'sky', 'violet', 'emerald', 'amber', 'rose'];
+
+  // First-visit pointer: [message, dismiss button].
+  var HINT = {
+    en: ['Make it yours: change the look, color and spacing here.', 'Got it'],
+    es: ['Hazlo tuyo: cambia aquí el estilo, el color y el espaciado.', 'Entendido'],
+    pt: ['Deixe do seu jeito: mude aqui o estilo, a cor e o espaçamento.', 'Entendi'],
+    de: ['Mach es zu deinem: Stil, Farbe und Abstände änderst du hier.', 'Verstanden'],
+    fr: ['À votre goût : changez ici le style, la couleur et l’espacement.', 'Compris'],
+    hr: ['Prilagodite po svom: ovdje mijenjate stil, boju i razmake.', 'U redu'],
+    tr: ['Kendine göre ayarla: stili, rengi ve aralıkları buradan değiştir.', 'Tamam'],
+    ru: ['Настройте под себя: стиль, цвет и отступы меняются здесь.', 'Понятно'],
+    id: ['Atur sesukamu: ubah gaya, warna, dan jarak di sini.', 'Mengerti'],
+    zh: ['按你的喜好设置：在这里更改风格、颜色和间距。', '知道了'],
+    ar: ['خصّصها كما تحب: غيّر النمط واللون والمسافات من هنا.', 'حسنًا'],
+    kr: ['내 취향대로: 여기에서 스타일, 색상, 간격을 바꿀 수 있어요.', '확인'],
+    it: ['Personalizzalo: cambia qui stile, colore e spaziatura.', 'Ho capito'],
+  };
 
   function currentLanguage() {
     var lang = '';
@@ -251,7 +268,89 @@
     panel.style.left = Math.round(Math.max(12, left)) + 'px';
   }
 
+  // Shown once, to players who have never changed or opened these settings.
+  var hint = null;
+
+  function hintWanted() {
+    return (
+      !doc.documentElement.classList.contains('is-embedded') &&
+      !['style', 'accent', 'density', 'hint'].some(function (key) {
+        return read(key) !== null;
+      })
+    );
+  }
+
+  function placeHint() {
+    if (!hint) return;
+    var box = trigger.getBoundingClientRect();
+    var onScreen = box.width > 0 && box.bottom > 0 && box.top < global.innerHeight;
+    hint.style.visibility = onScreen ? '' : 'hidden';
+    if (!onScreen) return;
+    var width = hint.offsetWidth;
+    var middle = box.left + box.width / 2;
+    var left = Math.max(12, Math.min(middle - width / 2, global.innerWidth - width - 12));
+    hint.style.left = Math.round(left) + 'px';
+    hint.style.top = Math.round(box.bottom + 12) + 'px';
+    hint.style.setProperty('--hint-arrow', Math.round(middle - left) + 'px');
+  }
+
+  function hideHint() {
+    if (!hint) return;
+    hint.remove();
+    hint = null;
+    trigger.classList.remove('is-hinted');
+    global.removeEventListener('scroll', placeHint, true);
+    global.removeEventListener('resize', placeHint);
+  }
+
+  function showHint(triesLeft) {
+    if (hint || !hintWanted() || !panel.hidden) return;
+    // Wait until the button is really on screen, not under a loader or dialog.
+    var box = trigger.getBoundingClientRect();
+    if (trigger.isConnected && (box.bottom <= 0 || box.top >= global.innerHeight)) {
+      // Deep links scroll past the header; point at it once it scrolls back in.
+      var seen = new IntersectionObserver(function (entries) {
+        if (!entries[entries.length - 1].isIntersecting) return;
+        seen.disconnect();
+        global.setTimeout(function () {
+          showHint(8);
+        }, 400);
+      });
+      seen.observe(trigger);
+      return;
+    }
+    var top = trigger.isConnected
+      ? doc.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)
+      : null;
+    if (!top || !trigger.contains(top) || trigger.classList.contains('ui-appearance-trigger--floating')) {
+      if (triesLeft > 0)
+        global.setTimeout(function () {
+          showHint(triesLeft - 1);
+        }, 1500);
+      return;
+    }
+    var text = HINT[currentLanguage()] || HINT.en;
+    var message = el('p', { id: 'uiAppearanceHintText', text: text[0] });
+    var dismiss = el('button', { type: 'button', text: text[1] });
+    hint = el('div', { id: 'uiAppearanceHint', class: 'ui-appearance-hint', role: 'note' }, [
+      message,
+      dismiss,
+    ]);
+    dismiss.addEventListener('click', function () {
+      hideHint();
+      trigger.focus({ preventScroll: true });
+    });
+    doc.body.appendChild(hint);
+    trigger.classList.add('is-hinted');
+    write('hint', '1');
+    placeHint();
+    global.addEventListener('scroll', placeHint, { capture: true, passive: true });
+    global.addEventListener('resize', placeHint);
+  }
+
   function open() {
+    hideHint();
+    write('hint', '1');
     render();
     panel.hidden = false;
     trigger.setAttribute('aria-expanded', 'true');
@@ -272,7 +371,9 @@
     else close(false);
   });
   doc.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && !panel.hidden) close(true);
+    if (event.key !== 'Escape') return;
+    if (!panel.hidden) close(true);
+    else hideHint();
   });
   doc.addEventListener('pointerdown', function (event) {
     if (!panel.hidden && !panel.contains(event.target) && !trigger.contains(event.target)) close(false);
@@ -324,6 +425,12 @@
     render();
     new MutationObserver(function () {
       render();
+      if (hint) {
+        var text = HINT[currentLanguage()] || HINT.en;
+        hint.firstChild.textContent = text[0];
+        hint.lastChild.textContent = text[1];
+        placeHint();
+      }
     }).observe(doc.documentElement, { attributes: true, attributeFilter: ['lang'] });
     // Some tools render their header from script (and re-render it on a
     // language change), so keep the trigger attached as the page changes.
@@ -341,6 +448,9 @@
     global.setTimeout(function () {
       if (!trigger.isConnected) place(true);
     }, 1200);
+    global.setTimeout(function () {
+      showHint(8);
+    }, 2500);
   }
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', mount, { once: true });

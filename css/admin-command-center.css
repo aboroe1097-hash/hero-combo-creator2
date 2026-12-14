@@ -45,7 +45,7 @@
   border-radius: var(--ff-r-pill, 999px);
   font-size: 12px;
   font-weight: 700;
-  color: var(--ff-cyan);
+  color: var(--ff-action-text, var(--ff-cyan));
   background: var(--ff-glass);
 }
 
@@ -116,7 +116,7 @@
 
 #ocrDashboardRoot .dash-command-step {
   font: 11px var(--ff-font-mono, monospace);
-  color: var(--ff-cyan);
+  color: var(--ff-action-text, var(--ff-cyan));
 }
 
 #ocrDashboardRoot .dash-context-label {

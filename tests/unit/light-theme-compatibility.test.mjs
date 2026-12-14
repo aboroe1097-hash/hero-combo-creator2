@@ -116,7 +116,7 @@ test('feature-owned light themes use readable action colors', () => {
   );
   assert.match(
     materials,
-    /button\[data-dm-complete-location='mobile'\][\s\S]*?color: #ffffff !important/
+    /button\[data-dm-complete-location='mobile'\][\s\S]*?color: var\(--ff-on-accent, #ffffff\) !important/
   );
 });
 
@@ -171,7 +171,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 12310 since 16.7.10: the Eden Season Strategy view and its locale packs measure 12306.1 KiB.
   // 12382 since 17.0.0: the Royal Institute books and the Shield of Trial record measure 12377.4 KiB.
   // 12397 since 17.0.1: the Royal Institute tab, its maps and the Shield of Trial map measure 12393.0 KiB.
-  assert.match(sizeCheck, /totalJsBytes: 12397 \* 1024/);
+  // 12402 since 17.0.2: the first-visit appearance pointer measures 12398.0 KiB.
+  assert.match(sizeCheck, /totalJsBytes: 12402 \* 1024/);
   // 427 since 16.5.0 Phase 0: removing the unconsumed .u-* utilities from
   // atmosphere.css and four dead compatibility tokens from _tokens.css measured
   // 431,155 -> 428,135 bytes, so the ceiling drops by the verified reclaim.
@@ -181,14 +182,16 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 1719 since 16.7.12: Panelo on six more pages, loaders and the Admin sidebar measure 1715.1 KiB.
   // 1731 since 17.0.0: the Royal Institute panel and artifact rail measure 1727.0 KiB.
   // 1743 since 17.0.1: the Royal Tech and artifact game-style screens measure 1739.2 KiB.
-  assert.match(sizeCheck, /totalCssBytes: 1743 \* 1024/);
+  // 1751 since 17.0.2: the light-theme text fixes measure 1747.2 KiB.
+  assert.match(sizeCheck, /totalCssBytes: 1751 \* 1024/);
   // 33480 since 16.6.20: PDFs embed pinned fonts and measure the same everywhere.
   // 33990 since 16.7.10: the Panelo look and Appearance panel measure 33,982.0 KiB.
   // 34152 since 16.7.11: the Eden Season Strategy release measures 34,147.9 KiB.
   // 34236 since 16.7.12: the wider Panelo look and Admin sidebar measure 34,231.6 KiB.
   // 34326 since 17.0.0: the season-start release measures 34,322.3 KiB in CI.
   // 34351 since 17.0.1: the Royal Tech and artifact game-style screens measure 34,346.9 KiB in CI.
-  assert.match(sizeCheck, /totalDeployBytes: 34351 \* 1024/);
+  // 34372 since 17.0.2: light-theme fixes, pointer and admin quick tools add about 15 KiB.
+  assert.match(sizeCheck, /totalDeployBytes: 34372 \* 1024/);
   // 736 since the 2027 signup revival: sharing js/all-star-boh-model.js between
   // the member route, the admin dashboard and the AI public-data adapter emits
   // two chunks no single route owned before (measured 733 files, three spare).
@@ -205,11 +208,11 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // motion pass splits the shared view-swap helper into two chunks (910 measured).
   assert.match(sizeCheck, /deployFileCount: 910/);
   // 16.7.12: the six standalone pages load the Panelo layer and its page rules.
-  assert.match(sizeCheck, /'profile\.html': \{ desktop: 67 \* 1024, mobile: 67 \* 1024 \}/);
-  assert.match(sizeCheck, /'arcade\.html': \{ desktop: 488 \* 1024, mobile: 585 \* 1024 \}/);
+  assert.match(sizeCheck, /'profile\.html': \{ desktop: 68 \* 1024, mobile: 68 \* 1024 \}/);
+  assert.match(sizeCheck, /'arcade\.html': \{ desktop: 489 \* 1024, mobile: 585 \* 1024 \}/);
   assert.match(
     sizeCheck,
-    /'battle-simulator\.html': \{ desktop: 109 \* 1024, mobile: 109 \* 1024 \}/
+    /'battle-simulator\.html': \{ desktop: 110 \* 1024, mobile: 110 \* 1024 \}/
   );
   assert.match(
     sizeCheck,
@@ -217,5 +220,5 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   );
   // The member registration route now has a measured line of its own: it hosts
   // the signup form, so its stylesheet can no longer grow unmeasured.
-  assert.match(sizeCheck, /'vtsscore\.html': \{ desktop: 76 \* 1024, mobile: 76 \* 1024 \}/);
+  assert.match(sizeCheck, /'vtsscore\.html': \{ desktop: 77 \* 1024, mobile: 77 \* 1024 \}/);
 });

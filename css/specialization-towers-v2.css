@@ -260,7 +260,7 @@ html[data-theme='light'] {
 }
 
 .specialization-breadcrumbs a:hover {
-  color: var(--ff-action-hover);
+  color: var(--ff-action-text, var(--ff-action-hover));
 }
 
 .specialization-breadcrumbs [aria-current='page'] {
@@ -450,7 +450,7 @@ html[data-theme='light'] {
 }
 
 .specialization-summary-value strong {
-  color: var(--ff-action-hover);
+  color: var(--ff-action-text, var(--ff-action-hover));
   font-weight: inherit;
 }
 
@@ -1573,7 +1573,7 @@ html[data-theme='light'] {
   padding: 2px 8px;
   border: 1px solid color-mix(in srgb, var(--ff-action) 38%, var(--ff-border));
   border-radius: var(--ff-radius-pill);
-  color: var(--ff-action-hover);
+  color: var(--ff-action-text, var(--ff-action-hover));
   background: color-mix(in srgb, var(--ff-action) 8%, transparent);
   font-size: 10px;
   line-height: 1.2;
@@ -1718,7 +1718,7 @@ html[data-theme='light'] {
   padding: 0 7px;
   width: max-content;
   max-width: 100%;
-  color: var(--ff-action-hover);
+  color: var(--ff-action-text, var(--ff-action-hover));
   background: var(--ff-panel-strong);
   font-size: 11px;
   font-weight: 750;
@@ -1800,7 +1800,7 @@ html[data-theme='light'] {
 }
 
 .specialization-milestone-threshold {
-  color: var(--milestone-color);
+  color: var(--ff-text-dim);
   font-size: 13px;
 }
 
@@ -3075,7 +3075,7 @@ dialog[data-specialization-dialog][open] {
 .specialization-node-path-dialog .specialization-effect-row .specialization-node-icon {
   width: 30px;
   height: 30px;
-  color: var(--ff-action-hover);
+  color: var(--ff-action-text, var(--ff-action-hover));
   background: color-mix(in srgb, var(--ff-action) 10%, transparent);
   font-size: 11px;
   font-weight: 800;
@@ -3140,7 +3140,7 @@ dialog[data-specialization-dialog][open] {
   align-items: center;
   justify-content: center;
   padding-inline: 10px;
-  color: var(--ff-action-hover);
+  color: var(--ff-action-text, var(--ff-action-hover));
 }
 
 /* Larger learnings use a compact connected field. The automatic :has()
@@ -3441,4 +3441,8 @@ dialog[data-specialization-dialog][open] {
 /* An empty toast is not a message: it rendered as a bare bordered bar. */
 .specialization-toast:empty {
   display: none;
+}
+
+[data-theme='light'] :is(.specialization-tower-tab-progress, .specialization-tower-tab-icon) {
+  color: color-mix(in srgb, var(--tower-accent, #58a3d8) 55%, #0f172a);
 }

@@ -31,7 +31,7 @@ test('light-theme auth contrast resolves through the token chain', () => {
 
   assert.match(tabs, /color: var\(--ff-text\)/);
   assert.match(tabs, /border-color: var\(--ff-action\)/);
-  assert.match(textButton, /color: var\(--ff-action\)/);
+  assert.match(textButton, /color: var\(--ff-action-text, var\(--ff-action\)\)/);
 
   const tokens = readFileSync('css/_tokens.css', 'utf8');
   assert.match(tokens, /--ff-text: #101827;/);

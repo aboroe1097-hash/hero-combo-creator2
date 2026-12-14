@@ -882,7 +882,7 @@
 }
 #ocrDashboardRoot .dash-kpi.blue .dash-kpi-icon {
   background: rgba(125, 211, 252, 0.12);
-  color: var(--ff-cyan);
+  color: var(--ff-action-text, var(--ff-cyan));
 }
 #ocrDashboardRoot .dash-kpi.teal .dash-kpi-icon {
   background: rgba(52, 211, 153, 0.12);
@@ -1196,7 +1196,7 @@
   margin-right: 0.5rem;
 }
 #ocrDashboardRoot .log-info {
-  color: var(--blue-400);
+  color: var(--ff-action-text, var(--blue-400));
 }
 #ocrDashboardRoot .log-warn {
   color: #fbbf24;
@@ -1379,7 +1379,7 @@
   text-align: right;
 }
 #ocrDashboardRoot .dash-table th[data-sort]:hover {
-  color: var(--brand);
+  color: var(--ff-action-text, var(--brand));
 }
 #ocrDashboardRoot .dash-table td {
   padding: 0.6rem 0.75rem;
@@ -2271,7 +2271,7 @@ body[style*='overflow: hidden'] .tab-panel {
   th[data-contribution-weighted-sort]:focus-visible,
 #ocrDashboardRoot .dash-contribution-weighted-table th[data-public-weighted-sort]:hover,
 #ocrDashboardRoot .dash-contribution-weighted-table th[data-public-weighted-sort]:focus-visible {
-  color: var(--brand);
+  color: var(--ff-action-text, var(--brand));
   outline: none;
 }
 #ocrDashboardRoot .dash-weighted-view-toggle {

@@ -1425,6 +1425,10 @@
   line-height: 1.4;
 }
 
+[data-theme='light'] .dm-warning strong {
+  color: #854d0e;
+}
+
 .dm-warning span {
   color: var(--text-muted);
   font-size: 0.62rem;
@@ -1721,8 +1725,9 @@
 
 [data-theme='light'] .dm-primary-button,
 [data-theme='light'] .dm-next-panel button,
+[data-theme='light'] .dm-mobile-status button,
 [data-theme='light'] .dm-view-switch button[aria-pressed='true'] {
-  color: #ffffff;
+  color: var(--ff-on-accent, #ffffff);
 }
 
 @media (max-width: 1180px) {
@@ -2725,7 +2730,7 @@
 
   [data-theme='light'] .dm-command-center button[data-dm-complete-location='mobile'] {
     min-height: 44px;
-    color: #ffffff !important;
+    color: var(--ff-on-accent, #ffffff) !important;
   }
 }
 

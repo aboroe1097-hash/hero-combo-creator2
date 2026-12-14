@@ -1,4 +1,5 @@
 import { defineConfig } from '@playwright/test';
+import { returningVisitor } from './tests/helpers/returning-visitor.js';
 
 const requestedLocalPort = Number(process.env.PLAYWRIGHT_LOCAL_PORT || 4173);
 const localPort =
@@ -16,6 +17,7 @@ export default defineConfig({
   workers: 1,
   use: {
     baseURL,
+    storageState: returningVisitor(baseURL),
     trace: 'retain-on-failure',
   },
   ...(remoteBaseURL

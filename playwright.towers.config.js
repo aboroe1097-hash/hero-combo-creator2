@@ -1,4 +1,5 @@
 import { defineConfig } from '@playwright/test';
+import { returningVisitor } from './tests/helpers/returning-visitor.js';
 
 const requestedDevPort = Number(process.env.PLAYWRIGHT_TOWERS_PORT || 5173);
 const devPort =
@@ -16,6 +17,7 @@ export default defineConfig({
   workers: 1,
   use: {
     baseURL: devBaseURL,
+    storageState: returningVisitor(devBaseURL),
     trace: 'retain-on-failure',
   },
   webServer: {

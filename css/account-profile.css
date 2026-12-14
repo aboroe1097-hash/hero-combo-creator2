@@ -102,7 +102,7 @@ html {
   display: inline-flex;
   align-items: center;
   min-height: 48px;
-  color: var(--ff-action);
+  color: var(--ff-action-text, var(--ff-action));
   font-size: 0.82rem;
   font-weight: 700;
   text-underline-offset: 0.25rem;
@@ -372,7 +372,7 @@ html {
   min-height: 48px;
   padding-inline: 0;
   border: 0;
-  color: var(--ff-action);
+  color: var(--ff-action-text, var(--ff-action));
   background: transparent;
 }
 
@@ -582,7 +582,7 @@ html {
 }
 
 .account-save-state[data-state='saving'] {
-  color: var(--ff-action);
+  color: var(--ff-action-text, var(--ff-action));
 }
 
 .account-save-state[data-state='saved'] {
@@ -780,7 +780,7 @@ html {
   }
 
   .account-save-state[data-state='saving'] {
-    color: var(--ff-action);
+    color: var(--ff-action-text, var(--ff-action));
   }
 
   .account-save-state[data-state='saved'] {
