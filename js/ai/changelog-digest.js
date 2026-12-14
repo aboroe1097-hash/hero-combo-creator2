@@ -1,10 +1,19 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.11";
+export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.12";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "16.7.12",
+    "date": "2026-12-14",
+    "highlights": [
+      "The modern look now also covers VTS Score, Profile, Battle Simulator, Downloads, Specialization Towers and Eden Siege: flat cards, calmer colours, solid accent buttons and quieter headers and footers. Each of these pages gets the Appearance button too, so Modern or Classic, the …",
+      "Loading screens are simpler: the crest sits in a round tile with a thin spinning arc, the progress bar is a slim accent line, and waiting states slide instead of pulsing. Cards and messages appear with a short, gentle rise, buttons give a small press response, and every outline …",
+      "VTS Admin is much less crowded on wide screens: the season workspace and all tools sit in one sticky sidebar, each tool on its own row under its group (Dashboard, Operations, Programs, Alliance Operations, Super Admin), so the work area starts right under the command centre. The…"
+    ]
+  },
   {
     "version": "16.7.11",
     "date": "2026-12-14",
@@ -78,15 +87,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "Research trees show one card per tree with its medal total and a cost bar for each node. Specialization towers fit on 4 pages instead of 95, and troops are listed separately only where their costs differ.",
       "Research gem totals now count every level of a node, not only nodes with a single cost.",
       "The artifacts PDF no longer lists Sword of Judgment nodes under the Redemption Grail."
-    ]
-  },
-  {
-    "version": "16.7.2",
-    "date": "2026-12-11",
-    "highlights": [
-      "The ready-made PDFs on the downloads page match the site: a dark header with the VTS 1097 crest, the site's heading font, navy table heads with gold labels, coloured troop dots and a \"Paid\" badge. Text columns line up on the left, repeated tables keep the same column widths, sho…",
-      "X8 Lofty Legion research costs Courage Medals, not War Badges, and its costs were checked level by level against the community ROE TECH 2.0 sheet: Perfect Cooperation, Enhancement Master and Fighting Back levels 16 and 20, Steel Shield, Horse Armour and Gauntlets levels 28 and 2…",
-      "Dragon Blood Blessing unlocks at the start of Eden SX2; Raider Legion no longer needs to be maxed."
     ]
   }
 ].map((release) =>

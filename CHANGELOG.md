@@ -2,6 +2,12 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 16.7.12 - 2026-12-14
+
+- The modern look now also covers VTS Score, Profile, Battle Simulator, Downloads, Specialization Towers and Eden Siege: flat cards, calmer colours, solid accent buttons and quieter headers and footers. Each of these pages gets the Appearance button too, so Modern or Classic, the accent colour and the spacing follow you across the whole toolkit. Classic keeps the previous look exactly.
+- Loading screens are simpler: the crest sits in a round tile with a thin spinning arc, the progress bar is a slim accent line, and waiting states slide instead of pulsing. Cards and messages appear with a short, gentle rise, buttons give a small press response, and every outline icon inside buttons and tabs uses one thin line style. With "reduce motion" turned on in your device settings, none of this animates.
+- VTS Admin is much less crowded on wide screens: the season workspace and all tools sit in one sticky sidebar, each tool on its own row under its group (Dashboard, Operations, Programs, Alliance Operations, Super Admin), so the work area starts right under the command centre. The status line, cloud notices and OCR state sit together under the title with the actions on the right, the Beta tag stays next to Combos, and phones keep the current layout. Every tool and button is still in the same place in Classic.
+
 ## 16.7.11 - 2026-12-14
 
 - Eden Hub: the Eden Playbook is now the first sub-tab and the landing page until the season's board is published. Clicking "Current Season" always opens now: before the public board is up it shows "Eden X8 is underway" (or "coming soon" while the season is still being set up) with shortcuts to the Playbook, Loyalty, Operations Lab and previous seasons, and the tab carries a SOON badge. Once the board is published the tab shows it as before.

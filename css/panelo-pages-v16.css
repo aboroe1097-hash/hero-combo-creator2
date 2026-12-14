@@ -1,0 +1,416 @@
+/* =============================================================
+   Panelo layer, standalone tools (16.7.12).
+
+   Extends css/panelo-v16.css (which supplies the --pn-* tokens and the
+   retuned --ff-* palette) to the six tools that live on their own pages:
+   VTS Score, the account profile, the Battle Simulator, Downloads,
+   Specialization Towers and Eden Siege.
+
+   Same contract as the main layer: every rule is gated on
+   :root[data-ui-style='panelo'] and lives in the `panelo` cascade layer,
+   so the Classic look (data-ui-style='classic') renders exactly as before.
+   Game visuals (tower nodes, siege HUD bars, floaters) keep their colours;
+   only the page chrome, cards and buttons are flattened.
+   ============================================================= */
+
+@layer panelo {
+  /* ---------- Shared page canvas ---------- */
+  :root[data-ui-style='panelo'] .account-page,
+  :root[data-ui-style='panelo'] .downloads-page,
+  :root[data-ui-style='panelo'] .specialization-towers-page,
+  :root[data-ui-style='panelo'] .specialization-app,
+  :root[data-ui-style='panelo'] .siege-page {
+    background: var(--pn-bg) !important;
+    background-image: none !important;
+    color: var(--pn-fg) !important;
+  }
+
+  :root[data-ui-style='panelo'] .specialization-app::before {
+    content: none !important;
+  }
+
+  /* ---------- Shared: sticky bars become one flat strip ---------- */
+  :root[data-ui-style='panelo'] .specialization-header,
+  :root[data-ui-style='panelo'] .siege-header,
+  :root[data-ui-style='panelo'] .downloads-toolbar,
+  :root[data-ui-style='panelo'] .account-settings-rail,
+  :root[data-ui-style='panelo'] .account-save-bar {
+    border-color: var(--pn-border) !important;
+    background: color-mix(in srgb, var(--pn-bg) 94%, transparent) !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  /* ---------- Shared: cards ---------- */
+  :root[data-ui-style='panelo'] .vts-score-hero,
+  :root[data-ui-style='panelo'] .vts-score-card,
+  :root[data-ui-style='panelo'] .account-auth-surface,
+  :root[data-ui-style='panelo'] .account-settings-section,
+  :root[data-ui-style='panelo'] .battle-topbar,
+  :root[data-ui-style='panelo'] .battle-run-panel,
+  :root[data-ui-style='panelo'] .battle-setup-toolbar,
+  :root[data-ui-style='panelo'] .battle-side-panel,
+  :root[data-ui-style='panelo'] .battle-results-panel,
+  :root[data-ui-style='panelo'] .battle-profile-panel,
+  :root[data-ui-style='panelo'] .battle-form-actions,
+  :root[data-ui-style='panelo'] .download-card,
+  :root[data-ui-style='panelo'] .specialization-summary,
+  :root[data-ui-style='panelo'] .specialization-workspace,
+  :root[data-ui-style='panelo'] .specialization-community,
+  :root[data-ui-style='panelo'] .specialization-dialog,
+  :root[data-ui-style='panelo'] .siege-stage,
+  :root[data-ui-style='panelo'] .siege-overlay-card {
+    border-color: var(--pn-border) !important;
+    border-radius: var(--pn-r-xl) !important;
+    background: var(--pn-card) !important;
+    background-image: none !important;
+    box-shadow: var(--pn-shadow-sm) !important;
+    backdrop-filter: none !important;
+  }
+
+  /* The siege stage keeps its own dark playfield in both themes. */
+  :root[data-ui-style='panelo'] .siege-stage {
+    background: #070d16 !important;
+  }
+
+  :root[data-ui-style='panelo'] .download-card:hover,
+  :root[data-ui-style='panelo'] .download-card:focus-within {
+    border-color: var(--pn-accent-line) !important;
+    box-shadow: var(--pn-shadow) !important;
+    transform: none !important;
+  }
+
+  /* ---------- Shared: one solid primary button ---------- */
+  :root[data-ui-style='panelo']
+    .vts-score-page
+    button:not(
+      .vts-score-slot,
+      .vts-score-player-option,
+      .vts-score-secondary,
+      .vts-score-theme-toggle,
+      .ui-appearance-trigger,
+      .ui-appearance-panel button
+    ),
+  :root[data-ui-style='panelo'] .vts-score-submit,
+  :root[data-ui-style='panelo'] .account-button--primary,
+  :root[data-ui-style='panelo'] .account-button--primary:hover:not(:disabled),
+  :root[data-ui-style='panelo'] .battle-primary-button,
+  :root[data-ui-style='panelo'] .pin-gate-btn-primary,
+  :root[data-ui-style='panelo'] .downloads-btn--primary,
+  :root[data-ui-style='panelo'] .siege-btn--primary {
+    border-color: var(--pn-accent) !important;
+    border-radius: var(--pn-r-md) !important;
+    background: var(--pn-accent) !important;
+    color: var(--pn-accent-fg) !important;
+    box-shadow: var(--pn-shadow-sm) !important;
+    text-shadow: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .vts-score-submit:hover:not(:disabled),
+  :root[data-ui-style='panelo'] .account-button--primary:hover:not(:disabled),
+  :root[data-ui-style='panelo'] .battle-primary-button:hover:not(:disabled),
+  :root[data-ui-style='panelo'] .downloads-btn--primary:hover,
+  :root[data-ui-style='panelo'] .siege-btn--primary:hover {
+    background: color-mix(in srgb, var(--pn-accent) 88%, black) !important;
+  }
+
+  /* ---------- VTS Score ---------- */
+  :root[data-ui-style='panelo'] .vts-score-page {
+    --vts-page: var(--pn-bg) !important;
+    --vts-surface: var(--pn-card) !important;
+    --vts-surface-solid: var(--pn-card) !important;
+    --vts-surface-soft: var(--pn-muted) !important;
+    --vts-border: var(--pn-border) !important;
+    --vts-border-strong: var(--pn-border-strong) !important;
+    --vts-text: var(--pn-fg) !important;
+    --vts-muted: var(--pn-fg-2) !important;
+    --vts-subtle: var(--pn-fg-muted) !important;
+    --vts-accent: var(--pn-accent-ink) !important;
+    --vts-accent-strong: var(--pn-accent) !important;
+    --vts-accent-text: var(--pn-accent-fg) !important;
+    --vts-focus: color-mix(in srgb, var(--pn-accent) 45%, transparent) !important;
+  }
+
+  :root[data-ui-style='panelo'] .vts-score-secondary {
+    border-color: var(--pn-border) !important;
+    border-radius: var(--pn-r-md) !important;
+    background: var(--pn-card) !important;
+    color: var(--pn-fg) !important;
+    box-shadow: var(--pn-shadow-sm) !important;
+  }
+
+  :root[data-ui-style='panelo'] .vts-score-hero::after {
+    background: var(--pn-accent) !important;
+    height: 2px !important;
+  }
+
+  :root[data-ui-style='panelo'] .vts-score-step__number {
+    border-color: var(--pn-border) !important;
+    background: var(--pn-muted) !important;
+    color: var(--pn-fg) !important;
+  }
+
+  :root[data-ui-style='panelo'] .vts-score-slot {
+    border-color: var(--pn-border) !important;
+    border-radius: var(--pn-r-md) !important;
+    background: var(--pn-bg-2) !important;
+  }
+
+  :root[data-ui-style='panelo'] .vts-score-slot[aria-pressed='true'] {
+    border-color: var(--pn-accent) !important;
+    background: var(--pn-accent-soft) !important;
+  }
+
+  :root[data-ui-style='panelo'] .vts-score-progress__bar {
+    background: var(--pn-accent) !important;
+  }
+
+  :root[data-ui-style='panelo'] .vts-score-player-results {
+    border-color: var(--pn-border) !important;
+    background: var(--pn-card) !important;
+    box-shadow: var(--pn-shadow) !important;
+  }
+
+  /* ---------- Account profile ---------- */
+  :root[data-ui-style='panelo'] .account-settings-nav a[aria-current='true'] {
+    border-color: var(--pn-border) !important;
+    background: var(--pn-muted) !important;
+    color: var(--pn-fg) !important;
+    box-shadow: inset 2px 0 0 var(--pn-accent) !important;
+  }
+
+  :root[data-ui-style='panelo'][dir='rtl'] .account-settings-nav a[aria-current='true'],
+  :root[data-ui-style='panelo'] [dir='rtl'] .account-settings-nav a[aria-current='true'] {
+    box-shadow: inset -2px 0 0 var(--pn-accent) !important;
+  }
+
+  :root[data-ui-style='panelo'] .account-status,
+  :root[data-ui-style='panelo'] .account-save-bar .account-button {
+    box-shadow: none !important;
+  }
+
+  /* ---------- Battle Simulator ---------- */
+  :root[data-ui-style='panelo'] .battle-side-header,
+  :root[data-ui-style='panelo'] .battle-foundation-note {
+    background: var(--pn-card) !important;
+    background-image: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .battle-foundation-note {
+    border-color: var(--pn-border) !important;
+    border-inline-start: 3px solid var(--ff-warning) !important;
+    border-radius: var(--pn-r-lg) !important;
+  }
+
+  :root[data-ui-style='panelo'] .battle-side-header {
+    border-block-start: 3px solid var(--side-color, var(--pn-accent)) !important;
+  }
+
+  :root[data-ui-style='panelo'] .battle-squad-card[open] {
+    box-shadow: var(--pn-shadow-sm) !important;
+  }
+
+  :root[data-ui-style='panelo'] .battle-icon-button,
+  :root[data-ui-style='panelo'] .battle-back-link,
+  :root[data-ui-style='panelo'] .battle-secondary-button,
+  :root[data-ui-style='panelo'] .battle-file-button {
+    border-color: var(--pn-border) !important;
+    border-radius: var(--pn-r-md) !important;
+    background: var(--pn-card) !important;
+    box-shadow: var(--pn-shadow-sm) !important;
+  }
+
+  :root[data-ui-style='panelo'] .pin-gate-overlay {
+    background: color-mix(in srgb, var(--pn-bg) 82%, transparent) !important;
+    backdrop-filter: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .pin-gate-dialog {
+    border-color: var(--pn-border) !important;
+    border-radius: var(--pn-r-xl) !important;
+    background: var(--pn-card) !important;
+    box-shadow: var(--pn-shadow) !important;
+  }
+
+  :root[data-ui-style='panelo'] .pin-gate-dialog::before {
+    content: none !important;
+  }
+
+  /* ---------- Downloads ---------- */
+  :root[data-ui-style='panelo'] .downloads-chip[aria-pressed='true'],
+  :root[data-ui-style='panelo'] .downloads-chip.is-active {
+    border-color: var(--pn-accent) !important;
+    background: var(--pn-accent) !important;
+    color: var(--pn-accent-fg) !important;
+  }
+
+  /* ---------- Specialization Towers: chrome only ---------- */
+  :root[data-ui-style='panelo'] .specialization-graph-shell,
+  :root[data-ui-style='panelo'] .specialization-inspector,
+  :root[data-ui-style='panelo'] .specialization-toolbar,
+  :root[data-ui-style='panelo'] .specialization-tower-tabs {
+    background: transparent !important;
+    background-image: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .specialization-inspector {
+    background: var(--pn-card) !important;
+  }
+
+  :root[data-ui-style='panelo'] .specialization-column {
+    background: var(--pn-card-2) !important;
+    box-shadow: var(--pn-shadow-sm) !important;
+  }
+
+  :root[data-ui-style='panelo'] .specialization-column::before {
+    background: color-mix(in srgb, var(--column-accent) 60%, var(--pn-muted)) !important;
+    box-shadow: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .specialization-tower-tab[aria-selected='true'],
+  :root[data-ui-style='panelo'] .specialization-tower-tab.is-active {
+    border-color: var(--pn-accent) !important;
+    box-shadow: inset 0 -2px 0 var(--pn-accent) !important;
+  }
+
+  :root[data-ui-style='panelo'] .specialization-dialog::backdrop {
+    backdrop-filter: none !important;
+  }
+
+  /* ---------- Eden Siege: chrome only, the playfield keeps its effects ---------- */
+  :root[data-ui-style='panelo'] .siege-btn {
+    border-color: var(--pn-border) !important;
+    border-radius: var(--pn-r-md) !important;
+  }
+
+  :root[data-ui-style='panelo'] .siege-overlay-badge {
+    background: var(--pn-accent-soft) !important;
+    color: var(--pn-accent-ink) !important;
+  }
+
+  :root[data-ui-style='panelo'] .siege-overlay-card h2.is-title {
+    background: none !important;
+    color: var(--pn-fg) !important;
+    -webkit-text-fill-color: currentcolor !important;
+  }
+
+  :root[data-ui-style='panelo'] .siege-overlay {
+    backdrop-filter: none !important;
+  }
+
+  /* ---------- Shared tool shell (js/tool-shell.js) and footer ---------- */
+  :root[data-ui-style='panelo'] .tool-shell-bar {
+    border-color: var(--pn-border) !important;
+    border-radius: var(--pn-r-xl) !important;
+    background: var(--pn-card) !important;
+    background-image: none !important;
+    box-shadow: var(--pn-shadow-sm) !important;
+    backdrop-filter: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .tool-shell-bar::before,
+  :root[data-ui-style='panelo'] .standalone-footer-v14::before {
+    content: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .tool-shell-brand img,
+  :root[data-ui-style='panelo'] .vts-score-brand img {
+    box-shadow: none !important;
+    filter: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .tool-shell-back {
+    border-color: var(--pn-border) !important;
+    border-radius: var(--pn-r-md) !important;
+    background: var(--pn-card) !important;
+    color: var(--pn-fg) !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    font-weight: 600 !important;
+    box-shadow: var(--pn-shadow-sm) !important;
+  }
+
+  :root[data-ui-style='panelo'] .tool-shell-back:hover,
+  :root[data-ui-style='panelo'] .standalone-footer-links a:hover,
+  :root[data-ui-style='panelo'] .standalone-footer-actions a:hover {
+    border-color: var(--pn-border-strong) !important;
+    background: var(--pn-hover) !important;
+    transform: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .standalone-footer-links a,
+  :root[data-ui-style='panelo'] .standalone-footer-actions a {
+    border-color: var(--pn-border) !important;
+    border-radius: var(--pn-r-md) !important;
+    background: var(--pn-card) !important;
+    color: var(--pn-fg-2) !important;
+  }
+
+  :root[data-ui-style='panelo'] .standalone-footer-links a[aria-current='page'],
+  :root[data-ui-style='panelo'] .standalone-footer-actions a:first-child {
+    border-color: var(--pn-accent) !important;
+    background: var(--pn-accent) !important;
+    background-image: none !important;
+    color: var(--pn-accent-fg) !important;
+    box-shadow: none !important;
+  }
+
+  :root[data-ui-style='panelo'] .vts-account-chip {
+    border-color: var(--pn-border) !important;
+    background: var(--pn-card) !important;
+    box-shadow: var(--pn-shadow-sm) !important;
+  }
+
+  :root[data-ui-style='panelo'] .vts-account-chip__avatar {
+    background: var(--pn-accent) !important;
+    color: var(--pn-accent-fg) !important;
+  }
+
+  :root[data-ui-style='panelo'] .vts-account-chip__admin--super {
+    background: var(--pn-muted) !important;
+    color: var(--pn-fg) !important;
+    box-shadow: inset 0 0 0 1px var(--pn-border-strong) !important;
+  }
+}
+
+/* ---------- Appearance trigger placement (unlayered: both looks) ---------- */
+@media (max-width: 560px) {
+  .vts-score-preferences:has(.ui-appearance-trigger) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px;
+  }
+
+  .vts-score-preferences .ui-appearance-trigger {
+    width: 44px;
+    height: 44px;
+    align-self: end;
+  }
+}
+
+/* Battle Simulator phones: the trigger joins four header buttons, so the
+   language select takes a fixed narrow width instead of its content width. */
+@media (max-width: 700px) {
+  .battle-topbar-actions:has(.ui-appearance-trigger) {
+    gap: 0.35rem;
+  }
+
+  .battle-topbar-actions:has(.ui-appearance-trigger) .battle-language-field {
+    flex: 0 1 5.5rem;
+    min-width: 0;
+  }
+
+  .battle-topbar-actions:has(.ui-appearance-trigger) .battle-language-field select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .battle-topbar-actions .ui-appearance-trigger {
+    width: var(--ff-tap-min, 44px);
+    height: var(--ff-tap-min, 44px);
+  }
+}
+
+@media (max-width: 380px) {
+  .battle-topbar:has(.ui-appearance-trigger) .battle-brand-copy {
+    display: none;
+  }
+}

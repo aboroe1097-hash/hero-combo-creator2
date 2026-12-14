@@ -176,11 +176,13 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 447 since 16.7.10: the Panelo look's shared layer measures 445.2 KiB.
   assert.match(sizeCheck, /entryCssBytes: 447 \* 1024/);
   // 1641 since 16.7.11: the Panelo layer and Season Strategy styles measure 1637.4 KiB.
-  assert.match(sizeCheck, /totalCssBytes: 1641 \* 1024/);
+  // 1719 since 16.7.12: Panelo on six more pages, loaders and the Admin sidebar measure 1715.1 KiB.
+  assert.match(sizeCheck, /totalCssBytes: 1719 \* 1024/);
   // 33480 since 16.6.20: PDFs embed pinned fonts and measure the same everywhere.
   // 33990 since 16.7.10: the Panelo look and Appearance panel measure 33,982.0 KiB.
   // 34152 since 16.7.11: the Eden Season Strategy release measures 34,147.9 KiB.
-  assert.match(sizeCheck, /totalDeployBytes: 34152 \* 1024/);
+  // 34236 since 16.7.12: the wider Panelo look and Admin sidebar measure 34,231.6 KiB.
+  assert.match(sizeCheck, /totalDeployBytes: 34236 \* 1024/);
   // 736 since the 2027 signup revival: sharing js/all-star-boh-model.js between
   // the member route, the admin dashboard and the AI public-data adapter emits
   // two chunks no single route owned before (measured 733 files, three spare).
@@ -192,18 +194,20 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 16.7.4 adds the 26 vendored ImgBB hero portraits (888 measured).
   // 16.7.10 adds js/ui-appearance.js (889 measured).
   // 16.7.11 adds the lazy Season Strategy view and its locale packs (903 measured).
-  assert.match(sizeCheck, /deployFileCount: 903/);
-  assert.match(sizeCheck, /'profile\.html': \{ desktop: 25 \* 1024, mobile: 25 \* 1024 \}/);
-  assert.match(sizeCheck, /'arcade\.html': \{ desktop: 481 \* 1024, mobile: 585 \* 1024 \}/);
+  // 16.7.12 adds the Admin sidebar script and the shared Panelo page stylesheets (906 measured).
+  assert.match(sizeCheck, /deployFileCount: 906/);
+  // 16.7.12: the six standalone pages load the Panelo layer and its page rules.
+  assert.match(sizeCheck, /'profile\.html': \{ desktop: 67 \* 1024, mobile: 67 \* 1024 \}/);
+  assert.match(sizeCheck, /'arcade\.html': \{ desktop: 488 \* 1024, mobile: 585 \* 1024 \}/);
   assert.match(
     sizeCheck,
-    /'battle-simulator\.html': \{ desktop: 67 \* 1024, mobile: 67 \* 1024 \}/
+    /'battle-simulator\.html': \{ desktop: 109 \* 1024, mobile: 109 \* 1024 \}/
   );
   assert.match(
     sizeCheck,
-    /'specialization-towers\.html': \{ desktop: 89 \* 1024, mobile: 89 \* 1024 \}/
+    /'specialization-towers\.html': \{ desktop: 129 \* 1024, mobile: 129 \* 1024 \}/
   );
   // The member registration route now has a measured line of its own: it hosts
   // the signup form, so its stylesheet can no longer grow unmeasured.
-  assert.match(sizeCheck, /'vtsscore\.html': \{ desktop: 33 \* 1024, mobile: 33 \* 1024 \}/);
+  assert.match(sizeCheck, /'vtsscore\.html': \{ desktop: 76 \* 1024, mobile: 76 \* 1024 \}/);
 });

@@ -180,12 +180,14 @@
       var button = el('button', {
         type: 'button',
         class: 'ui-appearance-swatch',
-        style: '--swatch:' + swatch[1],
         'data-accent': swatch[1],
         'aria-label': t(swatch[0]),
         title: t(swatch[0]),
         'aria-pressed': String(pressed),
       });
+      // Set through CSSOM, not a style attribute, so pages with a strict
+      // style-src Content-Security-Policy accept it.
+      button.style.setProperty('--swatch', swatch[1]);
       button.addEventListener('click', function () {
         write('accent', swatch[1] === DEFAULT_ACCENT ? null : swatch[1]);
         update();
@@ -279,15 +281,66 @@
     if (!panel.hidden) position();
   });
 
+  // Where the trigger sits on each page: next to the theme toggle when the
+  // page has one, else at the start of the page's own header actions. Pages
+  // with neither get a small floating button in the corner.
+  var ANCHORS = [
+    ['#themeToggle', 'after'],
+    ['#vtsScoreThemeToggle', 'after'],
+    ['[data-specialization-theme-toggle]', 'after'],
+    ['.account-topbar-actions', 'prepend'],
+    ['.battle-topbar-actions', 'prepend'],
+    ['.specialization-toolbar', 'prepend'],
+  ];
+
+  function findAnchor() {
+    for (var i = 0; i < ANCHORS.length; i++) {
+      var el = doc.querySelector(ANCHORS[i][0]);
+      if (el && el.parentNode) return { el: el, how: ANCHORS[i][1] };
+    }
+    return null;
+  }
+
+  function place(allowFloating) {
+    var anchor = findAnchor();
+    if (anchor) {
+      trigger.classList.remove('ui-appearance-trigger--floating');
+      if (anchor.how === 'after') {
+        if (anchor.el.nextSibling !== trigger)
+          anchor.el.parentNode.insertBefore(trigger, anchor.el.nextSibling);
+      } else if (anchor.el.firstChild !== trigger) {
+        anchor.el.insertBefore(trigger, anchor.el.firstChild);
+      }
+      return;
+    }
+    if (!allowFloating || (trigger.isConnected && trigger.parentNode === doc.body)) return;
+    trigger.classList.add('ui-appearance-trigger--floating');
+    doc.body.appendChild(trigger);
+  }
+
   function mount() {
-    var themeToggle = doc.getElementById('themeToggle');
-    if (!themeToggle || !themeToggle.parentNode) return;
-    themeToggle.parentNode.insertBefore(trigger, themeToggle.nextSibling);
+    place(false);
     doc.body.appendChild(panel);
     render();
     new MutationObserver(function () {
       render();
     }).observe(doc.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    // Some tools render their header from script (and re-render it on a
+    // language change), so keep the trigger attached as the page changes.
+    var pending = false;
+    new MutationObserver(function () {
+      if (pending) return;
+      pending = true;
+      global.requestAnimationFrame(function () {
+        pending = false;
+        if (!trigger.isConnected || trigger.classList.contains('ui-appearance-trigger--floating'))
+          place(true);
+      });
+    }).observe(doc.body, { childList: true, subtree: true });
+    // Give script-rendered headers a moment before falling back to the corner.
+    global.setTimeout(function () {
+      if (!trigger.isConnected) place(true);
+    }, 1200);
   }
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', mount, { once: true });
