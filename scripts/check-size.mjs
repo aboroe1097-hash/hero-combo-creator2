@@ -512,7 +512,10 @@ const LIMITS = {
   // 16.7.12 adds the Admin sidebar script and the hashed Panelo stylesheets
   // that the six newly styled pages share: 906 measured.
   // 17.0.0 adds the lazy Royal Institute chunk and its stylesheet: 908 measured.
-  deployFileCount: 908,
+  // The 17.0.0 motion pass shares the view-swap helper with the lazy Artifacts
+  // and Royal Institute chunks, which splits it and its motion policy into two
+  // small chunks of their own: 910 measured.
+  deployFileCount: 910,
   routeCssBytes: {
     'index.html': { desktop: 530 * 1024, mobile: 625 * 1024 },
     // The audited v14.2.15 profile route links 24,013 bytes of responsive

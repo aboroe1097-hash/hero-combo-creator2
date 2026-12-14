@@ -198,8 +198,9 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 16.7.10 adds js/ui-appearance.js (889 measured).
   // 16.7.11 adds the lazy Season Strategy view and its locale packs (903 measured).
   // 16.7.12 adds the Admin sidebar script and the shared Panelo page stylesheets (906 measured).
-  // 17.0.0 adds the lazy Royal Institute chunk and its stylesheet (908 measured).
-  assert.match(sizeCheck, /deployFileCount: 908/);
+  // 17.0.0 adds the lazy Royal Institute chunk and its stylesheet (908), and the
+  // motion pass splits the shared view-swap helper into two chunks (910 measured).
+  assert.match(sizeCheck, /deployFileCount: 910/);
   // 16.7.12: the six standalone pages load the Panelo layer and its page rules.
   assert.match(sizeCheck, /'profile\.html': \{ desktop: 67 \* 1024, mobile: 67 \* 1024 \}/);
   assert.match(sizeCheck, /'arcade\.html': \{ desktop: 488 \* 1024, mobile: 585 \* 1024 \}/);
