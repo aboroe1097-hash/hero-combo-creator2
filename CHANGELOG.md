@@ -2,6 +2,15 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 17.0.1 - 2026-12-14
+
+- Interface polish with two small animation libraries, Motion (its Web Animations build) and Ola. Every effect is short, runs only while it plays, and is switched off by "reduce motion", Save-Data and background tabs.
+- Messages at the bottom of the screen spring in, and the ones already showing slide up to make room instead of jumping; when one leaves, the rest glide into the gap. A message no longer disappears while you point at it or tab into it (for example the Undo button), and screen readers now announce messages as they appear.
+- Changing tools in the top bar, the glowing underline travels from the old tab to the new one instead of blinking across. When the bar has to scroll to show the new tab, the underline simply appears as before.
+- The main action buttons (Generate, Random, Smart, Download, the selection buttons, the dialog buttons, Save, Image, Clear and the hub cards) spring back with a small bounce when you let go, on top of the press they already had.
+- The soft glow that follows your mouse over hub cards and the hero detail card, and the card's small tilt, now ease toward the pointer instead of snapping to it.
+- The animation code loads after the page is ready, so it never slows the first screen.
+
 ## 17.0.0 - 2026-12-14
 
 - Artifacts tab, redesigned: a bar at the top switches between this season's two artifacts, the headings and panels are calmer, and with the Modern look the tab now uses the same colours and accent as the rest of the toolkit (Classic keeps its gold look). The Sword of Judgment planner, its tree, list, hero path and saved progress all work as before.

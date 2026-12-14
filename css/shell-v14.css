@@ -752,6 +752,12 @@ body.app-ready #app.app-shell {
     0 8px 20px color-mix(in srgb, var(--brand) 10%, transparent) !important;
 }
 
+/* 17.0.1: js/fx/tab-glide.js draws a travelling copy of this underline while
+   the active tab changes; the new tab's own underline waits until it lands. */
+#app #tabNavScroll .tab-pill.tab-pill-active.fx-glide-target::after {
+  opacity: 0;
+}
+
 #app #tabNavScroll .tab-pill.tab-pill-active::after,
 #app .shell-more-button.is-active::after {
   content: '';

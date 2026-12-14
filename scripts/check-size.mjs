@@ -251,7 +251,10 @@ const LIMITS = {
   // 17.0.0: the Royal Institute books (data, panel and 13-locale pack), the
   // Shield of Trial record and the artifact rail measure 12377.4 KiB.
   // Retain ~4.6 KiB.
-  totalJsBytes: 12382 * 1024,
+  // 17.0.1: the interface polish adds Motion's WAAPI-only animate and spring
+  // (one lazy chunk with the toast, press and tab-underline effects) and Ola
+  // for the eased card spotlight in the entry: 12401.8 KiB. Retain ~4 KiB.
+  totalJsBytes: 12406 * 1024,
   // Specialization Towers, Skin Atlas, and the player/Admin All-Star surfaces
   // ship as lazy CSS chunks without changing the primary route's initial CSS
   // graph. The touch-safe Specialization inspector, mobile command view, and
@@ -411,7 +414,9 @@ const LIMITS = {
   // 34,231.6 KiB. Retain ~4 KiB.
   // 17.0.0 (Royal Institute with book cards, SSS board and section switcher,
   // Shield of Trial, artifact rail): 34,322.3 KiB in CI. Retain ~4 KiB.
-  totalDeployBytes: 34326 * 1024,
+  // 17.0.1 (Motion and Ola interface polish): +21.5 KiB measured locally, so
+  // about 34,343.8 KiB in CI. Retain ~4 KiB.
+  totalDeployBytes: 34348 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.
@@ -512,7 +517,9 @@ const LIMITS = {
   // 16.7.12 adds the Admin sidebar script and the hashed Panelo stylesheets
   // that the six newly styled pages share: 906 measured.
   // 17.0.0 adds the lazy Royal Institute chunk and its stylesheet: 908 measured.
-  deployFileCount: 908,
+  // 17.0.1 adds the lazy interface-polish chunk and the motion-policy chunk
+  // it now shares with the entry: 910.
+  deployFileCount: 910,
   routeCssBytes: {
     'index.html': { desktop: 530 * 1024, mobile: 625 * 1024 },
     // The audited v14.2.15 profile route links 24,013 bytes of responsive

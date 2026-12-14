@@ -1,10 +1,22 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.0";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.1";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "17.0.1",
+    "date": "2026-12-14",
+    "highlights": [
+      "Interface polish with two small animation libraries, Motion (its Web Animations build) and Ola. Every effect is short, runs only while it plays, and is switched off by \"reduce motion\", Save-Data and background tabs.",
+      "Messages at the bottom of the screen spring in, and the ones already showing slide up to make room instead of jumping; when one leaves, the rest glide into the gap. A message no longer disappears while you point at it or tab into it (for example the Undo button), and screen read…",
+      "Changing tools in the top bar, the glowing underline travels from the old tab to the new one instead of blinking across. When the bar has to scroll to show the new tab, the underline simply appears as before.",
+      "The main action buttons (Generate, Random, Smart, Download, the selection buttons, the dialog buttons, Save, Image, Clear and the hub cards) spring back with a small bounce when you let go, on top of the press they already had.",
+      "The soft glow that follows your mouse over hub cards and the hero detail card, and the card's small tilt, now ease toward the pointer instead of snapping to it.",
+      "The animation code loads after the page is ready, so it never slows the first screen."
+    ]
+  },
   {
     "version": "17.0.0",
     "date": "2026-12-14",
@@ -80,15 +92,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
     "date": "2026-12-11",
     "highlights": [
       "Competition #13 registration no longer asks the Eden roles, troops and heroes questions or the Epic Showdown times. Instead it asks which hours suit you to join building hits, from +0 to +23 game time; pick as many as you like. The new question is translated in every language, a…"
-    ]
-  },
-  {
-    "version": "16.7.4",
-    "date": "2026-12-11",
-    "highlights": [
-      "Competition #13 registration uses the new Eden + Competition form: it asks your preferred and second Eden role, availability, level 50 heroes, T9 troop types and ready speed heroes, and leaves out the dead-troops section, since no fighting has happened before Eden.",
-      "Hero portraits that were hosted on an outside image site (26 heroes, including Hunk, Sakura, Beowulf, Lancelot and Valkyrie) now load from the toolkit itself, so the hero picker no longer shows blank tiles when that site is slow or unreachable.",
-      "Dragonite has a clear icon in the Dragon Master calculator, the VtsScore admin export and the PDFs, replacing a picture cut from the edge of a screenshot."
     ]
   }
 ].map((release) =>

@@ -14,6 +14,7 @@
 
 import { createMotionPolicy } from './motion-policy.js';
 import { createPointerVars } from './pointer-vars.js';
+import { createOlaSmoother } from './smooth-pointer.js';
 
 const ENTRY_SELECTOR = '.vts-hub-subtab';
 const SPOTLIGHT_SELECTOR = '.vts-hub-subtab, .hero-detail-panel';
@@ -45,6 +46,8 @@ export function initHubMotion(options = {}) {
     // The spotlight is decoration on top of decoration: it waits for the live
     // policy AND a fine pointer, so touch devices never read a rect for it.
     shouldDecorate: () => policy.snapshot().allowed && finePointer?.matches === true,
+    // 17.0.1: the glow and the detail-card tilt ease toward the pointer.
+    createSmoother: createOlaSmoother,
   });
 
   const unsubscribe = policy.subscribe((state) => {
