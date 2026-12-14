@@ -73,6 +73,7 @@ The active release train uses 20 patch releases per minor version.
 - Run `npm run version:check` to verify every public version surface and the 20-patch cadence.
 - Let `npm run build` refresh service-worker and cache metadata; include intentional generated changes instead of hand-editing build stamps.
 - **16.5.0 release-transition exception:** the owner requested the motion release ahead of the normal train; its real predecessor is 16.0.19 (production when the release branch integrated origin/gh-pages), and no 16.1-16.4 releases exist. `scripts/check-version-consistency.mjs` allows exactly that predecessor -> target pair via `APPROVED_RELEASE_TRANSITIONS`; never fabricate 16.1-16.4 changelog entries to satisfy cadence. Normal cadence resumes at 16.5.1, and the exception is covered by `tests/unit/version-transition.test.mjs`.
+- **17.0.0 major release exception:** the owner shipped the X8 season start as 17.0.0 straight after 16.7.12; `APPROVED_RELEASE_TRANSITIONS` allows exactly 16.7.12 -> 17.0.0 and `tests/unit/version-transition.test.mjs` covers it. Normal cadence continues at 17.0.1.
 - Documentation-only policy PRs do not need to bump the app version unless the owner explicitly asks for a release bump.
 
 ## External Deploys

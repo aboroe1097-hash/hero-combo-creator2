@@ -297,6 +297,9 @@ for (const absolutePath of walkJsFiles(path.join(rootDir, 'js'))) {
   // Artifact follows the same domain-pack contract; artifact-i18n-ui.test.mjs
   // enforces all thirteen locales and placeholder parity independently.
   if (relPath === 'js/app-artifact.js') continue;
+  // Royal Institute owns its pack too (js/i18n/royal-institute.js);
+  // royal-institute-data.test.mjs audits all thirteen locales.
+  if (relPath === 'js/royal-institute.js') continue;
   if (STANDALONE_RUNTIME_I18N_MODULE_RE.test(relPath)) continue;
   const source = fs.readFileSync(absolutePath, 'utf8');
   let match;

@@ -9,6 +9,12 @@ import {
   normalizeArtifactProgress,
   parseArtifactProgress,
 } from './artifact-db.js';
+import {
+  SHIELD_OF_TRIAL_RECORD,
+  SHIELD_OF_TRIAL_RESOURCES,
+  SHIELD_OF_TRIAL_SOURCE,
+  summarizeShieldOfTrialRecord,
+} from './artifact-shield-data.js';
 import { artifactText, resolveArtifactLocale } from './i18n/artifact.js';
 import { formatLocaleNumber } from './locale-format.js';
 import { currentLanguage } from './state.js';
@@ -23,6 +29,14 @@ const RESOURCE_ICONS = Object.freeze({
   AS: 'assets/artifact/artifact-soulstone.png',
 });
 const VIEW_STORAGE_KEY = 'vts_artifact_view_v1';
+const SLOT_STORAGE_KEY = 'vts_artifact_slot_v1';
+// The artifacts this season, in the order the game shows them. Only the Sword
+// has a full tree; the Shield shows what its community sheet records so far.
+const SLOTS = Object.freeze([
+  Object.freeze({ id: 'sword-of-judgment', name: 'Sword of Judgment', icon: RESOURCE_ICONS.RGE }),
+  // No in-game art for the Shield is in the repo yet, so it shows a plain glyph.
+  Object.freeze({ id: 'shield-of-trial', name: 'Shield of Trial', icon: null }),
+]);
 
 // Positions mirror the in-game Redemption Grail tree shown in the source sheet.
 // Parents describe visual paths only; the source does not publish prerequisite rules.
@@ -77,6 +91,7 @@ let initialized = false;
 let eventsBound = false;
 let languageBound = false;
 let centerSelectedNode = false;
+let slot = SLOTS[0].id;
 
 function heroPathPlan() {
   const heroes = [...generatorSelectedHeroes].slice(0, 6);
@@ -160,6 +175,124 @@ function setView(next) {
     // A view preference is a convenience only.
   }
   render();
+}
+
+function loadSlot() {
+  try {
+    const stored = localStorage.getItem(SLOT_STORAGE_KEY);
+    if (SLOTS.some((entry) => entry.id === stored)) slot = stored;
+  } catch {
+    // Without storage the Sword opens first every visit.
+  }
+}
+
+function setSlot(next) {
+  if (!SLOTS.some((entry) => entry.id === next)) return;
+  slot = next;
+  try {
+    localStorage.setItem(SLOT_STORAGE_KEY, slot);
+  } catch {
+    // The open artifact is a convenience only.
+  }
+  history.replaceState(
+    history.state,
+    '',
+    `#researchTowers?subtab=artifact&artifact=${encodeURIComponent(slot)}`
+  );
+  render();
+}
+
+function railMarkup(completionPercent) {
+  return `<nav class="artifact-rail" aria-label="${escapeHtml(t('railLabel'))}">
+    ${SLOTS.map((entry, index) => {
+      const active = entry.id === slot;
+      const status =
+        index === 0
+          ? t('slotBuilt', { percent: Math.round(completionPercent) })
+          : `${t('slotPartial')} · ${t('slotSecond')}`;
+      return `<button type="button" class="artifact-rail-slot${active ? ' is-active' : ''}${index === 0 ? '' : ' is-partial'}" data-artifact-action="slot" data-slot="${entry.id}" aria-pressed="${active}">
+        ${entry.icon ? `<img src="${escapeHtml(entry.icon)}" alt="" aria-hidden="true" />` : '<span class="artifact-rail-glyph" aria-hidden="true">🛡</span>'}
+        <span><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(status)}</small></span>
+      </button>`;
+    }).join('')}
+    <a class="artifact-rail-link" href="#edenHub?subtab=playbook">${escapeHtml(t('playbookLink'))}</a>
+  </nav>`;
+}
+
+function shieldCostsMarkup(entry) {
+  const levels = Object.keys(entry.costsByLevel).map(Number);
+  if (!levels.length) {
+    return `<p class="artifact-record-empty">${escapeHtml(t('recordNoCosts'))}</p>`;
+  }
+  const top = Math.max(10, ...levels);
+  const cells = Array.from({ length: top }, (_, index) => {
+    const level = index + 1;
+    const cost = entry.costsByLevel[level];
+    return `<li class="${cost === undefined ? 'is-gap' : ''}"><span>${escapeHtml(t('recordLevel', { level }))}</span><b translate="no">${cost === undefined ? '—' : fmt(cost)}</b></li>`;
+  }).join('');
+  return `<div class="artifact-record-costs"><span class="artifact-record-label">${escapeHtml(t('recordCosts'))}</span><ul>${cells}</ul></div>`;
+}
+
+function shieldRowMarkup(entry) {
+  const resource = SHIELD_OF_TRIAL_RESOURCES[entry.resource];
+  const core = !entry.code.includes('.');
+  return `<li class="artifact-record-row artifact-record-${entry.resource.toLowerCase()}${core ? ' is-core' : ''}${entry.name ? '' : ' is-unrecorded'}">
+    <header>
+      <span class="artifact-row-code" translate="no">${escapeHtml(entry.code)}</span>
+      <span class="artifact-record-title"><strong>${escapeHtml(entry.name || t('recordNotRecorded'))}</strong><small translate="no">${escapeHtml(resource?.name || entry.resource)} (${escapeHtml(entry.resource)})</small></span>
+      ${resourceIcon(entry.resource === 'SJE' ? 'RGE' : 'AS', 'artifact-cost-icon')}
+    </header>
+    ${entry.buff ? `<p><span class="artifact-record-label">${escapeHtml(t('recordEffect'))}</span> ${escapeHtml(entry.buff)}</p>` : ''}
+    ${entry.permanentAttribute ? `<p class="artifact-permanent"><strong>${escapeHtml(t('recordPermanent'))}:</strong> ${escapeHtml(entry.permanentAttribute)}</p>` : ''}
+    ${entry.name || Object.keys(entry.costsByLevel).length ? shieldCostsMarkup(entry) : ''}
+    ${entry.note ? `<p class="artifact-record-note"><span class="artifact-record-label">${escapeHtml(t('recordNote'))}</span> ${escapeHtml(entry.note)}</p>` : ''}
+  </li>`;
+}
+
+function shieldMarkup(sword) {
+  const summary = summarizeShieldOfTrialRecord();
+  return `<header class="artifact-hero">
+      <span class="artifact-hero-icon artifact-hero-glyph" aria-hidden="true">🛡</span>
+      <div class="artifact-hero-copy"><p class="artifact-kicker">${escapeHtml(t('recordKicker'))}</p><h1>${escapeHtml(SLOTS[1].name)}</h1><p>${escapeHtml(t('recordIntro'))}</p></div>
+      <div class="artifact-primary-actions">
+        <button type="button" data-artifact-action="slot" data-slot="${sword.id}">${escapeHtml(t('recordBack', { name: sword.name }))}</button>
+      </div>
+    </header>
+    <section class="artifact-stats artifact-record-stats" aria-label="${escapeHtml(t('recordTotals'))}">
+      <article class="artifact-stat">
+        ${resourceIcon('RGE')}
+        <div><p class="artifact-stat-label">${escapeHtml(SHIELD_OF_TRIAL_RESOURCES.SJE.name)} <span translate="no">SJE</span></p>
+        <p class="artifact-stat-value"><strong>${fmt(summary.recordedSJE)}</strong></p>
+        <p class="artifact-stat-note">${escapeHtml(t('recordTotals'))}</p></div>
+      </article>
+      <article class="artifact-stat artifact-stat-as">
+        ${resourceIcon('AS')}
+        <div><p class="artifact-stat-label">${escapeHtml(SHIELD_OF_TRIAL_RESOURCES.AS.name)} <span translate="no">AS</span></p>
+        <p class="artifact-stat-value"><strong>${fmt(summary.recordedAS)}</strong></p>
+        <p class="artifact-stat-note">${escapeHtml(t('recordTotals'))}</p></div>
+      </article>
+      <article class="artifact-stat artifact-stat-progress">
+        <div><p class="artifact-stat-label">${escapeHtml(t('slotPartial'))}</p>
+        <p class="artifact-stat-value">${escapeHtml(t('recordProgress', { named: summary.named, rows: summary.rows, withCosts: summary.withCosts }))}</p></div>
+      </article>
+    </section>
+    <div class="artifact-record">
+      ${SHIELD_OF_TRIAL_RECORD.map(
+        (
+          group
+        ) => `<section class="artifact-list-stage artifact-record-stage" aria-label="${escapeHtml(t('recordStage', { n: group.group }))}">
+          <header><h3>${escapeHtml(t('recordStage', { n: group.group }))}</h3></header>
+          <ul>${group.rows.map(shieldRowMarkup).join('')}</ul>
+        </section>`
+      ).join('')}
+    </div>
+    <p class="artifact-source-note">${escapeHtml(
+      t('recordSource', {
+        tab: SHIELD_OF_TRIAL_SOURCE.tab,
+        credit: SHIELD_OF_TRIAL_SOURCE.credit,
+        date: SHIELD_OF_TRIAL_SOURCE.observed,
+      })
+    )}</p>`;
 }
 
 function setNodeLevel(nodeId, rawLevel, { render: shouldRender = true, save = true } = {}) {
@@ -469,7 +602,16 @@ function render() {
   const nextPathNode = path.ordered.find((node) => levelOf(node) < node.maxLevel);
 
   root.dir = locale() === 'ar' ? 'rtl' : 'ltr';
+  if (slot === 'shield-of-trial') {
+    root.innerHTML = `<div class="artifact-workspace is-record">
+      ${railMarkup(metrics.completionPercent)}
+      ${shieldMarkup(SLOTS[0])}
+      <div class="sr-only" aria-live="polite" data-artifact-status></div>
+    </div>`;
+    return;
+  }
   root.innerHTML = `<div class="artifact-workspace">
+    ${railMarkup(metrics.completionPercent)}
     <header class="artifact-hero">
       <img class="artifact-hero-icon" src="${RESOURCE_ICONS.RGE}" alt="" aria-hidden="true" />
       <div class="artifact-hero-copy"><p class="artifact-kicker">${escapeHtml(t('badge'))} · ${escapeHtml(artifact.subtitle || '')}</p><h1>${escapeHtml(artifact.title)}</h1><p>${escapeHtml(artifact.description)}</p></div>
@@ -557,8 +699,16 @@ function bindEvents() {
     const nodeId = button.dataset.nodeId;
 
     if (action === 'view') setView(button.dataset.view);
+    if (action === 'slot') {
+      setSlot(button.dataset.slot);
+      root
+        .querySelector(`.artifact-rail [data-slot="${CSS.escape(slot)}"]`)
+        ?.focus({ preventScroll: true });
+      return;
+    }
     if (action === 'select-node') {
       selectedNodeId = nodeId;
+      slot = SLOTS[0].id;
       centerSelectedNode = true;
       render();
       history.replaceState(
@@ -655,8 +805,14 @@ export async function initArtifactCalculator() {
   if (!initialized) {
     loadProgress();
     loadView();
-    const linkedNode = new URLSearchParams(location.hash.split('?')[1] || '').get('node');
-    if (getArtifactNodeById(linkedNode, artifact)) selectedNodeId = linkedNode;
+    loadSlot();
+    const params = new URLSearchParams(location.hash.split('?')[1] || '');
+    const linkedNode = params.get('node');
+    if (getArtifactNodeById(linkedNode, artifact)) {
+      selectedNodeId = linkedNode;
+      slot = SLOTS[0].id;
+    }
+    if (SLOTS.some((entry) => entry.id === params.get('artifact'))) slot = params.get('artifact');
     initialized = true;
   }
   bindEvents();

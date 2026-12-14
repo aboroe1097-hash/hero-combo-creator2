@@ -2,6 +2,15 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 17.0.0 - 2026-12-14
+
+- Artifacts tab, redesigned: a bar at the top switches between this season's two artifacts, the headings and panels are calmer, and with the Modern look the tab now uses the same colours and accent as the rest of the toolkit (Classic keeps its gold look). The Sword of Judgment planner, its tree, list, hero path and saved progress all work as before.
+- Shield of Trial, the season's second artifact, has its own page with everything the community "Shield of Trial" sheet recorded by Raven G shows so far: node names, effects, permanent attributes and level costs, with the totals the sheet gives (232 Sword of Judgment Emblems and 5,720 Artifact Soulstones). The sheet is still being filled in, so nodes it hasn't named yet say "Not recorded yet", blank levels show a dash, and there is no tree or level planner for it until the data is complete.
+- Royal Institute, new in the Research tab: the Glorious Gala and Vanguard's Arrival books from the community "Royal Tech + Tech + Artifact + Dragon" workbook by Ivan & CrazyDD (ΜΟΛΩΝ ΛΑΒΕ). Set your level on each node to see what's left per section and per book; every section matches the sheet's totals (Glorious Gala 109,714, Vanguard's Arrival 356,894 Fearless Medals). Progress is saved on this device.
+- Vanguard's Arrival shows the SSS unlock path for each troop type: nodes that max at level 5 at level 2, nodes that max at level 10 at level 5, then the unlock node, which is 27,794 Fearless Medals from zero, as the sheet says. One button sets the path without lowering any level you already have. A note explains that SSS units are row-specific and this season's go in the 1st row only.
+- The Artifacts tab and the Royal Institute link to the Eden Playbook by Thunder for planning the first tiles of the season.
+- Everything new is translated into all 13 languages; names and effects from the sheets keep their English game terms.
+
 ## 16.7.12 - 2026-12-14
 
 - The modern look now also covers VTS Score, Profile, Battle Simulator, Downloads, Specialization Towers and Eden Siege: flat cards, calmer colours, solid accent buttons and quieter headers and footers. Each of these pages gets the Appearance button too, so Modern or Classic, the accent colour and the spacing follow you across the whole toolkit. Classic keeps the previous look exactly.

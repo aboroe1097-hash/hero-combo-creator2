@@ -782,6 +782,12 @@ async function initResearchCalculator() {
 
   renderTechList();
 
+  // Royal Institute books (Glorious Gala, Vanguard's Arrival) sit above the
+  // regular research list; their progress stays on this device.
+  import('./royal-institute.js')
+    .then((module) => module.mountRoyalInstitute?.(researchSection))
+    .catch((error) => console.warn('[research] Royal Institute failed to load', error));
+
   try {
     const plannersHost = document.createElement('section');
     plannersHost.id = 'plannersSection';

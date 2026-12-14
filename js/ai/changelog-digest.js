@@ -1,10 +1,22 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "16.7.12";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.0";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "17.0.0",
+    "date": "2026-12-14",
+    "highlights": [
+      "Artifacts tab, redesigned: a bar at the top switches between this season's two artifacts, the headings and panels are calmer, and with the Modern look the tab now uses the same colours and accent as the rest of the toolkit (Classic keeps its gold look). The Sword of Judgment pla…",
+      "Shield of Trial, the season's second artifact, has its own page with everything the community \"Shield of Trial\" sheet recorded by Raven G shows so far: node names, effects, permanent attributes and level costs, with the totals the sheet gives (232 Sword of Judgment Emblems and 5…",
+      "Royal Institute, new in the Research tab: the Glorious Gala and Vanguard's Arrival books from the community \"Royal Tech + Tech + Artifact + Dragon\" workbook by Ivan & CrazyDD (ΜΟΛΩΝ ΛΑΒΕ). Set your level on each node to see what's left per section and per book; every section mat…",
+      "Vanguard's Arrival shows the SSS unlock path for each troop type: nodes that max at level 5 at level 2, nodes that max at level 10 at level 5, then the unlock node, which is 27,794 Fearless Medals from zero, as the sheet says. One button sets the path without lowering any level …",
+      "The Artifacts tab and the Royal Institute link to the Eden Playbook by Thunder for planning the first tiles of the season.",
+      "Everything new is translated into all 13 languages; names and effects from the sheets keep their English game terms."
+    ]
+  },
   {
     "version": "16.7.12",
     "date": "2026-12-14",
@@ -77,16 +89,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "Competition #13 registration uses the new Eden + Competition form: it asks your preferred and second Eden role, availability, level 50 heroes, T9 troop types and ready speed heroes, and leaves out the dead-troops section, since no fighting has happened before Eden.",
       "Hero portraits that were hosted on an outside image site (26 heroes, including Hunk, Sakura, Beowulf, Lancelot and Valkyrie) now load from the toolkit itself, so the hero picker no longer shows blank tiles when that site is slow or unreachable.",
       "Dragonite has a clear icon in the Dragon Master calculator, the VtsScore admin export and the PDFs, replacing a picture cut from the edge of a screenshot."
-    ]
-  },
-  {
-    "version": "16.7.3",
-    "date": "2026-12-11",
-    "highlights": [
-      "The ready-made PDFs are now picture sheets you can share as they are. Heroes appear as their portraits, with a gold coin for paid heroes and a gem for heroes with a skin. Costs use the game's own icons for Courage Medals, War Badges, gems, Dragonite, Dragon Master gear, material…",
-      "Research trees show one card per tree with its medal total and a cost bar for each node. Specialization towers fit on 4 pages instead of 95, and troops are listed separately only where their costs differ.",
-      "Research gem totals now count every level of a node, not only nodes with a single cost.",
-      "The artifacts PDF no longer lists Sword of Judgment nodes under the Redemption Grail."
     ]
   }
 ].map((release) =>
