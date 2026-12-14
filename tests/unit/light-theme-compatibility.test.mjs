@@ -116,7 +116,7 @@ test('feature-owned light themes use readable action colors', () => {
   );
   assert.match(
     materials,
-    /button\[data-dm-complete-location='mobile'\][\s\S]*?color: #ffffff !important/
+    /button\[data-dm-complete-location='mobile'\][\s\S]*?color: var\(--ff-on-accent, #ffffff\) !important/
   );
 });
 

@@ -2730,7 +2730,7 @@
 
   [data-theme='light'] .dm-command-center button[data-dm-complete-location='mobile'] {
     min-height: 44px;
-    color: #ffffff !important;
+    color: var(--ff-on-accent, #ffffff) !important;
   }
 }
 
