@@ -1,6 +1,8 @@
-/* Artifact planner (Sword of Judgment).
-   Layout: a compact header and stat strip, a toolbar (view, search, hero path),
-   then the board beside a sticky inspector, and the permanent bonuses below.
+/* Artifact planner (Sword of Judgment, and the Shield of Trial record).
+   Layout (16.7.13): an artifact rail to switch artifacts, a compact header and
+   stat strip, a toolbar (view, search, hero path), then the board beside a
+   sticky inspector, and the permanent bonuses below. Surfaces are flat panels
+   with one gold accent; Panelo maps the same tokens onto its own palette.
    The board turns the sword on its side once it is wide enough, so the tall
    tree no longer leaves a column of empty art next to a narrow sidebar. */
 
@@ -17,12 +19,13 @@
   --artifact-blue: #6cb8ff;
   --artifact-green: #67d394;
   --artifact-red: #e05959;
+  --artifact-radius: 14px;
+  --artifact-radius-sm: 10px;
   color: var(--artifact-text);
-  background:
-    radial-gradient(circle at 50% 0%, rgb(118 79 25 / 16%), transparent 32rem), var(--artifact-bg);
-  border: 1px solid var(--artifact-border);
-  border-radius: 22px;
-  padding: clamp(12px, 1.8vw, 24px);
+  background: var(--artifact-bg);
+  border: 1px solid var(--artifact-line);
+  border-radius: 18px;
+  padding: clamp(12px, 1.8vw, 22px);
 }
 
 [data-theme='light'] .artifact-workspace {
@@ -38,8 +41,6 @@
   --artifact-blue: #1d6fc2;
   --artifact-green: #17803d;
   --artifact-red: #b42318;
-  background:
-    radial-gradient(circle at 50% 0%, rgb(220 170 58 / 20%), transparent 32rem), var(--artifact-bg);
 }
 
 .artifact-workspace h1,
@@ -136,9 +137,10 @@
 }
 
 .artifact-hero h1 {
-  color: var(--artifact-gold);
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(1.4rem, 2.4vw, 2.05rem);
+  color: var(--artifact-text);
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
   line-height: 1.15;
 }
 
@@ -1269,4 +1271,288 @@
 /* Level pills only where they carry news: progress, maxed, or the node in hand. */
 .artifact-tree-node:is(.is-open, .is-locked):not(.is-selected) .artifact-tree-level {
   display: none;
+}
+
+/* ── Artifact rail ──────────────────────────────────────────────────── */
+.artifact-rail {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--artifact-line);
+  padding-bottom: 12px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.artifact-rail-slot {
+  display: flex;
+  flex: 0 1 300px;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  border: 1px solid var(--artifact-line);
+  border-radius: var(--artifact-radius);
+  color: var(--artifact-text);
+  background: var(--artifact-panel);
+  padding: 8px 12px;
+  text-align: start;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+
+.artifact-rail-slot:hover {
+  border-color: var(--artifact-border);
+}
+
+.artifact-rail-slot.is-active {
+  border-color: var(--artifact-gold);
+  background: var(--artifact-panel-raised);
+  box-shadow: inset 0 -3px 0 var(--artifact-gold);
+}
+
+.artifact-rail-slot img,
+.artifact-rail-glyph {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--artifact-radius-sm);
+  background: rgb(0 0 0 / 18%);
+  object-fit: contain;
+  padding: 3px;
+  font-size: 1.3rem;
+}
+
+.artifact-rail-slot > span:last-child {
+  display: grid;
+  min-width: 0;
+}
+
+.artifact-rail-slot strong {
+  overflow: hidden;
+  font-size: 0.92rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.artifact-rail-slot small {
+  overflow: hidden;
+  color: var(--artifact-muted);
+  font-size: 0.72rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.artifact-rail-slot.is-partial small {
+  color: var(--artifact-blue);
+}
+
+.artifact-hero-glyph {
+  display: grid;
+  place-items: center;
+  font-size: 1.9rem;
+}
+
+/* Calmer panels: one border colour, the accent kept for state. */
+.artifact-stat,
+.artifact-board,
+.artifact-node-detail,
+.artifact-bonuses {
+  border-color: var(--artifact-line);
+  border-radius: var(--artifact-radius);
+}
+
+.artifact-hero {
+  border-bottom: 1px solid var(--artifact-line);
+  padding-bottom: 14px;
+}
+
+.artifact-rail-link {
+  flex: 0 1 240px;
+  align-self: center;
+  margin-inline-start: auto;
+  color: var(--artifact-gold);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.artifact-rail-link:focus-visible {
+  outline: 3px solid #56b7ff;
+  outline-offset: 2px;
+}
+
+/* ── Shield of Trial record ─────────────────────────────────────────── */
+.artifact-record {
+  display: grid;
+  gap: 12px;
+}
+
+.artifact-record-stage > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 8px;
+}
+
+.artifact-record-row {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  border: 1px solid var(--artifact-line);
+  border-radius: var(--artifact-radius-sm);
+  background: var(--artifact-panel);
+  padding: 10px 12px;
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.artifact-record-row.is-core {
+  border-inline-start: 3px solid var(--artifact-gold);
+}
+
+.artifact-record-row.is-unrecorded {
+  border-style: dashed;
+  background: transparent;
+}
+
+.artifact-record-row.is-unrecorded strong {
+  color: var(--artifact-muted);
+  font-weight: 600;
+  font-style: italic;
+}
+
+.artifact-record-row > header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.artifact-record-title {
+  display: grid;
+  min-width: 0;
+}
+
+.artifact-record-title small {
+  color: var(--artifact-muted);
+  font-size: 0.7rem;
+}
+
+.artifact-record-label {
+  margin-inline-end: 4px;
+  color: var(--artifact-muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.artifact-record-costs ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 4px !important;
+}
+
+.artifact-record-costs li {
+  display: grid;
+  border-radius: 6px;
+  background: rgb(127 127 127 / 10%);
+  padding: 3px 6px;
+  text-align: center;
+}
+
+.artifact-record-costs li span {
+  color: var(--artifact-muted);
+  font-size: 0.66rem;
+}
+
+.artifact-record-costs li.is-gap b {
+  color: var(--artifact-muted);
+  font-weight: 400;
+}
+
+.artifact-record-empty,
+.artifact-record-note {
+  color: var(--artifact-muted);
+  font-size: 0.78rem;
+}
+
+.artifact-record-stats .artifact-stat-progress .artifact-stat-value {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 520px) {
+  .artifact-rail-slot {
+    flex-basis: 230px;
+  }
+
+  .artifact-record-costs ul {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* ── Panelo ─────────────────────────────────────────────────────────── */
+/* The Modern (Panelo) look sets its own palette; the planner borrows it so the
+   tab matches the rest of the app. Classic keeps the gold tokens above. */
+:root[data-ui-style='panelo'] .artifact-workspace {
+  --artifact-bg: var(--pn-bg-2, #f6f6f4);
+  --artifact-panel: var(--pn-card, #fff);
+  --artifact-panel-raised: var(--pn-card-2, #fafaf9);
+  --artifact-border: var(--pn-accent-line, rgb(0 0 0 / 14%));
+  --artifact-line: var(--pn-border, rgb(0 0 0 / 10%));
+  --artifact-text: var(--pn-fg, #1c1c1a);
+  --artifact-muted: var(--pn-fg-muted, #6b6b66);
+  --artifact-gold: var(--pn-accent, #b7791f);
+  --artifact-radius: var(--pn-r-lg, 10px);
+  --artifact-radius-sm: var(--pn-r-md, 8px);
+  border-color: var(--pn-border, rgb(0 0 0 / 10%));
+  border-radius: var(--pn-r-xl, 14px);
+  box-shadow: var(--pn-shadow-sm, none);
+}
+
+:root[data-ui-style='panelo'] .artifact-workspace :is(button, input):focus-visible {
+  outline-color: var(--pn-accent, #56b7ff);
+}
+
+:root[data-ui-style='panelo']
+  .artifact-workspace
+  :is(
+    .artifact-primary-actions button,
+    .artifact-tier-actions button,
+    .artifact-level-actions button,
+    .artifact-hero-path button,
+    .artifact-list-stage header button,
+    .artifact-row-level button
+  ) {
+  border-color: var(--pn-border-strong, rgb(0 0 0 / 18%));
+  border-radius: var(--pn-r-md, 8px);
+  background: var(--pn-card, #fff);
+  box-shadow: none;
+}
+
+:root[data-ui-style='panelo'] .artifact-workspace .artifact-primary-actions .artifact-danger {
+  border-color: var(--artifact-red);
+  color: var(--artifact-red);
+}
+
+:root[data-ui-style='panelo'] .artifact-rail-slot.is-active {
+  border-color: var(--pn-accent, #b7791f);
+  background: var(--pn-accent-soft, var(--artifact-panel-raised));
+  box-shadow: none;
+}
+
+:root[data-ui-style='panelo'] .artifact-view-switch button[aria-pressed='true'] {
+  color: var(--pn-accent-fg, #fff);
+  background: var(--pn-accent, #b7791f);
+}
+
+:root[data-ui-style='panelo'] .artifact-rail-slot img,
+:root[data-ui-style='panelo'] .artifact-rail-glyph,
+:root[data-ui-style='panelo'] .artifact-hero-icon {
+  border-color: var(--pn-border, rgb(0 0 0 / 10%));
+  background: var(--pn-card-2, #fafaf9);
 }
