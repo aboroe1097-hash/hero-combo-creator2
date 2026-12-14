@@ -1,4 +1,5 @@
 import { defineConfig } from '@playwright/test';
+import { returningVisitor } from './tests/helpers/returning-visitor.js';
 
 // Velo's Rampart has its own config so its engine checks can be run on demand —
 // a full arena run takes longer than the production smoke pass and needs a
@@ -19,6 +20,7 @@ export default defineConfig({
   workers: 1,
   use: {
     baseURL,
+    storageState: returningVisitor(baseURL),
     trace: 'retain-on-failure',
   },
   ...(remoteBaseURL

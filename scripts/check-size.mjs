@@ -254,10 +254,11 @@ const LIMITS = {
   // 17.0.1: the Royal Institute tab with its orrery and node maps, the
   // five-slot artifact rail and the Shield of Trial node map measure
   // 12393.0 KiB. Retain ~4 KiB.
-  // 17.0.2: the interface polish adds Motion's WAAPI-only animate and spring
+  // 17.0.2: the first-visit appearance pointer measures 12398.0 KiB. Retain ~4 KiB.
+  // 17.0.3: the interface polish adds Motion's WAAPI-only animate and spring
   // (one lazy chunk with the toast, press and tab-underline effects) and Ola
-  // for the eased card spotlight in the entry: 12414.8 KiB. Retain ~4 KiB.
-  totalJsBytes: 12419 * 1024,
+  // for the eased card spotlight in the entry: 12419.4 KiB. Retain ~4 KiB.
+  totalJsBytes: 12423 * 1024,
   // Specialization Towers, Skin Atlas, and the player/Admin All-Star surfaces
   // ship as lazy CSS chunks without changing the primary route's initial CSS
   // graph. The touch-safe Specialization inspector, mobile command view, and
@@ -303,7 +304,9 @@ const LIMITS = {
   // measure 1727.0 KiB; retain ~4 KiB.
   // 17.0.1: the Royal Tech orrery, node map and book cards, the round artifact
   // slots and the Shield of Trial map measure 1739.2 KiB; retain ~4 KiB.
-  totalCssBytes: 1743 * 1024,
+  // 17.0.2: light-theme text fixes, the pointer and the admin quick tools
+  // measure 1747.2 KiB; retain ~4 KiB. Route caps move by the measured minimum.
+  totalCssBytes: 1751 * 1024,
   // The 16.0.0 token-authority commit retires 39 per-rule light overrides and
   // consolidates the dashboard/Eden token blocks; total CSS measures 1429.6
   // KiB locally. Admin and Eden routes each shed roughly 0.3-0.5 kB while the
@@ -421,9 +424,10 @@ const LIMITS = {
   // Shield of Trial, artifact rail): 34,322.3 KiB in CI. Retain ~4 KiB.
   // 17.0.1 (Royal Institute tab, Royal Tech node maps, Shield of Trial map,
   // five-slot artifact rail): 34,346.9 KiB in CI. Retain ~4 KiB.
-  // 17.0.2 (Motion and Ola interface polish): +23.1 KiB measured locally, so
-  // about 34,370.0 KiB in CI. Retain ~4 KiB.
-  totalDeployBytes: 34374 * 1024,
+  // 17.0.2 (readable light theme, pointer, admin quick tools): about +15 KiB.
+  // 17.0.3 (Motion and Ola interface polish): +22.7 KiB over 17.0.2 measured
+  // locally; the ceiling moves by the same amount and keeps 17.0.2's headroom.
+  totalDeployBytes: 34395 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.
@@ -527,7 +531,7 @@ const LIMITS = {
   // The 17.0.0 motion pass shares the view-swap helper with the lazy Artifacts
   // and Royal Institute chunks, which splits it and its motion policy into two
   // small chunks of their own: 910 measured.
-  // 17.0.2 adds the lazy interface-polish chunk (Motion, Ola and the toast,
+  // 17.0.3 adds the lazy interface-polish chunk (Motion, Ola and the toast,
   // press and tab-underline effects): 911.
   deployFileCount: 911,
   routeCssBytes: {
@@ -536,7 +540,7 @@ const LIMITS = {
     // Account/Profile CSS; keep a focused 25 KiB ceiling.
     // 16.7.12: the shared Panelo layer, its page rules and the Appearance
     // panel styles (~41 KiB minified) measure 65.7 KiB; retain ~1.3 KiB.
-    'profile.html': { desktop: 67 * 1024, mobile: 67 * 1024 },
+    'profile.html': { desktop: 68 * 1024, mobile: 68 * 1024 },
     // Alliance View reuses the Admin/Eden design system. The shared Strife
     // Hall of Honor and the phone node inspector expand shared app.css. Admin
     // measures 630.8/723.7 KiB and Eden 747.3/840.1 KiB after minification.
@@ -594,7 +598,7 @@ const LIMITS = {
     // 16.7.10: the shared Panelo layer measures 716.0 / 812.1 KiB; retain ~2 KiB.
     // 16.7.12: the Admin sidebar stylesheet plus the shared loader, motion and
     // icon rules measure 731.1 / 827.2 KiB; retain ~1.9 KiB.
-    'admin.html': { desktop: 733 * 1024, mobile: 829 * 1024 },
+    'admin.html': { desktop: 737 * 1024, mobile: 833 * 1024 },
     // Eden used to carry every admin dashboard style, because it imports
     // ocr-dashboard.css for weighted-contribution detail; 16.0.14 had lifted the
     // ceiling to 806/909 KiB for admin-only rules alone. 16.0.15 moves the
@@ -608,18 +612,18 @@ const LIMITS = {
     // 16.7.10: the shared Panelo layer measures 687.3 / 783.4 KiB; retain ~1.7 KiB.
     // 16.7.12: the shared Panelo loader, motion and icon rules measure
     // 693.9 / 790.0 KiB; retain ~1 KiB.
-    'eden-x1.html': { desktop: 695 * 1024, mobile: 791 * 1024 },
+    'eden-x1.html': { desktop: 697 * 1024, mobile: 793 * 1024 },
     // Eden X2 is the same page shell and the same module graph as Eden X1, so
     // it inherits the audited Eden budget rather than getting its own.
     // 16.6.2: same shared-stylesheet growth as eden-x1.html.
-    'eden-x2.html': { desktop: 695 * 1024, mobile: 791 * 1024 },
-    'eden-season.html': { desktop: 695 * 1024, mobile: 791 * 1024 },
+    'eden-x2.html': { desktop: 697 * 1024, mobile: 793 * 1024 },
+    'eden-season.html': { desktop: 697 * 1024, mobile: 793 * 1024 },
     // Arcade measures 437.3/530.0 KiB with the audited 14.2.8 shared graph;
     // retain less than 2 KiB of route-specific headroom.
     // 16.7.10: the shared Panelo layer measures 479.7 KiB desktop; retain ~1.3 KiB.
     // 16.7.12: the shared Panelo loader, motion and icon rules measure 486.3 KiB
     // desktop; retain ~1.7 KiB.
-    'arcade.html': { desktop: 488 * 1024, mobile: 585 * 1024 },
+    'arcade.html': { desktop: 489 * 1024, mobile: 585 * 1024 },
     // The Battle saved-profile checklist lifts the audited standalone route to
     // 54.9 KiB on desktop and mobile; retain roughly 1 KiB of headroom.
     // The account chip stylesheet lifts the standalone Battle route to 57.5 KiB.
@@ -627,7 +631,7 @@ const LIMITS = {
     // bring the route to 65.1 KiB; retain roughly 1.5 KiB.
     // 16.7.12: the shared Panelo layer and page rules measure 107.5 KiB;
     // retain ~1.5 KiB.
-    'battle-simulator.html': { desktop: 109 * 1024, mobile: 109 * 1024 },
+    'battle-simulator.html': { desktop: 110 * 1024, mobile: 110 * 1024 },
     // Specialization Towers is route-isolated and loads only shared tokens plus
     // its responsive progression workspace. Keep a focused per-route ceiling;
     // aggregate artifact budgets are recalibrated from the production build.
@@ -648,12 +652,12 @@ const LIMITS = {
     // measured minimum.
     // 16.7.12: the shared Panelo layer and page rules measure 74.6 KiB;
     // retain ~1.4 KiB.
-    'vtsscore.html': { desktop: 76 * 1024, mobile: 76 * 1024 },
+    'vtsscore.html': { desktop: 77 * 1024, mobile: 77 * 1024 },
     // Community Downloads is a static list page: shared tokens plus the download
     // grid stylesheet, and no game data is loaded. Keep the same focused shape.
     // 16.7.12: the shared Panelo layer and page rules measure 68.9 KiB;
     // retain ~1.1 KiB.
-    'downloads.html': { desktop: 70 * 1024, mobile: 70 * 1024 },
+    'downloads.html': { desktop: 71 * 1024, mobile: 71 * 1024 },
     // Measured from the 16.5.0 production build: 26,810 bytes desktop and
     // 125,788 bytes mobile, including the responsive mobile stylesheet.
     // 16.5.4 fun pass (tower tiers, modes, results screen): 33.5 KiB desktop
@@ -676,7 +680,7 @@ const LIMITS = {
     // 4 KiB for the R3 draft/reactions pass.
     // 16.7.12: the Appearance panel script (16 KiB) measures 752.0 KiB;
     // retain ~2 KiB.
-    'eden-siege.html': { desktop: 754 * 1024, mobile: 754 * 1024 },
+    'eden-siege.html': { desktop: 757 * 1024, mobile: 757 * 1024 },
   },
 };
 

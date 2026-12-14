@@ -1,12 +1,12 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.2";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.3";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
   {
-    "version": "17.0.2",
+    "version": "17.0.3",
     "date": "2026-12-14",
     "highlights": [
       "Interface polish with two small animation libraries, Motion (its Web Animations build) and Ola. Every effect is short, runs only while it plays, and is switched off by \"reduce motion\", Save-Data and background tabs.",
@@ -15,6 +15,18 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "The main action buttons (Generate, Random, Smart, Download, the selection buttons, the dialog buttons, Save, Image, Clear and the hub's section buttons) spring back with a small bounce when you let go, on top of the press they already had.",
       "The soft light that follows your mouse over hub cards and the hero detail card, and the card's small tilt, now ease toward the pointer instead of snapping to it.",
       "The animation code loads after the page is ready, so it never slows the first screen."
+    ]
+  },
+  {
+    "version": "17.0.2",
+    "date": "2026-12-14",
+    "highlights": [
+      "Combo Generator: generated combos show up again in the Modern look. The cards were there but stayed invisible, because Modern switched off the animation that fades them in.",
+      "Modern is the default look everywhere, including in browsers that block site storage. If you picked Classic yourself, you keep it.",
+      "New visitors get a small pointer at the Appearance button saying the look, color and spacing can be changed there. It shows once, in all 13 languages.",
+      "VTS Admin, Modern look: the Analysis Terminal is replaced by buttons for the tools used most: Upload Structures, Banners List, Pathers and Suggest Points. The activity log is still there, under Website health. Classic is unchanged.",
+      "VTS Admin: the activity log's sync status reads \"Live sync on\" instead of \"adminTerminalStatusLive\", and log entries read as words instead of code names.",
+      "Light theme: every page was checked in both looks for text you couldn't read. Fixed Class Development (dark text on dark cards), combo counters, the Royal Bounty header, accent-colored links, numbers and buttons, the Hero Atlas season and troop tags, and smaller labels in Materi…"
     ]
   },
   {
@@ -87,15 +99,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
     "date": "2026-12-11",
     "highlights": [
       "Firestore rules updates are less likely to fail to deploy: 17 sign-up validators that no rule used any more were removed. Nothing changes for members or admins; the live sign-up checks are the same."
-    ]
-  },
-  {
-    "version": "16.7.6",
-    "date": "2026-12-11",
-    "highlights": [
-      "Competition #13 registrations save again. Since 16.7.5 the save was refused with \"Registration is closed right now, or your member access expired\" because the new building-hit hours pushed the server's checks over Firebase's limit. The checks are now lighter, with room to spare …",
-      "Reading the Power screenshot works on phones whose browser refused to decode it (\"The stats screenshot could not be decoded\").",
-      "The VTS Admin exports show each member's building-hit hours and BoH times in game time (for example \"00:00, 12:00, 23:00\"): the sign-up and competition CSVs have a readable column next to each stored list, and the all-data export fills the Time column of each sign-up."
     ]
   }
 ].map((release) =>

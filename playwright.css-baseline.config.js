@@ -1,4 +1,5 @@
 import { defineConfig } from '@playwright/test';
+import { returningVisitor } from './tests/helpers/returning-visitor.js';
 
 // Dedicated config for the computed-style baseline guard. It differs from the
 // smoke config in two ways that matter for a long capture run: it reuses an
@@ -13,7 +14,7 @@ export default defineConfig({
   timeout: 180000,
   workers: 1,
   reporter: 'line',
-  use: { baseURL },
+  use: { baseURL, storageState: returningVisitor(baseURL) },
   webServer: {
     command: `npm run dev -- --host 127.0.0.1 --port ${port} --strictPort`,
     url: baseURL,

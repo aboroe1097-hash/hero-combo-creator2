@@ -858,6 +858,11 @@ function bindAdminCommandCenter() {
   if (!root || root.dataset.commandBound) return;
   root.dataset.commandBound = '1';
   root.addEventListener('click', async (event) => {
+    const quickTool = event.target.closest('[data-quick-tool]')?.dataset.quickTool;
+    if (quickTool) {
+      switchDashSubtab(quickTool, { focus: true });
+      return;
+    }
     const action = event.target.closest('[data-admin-action]')?.dataset.adminAction;
     if (!action) return;
     if (action === 'uploads') switchDashSubtab('uploadStructures', { focus: true });
@@ -4422,6 +4427,15 @@ function syncAdminToolNavigation() {
   }
   const active = document.querySelector('#ocrDashboardRoot .dash-subtab-active');
   if (picker && active) picker.value = active.dataset.subtab;
+  if (active) {
+    const root = $id('ocrDashboardRoot');
+    if (root) root.dataset.activeTool = active.dataset.subtab;
+    document.querySelectorAll('#ocrDashboardRoot [data-quick-tool]').forEach((button) => {
+      if (button.dataset.quickTool === active.dataset.subtab)
+        button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    });
+  }
   const context = $id('dashToolContext');
   if (context && active) {
     const label = active.textContent.trim().replace(/\s+/g, ' ');

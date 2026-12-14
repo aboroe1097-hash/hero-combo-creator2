@@ -2,7 +2,7 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
-## 17.0.2 - 2026-12-14
+## 17.0.3 - 2026-12-14
 
 - Interface polish with two small animation libraries, Motion (its Web Animations build) and Ola. Every effect is short, runs only while it plays, and is switched off by "reduce motion", Save-Data and background tabs.
 - Messages at the bottom of the screen spring in, and the ones already showing slide up to make room instead of jumping; when one leaves, the rest glide into the gap. A message no longer disappears while you point at it or tab into it (for example the Undo button), and screen readers now announce messages as they appear.
@@ -10,6 +10,16 @@ This is the release history, newest first. Entries describe their release-time b
 - The main action buttons (Generate, Random, Smart, Download, the selection buttons, the dialog buttons, Save, Image, Clear and the hub's section buttons) spring back with a small bounce when you let go, on top of the press they already had.
 - The soft light that follows your mouse over hub cards and the hero detail card, and the card's small tilt, now ease toward the pointer instead of snapping to it.
 - The animation code loads after the page is ready, so it never slows the first screen.
+
+## 17.0.2 - 2026-12-14
+
+- Combo Generator: generated combos show up again in the Modern look. The cards were there but stayed invisible, because Modern switched off the animation that fades them in.
+- Modern is the default look everywhere, including in browsers that block site storage. If you picked Classic yourself, you keep it.
+- New visitors get a small pointer at the Appearance button saying the look, color and spacing can be changed there. It shows once, in all 13 languages.
+- VTS Admin, Modern look: the Analysis Terminal is replaced by buttons for the tools used most: Upload Structures, Banners List, Pathers and Suggest Points. The activity log is still there, under Website health. Classic is unchanged.
+- VTS Admin: the activity log's sync status reads "Live sync on" instead of "adminTerminalStatusLive", and log entries read as words instead of code names.
+- Light theme: every page was checked in both looks for text you couldn't read. Fixed Class Development (dark text on dark cards), combo counters, the Royal Bounty header, accent-colored links, numbers and buttons, the Hero Atlas season and troop tags, and smaller labels in Materials, Towers, Battle Simulator and VTS Admin.
+- Artifacts: the MAX button is readable in the Modern dark look.
 
 ## 17.0.1 - 2026-12-14
 

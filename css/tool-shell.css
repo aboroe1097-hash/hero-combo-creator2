@@ -154,7 +154,7 @@
 }
 
 .standalone-footer-links a[aria-current='page'] {
-  color: var(--accent-cyan, #67e8f9);
+  color: var(--ff-action-text, var(--accent-cyan, #67e8f9));
 }
 
 [data-theme='light'] .tool-shell-bar {

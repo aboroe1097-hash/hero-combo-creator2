@@ -19,6 +19,11 @@
   display: contents;
 }
 
+/* Most used tools: Modern only. Classic keeps the activity log in this spot. */
+.dash-quick-tools {
+  display: none;
+}
+
 @layer panelo {
   /* ---------- Page header: smaller brand block ---------- */
   :root[data-ui-style='panelo'] .admin-brand-logo {
@@ -158,6 +163,59 @@
   :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-command-step {
     color: var(--pn-fg-muted) !important;
     font-size: 0.7rem !important;
+  }
+
+  /* ---------- Most used tools, in place of the activity log ----------
+     The log (warnings, export, clear) is still on the Website health tool. */
+  :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-quick-tools {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)) !important;
+    gap: 0.5rem !important;
+    margin-block: 0 1rem !important;
+  }
+
+  :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-quick-tools button {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.6rem !important;
+    min-width: 0 !important;
+    min-height: 52px !important;
+    padding: 0.6rem 0.85rem !important;
+    border: 1px solid var(--pn-border) !important;
+    border-radius: var(--pn-r-lg) !important;
+    background: var(--pn-card) !important;
+    color: var(--pn-fg) !important;
+    font: 600 0.88rem/1.25 var(--ff-font-ui) !important;
+    text-align: start !important;
+    cursor: pointer !important;
+  }
+
+  :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-quick-tools button:hover {
+    border-color: var(--pn-border-strong) !important;
+    background: var(--pn-card-2) !important;
+  }
+
+  :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-quick-tools button:focus-visible {
+    outline: 2px solid var(--pn-accent) !important;
+    outline-offset: 2px !important;
+  }
+
+  :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-quick-tools button[aria-current] {
+    border-color: var(--pn-accent) !important;
+    background: var(--pn-accent-soft) !important;
+  }
+
+  :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-quick-tools svg {
+    flex: none !important;
+    width: 1.15rem !important;
+    height: 1.15rem !important;
+    color: var(--pn-accent-ink) !important;
+  }
+
+  :root[data-ui-style='panelo']
+    #ocrDashboardRoot:not([data-active-tool='operations'])
+    #dashLogArea {
+    display: none !important;
   }
 
   /* ---------- Tool menus: quiet cards, flat buttons ---------- */

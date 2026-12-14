@@ -1,5 +1,5 @@
 /**
- * Toast stack motion (17.0.2 polish).
+ * Toast stack motion (17.0.3 polish).
  *
  * A new toast springs in, and the toasts already on screen glide to make room
  * instead of jumping. A leaving toast fades and shrinks, and the rest of the

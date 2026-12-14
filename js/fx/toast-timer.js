@@ -1,5 +1,5 @@
 /**
- * Toast dismiss timer (17.0.2 polish).
+ * Toast dismiss timer (17.0.3 polish).
  *
  * The countdown pauses while the pointer rests on the toast or keyboard focus
  * is inside it, and resumes with the time that was left, so a message is never

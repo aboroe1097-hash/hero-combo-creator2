@@ -263,7 +263,7 @@ body.app-ready #app.app-shell {
 }
 
 #app .command-logo .command-team-line {
-  color: var(--shell-ice) !important;
+  color: var(--ff-action-text, var(--shell-ice)) !important;
 }
 
 #app .version-ribbon {
@@ -739,7 +739,7 @@ body.app-ready #app.app-shell {
 #app #tabNavScroll .tab-pill.tab-pill-active,
 #app .shell-more-button.is-active {
   border-color: var(--shell-line-strong) !important;
-  color: var(--shell-ice) !important;
+  color: var(--ff-action-text, var(--shell-ice)) !important;
   background:
     linear-gradient(
       105deg,
@@ -875,7 +875,7 @@ body.shell-more-open #app .tool-nav-inner {
 #app .shell-more-kicker {
   display: block;
   margin-bottom: 2px;
-  color: var(--shell-ice);
+  color: var(--ff-action-text, var(--shell-ice));
   font-family: var(--font-mono);
   font-size: 0.625rem;
   font-weight: 800;
@@ -1011,7 +1011,7 @@ body.shell-more-open #app .tool-nav-inner {
 #app .shell-more-tool.is-active,
 #app .shell-more-tool.tab-pill-active {
   border-color: var(--shell-line-strong) !important;
-  color: var(--shell-ice) !important;
+  color: var(--ff-action-text, var(--shell-ice)) !important;
   background: color-mix(in srgb, var(--shell-ice) 8%, var(--shell-glass-soft)) !important;
 }
 
@@ -1200,7 +1200,7 @@ body.shell-more-open #app .tool-nav-inner {
   display: inline-flex;
   align-items: center;
   min-height: var(--ff-tap-min);
-  color: var(--shell-ice) !important;
+  color: var(--ff-action-text, var(--shell-ice)) !important;
   text-decoration: none;
 }
 

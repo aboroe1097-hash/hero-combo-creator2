@@ -2525,7 +2525,7 @@
 }
 
 .codex-chip--translation {
-  color: var(--ff-action);
+  color: var(--ff-action-text, var(--ff-action));
   border-color: var(--ff-action);
   font-size: 0.62rem;
 }

@@ -300,7 +300,7 @@
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: var(--ff-action, var(--ff-cyan, #7dd3fc));
+  color: var(--ff-action-text, var(--ff-action, var(--ff-cyan, #7dd3fc)));
   font: inherit;
   font-size: 0.82rem;
   font-weight: 700;
@@ -491,7 +491,7 @@
 }
 
 .hub-pdf-quick-all {
-  color: var(--ff-action, var(--ff-text));
+  color: var(--ff-action-text, var(--ff-action, var(--ff-text)));
   font-size: 0.85rem;
   font-weight: 700;
 }

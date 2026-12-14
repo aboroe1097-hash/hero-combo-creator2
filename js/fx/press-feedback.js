@@ -1,5 +1,5 @@
 /**
- * Spring release for the main action buttons (17.0.2 polish).
+ * Spring release for the main action buttons (17.0.3 polish).
  *
  * The stylesheets already shrink every pressed button a little with an
  * :active transform (0.97, or 0.98 in the Modern look), and it snaps back the

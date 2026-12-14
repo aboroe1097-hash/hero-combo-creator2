@@ -32,7 +32,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--ff-cyan);
+  color: var(--ff-action-text, var(--ff-cyan));
 }
 #ocrDashboardRoot .dash-login-title {
   font-size: 1.5rem;
@@ -627,7 +627,7 @@
 }
 #ocrDashboardRoot .dash-export-title-icon {
   margin-right: 10px;
-  color: var(--blue-400);
+  color: var(--ff-action-text, var(--blue-400));
 }
 #ocrDashboardRoot .dash-export-title-text {
   font-size: 1.4rem;
@@ -671,7 +671,7 @@
   letter-spacing: 0.05em;
 }
 #ocrDashboardRoot .dash-insight-val {
-  color: var(--blue-400);
+  color: var(--ff-action-text, var(--blue-400));
   font-family: 'Outfit', sans-serif;
 }
 #ocrDashboardRoot .dash-metric-grid {
@@ -2810,7 +2810,7 @@
 }
 #ocrDashboardRoot .dash-vote-voters summary {
   cursor: pointer;
-  color: var(--accent-cyan);
+  color: var(--ff-action-text, var(--accent-cyan));
   font-weight: 900;
   list-style: none;
   text-decoration: underline dotted;
@@ -5225,7 +5225,7 @@ html:not([data-theme='light']) #ocrDashboardRoot .dash-exguild-actions .dash-btn
 
 #ocrDashboardRoot .dash-table-page-more {
   border-color: color-mix(in srgb, var(--ff-cyan) 42%, var(--ff-hairline));
-  color: var(--ff-cyan);
+  color: var(--ff-action-text, var(--ff-cyan));
 }
 
 #ocrDashboardRoot .dash-table-page-all {
@@ -6424,7 +6424,7 @@ html:not([data-theme='light']) #ocrDashboardRoot .dash-btn-primary.dash-btn-busy
 
 #ocrDashboardRoot .dash-alliance-kicker {
   margin: 0 0 0.35rem;
-  color: var(--ff-cyan);
+  color: var(--ff-action-text, var(--ff-cyan));
   font-family: var(--ff-font-mono);
   font-size: 0.66rem;
   font-weight: 800;
@@ -6643,7 +6643,7 @@ html:not([data-theme='light']) #ocrDashboardRoot .dash-btn-primary.dash-btn-busy
 #ocrDashboardRoot .dash-alliance-filter-count[data-active='true'] {
   border-color: var(--ff-cyan);
   background: rgba(125, 211, 252, 0.13);
-  color: var(--ff-cyan);
+  color: var(--ff-action-text, var(--ff-cyan));
 }
 
 #ocrDashboardRoot .dash-alliance-filter-grid {
@@ -6756,7 +6756,7 @@ html:not([data-theme='light']) #ocrDashboardRoot .dash-btn-primary.dash-btn-busy
 
 #ocrDashboardRoot .dash-alliance-table thead button:hover,
 #ocrDashboardRoot .dash-alliance-table thead button:focus-visible {
-  color: var(--ff-cyan);
+  color: var(--ff-action-text, var(--ff-cyan));
 }
 
 #ocrDashboardRoot .dash-alliance-sort {
@@ -6805,7 +6805,7 @@ html:not([data-theme='light']) #ocrDashboardRoot .dash-btn-primary.dash-btn-busy
   border: 1px solid rgba(125, 211, 252, 0.42);
   border-radius: 999px;
   background: rgba(125, 211, 252, 0.09);
-  color: var(--ff-cyan);
+  color: var(--ff-action-text, var(--ff-cyan));
   font-family: var(--ff-font-mono);
   font-size: 0.64rem;
   font-weight: 900;
@@ -6936,7 +6936,7 @@ html:not([data-theme='light']) #ocrDashboardRoot .dash-btn-primary.dash-btn-busy
   border: 1px solid var(--ff-hairline);
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.03);
-  color: var(--ff-cyan);
+  color: var(--ff-action-text, var(--ff-cyan));
   font-size: 1rem;
   cursor: pointer;
 }
@@ -7115,7 +7115,7 @@ html:not([data-theme='light']) #ocrDashboardRoot .dash-btn-primary.dash-btn-busy
 }
 
 #ocrDashboardRoot .dash-alliance-import-meta strong {
-  color: var(--ff-cyan);
+  color: var(--ff-action-text, var(--ff-cyan));
 }
 
 #ocrDashboardRoot .dash-alliance-import-warning {
@@ -8048,4 +8048,20 @@ html:not([data-theme='light']) #ocrDashboardRoot .dash-btn-primary.dash-btn-busy
   #ocrDashboardRoot [data-vts-cutoff-form] {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Button labels keep the button's colour inside comparison headings. */
+#ocrDashboardRoot #dashSubtabContributions .dash-contribution-compare-head .dash-btn span {
+  color: inherit;
+}
+
+[data-theme='light'] #ocrDashboardRoot .dash-api-key-note {
+  color: #5b6b82;
+}
+
+[data-theme='light']
+  #ocrDashboardRoot
+  :is(.dash-eden-vote-deadline-control, .dash-eden-vote-toggle)
+  small {
+  color: #475569;
 }

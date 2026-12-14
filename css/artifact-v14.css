@@ -129,7 +129,7 @@
 
 .artifact-kicker {
   margin-bottom: 2px !important;
-  color: var(--artifact-gold);
+  color: var(--ff-action-text, var(--artifact-gold));
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -208,7 +208,7 @@
 }
 
 .artifact-stat-value strong {
-  color: var(--artifact-gold);
+  color: var(--ff-action-text, var(--artifact-gold));
   font-size: 1.35rem;
   font-variant-numeric: tabular-nums;
 }
@@ -264,7 +264,7 @@
 }
 
 .artifact-ring b {
-  color: var(--artifact-gold);
+  color: var(--ff-action-text, var(--artifact-gold));
   font-size: 0.82rem;
 }
 
@@ -621,7 +621,7 @@
 }
 
 .artifact-list-stage h3 {
-  color: var(--artifact-gold);
+  color: var(--ff-action-text, var(--artifact-gold));
   font-size: 0.9rem;
 }
 
@@ -683,7 +683,7 @@
 
 .artifact-row.is-progress .artifact-row-code {
   border-color: var(--artifact-gold);
-  color: var(--artifact-gold);
+  color: var(--ff-action-text, var(--artifact-gold));
 }
 
 .artifact-row.is-maxed .artifact-row-code {
@@ -735,7 +735,7 @@
 }
 
 .artifact-row.is-maxed .artifact-row-level span {
-  color: var(--artifact-gold);
+  color: var(--ff-action-text, var(--artifact-gold));
 }
 
 .artifact-row.is-locked .artifact-row-level span {
@@ -803,7 +803,7 @@
   bottom: -4px;
   border: 1px solid #a67d25;
   border-radius: 999px;
-  color: var(--artifact-gold);
+  color: var(--ff-action-text, var(--artifact-gold));
   background: #1d1608;
   padding: 0 5px;
   font-size: 0.62rem;
@@ -831,7 +831,7 @@
 
 .artifact-node-detail.is-progress .artifact-state-pill {
   border-color: var(--artifact-gold);
-  color: var(--artifact-gold);
+  color: var(--ff-action-text, var(--artifact-gold));
 }
 
 .artifact-node-detail.is-maxed .artifact-state-pill {
@@ -935,7 +935,7 @@
 }
 
 .artifact-permanent.is-active {
-  color: var(--artifact-gold);
+  color: var(--ff-action-text, var(--artifact-gold));
 }
 
 .artifact-level-line {
@@ -1057,7 +1057,7 @@
 }
 
 .artifact-bonuses h2 {
-  color: var(--artifact-gold);
+  color: var(--ff-action-text, var(--artifact-gold));
   font-size: 1rem;
 }
 
@@ -1109,7 +1109,7 @@
 
 .artifact-bonus.is-active {
   border-color: rgb(244 203 77 / 55%);
-  color: var(--artifact-gold);
+  color: var(--ff-action-text, var(--artifact-gold));
   background: rgb(194 146 33 / 10%);
 }
 
@@ -1471,7 +1471,7 @@ button.artifact-rail-slot:hover {
 .artifact-rail-link {
   grid-column: 1 / -1;
   justify-self: center;
-  color: var(--artifact-gold);
+  color: var(--ff-action-text, var(--artifact-gold));
   font-size: 0.78rem;
   font-weight: 700;
   line-height: 1.3;
@@ -1759,4 +1759,14 @@ button.artifact-rail-slot:hover {
 :root[data-ui-style='panelo'] .artifact-hero-icon {
   border-color: var(--pn-border, rgb(0 0 0 / 10%));
   background: var(--pn-card-2, #fafaf9);
+}
+
+:root[data-ui-style='panelo'] .artifact-workspace .artifact-level-actions .artifact-max-button {
+  border-color: var(--pn-accent, #b7791f);
+  color: var(--pn-accent-fg, #fff);
+  background: var(--pn-accent, #b7791f);
+}
+
+:root[data-ui-style='panelo'][data-theme='light'] .artifact-workspace {
+  --artifact-gold: var(--pn-accent-ink, #8a5a12);
 }

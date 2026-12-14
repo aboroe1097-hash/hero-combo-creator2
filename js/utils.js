@@ -46,7 +46,7 @@ export function debounce(fn, wait = 180) {
   };
 }
 
-// Toast spring motion (17.0.2) loads after boot so it never delays the first
+// Toast spring motion (17.0.3) loads after boot so it never delays the first
 // paint. Until it arrives, or when it cannot load, toasts use the stylesheet's
 // plain fade exactly as before.
 let toastMotion = null;

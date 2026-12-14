@@ -1,5 +1,5 @@
 /**
- * Smoothed spotlight coordinates (17.0.2 polish), built on Ola.
+ * Smoothed spotlight coordinates (17.0.3 polish), built on Ola.
  *
  * Ola interpolates numbers in real time and keeps the current speed when the
  * target changes, which is exactly what a pointer-following glow needs: every

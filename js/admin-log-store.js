@@ -220,7 +220,12 @@ export function formatAdminLogMessage(entry, translate = null) {
       // A missing or malformed translation falls back to the safe stored text.
     }
   }
-  return String(entry?.fallback || entry?.messageKey || '');
+  // Events without catalog copy are stored as their key; show words, not the key.
+  return String(entry?.fallback || entry?.messageKey || '').replace(
+    /^adminLog([A-Z][A-Za-z]+)$/,
+    (_, name) =>
+      name.replace(/([a-z])([A-Z])/g, (__, before, after) => `${before} ${after.toLowerCase()}`)
+  );
 }
 
 function readJson(storage, key, fallback) {
