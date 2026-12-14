@@ -69,7 +69,7 @@ const EN = Object.freeze({
   slotSecond: 'Second artifact this season',
   recordKicker: 'New this season · partial data',
   recordIntro:
-    'The community sheet for this artifact is still being filled in. This page shows only what it records so far, so there is no tree or level planner for it yet.',
+    'The community sheet for this artifact is still being filled in. The map draws each node the sheet lists, in its order, so there is no level planner for it yet.',
   recordProgress: '{named} of {rows} nodes named · {withCosts} with level costs',
   recordTotals: 'Recorded in the sheet so far',
   recordStage: 'Stage {n}',
@@ -83,6 +83,13 @@ const EN = Object.freeze({
   recordSource:
     'Data: the "{tab}" sheet recorded by {credit}, read {date}. Names and effects are shown in English, as the sheet writes them. A dash means the sheet leaves that level blank.',
   recordBack: 'Open {name}',
+  slotLocked: 'Locked',
+  slotType: 'Type: {type}',
+  typeMight: 'Might',
+  typeResistance: 'Resistance',
+  recordMapLabel: '{name} node map',
+  recordMapHint:
+    'Tap a node to see what the sheet records for it. Gold nodes cost emblems, silver nodes cost soulstones.',
   playbookLink: 'New season? Plan your first tiles with the Eden Playbook by Thunder.',
 });
 
@@ -157,7 +164,7 @@ const PACKS = Object.freeze({
     slotSecond: 'القطعة الأثرية الثانية هذا الموسم',
     recordKicker: 'جديد هذا الموسم · بيانات جزئية',
     recordIntro:
-      'جدول المجتمع لهذه القطعة ما زال قيد التعبئة. تعرض هذه الصفحة فقط ما سُجّل حتى الآن، لذلك لا توجد شجرة أو مخطط مستويات لها بعد.',
+      'جدول المجتمع لهذه القطعة ما زال قيد التعبئة. ترسم الخريطة كل عقدة يذكرها الجدول بترتيبه، ولا يوجد مخطط مستويات لها بعد.',
     recordProgress: '{named} من {rows} عقدة لها اسم · {withCosts} لها تكاليف مستويات',
     recordTotals: 'المسجّل في الجدول حتى الآن',
     recordStage: 'المرحلة {n}',
@@ -171,6 +178,13 @@ const PACKS = Object.freeze({
     recordSource:
       'البيانات: جدول "{tab}" الذي يسجّله {credit}، قُرئ في {date}. تظهر الأسماء والتأثيرات بالإنجليزية كما في الجدول. الشرطة تعني أن الجدول ترك ذلك المستوى فارغًا.',
     recordBack: 'افتح {name}',
+    slotLocked: 'مقفل',
+    slotType: 'النوع: {type}',
+    typeMight: 'القوة',
+    typeResistance: 'المقاومة',
+    recordMapLabel: 'خريطة عقد {name}',
+    recordMapHint:
+      'اضغط على عقدة لترى ما يسجّله الجدول عنها. العقد الذهبية تكلّف شارات، والفضية تكلّف أحجار الروح.',
     playbookLink: 'موسم جديد؟ خطّط لأول مربعاتك مع دليل Eden Playbook من Thunder.',
   }),
   de: Object.freeze({
@@ -242,7 +256,7 @@ const PACKS = Object.freeze({
     slotSecond: 'Zweites Artefakt dieser Saison',
     recordKicker: 'Neu in dieser Saison · Teildaten',
     recordIntro:
-      'Die Community-Tabelle zu diesem Artefakt wird noch ausgefüllt. Diese Seite zeigt nur, was bisher eingetragen ist, daher gibt es noch keinen Baum und keinen Stufenplaner dafür.',
+      'Die Community-Tabelle zu diesem Artefakt wird noch ausgefüllt. Die Karte zeigt jeden Knoten, den die Tabelle auflistet, in ihrer Reihenfolge. Einen Stufenplaner gibt es dafür noch nicht.',
     recordProgress: '{named} von {rows} Knoten benannt · {withCosts} mit Stufenkosten',
     recordTotals: 'Bisher in der Tabelle eingetragen',
     recordStage: 'Stufe {n}',
@@ -256,6 +270,13 @@ const PACKS = Object.freeze({
     recordSource:
       'Daten: Tabelle „{tab}“, eingetragen von {credit}, gelesen am {date}. Namen und Effekte stehen auf Englisch wie in der Tabelle. Ein Strich bedeutet, dass die Tabelle diese Stufe leer lässt.',
     recordBack: '{name} öffnen',
+    slotLocked: 'Gesperrt',
+    slotType: 'Typ: {type}',
+    typeMight: 'Macht',
+    typeResistance: 'Widerstand',
+    recordMapLabel: 'Knotenkarte: {name}',
+    recordMapHint:
+      'Tippe auf einen Knoten, um zu sehen, was die Tabelle dazu einträgt. Goldene Knoten kosten Embleme, silberne Seelensteine.',
     playbookLink: 'Neue Saison? Plane deine ersten Felder mit dem Eden Playbook von Thunder.',
   }),
   es: Object.freeze({
@@ -327,7 +348,7 @@ const PACKS = Object.freeze({
     slotSecond: 'Segundo artefacto de la temporada',
     recordKicker: 'Nuevo esta temporada · datos parciales',
     recordIntro:
-      'La hoja de la comunidad para este artefacto aún se está completando. Esta página muestra solo lo registrado hasta ahora, así que todavía no hay árbol ni planificador de niveles.',
+      'La hoja de la comunidad para este artefacto aún se está completando. El mapa dibuja cada nodo que la hoja enumera, en su orden, y todavía no hay planificador de niveles.',
     recordProgress: '{named} de {rows} nodos con nombre · {withCosts} con costes por nivel',
     recordTotals: 'Registrado en la hoja hasta ahora',
     recordStage: 'Etapa {n}',
@@ -341,6 +362,13 @@ const PACKS = Object.freeze({
     recordSource:
       'Datos: la hoja "{tab}" registrada por {credit}, leída el {date}. Los nombres y efectos aparecen en inglés, como en la hoja. Un guion indica que la hoja deja ese nivel en blanco.',
     recordBack: 'Abrir {name}',
+    slotLocked: 'Bloqueado',
+    slotType: 'Tipo: {type}',
+    typeMight: 'Poder',
+    typeResistance: 'Resistencia',
+    recordMapLabel: 'Mapa de nodos de {name}',
+    recordMapHint:
+      'Toca un nodo para ver lo que la hoja registra de él. Los nodos dorados cuestan emblemas y los plateados, piedras de alma.',
     playbookLink:
       '¿Nueva temporada? Planifica tus primeras casillas con el Eden Playbook de Thunder.',
   }),
@@ -413,7 +441,7 @@ const PACKS = Object.freeze({
     slotSecond: 'Deuxième artefact de la saison',
     recordKicker: 'Nouveau cette saison · données partielles',
     recordIntro:
-      'La feuille communautaire de cet artefact est encore en cours de remplissage. Cette page affiche seulement ce qui y est noté pour l’instant, il n’y a donc pas encore d’arbre ni de planificateur de niveaux.',
+      'La feuille communautaire de cet artefact est encore en cours de remplissage. La carte dessine chaque nœud que la feuille liste, dans son ordre, et il n’y a pas encore de planificateur de niveaux.',
     recordProgress: '{named} nœuds nommés sur {rows} · {withCosts} avec coûts par niveau',
     recordTotals: 'Noté dans la feuille jusqu’ici',
     recordStage: 'Étape {n}',
@@ -427,6 +455,13 @@ const PACKS = Object.freeze({
     recordSource:
       'Données : la feuille « {tab} » tenue par {credit}, lue le {date}. Les noms et effets sont en anglais, comme dans la feuille. Un tiret signifie que la feuille laisse ce niveau vide.',
     recordBack: 'Ouvrir {name}',
+    slotLocked: 'Verrouillé',
+    slotType: 'Type : {type}',
+    typeMight: 'Puissance',
+    typeResistance: 'Résistance',
+    recordMapLabel: 'Carte des nœuds : {name}',
+    recordMapHint:
+      'Touchez un nœud pour voir ce que la feuille en dit. Les nœuds dorés coûtent des emblèmes, les argentés des pierres d’âme.',
     playbookLink:
       'Nouvelle saison ? Planifiez vos premières cases avec l’Eden Playbook de Thunder.',
   }),
@@ -499,7 +534,7 @@ const PACKS = Object.freeze({
     slotSecond: 'Drugi artefakt ove sezone',
     recordKicker: 'Novo ove sezone · djelomični podaci',
     recordIntro:
-      'Tablica zajednice za ovaj artefakt još se popunjava. Ova stranica prikazuje samo ono što je dosad zabilježeno, pa za njega još nema stabla ni planera razina.',
+      'Tablica zajednice za ovaj artefakt još se popunjava. Karta crta svaki čvor koji tablica navodi, njezinim redom, a planera razina još nema.',
     recordProgress: '{named} od {rows} čvorova ima ime · {withCosts} s cijenama razina',
     recordTotals: 'Dosad zabilježeno u tablici',
     recordStage: 'Faza {n}',
@@ -513,6 +548,13 @@ const PACKS = Object.freeze({
     recordSource:
       'Podaci: tablica "{tab}" koju bilježi {credit}, pročitano {date}. Imena i učinci prikazani su na engleskom, kako piše u tablici. Crtica znači da je ta razina u tablici prazna.',
     recordBack: 'Otvori {name}',
+    slotLocked: 'Zaključano',
+    slotType: 'Vrsta: {type}',
+    typeMight: 'Moć',
+    typeResistance: 'Otpor',
+    recordMapLabel: 'Karta čvorova: {name}',
+    recordMapHint:
+      'Dodirni čvor da vidiš što tablica bilježi za njega. Zlatni čvorovi koštaju ambleme, srebrni kamenje duše.',
     playbookLink: 'Nova sezona? Isplaniraj prva polja uz Eden Playbook od Thundera.',
   }),
   id: Object.freeze({
@@ -584,7 +626,7 @@ const PACKS = Object.freeze({
     slotSecond: 'Artefak kedua musim ini',
     recordKicker: 'Baru musim ini · data sebagian',
     recordIntro:
-      'Lembar komunitas untuk artefak ini masih diisi. Halaman ini hanya menampilkan yang sudah tercatat, jadi belum ada pohon atau perencana level untuknya.',
+      'Lembar komunitas untuk artefak ini masih diisi. Peta menggambar setiap node yang dicantumkan lembar itu, sesuai urutannya, dan belum ada perencana level untuknya.',
     recordProgress: '{named} dari {rows} node bernama · {withCosts} dengan biaya level',
     recordTotals: 'Tercatat di lembar sejauh ini',
     recordStage: 'Tahap {n}',
@@ -598,6 +640,13 @@ const PACKS = Object.freeze({
     recordSource:
       'Data: lembar "{tab}" yang dicatat {credit}, dibaca {date}. Nama dan efek ditampilkan dalam bahasa Inggris seperti di lembar. Tanda hubung berarti level itu kosong di lembar.',
     recordBack: 'Buka {name}',
+    slotLocked: 'Terkunci',
+    slotType: 'Tipe: {type}',
+    typeMight: 'Might',
+    typeResistance: 'Resistance',
+    recordMapLabel: 'Peta node {name}',
+    recordMapHint:
+      'Ketuk node untuk melihat catatan lembar tentangnya. Node emas memakai lambang, node perak memakai batu jiwa.',
     playbookLink: 'Musim baru? Rencanakan petak pertamamu dengan Eden Playbook dari Thunder.',
   }),
   it: Object.freeze({
@@ -669,7 +718,7 @@ const PACKS = Object.freeze({
     slotSecond: 'Secondo artefatto della stagione',
     recordKicker: 'Nuovo questa stagione · dati parziali',
     recordIntro:
-      'Il foglio della community per questo artefatto è ancora in compilazione. Questa pagina mostra solo ciò che è registrato finora, quindi non c’è ancora un albero né un pianificatore dei livelli.',
+      'Il foglio della community per questo artefatto è ancora in compilazione. La mappa disegna ogni nodo elencato dal foglio, nel suo ordine, e non c’è ancora un pianificatore dei livelli.',
     recordProgress: '{named} nodi su {rows} con nome · {withCosts} con costi per livello',
     recordTotals: 'Registrato nel foglio finora',
     recordStage: 'Fase {n}',
@@ -683,6 +732,13 @@ const PACKS = Object.freeze({
     recordSource:
       'Dati: il foglio "{tab}" registrato da {credit}, letto il {date}. Nomi ed effetti sono in inglese, come nel foglio. Un trattino indica che il foglio lascia vuoto quel livello.',
     recordBack: 'Apri {name}',
+    slotLocked: 'Bloccato',
+    slotType: 'Tipo: {type}',
+    typeMight: 'Potenza',
+    typeResistance: 'Resistenza',
+    recordMapLabel: 'Mappa dei nodi: {name}',
+    recordMapHint:
+      'Tocca un nodo per vedere cosa registra il foglio. I nodi dorati costano emblemi, quelli argentati pietre dell’anima.',
     playbookLink: 'Nuova stagione? Pianifica le prime caselle con l’Eden Playbook di Thunder.',
   }),
   kr: Object.freeze({
@@ -753,7 +809,7 @@ const PACKS = Object.freeze({
     slotSecond: '이번 시즌 두 번째 아티팩트',
     recordKicker: '이번 시즌 신규 · 일부 데이터',
     recordIntro:
-      '이 아티팩트의 커뮤니티 시트는 아직 작성 중입니다. 이 페이지는 지금까지 기록된 내용만 보여주므로 아직 트리나 레벨 플래너가 없습니다.',
+      '이 아티팩트의 커뮤니티 시트는 아직 작성 중입니다. 지도는 시트에 나온 노드를 순서대로 그리며, 아직 레벨 플래너는 없습니다.',
     recordProgress: '노드 {rows}개 중 {named}개 이름 확인 · {withCosts}개 레벨 비용 기록',
     recordTotals: '지금까지 시트에 기록된 값',
     recordStage: '단계 {n}',
@@ -767,6 +823,13 @@ const PACKS = Object.freeze({
     recordSource:
       '데이터: {credit}님이 기록하는 "{tab}" 시트, {date}에 확인. 이름과 효과는 시트에 적힌 대로 영어로 표시됩니다. 대시는 시트에서 해당 레벨이 비어 있다는 뜻입니다.',
     recordBack: '{name} 열기',
+    slotLocked: '잠김',
+    slotType: '유형: {type}',
+    typeMight: '위력',
+    typeResistance: '저항',
+    recordMapLabel: '{name} 노드 지도',
+    recordMapHint:
+      '노드를 누르면 시트에 기록된 내용을 볼 수 있습니다. 금색 노드는 엠블럼, 은색 노드는 영혼석이 듭니다.',
     playbookLink: '새 시즌인가요? Thunder의 Eden Playbook으로 첫 타일을 계획하세요.',
   }),
   pt: Object.freeze({
@@ -838,7 +901,7 @@ const PACKS = Object.freeze({
     slotSecond: 'Segundo artefato da temporada',
     recordKicker: 'Novo nesta temporada · dados parciais',
     recordIntro:
-      'A planilha da comunidade para este artefato ainda está sendo preenchida. Esta página mostra apenas o que foi registrado até agora, então ainda não há árvore nem planejador de níveis.',
+      'A planilha da comunidade para este artefato ainda está sendo preenchida. O mapa desenha cada nó listado na planilha, na ordem dela, e ainda não há planejador de níveis.',
     recordProgress: '{named} de {rows} nós com nome · {withCosts} com custos por nível',
     recordTotals: 'Registrado na planilha até agora',
     recordStage: 'Etapa {n}',
@@ -852,6 +915,13 @@ const PACKS = Object.freeze({
     recordSource:
       'Dados: a planilha "{tab}" registrada por {credit}, lida em {date}. Nomes e efeitos aparecem em inglês, como na planilha. Um traço indica que a planilha deixa esse nível em branco.',
     recordBack: 'Abrir {name}',
+    slotLocked: 'Bloqueado',
+    slotType: 'Tipo: {type}',
+    typeMight: 'Poder',
+    typeResistance: 'Resistência',
+    recordMapLabel: 'Mapa de nós de {name}',
+    recordMapHint:
+      'Toque em um nó para ver o que a planilha registra sobre ele. Nós dourados custam emblemas, prateados custam pedras da alma.',
     playbookLink:
       'Nova temporada? Planeje seus primeiros quadrados com o Eden Playbook do Thunder.',
   }),
@@ -924,7 +994,7 @@ const PACKS = Object.freeze({
     slotSecond: 'Второй артефакт сезона',
     recordKicker: 'Новое в этом сезоне · частичные данные',
     recordIntro:
-      'Таблица сообщества для этого артефакта ещё заполняется. Здесь показано только то, что в ней уже записано, поэтому дерева и планировщика уровней пока нет.',
+      'Таблица сообщества для этого артефакта ещё заполняется. Карта показывает каждый узел из таблицы в её порядке, а планировщика уровней пока нет.',
     recordProgress: 'Названо узлов: {named} из {rows} · со стоимостью уровней: {withCosts}',
     recordTotals: 'Записано в таблице на сейчас',
     recordStage: 'Этап {n}',
@@ -938,6 +1008,13 @@ const PACKS = Object.freeze({
     recordSource:
       'Данные: таблица «{tab}», которую ведёт {credit}, прочитано {date}. Названия и эффекты показаны на английском, как в таблице. Прочерк значит, что уровень в таблице пуст.',
     recordBack: 'Открыть {name}',
+    slotLocked: 'Закрыто',
+    slotType: 'Тип: {type}',
+    typeMight: 'Мощь',
+    typeResistance: 'Сопротивление',
+    recordMapLabel: 'Карта узлов: {name}',
+    recordMapHint:
+      'Нажмите на узел, чтобы увидеть, что о нём записано в таблице. Золотые узлы стоят эмблемы, серебряные — камни души.',
     playbookLink: 'Новый сезон? Спланируйте первые клетки по Eden Playbook от Thunder.',
   }),
   tr: Object.freeze({
@@ -1009,7 +1086,7 @@ const PACKS = Object.freeze({
     slotSecond: 'Bu sezonun ikinci eseri',
     recordKicker: 'Bu sezon yeni · kısmi veri',
     recordIntro:
-      'Bu eserin topluluk tablosu hâlâ dolduruluyor. Bu sayfa yalnızca şimdiye kadar kaydedilenleri gösterir, bu yüzden henüz ağaç veya seviye planlayıcısı yok.',
+      'Bu eserin topluluk tablosu hâlâ dolduruluyor. Harita, tablonun listelediği her düğümü kendi sırasıyla çizer; henüz seviye planlayıcısı yok.',
     recordProgress:
       '{rows} düğümden {named} tanesi adlı · {withCosts} tanesinde seviye maliyeti var',
     recordTotals: 'Tabloda şimdiye kadar kaydedilen',
@@ -1024,6 +1101,13 @@ const PACKS = Object.freeze({
     recordSource:
       'Veri: {credit} tarafından tutulan "{tab}" tablosu, {date} tarihinde okundu. Adlar ve etkiler tablodaki gibi İngilizce gösterilir. Tire, tabloda o seviyenin boş olduğu anlamına gelir.',
     recordBack: '{name} aç',
+    slotLocked: 'Kilitli',
+    slotType: 'Tür: {type}',
+    typeMight: 'Güç',
+    typeResistance: 'Direnç',
+    recordMapLabel: '{name} düğüm haritası',
+    recordMapHint:
+      'Tablonun bir düğüm için ne kaydettiğini görmek için ona dokun. Altın düğümler amblem, gümüş düğümler ruh taşı ister.',
     playbookLink: "Yeni sezon mu? İlk karelerini Thunder'ın Eden Playbook rehberiyle planla.",
   }),
   zh: Object.freeze({
@@ -1093,7 +1177,7 @@ const PACKS = Object.freeze({
     slotSecond: '本赛季第二件神器',
     recordKicker: '本赛季新增 · 部分数据',
     recordIntro:
-      '这件神器的社区表格仍在填写中。本页只显示目前已记录的内容，因此暂时没有树状图或等级规划。',
+      '这件神器的社区表格仍在填写中。地图按表格顺序画出其中列出的每个节点，暂时没有等级规划。',
     recordProgress: '{rows} 个节点中 {named} 个已命名 · {withCosts} 个有等级消耗',
     recordTotals: '表格目前记录的数值',
     recordStage: '阶段 {n}',
@@ -1107,6 +1191,12 @@ const PACKS = Object.freeze({
     recordSource:
       '数据：{credit} 记录的“{tab}”表格，读取于 {date}。名称和效果按表格原文以英文显示。短横表示表格中该等级为空。',
     recordBack: '打开 {name}',
+    slotLocked: '未解锁',
+    slotType: '类型：{type}',
+    typeMight: '威力',
+    typeResistance: '抗性',
+    recordMapLabel: '{name} 节点图',
+    recordMapHint: '点击节点查看表格对它的记录。金色节点消耗徽章，银色节点消耗灵魂石。',
     playbookLink: '新赛季？用 Thunder 的 Eden Playbook 规划你的第一批地块。',
   }),
 });

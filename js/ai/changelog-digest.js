@@ -1,10 +1,21 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.0";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.1";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "17.0.1",
+    "date": "2026-12-14",
+    "highlights": [
+      "Royal Institute has its own tab now, next to Research, so the regular research list no longer has it mixed in. This also fixes the Show/Hide button that didn't work: the button is gone, because the tab itself is how you open and leave the Royal Institute.",
+      "Royal Institute is drawn like the game's Royal Tech screen: a golden ring with the four sections as cards around a glowing orb (each with its % done), the two books as cards underneath, and each section as a map of round nodes on a starry background instead of a table. Tap a nod…",
+      "Artifacts look more like the game's artifact screen: five round slots at the top (Sword of Judgment with how much you've built, Shield of Trial, and three locked slots) with a gold banner naming the open artifact and its type.",
+      "Shield of Trial is now a node map instead of a table: each stage's emblem node sits on the centre line with its soulstone nodes fanned out beside it, and tapping a node shows what the sheet records for it (name, effect, permanent attribute, cost by level and notes). Nodes the sh…",
+      "Everything new is translated into all 13 languages."
+    ]
+  },
   {
     "version": "17.0.0",
     "date": "2026-12-14",
@@ -80,15 +91,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
     "date": "2026-12-11",
     "highlights": [
       "Competition #13 registration no longer asks the Eden roles, troops and heroes questions or the Epic Showdown times. Instead it asks which hours suit you to join building hits, from +0 to +23 game time; pick as many as you like. The new question is translated in every language, a…"
-    ]
-  },
-  {
-    "version": "16.7.4",
-    "date": "2026-12-11",
-    "highlights": [
-      "Competition #13 registration uses the new Eden + Competition form: it asks your preferred and second Eden role, availability, level 50 heroes, T9 troop types and ready speed heroes, and leaves out the dead-troops section, since no fighting has happened before Eden.",
-      "Hero portraits that were hosted on an outside image site (26 heroes, including Hunk, Sakura, Beowulf, Lancelot and Valkyrie) now load from the toolkit itself, so the hero picker no longer shows blank tiles when that site is slow or unreachable.",
-      "Dragonite has a clear icon in the Dragon Master calculator, the VtsScore admin export and the PDFs, replacing a picture cut from the edge of a screenshot."
     ]
   }
 ].map((release) =>

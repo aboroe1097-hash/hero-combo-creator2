@@ -2101,6 +2101,7 @@ const it = {
   tabClassDevelopment: 'Sviluppo classe',
   hubPdfsTab: 'PDF',
   hubBuildingsTab: 'Edifici',
+  hubRoyalTab: 'Istituto Reale',
   hubClassRoadmapTab: 'Percorsi',
   youtubeChoosePlaylist: 'Scegli una playlist',
   youtubeFeatured: 'Playlist in primo piano',

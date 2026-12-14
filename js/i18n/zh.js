@@ -1884,6 +1884,7 @@ const zh = {
   tabClassDevelopment: '职业发展中心',
   hubPdfsTab: 'PDF 文档',
   hubBuildingsTab: '建筑',
+  hubRoyalTab: '皇家研究院',
   hubClassRoadmapTab: '路线图',
   youtubeChoosePlaylist: '选择一个播放列表',
   youtubeFeatured: '精选播放列表',

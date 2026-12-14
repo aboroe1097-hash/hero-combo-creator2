@@ -1953,6 +1953,7 @@ const pt = {
   tabClassDevelopment: 'Desenvolvimento de classe',
   hubPdfsTab: 'PDFs',
   hubBuildingsTab: 'Edifícios',
+  hubRoyalTab: 'Instituto Real',
   hubClassRoadmapTab: 'Roteiros',
   youtubeChoosePlaylist: 'Escolha uma playlist',
   youtubeFeatured: 'Playlist em destaque',

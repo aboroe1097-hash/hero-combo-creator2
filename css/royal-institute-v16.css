@@ -1,26 +1,38 @@
-/* Royal Institute panel (Research tab), js/royal-institute.js.
-   Classic uses the Research workspace's Frost & Flame tokens (--rv-*), which
-   #researchSection defines for dark and light themes. The Panelo look swaps
-   them for the flat Panelo tokens at the end of the file. */
+/* Royal Institute (its own Research & Towers sub-tab), js/royal-institute.js.
+   The panel uses the Research workspace's Frost & Flame colours for dark and
+   light themes; the Panelo look swaps them for the flat Panelo tokens further
+   down. The stage (the orb with the section cards and the book cards) and the
+   node maps are drawn like the game's Royal Tech screens, dark and gold in
+   every theme. */
 
 .ri-host {
-  --ri-surface: var(--rv-surface, rgba(17, 27, 45, 0.78));
-  --ri-surface-soft: var(--rv-surface-soft, rgba(255, 255, 255, 0.045));
-  --ri-border: var(--rv-border, rgba(183, 218, 255, 0.15));
-  --ri-border-strong: var(--rv-border-strong, rgba(125, 211, 252, 0.36));
-  --ri-text: var(--rv-text, #eef5ff);
-  --ri-muted: var(--rv-muted, #9fb0c9);
-  --ri-accent: var(--rv-ice-strong, #38bdf8);
+  --ri-surface: rgba(17, 27, 45, 0.78);
+  --ri-surface-soft: rgba(255, 255, 255, 0.045);
+  --ri-border: rgba(183, 218, 255, 0.15);
+  --ri-border-strong: rgba(125, 211, 252, 0.36);
+  --ri-text: #eef5ff;
+  --ri-muted: #9fb0c9;
+  --ri-accent: #38bdf8;
   --ri-accent-soft: rgba(56, 189, 248, 0.14);
   --ri-gold: #f4cb4d;
-  --ri-success: var(--rv-success, #5eead4);
-  --ri-radius: var(--rv-radius, 18px);
+  --ri-success: #5eead4;
+  --ri-radius: 18px;
+  /* Game stage colours, the same in every theme. */
+  --ri-stage-gold: #d8b25a;
+  --ri-stage-gold-soft: rgba(216, 178, 90, 0.45);
+  --ri-stage-ink: #f3ead2;
   --ri-section-radius: 16px;
-  margin: 0 0 18px;
+  margin: 0;
   color: var(--ri-text);
 }
 
 [data-theme='light'] .ri-host {
+  --ri-surface: rgba(255, 255, 255, 0.86);
+  --ri-surface-soft: rgba(10, 38, 68, 0.04);
+  --ri-border: rgba(25, 73, 112, 0.16);
+  --ri-border-strong: rgba(2, 132, 199, 0.32);
+  --ri-text: #10243b;
+  --ri-muted: #526a84;
   --ri-accent: #0e7490;
   --ri-accent-soft: rgba(14, 116, 144, 0.1);
   --ri-gold: #9a6809;
@@ -107,78 +119,10 @@
   line-height: 1.45;
 }
 
-.ri-toggle {
-  flex: 0 0 auto;
-}
-
 .ri-body {
   display: grid;
   gap: 12px;
   margin-top: 14px;
-}
-
-.ri-books {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 8px;
-}
-
-.ri-host .ri-book-tab {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 4px 10px;
-  min-height: 64px;
-  border-radius: 14px;
-  padding: 10px 14px;
-  text-align: start;
-}
-
-.ri-book-name {
-  font-size: 1rem;
-  font-weight: 800;
-}
-
-.ri-book-meta {
-  grid-column: 1;
-  color: var(--ri-muted);
-  font-size: 0.76rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.ri-book-bar {
-  grid-column: 1 / -1;
-  height: 4px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: var(--ri-border);
-}
-
-.ri-book-bar span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--ri-accent);
-}
-
-.ri-book-tab small {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  color: var(--ri-muted);
-  font-size: 0.95rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-
-.ri-host .ri-book-tab.is-active {
-  border-color: var(--ri-accent);
-  background: var(--ri-accent-soft);
-  box-shadow: inset 0 0 0 1px var(--ri-accent);
-}
-
-.ri-host .ri-book-tab.is-active small {
-  color: var(--ri-accent);
 }
 
 .ri-summary {
@@ -257,36 +201,6 @@
   color: var(--ri-muted);
 }
 
-/* Section switcher: one chip per section, plus "All sections". */
-.ri-section-nav {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  padding: 2px 2px 6px;
-  scrollbar-width: thin;
-}
-
-.ri-host .ri-chip {
-  flex: 0 0 auto;
-  min-height: 34px;
-  border-radius: 999px;
-  padding: 2px 14px;
-  font-size: 0.82rem;
-  white-space: nowrap;
-}
-
-.ri-chip small {
-  margin-inline-start: 4px;
-  color: var(--ri-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.ri-host .ri-chip.is-active {
-  border-color: var(--ri-accent);
-  background: var(--ri-accent-soft);
-  color: var(--ri-accent);
-}
-
 .ri-sections.is-single {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -338,23 +252,16 @@
   font-size: 0.78rem;
 }
 
-.ri-nodes {
-  display: grid;
-  gap: 4px;
-}
-
 .ri-node {
   display: grid;
   grid-template-columns: 26px minmax(0, 1fr) auto minmax(92px, auto);
   align-items: center;
   gap: 8px;
+  border: 1px solid var(--ri-border-strong);
   /* Concentric with the section: its radius minus the 10px inset. */
   border-radius: max(4px, calc(var(--ri-section-radius) - 10px));
-  padding: 6px 4px;
-}
-
-.ri-node:nth-child(odd) {
-  background: var(--ri-surface-soft);
+  background: var(--ri-surface);
+  padding: 10px;
 }
 
 .ri-node-number {
@@ -471,8 +378,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ri-host button {
+  .ri-host button,
+  .ri-host .ri-map-node,
+  .ri-host .ri-orbit-card {
     transition: none;
+  }
+
+  .ri-orb::before {
+    animation: none;
   }
 }
 
@@ -499,19 +412,11 @@
   border-radius: var(--pn-r-md);
 }
 
-:root[data-ui-style='panelo'] .ri-host .ri-chip {
-  border-radius: 999px;
-}
-
-:root[data-ui-style='panelo'] .ri-host .ri-book-tab.is-active {
-  box-shadow: none;
-}
-
 :root[data-ui-style='panelo'] .ri-section,
 :root[data-ui-style='panelo'] .ri-stat,
 :root[data-ui-style='panelo'] .ri-sss,
 :root[data-ui-style='panelo'] .ri-sss-card,
-:root[data-ui-style='panelo'] .ri-host .ri-book-tab {
+:root[data-ui-style='panelo'] .ri-node {
   border-radius: var(--pn-r-lg);
 }
 
@@ -622,4 +527,458 @@
   color: var(--ri-accent, inherit);
   font-size: 0.8rem;
   font-weight: 700;
+}
+
+/* ---- Game stage: the orb with the book's section cards, then the books ---- */
+.ri-stage {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  overflow: hidden;
+  border: 1px solid var(--ri-stage-gold-soft);
+  border-radius: var(--ri-section-radius);
+  color: var(--ri-stage-ink);
+  background:
+    radial-gradient(1px 1px at 12% 18%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 78% 12%, #fff 60%, transparent),
+    radial-gradient(1.5px 1.5px at 64% 70%, #dbeafe 60%, transparent),
+    radial-gradient(1px 1px at 30% 82%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 90% 55%, #e9d5ff 60%, transparent),
+    radial-gradient(420px 260px at 50% 38%, rgba(76, 64, 160, 0.38), transparent 70%),
+    linear-gradient(180deg, #1a1410, #0d0c14 55%, #171009);
+  padding: 14px 12px 0;
+}
+
+.ri-counter {
+  display: flex;
+  align-items: baseline;
+  justify-self: center;
+  gap: 10px;
+  min-width: min(100%, 240px);
+  justify-content: center;
+  border: 1px solid var(--ri-stage-gold);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #3a2a17, #1d150c);
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(216, 178, 90, 0.18);
+  padding: 4px 18px;
+}
+
+.ri-counter span {
+  color: rgba(243, 234, 210, 0.72);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ri-counter strong {
+  color: #fbe7a7;
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ri-orrery {
+  position: relative;
+  width: min(100%, 540px);
+  aspect-ratio: 1 / 0.82;
+  justify-self: center;
+}
+
+.ri-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.ri-ring-outer {
+  width: 92%;
+  height: 74%;
+  border: 6px solid #a8802f;
+  box-shadow:
+    inset 0 0 0 2px #e6c574,
+    0 0 0 2px #5c4214,
+    0 6px 24px rgba(0, 0, 0, 0.55);
+}
+
+.ri-ring-inner {
+  width: 56%;
+  height: 44%;
+  border: 4px solid #c99c3f;
+  background:
+    radial-gradient(1px 1px at 30% 40%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 70% 30%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 60% 70%, #fff 60%, transparent),
+    radial-gradient(circle, #3b3fd1 0%, #1e1b7a 45%, #0d0b3a 80%);
+  box-shadow:
+    inset 0 0 0 2px #f1d58a,
+    inset 0 0 30px rgba(0, 0, 0, 0.6);
+}
+
+.ri-orb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 17%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #f2fdff 0%,
+    #9be6ff 22%,
+    #3aa3e8 52%,
+    #164a9c 78%,
+    #0b2a63 100%
+  );
+  box-shadow:
+    0 0 0 3px #c99c3f,
+    0 0 26px rgba(125, 211, 252, 0.75);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* The glow breathes on its own layer, by opacity only, so it never repaints. */
+.ri-orb::before {
+  position: absolute;
+  inset: -22%;
+  border-radius: 50%;
+  /* Clear over the orb itself (its edge is at 69% of this layer's radius). */
+  background: radial-gradient(
+    closest-side,
+    transparent 66%,
+    rgba(125, 211, 252, 0.6) 72%,
+    transparent 100%
+  );
+  content: '';
+  opacity: 0.45;
+  animation: ri-orb-glow 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes ri-orb-glow {
+  to {
+    opacity: 1;
+  }
+}
+
+.ri-host .ri-orbit-card {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  width: clamp(78px, 22%, 118px);
+  min-height: clamp(96px, 26%, 138px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 8px;
+  color: #eef4ff;
+  background: linear-gradient(165deg, #6d8fc4 0%, #3c5a8f 55%, #243b66 100%);
+  box-shadow:
+    inset 0 0 0 3px rgba(18, 34, 64, 0.55),
+    0 8px 18px rgba(0, 0, 0, 0.45);
+  padding: 8px 6px;
+  text-align: center;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+
+.ri-host .ri-orbit-card:nth-of-type(even) {
+  transform: translate(-50%, -50%) rotate(4deg);
+}
+
+.ri-host .ri-orbit-card:hover:not(:disabled) {
+  border-color: #fbe7a7;
+}
+
+.ri-host .ri-orbit-card.is-active {
+  border-color: #fbe7a7;
+  box-shadow:
+    inset 0 0 0 3px rgba(18, 34, 64, 0.55),
+    0 0 0 2px var(--ri-stage-gold),
+    0 0 22px rgba(244, 203, 77, 0.55);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.ri-orbit-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 2px solid rgba(214, 228, 255, 0.55);
+  border-radius: 50%;
+  background: rgba(14, 28, 56, 0.45);
+}
+
+.ri-orbit-icon svg,
+.ri-book-emblem svg,
+.ri-map-disc svg {
+  width: 60%;
+  height: 60%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ri-orbit-name {
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.ri-orbit-card small {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  display: grid;
+  min-width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  color: #fff;
+  background: #1b1d24;
+  font-size: 0.66rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+[dir='rtl'] .ri-orbit-card small {
+  right: auto;
+  left: -10px;
+}
+
+/* Book cards along the bottom tray, like the game's research lines. */
+.ri-books {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 -12px;
+  border-top: 1px solid var(--ri-stage-gold-soft);
+  background: linear-gradient(180deg, #4a3818, #2a1f10);
+  padding: 14px 12px;
+}
+
+.ri-host .ri-book-tab {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  width: 128px;
+  min-height: 168px;
+  border: 2px solid #c9a24b;
+  border-radius: 46px 46px 8px 8px;
+  color: #fbf3dc;
+  background:
+    radial-gradient(1px 1px at 30% 70%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 70% 80%, #fff 60%, transparent),
+    linear-gradient(180deg, #5b3f9c 0%, #34246b 60%, #1f1640 100%);
+  box-shadow: inset 0 0 0 3px rgba(20, 12, 40, 0.6);
+  padding: 14px 8px 10px;
+  text-align: center;
+}
+
+.ri-host .ri-book-tab.is-active {
+  border-color: #f0a060;
+  box-shadow:
+    inset 0 0 0 3px rgba(20, 12, 40, 0.6),
+    0 0 0 2px #f08a4b,
+    0 0 20px rgba(240, 138, 75, 0.55);
+}
+
+.ri-book-emblem {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  color: #f4cb4d;
+}
+
+.ri-book-name {
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.ri-book-meta {
+  color: rgba(251, 243, 220, 0.75);
+  font-size: 0.68rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ri-book-bar {
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.ri-book-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #f4cb4d;
+}
+
+.ri-book-tab small {
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Node map: one section drawn as a constellation on a starfield ---- */
+.ri-map {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  height: var(--ri-map-height, 600px);
+  justify-self: center;
+  overflow: hidden;
+  border: 1px solid rgba(140, 150, 200, 0.25);
+  border-radius: 12px;
+  background:
+    radial-gradient(1px 1px at 8% 12%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 42% 6%, #fff 60%, transparent),
+    radial-gradient(1.5px 1.5px at 88% 22%, #c7d2fe 60%, transparent),
+    radial-gradient(1px 1px at 20% 48%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 70% 58%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 52% 88%, #e9d5ff 60%, transparent),
+    radial-gradient(1px 1px at 92% 82%, #fff 60%, transparent),
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      transparent 0 118px,
+      rgba(170, 180, 220, 0.08) 119px 120px
+    ),
+    radial-gradient(380px 300px at 60% 30%, rgba(88, 80, 160, 0.35), transparent 70%),
+    linear-gradient(180deg, #121426, #0a0b16);
+}
+
+.ri-map-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ri-map-links line {
+  stroke: rgba(196, 204, 224, 0.42);
+  stroke-width: 4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.ri-map-links line.is-lit {
+  stroke: #e9c46a;
+}
+
+.ri-host .ri-map-node {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-height: 0;
+  border: 0;
+  background: none;
+  padding: 0;
+  transform: translate(-50%, -38%);
+  transition: transform 0.15s;
+}
+
+.ri-host .ri-map-node:hover:not(:disabled) {
+  transform: translate(-50%, -38%) scale(1.08);
+}
+
+.ri-map-disc {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 2px solid #2b303d;
+  border-radius: 50%;
+  color: #20242f;
+  background: radial-gradient(circle at 38% 32%, #ffffff, #b8bfcc 55%, #5c6372);
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.28),
+    0 4px 10px rgba(0, 0, 0, 0.55);
+}
+
+.ri-map-node.is-milestone .ri-map-disc {
+  width: 52px;
+  height: 52px;
+  border-radius: 6px;
+  background: linear-gradient(160deg, #e4e7ee, #8a91a0 60%, #4b5160);
+}
+
+.ri-map-node.is-progress .ri-map-disc {
+  box-shadow:
+    0 0 0 2px #7dd3fc,
+    0 0 16px rgba(125, 211, 252, 0.65);
+}
+
+.ri-map-node.is-maxed .ri-map-disc {
+  border-color: #6b4a10;
+  color: #3b2706;
+  background: radial-gradient(circle at 38% 32%, #fff6d0, #f4cb4d 55%, #9a6809);
+  box-shadow:
+    0 0 0 2px #f8dc8a,
+    0 0 16px rgba(244, 203, 77, 0.6);
+}
+
+.ri-map-node.is-sss-short .ri-map-disc {
+  outline: 2px dashed #f4cb4d;
+  outline-offset: 3px;
+}
+
+.ri-host .ri-map-node.is-selected .ri-map-disc {
+  outline: 3px solid #fbe7a7;
+  outline-offset: 3px;
+}
+
+.ri-map-level {
+  color: #f1f4fa;
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px #000;
+}
+
+@media (max-width: 520px) {
+  .ri-map-disc {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ri-map-node.is-milestone .ri-map-disc {
+    width: 44px;
+    height: 44px;
+  }
+
+  .ri-orbit-name {
+    font-size: 0.64rem;
+  }
+
+  .ri-orbit-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .ri-host .ri-book-tab {
+    width: 112px;
+    min-height: 150px;
+  }
 }
