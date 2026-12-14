@@ -187,7 +187,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 34152 since 16.7.11: the Eden Season Strategy release measures 34,147.9 KiB.
   // 34236 since 16.7.12: the wider Panelo look and Admin sidebar measure 34,231.6 KiB.
   // 34326 since 17.0.0: the season-start release measures 34,322.3 KiB in CI.
-  assert.match(sizeCheck, /totalDeployBytes: 34326 \* 1024/);
+  // 34351 since 17.0.1: the Royal Tech and artifact game-style screens measure 34,346.9 KiB in CI.
+  assert.match(sizeCheck, /totalDeployBytes: 34351 \* 1024/);
   // 736 since the 2027 signup revival: sharing js/all-star-boh-model.js between
   // the member route, the admin dashboard and the AI public-data adapter emits
   // two chunks no single route owned before (measured 733 files, three spare).

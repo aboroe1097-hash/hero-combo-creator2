@@ -416,7 +416,9 @@ const LIMITS = {
   // 34,231.6 KiB. Retain ~4 KiB.
   // 17.0.0 (Royal Institute with book cards, SSS board and section switcher,
   // Shield of Trial, artifact rail): 34,322.3 KiB in CI. Retain ~4 KiB.
-  totalDeployBytes: 34326 * 1024,
+  // 17.0.1 (Royal Institute tab, Royal Tech node maps, Shield of Trial map,
+  // five-slot artifact rail): 34,346.9 KiB in CI. Retain ~4 KiB.
+  totalDeployBytes: 34351 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.
