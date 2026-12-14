@@ -335,6 +335,10 @@ test('mobile command header stays compact and the fixed navigation exposes More'
 });
 
 const visualViewports = [mobileHeaderViewports[0], { name: 'desktop', width: 1280, height: 800 }];
+// The release number the header-nav-*.png baselines were captured with. The
+// header test writes it into the version ribbon so a release does not move
+// the header items beside the ribbon. Change it only when recapturing them.
+const HEADER_BASELINE_VERSION = '16.7.12';
 const headerViewports = [mobileHeaderViewports[0], mobileHeaderViewports[1], visualViewports[1]];
 
 const visualSurfaces = [
@@ -1014,6 +1018,16 @@ test.describe('visual regression', () => {
       // baseline goes stale on every single release — it sat at v15.0.13 while
       // the app shipped 16.0.0. Mask the whole pill rather than just its text:
       // the string width changes between versions, so the pill edge moves too.
+      // The mask alone does not stop the header items beside the pill from
+      // moving when the version string gets shorter or longer (16.7.12 to
+      // 17.0.0 shifted them by a few pixels), so pin the ribbon's version to
+      // the one the baselines were captured with before taking the picture.
+      await page.locator('#betaNote').evaluate((ribbon, version) => {
+        const walker = document.createTreeWalker(ribbon, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          node.textContent = node.textContent.replace(/\d+\.\d+\.\d+/, version);
+        }
+      }, HEADER_BASELINE_VERSION);
       await expectVisualSnapshot(page, '.command-header', `header-nav-${viewport.name}.png`, {
         mask: [page.locator('#betaNote')],
       });
