@@ -21,6 +21,7 @@ import { resolveRoyalInstituteLocale, royalInstituteText } from './i18n/royal-in
 import { formatLocaleNumber } from './locale-format.js';
 import { currentLanguage } from './state.js';
 import { escapeHtml } from './utils.js';
+import { swapPanel } from './fx/view-swap.js';
 import '../css/royal-institute-v16.css';
 
 const BOOK_KEY = 'vts_royal_institute_book_v1';
@@ -294,7 +295,8 @@ function bind() {
     if (action === 'book') {
       bookId = getRoyalInstituteBook(button.dataset.riBook).id;
       writeStorage(BOOK_KEY, bookId);
-      renderKeepingFocus(`[data-ri-book="${CSS.escape(bookId)}"]`);
+      // Crossfade the old and new book instead of snapping between them.
+      swapPanel(host, () => renderKeepingFocus(`[data-ri-book="${CSS.escape(bookId)}"]`));
       return;
     }
     if (action === 'step') {
@@ -332,8 +334,10 @@ function bind() {
       const target = button.dataset.riSection || 'all';
       sectionView = { ...sectionView, [book.id]: target };
       writeStorage(SECTION_KEY, JSON.stringify(sectionView));
-      renderKeepingFocus(
-        `[data-ri-action="show-section"][data-ri-section="${CSS.escape(target)}"]`
+      swapPanel(host, () =>
+        renderKeepingFocus(
+          `[data-ri-action="show-section"][data-ri-section="${CSS.escape(target)}"]`
+        )
       );
       return;
     }
