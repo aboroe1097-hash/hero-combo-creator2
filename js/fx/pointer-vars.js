@@ -15,6 +15,12 @@
  * module clears whatever it wrote and stops scheduling work, so no rect is read
  * and no custom property is touched. No framework, no imports, no console
  * output; only CSS custom properties are written, so it is CSP-safe.
+ *
+ * `createSmoother(x, y)` (17.0.4, optional) eases the written values toward
+ * the pointer instead of snapping: it returns `{ set(x, y), read() }`, where
+ * read() gives `{ x, y, done }`. Follow-up frames only write the eased values
+ * (no rect read) and stop as soon as `done` is true or decoration is no longer
+ * allowed. Without it the module behaves exactly as before.
  */
 
 const DEFAULT_VAR_NAMES = ['--mx', '--my'];
@@ -44,6 +50,8 @@ export function createPointerVars(options = {}) {
   const [xVarName, yVarName] = activeVarNames;
   const shouldDecorate =
     typeof options.shouldDecorate === 'function' ? options.shouldDecorate : () => true;
+  const createSmoother =
+    typeof options.createSmoother === 'function' ? options.createSmoother : null;
 
   const view = resolveView(root);
   const scheduleFrame =
@@ -68,6 +76,9 @@ export function createPointerVars(options = {}) {
   let settlePending = false;
   let frameId = 0;
   let framePending = false;
+  let smoother = null;
+  let followId = 0;
+  let followPending = false;
   let disposed = false;
 
   // `pointerleave` never reaches a document-level listener, so the card that
@@ -90,7 +101,48 @@ export function createPointerVars(options = {}) {
     element.removeEventListener('pointercancel', handlePointerEnd);
   }
 
+  function cancelFollow() {
+    smoother = null;
+    if (!followPending) return;
+    followPending = false;
+    cancelFrame(followId);
+    followId = 0;
+  }
+
+  function writeVars(element, mx, my) {
+    const style = element?.style;
+    if (!style || typeof style.setProperty !== 'function') return;
+    if (xVarName) style.setProperty(xVarName, mx.toFixed(2));
+    if (yVarName) style.setProperty(yVarName, my.toFixed(2));
+  }
+
+  function writeSmoothed() {
+    if (!activeElement || !smoother) return;
+    const { x, y, done } = smoother.read();
+    writeVars(activeElement, clampPercent(x), clampPercent(y));
+    if (!done) armFollow();
+  }
+
+  function runFollow() {
+    followId = 0;
+    followPending = false;
+    if (disposed || !activeElement || !smoother) return;
+    if (!shouldDecorate()) {
+      clearActive();
+      unbindLeave();
+      return;
+    }
+    writeSmoothed();
+  }
+
+  function armFollow() {
+    if (followPending || disposed) return;
+    followPending = true;
+    followId = scheduleFrame(runFollow);
+  }
+
   function clearActive() {
+    cancelFollow();
     const element = activeElement;
     activeElement = null;
     const style = element?.style;
@@ -141,14 +193,21 @@ export function createPointerVars(options = {}) {
 
     const mx = clampPercent(((clientX - rect.left) / rect.width) * 100);
     const my = clampPercent(((clientY - rect.top) / rect.height) * 100);
-    if (element !== activeElement) clearActive();
+    if (element !== activeElement) {
+      clearActive();
+      // A new card's glow starts from its centre (the stylesheet default)
+      // and eases to the pointer.
+      if (createSmoother) smoother = createSmoother(50, 50);
+    }
     activeElement = element;
     bindLeave(element);
 
-    const style = element.style;
-    if (!style || typeof style.setProperty !== 'function') return;
-    if (xVarName) style.setProperty(xVarName, mx.toFixed(2));
-    if (yVarName) style.setProperty(yVarName, my.toFixed(2));
+    if (smoother) {
+      smoother.set(mx, my);
+      writeSmoothed();
+      return;
+    }
+    writeVars(element, mx, my);
   }
 
   function armFrame() {

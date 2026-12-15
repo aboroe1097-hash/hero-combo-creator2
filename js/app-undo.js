@@ -1,7 +1,8 @@
 import { currentLanguage, undoLastAction } from './state.js';
 import { comboToolsText } from './i18n/combo-tools/index.js';
+import { appendToast, scheduleToastDismiss } from './utils.js';
 
-let undoToastTimer = 0;
+let cancelUndoDismiss = null;
 
 export function initUndoToasts() {
   if (document.documentElement.dataset.undoToastsWired === '1') return;
@@ -41,11 +42,8 @@ export function initUndoToasts() {
         toast.remove();
       }
     });
-    container.appendChild(toast);
-    clearTimeout(undoToastTimer);
-    undoToastTimer = window.setTimeout(() => {
-      toast.style.animation = 'toast-in 0.3s ease reverse both';
-      window.setTimeout(() => toast.remove(), 300);
-    }, 8000);
+    appendToast(container, toast);
+    cancelUndoDismiss?.();
+    cancelUndoDismiss = scheduleToastDismiss(toast, 8000);
   });
 }

@@ -1,6 +1,7 @@
 // Shared utilities
 import { translations } from './translations.js';
 import { currentLanguage } from './state.js';
+import { scheduleToastDismiss as scheduleToastTimer } from './fx/toast-timer.js';
 
 export {
   APP_LOCALE_MAP,
@@ -45,6 +46,48 @@ export function debounce(fn, wait = 180) {
   };
 }
 
+// Toast spring motion (17.0.4) loads after boot so it never delays the first
+// paint. Until it arrives, or when it cannot load, toasts use the stylesheet's
+// plain fade exactly as before.
+let toastMotion = null;
+let toastMotionRequested = false;
+
+function requestToastMotion() {
+  if (toastMotionRequested) return;
+  toastMotionRequested = true;
+  import('./fx/interface-polish.js').then(
+    (module) => {
+      toastMotion = module;
+    },
+    () => {}
+  );
+}
+
+function prepareToastContainer(container) {
+  // Toasts are status messages: let assistive technology announce them
+  // without moving focus. Pages can still set their own role.
+  if (!container.hasAttribute('role')) container.setAttribute('role', 'status');
+  if (!container.hasAttribute('aria-live')) container.setAttribute('aria-live', 'polite');
+}
+
+export function dismissToast(toast) {
+  if (!toast?.isConnected) return;
+  if (toastMotion?.leaveToast(toast)) return;
+  toast.style.animation = 'toast-in 0.3s ease reverse both';
+  window.setTimeout(() => toast.remove(), 300);
+}
+
+// The dismiss countdown pauses while a toast is hovered or focused.
+export function scheduleToastDismiss(toast, duration) {
+  return scheduleToastTimer(toast, duration, dismissToast);
+}
+
+export function appendToast(container, toast) {
+  prepareToastContainer(container);
+  if (toastMotion) toastMotion.addToast(container, toast);
+  else container.appendChild(toast);
+}
+
 export function installShowToast() {
   window.showToast = function showToast(msg, type = 'info', duration = 3000) {
     const container = document.getElementById('toastContainer');
@@ -52,12 +95,14 @@ export function installShowToast() {
     const toast = document.createElement('div');
     toast.className = `toast ${cssToken(type, 'info')}`;
     toast.textContent = msg;
-    container.appendChild(toast);
-    window.setTimeout(() => {
-      toast.style.animation = 'toast-in 0.3s ease reverse both';
-      window.setTimeout(() => toast.remove(), 300);
-    }, duration);
+    appendToast(container, toast);
+    scheduleToastDismiss(toast, duration);
   };
+  if (typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(requestToastMotion, { timeout: 4000 });
+  } else {
+    window.setTimeout(requestToastMotion, 1200);
+  }
 }
 
 export function isLocalDevHost() {
