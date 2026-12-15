@@ -19,7 +19,12 @@
 // tab names onto this hub and hands the intended sub-tab over through
 // document.body.dataset.researchTowersSubtab.
 
-import { createHubTabButton, createHubTabPanel, mountHubPdfPanel } from './hub-pdf-tab.js';
+import {
+  createHubTabButton,
+  createHubTabPanel,
+  mountHubPdfPanel,
+  takeEarlySubtabTap,
+} from './hub-pdf-tab.js';
 
 export const RESEARCH_TOWERS_SUBTABS = Object.freeze([
   'towers',
@@ -273,6 +278,10 @@ export function bootResearchTowersHub() {
     if (wanted && wanted !== activeSubtab) openResearchTowersSubtab(wanted);
   });
 
+  // A tap made while the hub was loading is newer than the page's own route, and
+  // owns the URL just like a later click does.
   const intent = readResearchTowersIntent();
-  openResearchTowersSubtab(intent || RESEARCH_TOWERS_DEFAULT_SUBTAB);
+  const tapped = normalizeResearchTowersSubtab(takeEarlySubtabTap(root));
+  if (tapped) updateSubtabHash(tapped);
+  openResearchTowersSubtab(tapped || intent || RESEARCH_TOWERS_DEFAULT_SUBTAB);
 }
