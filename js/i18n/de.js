@@ -77,7 +77,6 @@ const de = {
   adminCloudLocalCache: 'Lokaler Cache wird angezeigt - klicke auf Aktualisieren',
   adminCloudRefreshHint:
     'Klicke auf Aktualisieren, um die Cloud-Synchronisierung erneut zu versuchen',
-  adminApiPrompt: 'Optional: Wenn Sie Bilder hochladen möchten, fügen Sie hier den API-Code ein:',
   adminApiPh: 'API hier einfügen',
   adminApiBtn: 'Bestätigen & Anhängen',
   adminBtnRoster: 'Kader',
@@ -241,11 +240,11 @@ const de = {
   adminRosterSnapshotsTitle: 'Roster Snapshots',
   adminOcrServiceReady: 'OCR-Dienst bereit',
   adminOcrUnavailable: 'OCR nicht verfügbar',
-  adminOcrConfigureWorker: 'DASHSCOPE_API_KEY im Worker konfigurieren',
+  adminOcrConfigureWorker: 'DEEPSEEK_API_KEY im Worker konfigurieren',
   adminOcrNetworkError:
     'OCR service could not be reached. Check the connection, refresh, then try again.',
   adminOcrWorkerPermissionError:
-    'HTTP 403: OCR Worker upstream denied access. Check DASHSCOPE_BASE_URL, DASHSCOPE_API_KEY permissions, and redeploy the Worker.',
+    'HTTP 403: OCR Worker upstream denied access. Check DEEPSEEK_API_KEY and redeploy the Worker.',
   adminOcrOriginBlockedError:
     'HTTP 403: OCR Worker blocked {origin}. Add this site to ALLOWED_ORIGINS and redeploy the Worker.',
   adminOcrUnknownRequestError: 'unknown OCR request error',
@@ -2511,8 +2510,6 @@ const de = {
       'Lokale Änderungen warten – melde dich an und klicke dann auf „Aktualisieren“.',
     adminSpecialListSavedLocalOnly:
       '{label} wurde nur auf diesem Gerät gespeichert. Die Cloud-Synchronisierung wurde nicht bestätigt, daher sehen andere Admins die Änderung möglicherweise noch nicht.',
-    adminApiPrompt:
-      'Optional: Wenn du Bilder hochladen möchtest, füge hier deinen Qwen-API-Schlüssel ein:',
     adminThAdjustedTotal: 'Angepasste Summe',
     adminVtsGamesTab: 'VTS-Spiele',
     adminEdenVotesTab: 'Eden-X1-Abstimmung',
@@ -2550,7 +2547,7 @@ const de = {
     adminOcrNetworkError:
       'Der OCR-Dienst ist nicht erreichbar. Prüfe die Verbindung, aktualisiere die Seite und versuche es erneut.',
     adminOcrWorkerPermissionError:
-      'HTTP 403: Der vorgeschaltete OCR-Dienst hat den Zugriff verweigert. Prüfe DASHSCOPE_BASE_URL und die Berechtigungen von DASHSCOPE_API_KEY und stelle den Worker erneut bereit.',
+      'HTTP 403: Der vorgeschaltete OCR-Dienst hat den Zugriff verweigert. Prüfe DEEPSEEK_API_KEY und stelle den Worker erneut bereit.',
     adminOcrOriginBlockedError:
       'HTTP 403: Der OCR-Worker hat {origin} blockiert. Füge diese Website zu ALLOWED_ORIGINS hinzu und stelle den Worker erneut bereit.',
     adminOcrUnknownRequestError: 'Unbekannter Fehler bei der OCR-Anfrage',
@@ -3190,7 +3187,6 @@ const de = {
     researchVariesPerLevel: 'Variiert je nach Stufe',
     adminBackToTools: 'Zurück zu den Tools',
     adminCloudSyncError: 'Problem bei der Cloud-Synchronisierung – klicke auf „Aktualisieren“',
-    adminApiPrompt: 'Optional: Wenn du Bilder hochladen möchtest, füge hier den API-Code ein:',
     adminFooterDisclaimer:
       'Nicht mit Camel Games oder Rise of Castles verbunden. Spielinhalte gehören ihren jeweiligen Eigentümern. Dies ist ein kostenloses Community-Tool von Fans.',
     adminContributionNotePh: 'Ereignis, Runde oder Upload-Notiz',

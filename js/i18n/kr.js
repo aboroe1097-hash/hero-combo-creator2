@@ -133,11 +133,11 @@ const kr = {
   adminRosterSnapshotsTitle: '명단 스냅샷',
   adminOcrServiceReady: 'OCR 서비스 준비됨',
   adminOcrUnavailable: 'OCR 사용 불가',
-  adminOcrConfigureWorker: 'Worker에서 DASHSCOPE_API_KEY를 설정하세요',
+  adminOcrConfigureWorker: 'Worker에서 DEEPSEEK_API_KEY를 설정하세요',
   adminOcrNetworkError:
     'OCR service could not be reached. Check the connection, refresh, then try again.',
   adminOcrWorkerPermissionError:
-    'HTTP 403: OCR Worker upstream denied access. Check DASHSCOPE_BASE_URL, DASHSCOPE_API_KEY permissions, and redeploy the Worker.',
+    'HTTP 403: OCR Worker upstream denied access. Check DEEPSEEK_API_KEY and redeploy the Worker.',
   adminOcrOriginBlockedError:
     'HTTP 403: OCR Worker blocked {origin}. Add this site to ALLOWED_ORIGINS and redeploy the Worker.',
   adminOcrUnknownRequestError: 'unknown OCR request error',
@@ -762,7 +762,6 @@ const kr = {
   adminCloudSynced: '클라우드 동기화됨',
   adminCloudLocalCache: '로컬 캐시 표시 중 - 새로고침을 눌러 동기화',
   adminCloudRefreshHint: '새로고침을 눌러 클라우드 동기화를 다시 시도하세요',
-  adminApiPrompt: '선택 사항: 이미지 업로드가 필요하면 여기에 API 키를 입력하세요:',
   adminApiPh: 'API 키 붙여넣기',
   adminApiBtn: '확인 및 연결',
   adminBtnRoster: '명단',
@@ -2623,7 +2622,7 @@ Object.assign(kr, {
     'HTTP 403: OCR 작업자가 {origin}을(를) 차단했습니다. 이 사이트를 ALLOWED_ORIGINS에 추가하고 작업자를 다시 배포하세요.',
   adminOcrUnknownRequestError: '알 수 없는 OCR 요청 오류',
   adminOcrWorkerPermissionError:
-    'HTTP 403: OCR 작업자 업스트림 액세스가 거부되었습니다. DASHSCOPE_BASE_URL, DASHSCOPE_API_KEY 권한을 확인하고 작업자를 다시 배포합니다.',
+    'HTTP 403: OCR 작업자 업스트림 액세스가 거부되었습니다. DEEPSEEK_API_KEY을 확인하고 작업자를 다시 배포합니다.',
   adminRosterNoImageSelectedStatus: '선택된 명단 이미지가 없습니다.',
   adminRosterOcrErrorLog: '명단 OCR 오류: {error}',
   adminRosterOcrRetryLog:

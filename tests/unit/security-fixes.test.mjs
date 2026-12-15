@@ -34,24 +34,18 @@ globalThis.document = {
   getElementById: () => null,
 };
 
-const {
-  appendLogEntry,
-  checkOcrService,
-  describeOcrRequestError,
-  qwenVisionRequest,
-  sanitizeForFirestore,
-} = await import('../../js/ocr-shared.js');
-const workerModule = await import('../../workers/qwen-cors-proxy.js');
+const { appendLogEntry, checkOcrService, ocrVisionRequest, sanitizeForFirestore } =
+  await import('../../js/ocr-shared.js');
+const workerModule = await import('../../workers/ocr-proxy.js');
 const worker = workerModule.default;
 const {
   buildAdminOcrAttempts,
-  buildDashscopeAttempts,
-  getConfiguredDashscopeModels,
-  isAllowedDashscopeEndpoint,
-  proxyDashscopeWithFallback,
+  deepseekOcrModels,
+  isAllowedProviderEndpoint,
+  proxyOcrWithFallback,
   readJsonBodyWithLimit,
   requestBodySize,
-  resolveDashscopeChatCompletionsUrl,
+  shouldTryNextOcrAttempt,
 } = workerModule;
 
 function request(path, init = {}) {
@@ -145,13 +139,13 @@ test('Firestore sanitizer removes undefined values from OCR dashboard data', () 
   assert.equal(JSON.stringify(clean).includes('undefined'), false);
 });
 
-test('Qwen worker requires Firebase authentication configuration before proxying', async () => {
+test('OCR worker requires Firebase authentication configuration before proxying', async () => {
   const response = await worker.fetch(
     request('/v1/chat/completions', {
       method: 'POST',
-      body: JSON.stringify({ model: 'qwen-vl-plus', messages: [{ role: 'user', content: 'hi' }] }),
+      body: JSON.stringify({ messages: [{ role: 'user', content: 'hi' }] }),
     }),
-    { DASHSCOPE_API_KEY: 'secret' }
+    { DEEPSEEK_API_KEY: 'secret' }
   );
   const body = await response.json();
 
@@ -159,7 +153,7 @@ test('Qwen worker requires Firebase authentication configuration before proxying
   assert.equal(body.code, 'ocr_not_configured');
 });
 
-test('Qwen worker rejects requests without a Firebase ID token before proxying', async () => {
+test('OCR worker rejects requests without a Firebase ID token before proxying', async () => {
   const originalFetch = globalThis.fetch;
   globalThis.fetch = () => {
     throw new Error('upstream fetch should not run without Firebase authentication');
@@ -170,12 +164,11 @@ test('Qwen worker rejects requests without a Firebase ID token before proxying',
         method: 'POST',
         headers: { 'X-Firebase-AppCheck': 'app-check-only' },
         body: JSON.stringify({
-          model: 'qwen-vl-plus',
           messages: [{ role: 'user', content: 'hi' }],
         }),
       }),
       {
-        DASHSCOPE_API_KEY: 'secret',
+        DEEPSEEK_API_KEY: 'secret',
         FIREBASE_PROJECT_ID: 'demo-project',
         FIREBASE_APP_CHECK_PROJECT_NUMBER: '123456789',
         FIREBASE_APP_CHECK_APP_ID: '1:123456789:web:abc',
@@ -190,9 +183,9 @@ test('Qwen worker rejects requests without a Firebase ID token before proxying',
   }
 });
 
-test('Qwen worker status reports App Check and an unavailable limiter without the Durable Object', async () => {
+test('OCR worker status reports App Check and an unavailable limiter without the Durable Object', async () => {
   const response = await worker.fetch(request('/status'), {
-    DASHSCOPE_API_KEY: 'secret',
+    DEEPSEEK_API_KEY: 'secret',
     FIREBASE_APP_CHECK_PROJECT_NUMBER: '123456789',
   });
   const body = await response.json();
@@ -205,9 +198,9 @@ test('Qwen worker status reports App Check and an unavailable limiter without th
   assert.equal(body.rateLimitBackend, 'unavailable');
 });
 
-test('Qwen worker status reports durable rate limiting when the limiter is bound', async () => {
+test('OCR worker status reports durable rate limiting when the limiter is bound', async () => {
   const response = await worker.fetch(request('/status'), {
-    DASHSCOPE_API_KEY: 'secret',
+    DEEPSEEK_API_KEY: 'secret',
     FIREBASE_APP_CHECK_PROJECT_NUMBER: '123456789',
     BOH_OCR_RATE_LIMITER: { getByName() {} },
   });
@@ -218,84 +211,80 @@ test('Qwen worker status reports durable rate limiting when the limiter is bound
   assert.equal(body.rateLimitBackend, 'durable-object');
 });
 
-test('Qwen worker reports fallback model configuration without exposing secrets', async () => {
+test('OCR worker reports its DeepSeek model list without exposing secrets', async () => {
   const response = await worker.fetch(request('/status'), {
-    DASHSCOPE_API_KEY: 'primary-secret',
-    DASHSCOPE_FALLBACK_API_KEY: 'fallback-secret',
-    DASHSCOPE_MODEL: 'qwen-vl-plus',
-    DASHSCOPE_FALLBACK_MODELS: 'qwen-vl-max, qwen-vl-plus-latest',
+    DEEPSEEK_API_KEY: 'primary-secret',
+    DEEPSEEK_OCR_MODEL: 'deepseek-flash',
+    DEEPSEEK_OCR_FALLBACK_MODELS: 'deepseek-pro, deepseek-flash-latest',
     FIREBASE_APP_CHECK_PROJECT_NUMBER: '123456789',
   });
   const body = await response.json();
 
   assert.equal(response.status, 200);
   assert.equal(body.configured, true);
+  assert.equal(body.provider, 'deepseek');
   assert.equal(body.fallbackConfigured, true);
-  assert.equal(body.fallbackModelConfigured, true);
-  assert.equal(body.fallbackKeyConfigured, true);
-  assert.equal(body.primaryModel, 'qwen-vl-plus');
+  assert.equal(body.primaryModel, 'deepseek-flash');
   assert.equal(body.fallbackModelCount, 2);
-  assert.equal(body.modelCount >= 3, true);
+  assert.equal(body.modelCount, 3);
   assert.equal(JSON.stringify(body).includes('secret'), false);
 });
 
-test('Qwen worker builds primary model plus at most five fallback attempts', () => {
-  const attempts = buildDashscopeAttempts(
-    {
-      DASHSCOPE_API_KEY: 'primary-secret',
-      DASHSCOPE_FALLBACK_API_KEY: 'fallback-secret',
-      DASHSCOPE_MODEL: 'qwen-vl-plus',
-      DASHSCOPE_FALLBACK_MODELS: 'qwen-vl-max,model-a,model-b,model-c,model-d,model-e',
-      DASHSCOPE_BASE_URL: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1',
-      DASHSCOPE_FALLBACK_BASE_URL: 'https://fallback.example/compatible-mode/v1',
-    },
-    'qwen-vl-max'
-  );
+test('OCR worker reports itself unconfigured without a DeepSeek key', async () => {
+  const response = await worker.fetch(request('/status'), {
+    FIREBASE_APP_CHECK_PROJECT_NUMBER: '123456789',
+  });
+  const body = await response.json();
+
+  assert.equal(response.status, 200);
+  assert.equal(body.configured, false);
+  assert.deepEqual(buildAdminOcrAttempts({}), []);
+});
+
+test('OCR worker builds one DeepSeek attempt per model, at most five fallbacks', () => {
+  const attempts = buildAdminOcrAttempts({
+    DEEPSEEK_API_KEY: ' deepseek-secret ',
+    DEEPSEEK_OCR_FALLBACK_MODELS: 'model-a,model-b,model-c,model-d,model-e,model-f',
+  });
 
   assert.deepEqual(
     attempts.map((attempt) => attempt.model),
-    ['qwen-vl-plus', 'qwen-vl-max', 'model-a', 'model-b', 'model-c', 'model-d']
+    ['deepseek-flash', 'model-a', 'model-b', 'model-c', 'model-d', 'model-e']
   );
-  assert.equal(attempts[0].apiKey, 'primary-secret');
-  assert.equal(attempts[1].apiKey, 'fallback-secret');
-  assert.equal(attempts[1].url, 'https://fallback.example/compatible-mode/v1/chat/completions');
+  for (const attempt of attempts) {
+    assert.equal(attempt.apiKey, 'deepseek-secret');
+    assert.equal(attempt.url, 'https://api.deepseek.com/chat/completions');
+  }
+  assert.equal(attempts[0].source, 'primary');
+  assert.equal(attempts[1].source, 'fallback');
 });
 
-test('Qwen worker configured model list rejects unsafe fallback names', () => {
+test('OCR worker model list rejects unsafe fallback names', () => {
   assert.deepEqual(
-    getConfiguredDashscopeModels({
-      DASHSCOPE_MODEL: 'qwen-vl-plus',
-      DASHSCOPE_FALLBACK_MODELS: 'good-model,../bad,bad model,also.good:v1',
-    }).filter((model) => model.includes('bad') || model.includes('good') || model.includes('also')),
-    ['good-model', 'also.good:v1']
+    deepseekOcrModels({
+      DEEPSEEK_OCR_FALLBACK_MODELS: 'good-model,../bad,bad model,also.good:v1',
+    }),
+    ['deepseek-flash', 'good-model', 'also.good:v1']
   );
 });
 
-test('Qwen worker retries quota or transient upstream failures on fallback models', async () => {
+test('OCR worker retries quota or transient upstream failures on fallback models', async () => {
   const originalFetch = globalThis.fetch;
-  const urls = [];
+  const calls = [];
   globalThis.fetch = async (url, init) => {
-    urls.push({ url, body: JSON.parse(init.body) });
-    if (urls.length === 1) {
-      return new Response(JSON.stringify({ error: 'quota limit exceeded' }), {
-        status: 429,
-        headers: { 'Content-Type': 'application/json' },
-      });
+    calls.push({ url, auth: init.headers.Authorization, body: JSON.parse(init.body) });
+    if (calls.length === 1) {
+      return Response.json({ error: 'quota limit exceeded' }, { status: 429 });
     }
-    return new Response(JSON.stringify({ choices: [{ message: { content: 'ok' } }] }), {
-      status: 200,
-      headers: { 'Content-Type': 'application/json' },
-    });
+    return Response.json({ choices: [{ message: { content: 'ok' } }] });
   };
 
   try {
-    const response = await proxyDashscopeWithFallback(
-      { model: 'qwen-vl-plus', messages: [{ role: 'user', content: 'hi' }] },
-      buildDashscopeAttempts({
-        DASHSCOPE_API_KEY: 'primary-secret',
-        DASHSCOPE_FALLBACK_API_KEY: 'fallback-secret',
-        DASHSCOPE_MODEL: 'qwen-vl-plus',
-        DASHSCOPE_FALLBACK_MODELS: 'qwen-vl-max',
+    const response = await proxyOcrWithFallback(
+      { messages: [{ role: 'user', content: 'hi' }] },
+      buildAdminOcrAttempts({
+        DEEPSEEK_API_KEY: 'deepseek-secret',
+        DEEPSEEK_OCR_FALLBACK_MODELS: 'deepseek-pro',
       }),
       request('/v1/chat/completions'),
       {},
@@ -303,117 +292,58 @@ test('Qwen worker retries quota or transient upstream failures on fallback model
     );
 
     assert.equal(response.status, 200);
-    assert.equal(response.headers.get('X-OCR-Model'), 'qwen-vl-max');
+    assert.equal(response.headers.get('X-OCR-Model'), 'deepseek-pro');
     assert.equal(response.headers.get('X-OCR-Attempts'), '2');
     assert.deepEqual(
-      urls.map((item) => item.body.model),
-      ['qwen-vl-plus', 'qwen-vl-max']
+      calls.map((item) => item.body.model),
+      ['deepseek-flash', 'deepseek-pro']
     );
+    for (const call of calls) {
+      assert.equal(call.url, 'https://api.deepseek.com/chat/completions');
+      assert.equal(call.auth, 'Bearer deepseek-secret');
+      assert.deepEqual(call.body.thinking, { type: 'disabled' });
+      assert.equal('enable_thinking' in call.body, false);
+    }
     assert.deepEqual(await response.json(), { choices: [{ message: { content: 'ok' } }] });
   } finally {
     globalThis.fetch = originalFetch;
   }
 });
 
-test('Qwen worker moves on from a retired model and answers without thinking', async () => {
+test('OCR worker ignores a model name sent by an older cached page', async () => {
   const originalFetch = globalThis.fetch;
   const bodies = [];
   globalThis.fetch = async (url, init) => {
     bodies.push(JSON.parse(init.body));
-    return bodies.length < 3
-      ? Response.json({ error: { message: 'Model not exist.' } }, { status: 404 })
-      : Response.json({ choices: [{ message: { content: 'ok' } }] });
+    return Response.json({ choices: [{ message: { content: 'ok' } }] });
   };
   try {
-    const payload = { model: 'qwen-vl-plus', messages: [{ role: 'user', content: 'hi' }] };
-    const env = { DASHSCOPE_API_KEY: 'primary-secret' };
-    // The site's legacy request name never picks the model.
-    assert.equal(buildDashscopeAttempts(env, payload.model)[0].model, 'qwen3.7-plus');
-    const response = await proxyDashscopeWithFallback(
-      payload,
-      buildDashscopeAttempts(
-        { ...env, DASHSCOPE_FALLBACK_MODELS: 'qwen3.8-flash,qwen-vl-ocr-2025-11-20' },
-        payload.model
-      ),
+    const response = await proxyOcrWithFallback(
+      { messages: [{ role: 'user', content: 'hi' }] },
+      buildAdminOcrAttempts({ DEEPSEEK_API_KEY: 'deepseek-secret' }),
       request('/v1/chat/completions'),
       {},
       1024 * 1024
     );
     assert.equal(response.status, 200);
-    assert.equal(response.headers.get('X-OCR-Model'), 'qwen-vl-ocr-2025-11-20');
+    assert.equal(response.headers.get('X-OCR-Model'), 'deepseek-flash');
     assert.deepEqual(
-      bodies.map((body) => [body.model, body.enable_thinking]),
-      [
-        ['qwen3.7-plus', false],
-        ['qwen3.8-flash', false],
-        ['qwen-vl-ocr-2025-11-20', undefined],
-      ]
+      bodies.map((body) => body.model),
+      ['deepseek-flash']
     );
   } finally {
     globalThis.fetch = originalFetch;
   }
 });
 
-test('Admin OCR tries DeepSeek first and falls back to Qwen on any DeepSeek failure', async () => {
-  const env = {
-    DASHSCOPE_API_KEY: 'qwen-secret',
-    DEEPSEEK_API_KEY: ' deepseek-secret ',
-    DASHSCOPE_MODEL: 'qwen3.7-plus',
-  };
-  const payload = { model: 'qwen-vl-plus', messages: [{ role: 'user', content: 'hi' }] };
-  const originalFetch = globalThis.fetch;
-  const run = async (deepseekReply) => {
-    const calls = [];
-    globalThis.fetch = async (url, init) => {
-      calls.push({ url, auth: init.headers.Authorization, body: JSON.parse(init.body) });
-      if (url.startsWith('https://api.deepseek.com/')) return deepseekReply();
-      return Response.json({ choices: [{ message: { content: 'ok' } }] });
-    };
-    const response = await proxyDashscopeWithFallback(
-      payload,
-      buildAdminOcrAttempts(env, payload.model),
-      request('/v1/chat/completions'),
-      {},
-      1024 * 1024
-    );
-    return { response, calls };
-  };
-  try {
-    const first = await run(() => Response.json({ choices: [{ message: { content: 'ok' } }] }));
-    assert.equal(first.response.headers.get('X-OCR-Model'), 'deepseek-flash');
-    assert.equal(first.calls.length, 1);
-    assert.equal(first.calls[0].auth, 'Bearer deepseek-secret');
-    assert.deepEqual(first.calls[0].body.thinking, { type: 'disabled' });
-    assert.equal('enable_thinking' in first.calls[0].body, false);
-
-    for (const failure of [
-      () => Response.json({ error: 'image not accepted' }, { status: 400 }),
-      () => Response.json({ error: 'Insufficient Balance' }, { status: 402 }),
-      () => Promise.reject(new DOMException('timed out', 'TimeoutError')),
-    ]) {
-      const { response, calls } = await run(failure);
-      assert.equal(response.status, 200);
-      assert.equal(response.headers.get('X-OCR-Model'), 'qwen3.7-plus');
-      assert.equal(calls[1].auth, 'Bearer qwen-secret');
-      assert.equal('thinking' in calls[1].body, false);
-    }
-  } finally {
-    globalThis.fetch = originalFetch;
-  }
-  assert.equal(
-    buildAdminOcrAttempts({ ...env, ADMIN_DEEPSEEK_OCR: 'off' })[0].model,
-    'qwen3.7-plus'
-  );
-  assert.equal(buildAdminOcrAttempts({ ...env, DEEPSEEK_API_KEY: '' })[0].model, 'qwen3.7-plus');
-});
-
-test('the deployed OCR configuration names no retired model', () => {
+test('the deployed OCR configuration names no Qwen or DashScope setting', () => {
   const config = readFileSync(new URL('../../wrangler.jsonc', import.meta.url), 'utf8');
-  // Switched off by Alibaba on 2026-10-10.
-  assert.doesNotMatch(config, /qwen-vl-(?:plus|max)/);
+  assert.doesNotMatch(config, /qwen|dashscope/i);
+  const worker = readFileSync(new URL('../../workers/ocr-proxy.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(worker, /qwen|dashscope|aliyuncs/i);
 });
 
-test('Qwen worker does not retry non-retryable upstream validation failures', async () => {
+test('OCR worker does not retry non-retryable upstream validation failures', async () => {
   const originalFetch = globalThis.fetch;
   let calls = 0;
   globalThis.fetch = async () => {
@@ -425,12 +355,11 @@ test('Qwen worker does not retry non-retryable upstream validation failures', as
   };
 
   try {
-    const response = await proxyDashscopeWithFallback(
-      { model: 'qwen-vl-plus', messages: [{ role: 'user', content: 'hi' }] },
-      buildDashscopeAttempts({
-        DASHSCOPE_API_KEY: 'primary-secret',
-        DASHSCOPE_MODEL: 'qwen-vl-plus',
-        DASHSCOPE_FALLBACK_MODELS: 'qwen-vl-max',
+    const response = await proxyOcrWithFallback(
+      { messages: [{ role: 'user', content: 'hi' }] },
+      buildAdminOcrAttempts({
+        DEEPSEEK_API_KEY: 'deepseek-secret',
+        DEEPSEEK_OCR_FALLBACK_MODELS: 'deepseek-pro',
       }),
       request('/v1/chat/completions'),
       {},
@@ -445,7 +374,7 @@ test('Qwen worker does not retry non-retryable upstream validation failures', as
   }
 });
 
-test('Qwen worker parses bounded request body size from Content-Length only', () => {
+test('OCR worker parses bounded request body size from Content-Length only', () => {
   assert.equal(
     requestBodySize(
       new Request('https://worker.example/', { headers: { 'Content-Length': '512' } })
@@ -461,7 +390,7 @@ test('Qwen worker parses bounded request body size from Content-Length only', ()
   assert.equal(requestBodySize(new Request('https://worker.example/')), null);
 });
 
-test('Qwen worker reads JSON bodies without Content-Length using a hard byte cap', async () => {
+test('OCR worker reads JSON bodies without Content-Length using a hard byte cap', async () => {
   assert.deepEqual(
     await readJsonBodyWithLimit(
       new Request('https://worker.example/', {
@@ -486,13 +415,13 @@ test('Qwen worker reads JSON bodies without Content-Length using a hard byte cap
   );
 });
 
-test('Qwen worker allows Vite fallback dev origin on port 5174', async () => {
+test('OCR worker allows Vite fallback dev origin on port 5174', async () => {
   const response = await worker.fetch(
     new Request('https://worker.example/status', {
       headers: { Origin: 'http://127.0.0.1:5174' },
     }),
     {
-      DASHSCOPE_API_KEY: 'secret',
+      DEEPSEEK_API_KEY: 'secret',
       FIREBASE_APP_CHECK_PROJECT_NUMBER: '123456789',
     }
   );
@@ -501,13 +430,13 @@ test('Qwen worker allows Vite fallback dev origin on port 5174', async () => {
   assert.equal(response.headers.get('Access-Control-Allow-Origin'), 'http://127.0.0.1:5174');
 });
 
-test('Qwen worker status includes safe diagnostics and allows current Vite dev origin', async () => {
+test('OCR worker status includes safe diagnostics and allows current Vite dev origin', async () => {
   const response = await worker.fetch(
     new Request('https://worker.example/status', {
       headers: { Origin: 'http://127.0.0.1:5173' },
     }),
     {
-      DASHSCOPE_API_KEY: 'secret',
+      DEEPSEEK_API_KEY: 'secret',
       FIREBASE_APP_CHECK_PROJECT_NUMBER: '123456789',
     }
   );
@@ -520,16 +449,16 @@ test('Qwen worker status includes safe diagnostics and allows current Vite dev o
   assert.equal(body.origin, 'http://127.0.0.1:5173');
   assert.equal(body.originAllowed, true);
   assert.match(body.workerBuild, /^\d{4}-\d{2}-\d{2}\./);
-  assert.equal(body.upstreamHost, 'dashscope-intl.aliyuncs.com');
+  assert.equal(body.upstreamHost, 'api.deepseek.com');
 });
 
-test('Qwen worker allows additional local Vite ports used for phone testing', async () => {
+test('OCR worker allows additional local Vite ports used for phone testing', async () => {
   const response = await worker.fetch(
     new Request('https://worker.example/status', {
       headers: { Origin: 'http://127.0.0.1:5176' },
     }),
     {
-      DASHSCOPE_API_KEY: 'secret',
+      DEEPSEEK_API_KEY: 'secret',
       FIREBASE_APP_CHECK_PROJECT_NUMBER: '123456789',
     }
   );
@@ -538,14 +467,14 @@ test('Qwen worker allows additional local Vite ports used for phone testing', as
   assert.equal(response.headers.get('Access-Control-Allow-Origin'), 'http://127.0.0.1:5176');
 });
 
-test('Qwen worker allows LAN Vite dev origins for phone testing', async () => {
+test('OCR worker allows LAN Vite dev origins for phone testing', async () => {
   const response = await worker.fetch(
     new Request('https://worker.example/status', {
       headers: { Origin: 'http://192.168.1.199:5174' },
     }),
     {
       ALLOWED_ORIGINS: 'https://roc-vts.com',
-      DASHSCOPE_API_KEY: 'secret',
+      DEEPSEEK_API_KEY: 'secret',
       FIREBASE_APP_CHECK_PROJECT_NUMBER: '123456789',
     }
   );
@@ -554,42 +483,13 @@ test('Qwen worker allows LAN Vite dev origins for phone testing', async () => {
   assert.equal(response.headers.get('Access-Control-Allow-Origin'), 'http://192.168.1.199:5174');
 });
 
-test('Qwen worker defaults to Alibaba Cloud international compatible endpoint', () => {
+test('OCR worker only sends to an HTTPS provider endpoint outside workers.dev', () => {
+  assert.equal(isAllowedProviderEndpoint('https://api.deepseek.com/chat/completions'), true);
   assert.equal(
-    resolveDashscopeChatCompletionsUrl({}),
-    'https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions'
-  );
-  assert.equal(
-    resolveDashscopeChatCompletionsUrl({
-      DASHSCOPE_BASE_URL: 'https://example.test/compatible-mode/v1',
-    }),
-    'https://example.test/compatible-mode/v1/chat/completions'
-  );
-  assert.equal(
-    resolveDashscopeChatCompletionsUrl({
-      DASHSCOPE_BASE_URL: 'https://example.test/compatible-mode/v1/chat/completions',
-    }),
-    'https://example.test/compatible-mode/v1/chat/completions'
-  );
-});
-
-test('Qwen worker rejects workers.dev as a DashScope upstream endpoint', () => {
-  assert.equal(
-    isAllowedDashscopeEndpoint(
-      'https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions'
-    ),
-    true
-  );
-  assert.equal(
-    isAllowedDashscopeEndpoint(
-      'https://delicate-term-725f.aboroe1097.workers.dev/chat/completions'
-    ),
+    isAllowedProviderEndpoint('https://delicate-term-725f.aboroe1097.workers.dev/chat/completions'),
     false
   );
-  assert.equal(
-    isAllowedDashscopeEndpoint('http://dashscope-intl.aliyuncs.com/compatible-mode/v1'),
-    false
-  );
+  assert.equal(isAllowedProviderEndpoint('http://api.deepseek.com/chat/completions'), false);
 });
 
 test('OCR status helper requires both OCR secret and App Check worker config', async () => {
@@ -609,7 +509,7 @@ test('OCR status helper requires both OCR secret and App Check worker config', a
   }
 });
 
-test('Qwen request errors preserve HTTP status and Retry-After', async () => {
+test('OCR request errors preserve HTTP status and Retry-After', async () => {
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async () =>
     new Response(JSON.stringify({ error: 'Rate limit exceeded. Please retry shortly.' }), {
@@ -619,12 +519,12 @@ test('Qwen request errors preserve HTTP status and Retry-After', async () => {
   try {
     await assert.rejects(
       () =>
-        qwenVisionRequest([{ role: 'user', content: 'hi' }], {
+        ocrVisionRequest([{ role: 'user', content: 'hi' }], {
           appCheckToken: 'test-app-check-token',
           idToken: 'test-admin-id-token',
         }),
       (err) => {
-        assert.equal(err.name, 'QwenVisionRequestError');
+        assert.equal(err.name, 'OcrVisionRequestError');
         assert.equal(err.status, 429);
         assert.equal(err.retryAfter, 17);
         assert.match(err.message, /Rate limit exceeded/);
@@ -636,34 +536,25 @@ test('Qwen request errors preserve HTTP status and Retry-After', async () => {
   }
 });
 
-test('Qwen request explains Cloudflare Worker upstream permission denials', async () => {
+test('OCR request sends only the messages, with no model name', async () => {
   const originalFetch = globalThis.fetch;
-  globalThis.fetch = async () =>
-    new Response('Workers endpoint access denied.', {
-      status: 403,
-      headers: { 'Content-Type': 'text/plain' },
-    });
+  let sentBody = null;
+  globalThis.fetch = async (url, init) => {
+    sentBody = JSON.parse(init.body);
+    return Response.json({ choices: [{ message: { content: 'ok' } }] });
+  };
   try {
-    await assert.rejects(
-      () =>
-        qwenVisionRequest([{ role: 'user', content: 'hi' }], {
-          appCheckToken: 'test-app-check-token',
-          idToken: 'test-admin-id-token',
-        }),
-      (err) => {
-        assert.equal(err.name, 'QwenVisionRequestError');
-        assert.equal(err.status, 403);
-        assert.match(describeOcrRequestError(err), /DASHSCOPE_BASE_URL/);
-        assert.match(describeOcrRequestError(err), /DASHSCOPE_API_KEY/);
-        return true;
-      }
-    );
+    await ocrVisionRequest([{ role: 'user', content: 'hi' }], {
+      appCheckToken: 'test-app-check-token',
+      idToken: 'test-admin-id-token',
+    });
+    assert.deepEqual(sentBody, { messages: [{ role: 'user', content: 'hi' }] });
   } finally {
     globalThis.fetch = originalFetch;
   }
 });
 
-test('Qwen request does not call OCR worker without a Firebase App Check token', async () => {
+test('OCR request does not call OCR worker without a Firebase App Check token', async () => {
   const originalFetch = globalThis.fetch;
   let fetchCalled = false;
   globalThis.fetch = async () => {
@@ -672,9 +563,9 @@ test('Qwen request does not call OCR worker without a Firebase App Check token',
   };
   try {
     await assert.rejects(
-      () => qwenVisionRequest([{ role: 'user', content: 'hi' }]),
+      () => ocrVisionRequest([{ role: 'user', content: 'hi' }]),
       (err) => {
-        assert.equal(err.name, 'QwenVisionRequestError');
+        assert.equal(err.name, 'OcrVisionRequestError');
         assert.equal(err.status, 401);
         assert.equal(err.retryable, false);
         assert.equal(err.localConfiguration, true);
@@ -688,21 +579,16 @@ test('Qwen request does not call OCR worker without a Firebase App Check token',
   }
 });
 
-test('an out-of-balance DashScope account falls back to the second key', async () => {
-  const { shouldTryNextDashscopeAttempt } = await import('../../workers/qwen-cors-proxy.js');
-  const arrearage = JSON.stringify({
-    error: {
-      code: 'Arrearage',
-      message: 'Access denied, please make sure your account is in good standing.',
-    },
-  });
-  assert.equal(shouldTryNextDashscopeAttempt(400, arrearage), true);
-  assert.equal(shouldTryNextDashscopeAttempt(400, 'Quota exceeded'), true);
-  // A malformed request is the caller's fault; retrying on another key cannot help.
-  assert.equal(shouldTryNextDashscopeAttempt(400, 'messages[0].content is invalid'), false);
+test('OCR worker moves to the next model on balance or quota errors only', () => {
+  assert.equal(shouldTryNextOcrAttempt(402, 'Insufficient Balance'), true);
+  assert.equal(shouldTryNextOcrAttempt(400, 'Quota exceeded'), true);
+  assert.equal(shouldTryNextOcrAttempt(404, 'Model Not Exist'), true);
+  assert.equal(shouldTryNextOcrAttempt(503, ''), true);
+  // A malformed request is the caller's fault; retrying on another model cannot help.
+  assert.equal(shouldTryNextOcrAttempt(400, 'messages[0].content is invalid'), false);
 });
 
-test('Qwen request sends the admin ID token and refuses guests before calling the Worker', async () => {
+test('OCR request sends the admin ID token and refuses guests before calling the Worker', async () => {
   const originalFetch = globalThis.fetch;
   const calls = [];
   globalThis.fetch = async (url, init) => {
@@ -713,7 +599,7 @@ test('Qwen request sends the admin ID token and refuses guests before calling th
     });
   };
   try {
-    await qwenVisionRequest([{ role: 'user', content: 'hi' }], {
+    await ocrVisionRequest([{ role: 'user', content: 'hi' }], {
       appCheckToken: 'test-app-check-token',
       idToken: 'test-admin-id-token',
     });
@@ -724,7 +610,7 @@ test('Qwen request sends the admin ID token and refuses guests before calling th
     calls.length = 0;
     await assert.rejects(
       () =>
-        qwenVisionRequest([{ role: 'user', content: 'hi' }], {
+        ocrVisionRequest([{ role: 'user', content: 'hi' }], {
           appCheckToken: 'test-app-check-token',
         }),
       (err) => {

@@ -1186,8 +1186,8 @@ test('deployment size checks cover the full artifact and source-only map files s
   }
 });
 
-test('qwen worker rejects requests without an Origin header', () => {
-  const source = readFileSync('workers/qwen-cors-proxy.js', 'utf8');
+test('OCR worker rejects requests without an Origin header', () => {
+  const source = readFileSync('workers/ocr-proxy.js', 'utf8');
   assert.match(source, /if\s*\(!origin\)\s*return false;/);
   assert.doesNotMatch(source, /if\s*\(!origin\)\s*return true;/);
 });

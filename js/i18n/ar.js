@@ -46,7 +46,6 @@ const ar = {
   adminCloudSynced: 'تمت مزامنة السحابة',
   adminCloudLocalCache: 'يتم عرض النسخة المحلية - اضغط تحديث لمزامنة السحابة',
   adminCloudRefreshHint: 'اضغط تحديث لإعادة محاولة مزامنة السحابة',
-  adminApiPrompt: 'اختياري: إذا كنت تريد تحميل صور، أدخل رمز API هنا:',
   adminApiPh: 'الصق API هنا',
   adminApiBtn: 'تأكيد وإرفاق',
   adminBtnRoster: 'القائمة',
@@ -209,11 +208,11 @@ const ar = {
   adminRosterSnapshotsTitle: 'لقطات القائمة',
   adminOcrServiceReady: 'خدمة OCR جاهزة',
   adminOcrUnavailable: 'OCR غير متاح',
-  adminOcrConfigureWorker: 'اضبط DASHSCOPE_API_KEY في Worker',
+  adminOcrConfigureWorker: 'اضبط DEEPSEEK_API_KEY في Worker',
   adminOcrNetworkError:
     'OCR service could not be reached. Check the connection, refresh, then try again.',
   adminOcrWorkerPermissionError:
-    'HTTP 403: OCR Worker upstream denied access. Check DASHSCOPE_BASE_URL, DASHSCOPE_API_KEY permissions, and redeploy the Worker.',
+    'HTTP 403: OCR Worker upstream denied access. Check DEEPSEEK_API_KEY and redeploy the Worker.',
   adminOcrOriginBlockedError:
     'HTTP 403: OCR Worker blocked {origin}. Add this site to ALLOWED_ORIGINS and redeploy the Worker.',
   adminOcrUnknownRequestError: 'unknown OCR request error',
@@ -2609,7 +2608,7 @@ Object.assign(ar, {
   adminOcrNetworkError:
     'تعذّر الوصول إلى خدمة OCR. تحقّق من الاتصال، وحدّث الصفحة، ثم حاول مجددًا.',
   adminOcrWorkerPermissionError:
-    'HTTP 403: رفضت الخدمة المصدرية وصول عامل OCR. تحقّق من صلاحيات DASHSCOPE_BASE_URL وDASHSCOPE_API_KEY، ثم أعد نشر العامل.',
+    'HTTP 403: رفضت الخدمة المصدرية وصول عامل OCR. تحقّق من صلاحيات DEEPSEEK_API_KEY، ثم أعد نشر العامل.',
   adminOcrOriginBlockedError:
     'HTTP 403: حظر عامل OCR الموقع {origin}. أضف هذا الموقع إلى ALLOWED_ORIGINS ثم أعد نشر العامل.',
   adminOcrUnknownRequestError: 'خطأ غير معروف في طلب OCR',

@@ -46,7 +46,6 @@ const es = {
   adminCloudSynced: 'Nube sincronizada',
   adminCloudLocalCache: 'Mostrando caché local - pulsa Actualizar para sincronizar',
   adminCloudRefreshHint: 'Pulsa Actualizar para reintentar la sincronización',
-  adminApiPrompt: 'Opcional: Si deseas subir imágenes, inserta tu código API aquí:',
   adminApiPh: 'Pega tu API aquí',
   adminApiBtn: 'Confirmar y Adjuntar',
   adminBtnRoster: 'Nómina',
@@ -211,11 +210,11 @@ const es = {
   adminRosterSnapshotsTitle: 'Capturas de nomina',
   adminOcrServiceReady: 'Servicio OCR listo',
   adminOcrUnavailable: 'OCR no disponible',
-  adminOcrConfigureWorker: 'configura DASHSCOPE_API_KEY en el Worker',
+  adminOcrConfigureWorker: 'configura DEEPSEEK_API_KEY en el Worker',
   adminOcrNetworkError:
     'OCR service could not be reached. Check the connection, refresh, then try again.',
   adminOcrWorkerPermissionError:
-    'HTTP 403: OCR Worker upstream denied access. Check DASHSCOPE_BASE_URL, DASHSCOPE_API_KEY permissions, and redeploy the Worker.',
+    'HTTP 403: OCR Worker upstream denied access. Check DEEPSEEK_API_KEY and redeploy the Worker.',
   adminOcrOriginBlockedError:
     'HTTP 403: OCR Worker blocked {origin}. Add this site to ALLOWED_ORIGINS and redeploy the Worker.',
   adminOcrUnknownRequestError: 'unknown OCR request error',
@@ -2432,7 +2431,7 @@ const es = {
     adminOcrNetworkError:
       'No se pudo contactar con el servicio OCR. Comprueba la conexión, actualiza y vuelve a intentarlo.',
     adminOcrWorkerPermissionError:
-      'HTTP 403: el servicio de origen denegó el acceso al Worker OCR. Comprueba los permisos de DASHSCOPE_BASE_URL y DASHSCOPE_API_KEY y vuelve a desplegar el Worker.',
+      'HTTP 403: el servicio de origen denegó el acceso al Worker OCR. Comprueba DEEPSEEK_API_KEY y vuelve a desplegar el Worker.',
     adminOcrOriginBlockedError:
       'HTTP 403: el Worker OCR bloqueó {origin}. Añade este sitio a ALLOWED_ORIGINS y vuelve a desplegar el Worker.',
     adminOcrUnknownRequestError: 'error desconocido en la solicitud OCR',

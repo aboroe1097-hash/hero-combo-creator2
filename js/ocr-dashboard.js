@@ -384,7 +384,7 @@ import {
   findBestMatch,
   resolvePlayerNameForAttack,
   checkOcrService,
-  qwenVisionRequest,
+  ocrVisionRequest,
   describeOcrRequestError,
   getOcrRetryDelayMs,
   isRetryableOcrRequestError,
@@ -6145,7 +6145,7 @@ JSON SCHEMA: ["Player One", "Player Two", "Player Three"]`;
       let raw = null;
       for (let attempt = 1; attempt <= 3; attempt++) {
         try {
-          raw = await qwenVisionRequest([
+          raw = await ocrVisionRequest([
             {
               role: 'user',
               content: [
@@ -10179,7 +10179,7 @@ export async function bootOcrDashboard() {
     if (/app ?check|appcheck|recaptcha/i.test(text)) return dashT('adminOcrUnavailable');
     if (/origin not allowed|allowed_origins|not currently allowed/i.test(text))
       return dashT('adminOcrOriginBlockedError', { origin: window.location.origin });
-    if (/dashscope_api_key/i.test(text)) return dashT('adminOcrConfigureWorker');
+    if (/deepseek_api_key/i.test(text)) return dashT('adminOcrConfigureWorker');
     if (/worker status\s+40[13]|unauthorized|forbidden/i.test(text))
       return dashT('adminOcrWorkerPermissionError');
     return text.length > 64 ? `${text.slice(0, 61)}...` : text;

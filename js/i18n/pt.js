@@ -46,7 +46,6 @@ const pt = {
   adminCloudSynced: 'Nuvem sincronizada',
   adminCloudLocalCache: 'Mostrando cache local - clique em Atualizar',
   adminCloudRefreshHint: 'Clique em Atualizar para tentar sincronizar novamente',
-  adminApiPrompt: 'Opcional: Se deseja enviar imagens, insira seu código API aqui:',
   adminApiPh: 'Cole sua API aqui',
   adminApiBtn: 'Confirmar e Anexar',
   adminBtnRoster: 'Elenco',
@@ -210,11 +209,11 @@ const pt = {
   adminRosterSnapshotsTitle: 'Roster Snapshots',
   adminOcrServiceReady: 'Serviço OCR pronto',
   adminOcrUnavailable: 'OCR indisponível',
-  adminOcrConfigureWorker: 'configure DASHSCOPE_API_KEY no Worker',
+  adminOcrConfigureWorker: 'configure DEEPSEEK_API_KEY no Worker',
   adminOcrNetworkError:
     'OCR service could not be reached. Check the connection, refresh, then try again.',
   adminOcrWorkerPermissionError:
-    'HTTP 403: OCR Worker upstream denied access. Check DASHSCOPE_BASE_URL, DASHSCOPE_API_KEY permissions, and redeploy the Worker.',
+    'HTTP 403: OCR Worker upstream denied access. Check DEEPSEEK_API_KEY and redeploy the Worker.',
   adminOcrOriginBlockedError:
     'HTTP 403: OCR Worker blocked {origin}. Add this site to ALLOWED_ORIGINS and redeploy the Worker.',
   adminOcrUnknownRequestError: 'unknown OCR request error',
@@ -2409,7 +2408,7 @@ const pt = {
     adminOcrNetworkError:
       'Não foi possível acessar o serviço OCR. Verifique a conexão, atualize e tente novamente.',
     adminOcrWorkerPermissionError:
-      'HTTP 403: o serviço de origem negou acesso ao Worker OCR. Verifique as permissões de DASHSCOPE_BASE_URL e DASHSCOPE_API_KEY e implante o Worker novamente.',
+      'HTTP 403: o serviço de origem negou acesso ao Worker OCR. Verifique DEEPSEEK_API_KEY e implante o Worker novamente.',
     adminOcrOriginBlockedError:
       'HTTP 403: o Worker OCR bloqueou {origin}. Adicione este site a ALLOWED_ORIGINS e implante o Worker novamente.',
     adminOcrUnknownRequestError: 'erro desconhecido na solicitação OCR',

@@ -4,7 +4,7 @@ import test from 'node:test';
 import { readAllStarBohGrantDocument } from '../../js/all-star-boh-access.js';
 import { allHeroesData } from '../../js/heroes-data.js';
 import { techDatabase } from '../../js/tech-db.js';
-import { verifyBohStatsOcrMemberGrant } from '../../workers/qwen-cors-proxy.js';
+import { verifyBohStatsOcrMemberGrant } from '../../workers/ocr-proxy.js';
 import {
   ALL_STAR_BOH_ATTEMPT_COLLECTION,
   ALL_STAR_BOH_CONFIG_PATH,

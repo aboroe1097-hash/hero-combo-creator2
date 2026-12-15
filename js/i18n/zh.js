@@ -45,7 +45,6 @@ const zh = {
   adminCloudSynced: '云端已同步',
   adminCloudLocalCache: '正在显示本地缓存 - 点击刷新同步',
   adminCloudRefreshHint: '点击刷新以重试云端同步',
-  adminApiPrompt: '可选：如果要上传图片，请在此插入 API 代码：',
   adminApiPh: '在此粘贴 API',
   adminApiBtn: '确认并附加',
   adminBtnRoster: '名单',
@@ -205,11 +204,11 @@ const zh = {
   adminRosterSnapshotsTitle: '名单快照',
   adminOcrServiceReady: 'OCR 服务已就绪',
   adminOcrUnavailable: 'OCR 不可用',
-  adminOcrConfigureWorker: '在 Worker 中配置 DASHSCOPE_API_KEY',
+  adminOcrConfigureWorker: '在 Worker 中配置 DEEPSEEK_API_KEY',
   adminOcrNetworkError:
     'OCR service could not be reached. Check the connection, refresh, then try again.',
   adminOcrWorkerPermissionError:
-    'HTTP 403: OCR Worker upstream denied access. Check DASHSCOPE_BASE_URL, DASHSCOPE_API_KEY permissions, and redeploy the Worker.',
+    'HTTP 403: OCR Worker upstream denied access. Check DEEPSEEK_API_KEY and redeploy the Worker.',
   adminOcrOriginBlockedError:
     'HTTP 403: OCR Worker blocked {origin}. Add this site to ALLOWED_ORIGINS and redeploy the Worker.',
   adminOcrUnknownRequestError: 'unknown OCR request error',
@@ -2744,7 +2743,7 @@ Object.assign(zh, {
     'HTTP 403：OCR 工作器已阻止 {origin}。将此站点添加到 ALLOWED_ORIGINS 并重新部署 Worker。',
   adminOcrUnknownRequestError: '未知 OCR 请求错误',
   adminOcrWorkerPermissionError:
-    'HTTP 403：OCR Worker 上游拒绝访问。检查 DASHSCOPE_BASE_URL、DASHSCOPE_API_KEY 权限，并重新部署 Worker。',
+    'HTTP 403：OCR Worker 上游拒绝访问。检查 DEEPSEEK_API_KEY，并重新部署 Worker。',
   adminRosterNoImageSelectedStatus: '未选择名册图像。',
   adminRosterOcrErrorLog: '名册 OCR 错误：{error}',
   adminRosterOcrRetryLog:

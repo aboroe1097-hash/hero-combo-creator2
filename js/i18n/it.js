@@ -443,7 +443,6 @@ const it = {
   adminCloudLocalCache:
     'Visualizzazione della cache locale: fai clic su Aggiorna per sincronizzare il cloud',
   adminCloudRefreshHint: 'Fai clic su Aggiorna per riprovare la sincronizzazione cloud',
-  adminApiPrompt: 'Facoltativo: per caricare immagini, inserisci qui la chiave API Qwen:',
   adminApiPh: 'Incolla qui la tua API',
   adminApiBtn: 'Conferma e allega',
   adminBtnRoster: 'Roster',
@@ -610,11 +609,11 @@ const it = {
   adminRosterSnapshotsTitle: 'Istantanee del roster',
   adminOcrServiceReady: 'Servizio OCR pronto',
   adminOcrUnavailable: 'OCR non disponibile',
-  adminOcrConfigureWorker: 'configura DASHSCOPE_API_KEY nel Worker',
+  adminOcrConfigureWorker: 'configura DEEPSEEK_API_KEY nel Worker',
   adminOcrNetworkError:
     'Impossibile raggiungere il servizio OCR. Controlla la connessione, aggiorna la pagina e riprova.',
   adminOcrWorkerPermissionError:
-    'HTTP 403: il servizio a monte ha negato l’accesso al Worker OCR. Controlla DASHSCOPE_BASE_URL, le autorizzazioni di DASHSCOPE_API_KEY e ridistribuisci il Worker.',
+    'HTTP 403: il servizio a monte ha negato l’accesso al Worker OCR. Controlla DEEPSEEK_API_KEY e ridistribuisci il Worker.',
   adminOcrOriginBlockedError:
     'HTTP 403: il Worker OCR ha bloccato {origin}. Aggiungi questo sito ad ALLOWED_ORIGINS e ridistribuisci il Worker.',
   adminOcrUnknownRequestError: 'errore sconosciuto della richiesta OCR',
