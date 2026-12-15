@@ -1,13 +1,13 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.3";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.4";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
   {
-    "version": "17.0.3",
-    "date": "2026-12-14",
+    "version": "17.0.4",
+    "date": "2026-12-15",
     "highlights": [
       "Interface polish with two small animation libraries, Motion (its Web Animations build) and Ola. Every effect is short, runs only while it plays, and is switched off by \"reduce motion\", Save-Data and background tabs.",
       "Messages at the bottom of the screen spring in, and the ones already showing slide up to make room instead of jumping; when one leaves, the rest glide into the gap. A message no longer disappears while you point at it or tab into it (for example the Undo button), and screen read…",
@@ -15,6 +15,14 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "The main action buttons (Generate, Random, Smart, Download, the selection buttons, the dialog buttons, Save, Image, Clear and the hub's section buttons) spring back with a small bounce when you let go, on top of the press they already had.",
       "The soft light that follows your mouse over hub cards and the hero detail card, and the card's small tilt, now ease toward the pointer instead of snapping to it.",
       "The animation code loads after the page is ready, so it never slows the first screen."
+    ]
+  },
+  {
+    "version": "17.0.3",
+    "date": "2026-12-15",
+    "highlights": [
+      "Heroes & Combos and Research & Towers: tapping a sub-tab while the page is still loading now opens it. Before, that tap was ignored and the page stayed on the default sub-tab.",
+      "VTS Eden Hub: the same early tap is also kept when you tapped something else on the page first."
     ]
   },
   {
@@ -92,13 +100,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
     "date": "2026-12-11",
     "highlights": [
       "On desktop Eden season pages, the candidate stats in the vote panel now show two per row instead of five squeezed into the side column, so every tile is readable and each \"i\" info button can be tapped."
-    ]
-  },
-  {
-    "version": "16.7.7",
-    "date": "2026-12-11",
-    "highlights": [
-      "Firestore rules updates are less likely to fail to deploy: 17 sign-up validators that no rule used any more were removed. Nothing changes for members or admins; the live sign-up checks are the same."
     ]
   }
 ].map((release) =>

@@ -255,7 +255,7 @@ const LIMITS = {
   // five-slot artifact rail and the Shield of Trial node map measure
   // 12393.0 KiB. Retain ~4 KiB.
   // 17.0.2: the first-visit appearance pointer measures 12398.0 KiB. Retain ~4 KiB.
-  // 17.0.3: the interface polish adds Motion's WAAPI-only animate and spring
+  // 17.0.4: the interface polish adds Motion's WAAPI-only animate and spring
   // (one lazy chunk with the toast, press and tab-underline effects) and Ola
   // for the eased card spotlight in the entry: 12419.4 KiB. Retain ~4 KiB.
   totalJsBytes: 12423 * 1024,
@@ -425,7 +425,7 @@ const LIMITS = {
   // 17.0.1 (Royal Institute tab, Royal Tech node maps, Shield of Trial map,
   // five-slot artifact rail): 34,346.9 KiB in CI. Retain ~4 KiB.
   // 17.0.2 (readable light theme, pointer, admin quick tools): about +15 KiB.
-  // 17.0.3 (Motion and Ola interface polish): +22.7 KiB over 17.0.2 measured
+  // 17.0.4 (Motion and Ola interface polish): +22.7 KiB over 17.0.2 measured
   // locally; the ceiling moves by the same amount and keeps 17.0.2's headroom.
   totalDeployBytes: 34395 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
@@ -531,7 +531,7 @@ const LIMITS = {
   // The 17.0.0 motion pass shares the view-swap helper with the lazy Artifacts
   // and Royal Institute chunks, which splits it and its motion policy into two
   // small chunks of their own: 910 measured.
-  // 17.0.3 adds the lazy interface-polish chunk (Motion, Ola and the toast,
+  // 17.0.4 adds the lazy interface-polish chunk (Motion, Ola and the toast,
   // press and tab-underline effects): 911.
   deployFileCount: 911,
   routeCssBytes: {

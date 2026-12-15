@@ -16,7 +16,7 @@
  * and no custom property is touched. No framework, no imports, no console
  * output; only CSS custom properties are written, so it is CSP-safe.
  *
- * `createSmoother(x, y)` (17.0.3, optional) eases the written values toward
+ * `createSmoother(x, y)` (17.0.4, optional) eases the written values toward
  * the pointer instead of snapping: it returns `{ set(x, y), read() }`, where
  * read() gives `{ x, y, done }`. Follow-up frames only write the eased values
  * (no rect read) and stop as soon as `done` is true or decoration is no longer

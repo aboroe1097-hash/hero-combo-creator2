@@ -46,7 +46,7 @@ export function initHubMotion(options = {}) {
     // The spotlight is decoration on top of decoration: it waits for the live
     // policy AND a fine pointer, so touch devices never read a rect for it.
     shouldDecorate: () => policy.snapshot().allowed && finePointer?.matches === true,
-    // 17.0.3: the glow and the detail-card tilt ease toward the pointer.
+    // 17.0.4: the glow and the detail-card tilt ease toward the pointer.
     createSmoother: createOlaSmoother,
   });
 
