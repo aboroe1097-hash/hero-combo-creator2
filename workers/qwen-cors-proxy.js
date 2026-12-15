@@ -9,11 +9,11 @@ import { workerOperationPaused } from './operations-gate.js';
 // Optional variables:
 //   ALLOWED_ORIGINS=https://roc-vts.com,http://localhost:5173
 //   DASHSCOPE_BASE_URL=https://dashscope-intl.aliyuncs.com/compatible-mode/v1
-//   DASHSCOPE_MODEL=qwen-vl-plus
+//   DASHSCOPE_MODEL=qwen3.7-plus
 //   wrangler secret put DASHSCOPE_FALLBACK_API_KEY (optional second DashScope key)
 //   wrangler secret put DEEPSEEK_API_KEY (optional; screenshot OCR then tries deepseek-flash first)
 //   DASHSCOPE_FALLBACK_BASE_URL=<optional second compatible-mode endpoint>
-//   DASHSCOPE_FALLBACK_MODELS=qwen-vl-max,qwen-vl-plus-latest
+//   DASHSCOPE_FALLBACK_MODELS=qwen3.8-flash,qwen3.7-flash,qwen-vl-ocr-2025-11-20
 //   FIREBASE_APP_CHECK_PROJECT_NUMBER=123456789
 //   FIREBASE_APP_CHECK_APP_ID=1:123456789:web:abcdef123456
 //     This is the Firebase Web App ID, not the reCAPTCHA Enterprise site key.
@@ -35,9 +35,9 @@ import { workerOperationPaused } from './operations-gate.js';
 //   ADMIN_OCR_GLOBAL_RATE_LIMIT_MAX_REQUESTS=240 overall.
 //   MAX_BODY_BYTES=5242880
 
-const WORKER_BUILD_ID = '2026-11-28.1';
+const WORKER_BUILD_ID = '2026-12-15.1';
 const DEFAULT_DASHSCOPE_BASE_URL = 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1';
-const DEFAULT_DASHSCOPE_MODEL = 'qwen-vl-plus';
+const DEFAULT_DASHSCOPE_MODEL = 'qwen3.7-plus';
 const DEFAULT_ALLOWED_ORIGINS = [
   'https://roc-vts.com',
   'http://localhost:5173',
@@ -56,6 +56,9 @@ const FIREBASE_PREVIEW_HOST_PATTERN =
 const DEFAULT_RATE_LIMIT_WINDOW_SECONDS = 60;
 const DEFAULT_RATE_LIMIT_MAX_REQUESTS = 30;
 const DEFAULT_MAX_BODY_BYTES = 5 * 1024 * 1024;
+// Alibaba switched both models off on 2026-10-10. The site still sends
+// 'qwen-vl-plus' in its requests, so the names stay admissible, but the model
+// actually called always comes from this Worker's own configuration.
 const DEFAULT_ALLOWED_MODELS = ['qwen-vl-plus', 'qwen-vl-max'];
 const MAX_FALLBACK_MODELS = 5;
 const BOH_STATS_OCR_PATH = '/boh/stats-ocr';
@@ -174,7 +177,9 @@ export function buildDashscopeAttempts(env = {}, requestedModel = '') {
     : '';
   const primaryModel = String(
     env.DASHSCOPE_MODEL ||
-      (configuredModels.includes(safeRequested) ? safeRequested : '') ||
+      (configuredModels.includes(safeRequested) && !DEFAULT_ALLOWED_MODELS.includes(safeRequested)
+        ? safeRequested
+        : '') ||
       DEFAULT_DASHSCOPE_MODEL
   ).trim();
   const fallbackModels = parseCsvEnv(env.DASHSCOPE_FALLBACK_MODELS).slice(0, MAX_FALLBACK_MODELS);
@@ -1721,7 +1726,7 @@ export function buildBohOcrProviderAttempts(env = {}, payload = {}) {
     provider: 'dashscope',
     endpoint: dashscopeEndpoint,
     apiKey: env.DASHSCOPE_API_KEY,
-    payload,
+    payload: withDashscopeModel(payload, payload.model),
     timeoutMs: upstreamTimeoutMs,
   });
   const retryModel = bohStatsOcrRetryModel(env, payload.model);
@@ -1730,7 +1735,7 @@ export function buildBohOcrProviderAttempts(env = {}, payload = {}) {
       provider: 'dashscope',
       endpoint: dashscopeEndpoint,
       apiKey: env.DASHSCOPE_API_KEY,
-      payload: { ...payload, model: retryModel },
+      payload: withDashscopeModel(payload, retryModel),
       timeoutMs: upstreamTimeoutMs,
     });
   }
@@ -1998,11 +2003,24 @@ function validatePayload(payload, env) {
   return errors;
 }
 
+// The qwen3.5 and later models think before answering unless told not to, which
+// is slow and costs more. OCR needs the direct answer; older and OCR-only models
+// do not take the option.
+export function withDashscopeModel(payload, model) {
+  return {
+    ...payload,
+    model,
+    ...(/^qwen(?:3\.\d|[4-9])/i.test(model) ? { enable_thinking: false } : {}),
+  };
+}
+
 export function shouldTryNextDashscopeAttempt(status, responseBody) {
   const text = String(responseBody || '');
   if (status === 408 || status === 409 || status === 425 || status === 429 || status >= 500)
     return true;
   if (status === 401 || status === 403) return true;
+  // A retired model answers 404 "Model not exist.".
+  if (status === 404) return true;
   // DashScope reports an unpaid or empty account as HTTP 400 with code
   // "Arrearage" ("Access denied, please make sure your account is in good
   // standing"). That is exactly when the second key should be tried, but none of
@@ -2065,7 +2083,7 @@ export async function proxyDashscopeWithFallback(payload, attempts, request, env
       continue;
     }
 
-    const attemptPayload = JSON.stringify({ ...payload, model: attempt.model });
+    const attemptPayload = JSON.stringify(withDashscopeModel(payload, attempt.model));
     if (new TextEncoder().encode(attemptPayload).byteLength > maxBodyBytes) {
       return json(
         { error: `Payload too large. Maximum size is ${maxBodyBytes} bytes.` },

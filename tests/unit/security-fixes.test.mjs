@@ -314,6 +314,51 @@ test('Qwen worker retries quota or transient upstream failures on fallback model
   }
 });
 
+test('Qwen worker moves on from a retired model and answers without thinking', async () => {
+  const originalFetch = globalThis.fetch;
+  const bodies = [];
+  globalThis.fetch = async (url, init) => {
+    bodies.push(JSON.parse(init.body));
+    return bodies.length < 3
+      ? Response.json({ error: { message: 'Model not exist.' } }, { status: 404 })
+      : Response.json({ choices: [{ message: { content: 'ok' } }] });
+  };
+  try {
+    const payload = { model: 'qwen-vl-plus', messages: [{ role: 'user', content: 'hi' }] };
+    const env = { DASHSCOPE_API_KEY: 'primary-secret' };
+    // The site's legacy request name never picks the model.
+    assert.equal(buildDashscopeAttempts(env, payload.model)[0].model, 'qwen3.7-plus');
+    const response = await proxyDashscopeWithFallback(
+      payload,
+      buildDashscopeAttempts(
+        { ...env, DASHSCOPE_FALLBACK_MODELS: 'qwen3.8-flash,qwen-vl-ocr-2025-11-20' },
+        payload.model
+      ),
+      request('/v1/chat/completions'),
+      {},
+      1024 * 1024
+    );
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('X-OCR-Model'), 'qwen-vl-ocr-2025-11-20');
+    assert.deepEqual(
+      bodies.map((body) => [body.model, body.enable_thinking]),
+      [
+        ['qwen3.7-plus', false],
+        ['qwen3.8-flash', false],
+        ['qwen-vl-ocr-2025-11-20', undefined],
+      ]
+    );
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('the deployed OCR configuration names no retired model', () => {
+  const config = readFileSync(new URL('../../wrangler.jsonc', import.meta.url), 'utf8');
+  // Switched off by Alibaba on 2026-10-10.
+  assert.doesNotMatch(config, /qwen-vl-(?:plus|max)/);
+});
+
 test('Qwen worker does not retry non-retryable upstream validation failures', async () => {
   const originalFetch = globalThis.fetch;
   let calls = 0;
