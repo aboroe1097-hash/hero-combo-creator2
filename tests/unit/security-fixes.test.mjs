@@ -44,6 +44,7 @@ const {
 const workerModule = await import('../../workers/qwen-cors-proxy.js');
 const worker = workerModule.default;
 const {
+  buildAdminOcrAttempts,
   buildDashscopeAttempts,
   getConfiguredDashscopeModels,
   isAllowedDashscopeEndpoint,
@@ -351,6 +352,59 @@ test('Qwen worker moves on from a retired model and answers without thinking', a
   } finally {
     globalThis.fetch = originalFetch;
   }
+});
+
+test('Admin OCR tries DeepSeek first and falls back to Qwen on any DeepSeek failure', async () => {
+  const env = {
+    DASHSCOPE_API_KEY: 'qwen-secret',
+    DEEPSEEK_API_KEY: ' deepseek-secret ',
+    DASHSCOPE_MODEL: 'qwen3.7-plus',
+  };
+  const payload = { model: 'qwen-vl-plus', messages: [{ role: 'user', content: 'hi' }] };
+  const originalFetch = globalThis.fetch;
+  const run = async (deepseekReply) => {
+    const calls = [];
+    globalThis.fetch = async (url, init) => {
+      calls.push({ url, auth: init.headers.Authorization, body: JSON.parse(init.body) });
+      if (url.startsWith('https://api.deepseek.com/')) return deepseekReply();
+      return Response.json({ choices: [{ message: { content: 'ok' } }] });
+    };
+    const response = await proxyDashscopeWithFallback(
+      payload,
+      buildAdminOcrAttempts(env, payload.model),
+      request('/v1/chat/completions'),
+      {},
+      1024 * 1024
+    );
+    return { response, calls };
+  };
+  try {
+    const first = await run(() => Response.json({ choices: [{ message: { content: 'ok' } }] }));
+    assert.equal(first.response.headers.get('X-OCR-Model'), 'deepseek-flash');
+    assert.equal(first.calls.length, 1);
+    assert.equal(first.calls[0].auth, 'Bearer deepseek-secret');
+    assert.deepEqual(first.calls[0].body.thinking, { type: 'disabled' });
+    assert.equal('enable_thinking' in first.calls[0].body, false);
+
+    for (const failure of [
+      () => Response.json({ error: 'image not accepted' }, { status: 400 }),
+      () => Response.json({ error: 'Insufficient Balance' }, { status: 402 }),
+      () => Promise.reject(new DOMException('timed out', 'TimeoutError')),
+    ]) {
+      const { response, calls } = await run(failure);
+      assert.equal(response.status, 200);
+      assert.equal(response.headers.get('X-OCR-Model'), 'qwen3.7-plus');
+      assert.equal(calls[1].auth, 'Bearer qwen-secret');
+      assert.equal('thinking' in calls[1].body, false);
+    }
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+  assert.equal(
+    buildAdminOcrAttempts({ ...env, ADMIN_DEEPSEEK_OCR: 'off' })[0].model,
+    'qwen3.7-plus'
+  );
+  assert.equal(buildAdminOcrAttempts({ ...env, DEEPSEEK_API_KEY: '' })[0].model, 'qwen3.7-plus');
 });
 
 test('the deployed OCR configuration names no retired model', () => {

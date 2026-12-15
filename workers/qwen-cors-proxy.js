@@ -11,7 +11,7 @@ import { workerOperationPaused } from './operations-gate.js';
 //   DASHSCOPE_BASE_URL=https://dashscope-intl.aliyuncs.com/compatible-mode/v1
 //   DASHSCOPE_MODEL=qwen3.7-plus
 //   wrangler secret put DASHSCOPE_FALLBACK_API_KEY (optional second DashScope key)
-//   wrangler secret put DEEPSEEK_API_KEY (optional; screenshot OCR then tries deepseek-flash first)
+//   wrangler secret put DEEPSEEK_API_KEY (optional; all screenshot OCR then tries deepseek-flash first)
 //   DASHSCOPE_FALLBACK_BASE_URL=<optional second compatible-mode endpoint>
 //   DASHSCOPE_FALLBACK_MODELS=qwen3.8-flash,qwen3.7-flash,qwen-vl-ocr-2025-11-20
 //   FIREBASE_APP_CHECK_PROJECT_NUMBER=123456789
@@ -1742,6 +1742,28 @@ export function buildBohOcrProviderAttempts(env = {}, payload = {}) {
   return attempts;
 }
 
+// Admin screenshot OCR uses the same order as the All-Star route: DeepSeek when
+// its key is set, then the DashScope models. ADMIN_DEEPSEEK_OCR=off skips it.
+export function buildAdminOcrAttempts(env = {}, requestedModel = '') {
+  const attempts = buildDashscopeAttempts(env, requestedModel);
+  const apiKey = typeof env.DEEPSEEK_API_KEY === 'string' ? env.DEEPSEEK_API_KEY.trim() : '';
+  const model = String(env.ADMIN_DEEPSEEK_MODEL || DEFAULT_BOH_DEEPSEEK_MODEL).trim();
+  if (!apiKey || env.ADMIN_DEEPSEEK_OCR === 'off' || !isSafeDashscopeModelName(model)) {
+    return attempts;
+  }
+  return [
+    {
+      model,
+      apiKey,
+      url: DEEPSEEK_OCR_URL,
+      source: 'deepseek',
+      // Long player lists take longer to write out than one BoH card.
+      timeoutMs: 45_000,
+    },
+    ...attempts,
+  ];
+}
+
 async function fetchBohOcrProviderEnvelope(attempt, env, timeoutMs) {
   const maximumProviderBytes = boundedNumericEnv(
     env,
@@ -2083,7 +2105,11 @@ export async function proxyDashscopeWithFallback(payload, attempts, request, env
       continue;
     }
 
-    const attemptPayload = JSON.stringify(withDashscopeModel(payload, attempt.model));
+    const attemptPayload = JSON.stringify(
+      attempt.source === 'deepseek'
+        ? { ...payload, model: attempt.model, thinking: { type: 'disabled' } }
+        : withDashscopeModel(payload, attempt.model)
+    );
     if (new TextEncoder().encode(attemptPayload).byteLength > maxBodyBytes) {
       return json(
         { error: `Payload too large. Maximum size is ${maxBodyBytes} bytes.` },
@@ -2102,6 +2128,7 @@ export async function proxyDashscopeWithFallback(payload, attempts, request, env
           Authorization: `Bearer ${attempt.apiKey}`,
         },
         body: attemptPayload,
+        ...(attempt.timeoutMs ? { signal: AbortSignal.timeout(attempt.timeoutMs) } : {}),
       });
     } catch (err) {
       attemptErrors.push({
@@ -2138,7 +2165,10 @@ export async function proxyDashscopeWithFallback(payload, attempts, request, env
 
     const responseBody = await dashscopeResponse.text();
     attemptErrors.push(safeAttemptLog(attempt, dashscopeResponse.status, responseBody));
-    const canFallback = shouldTryNextDashscopeAttempt(dashscopeResponse.status, responseBody);
+    // Another provider may accept what DeepSeek refused, whatever the reason.
+    const canFallback =
+      attempt.source === 'deepseek' ||
+      shouldTryNextDashscopeAttempt(dashscopeResponse.status, responseBody);
     if (canFallback && !isLastAttempt) continue;
 
     if (dashscopeResponse.status === 403 && /workers endpoint access denied/i.test(responseBody)) {
@@ -2307,7 +2337,7 @@ export default {
       );
     }
 
-    const attempts = buildDashscopeAttempts(env, payload.model);
+    const attempts = buildAdminOcrAttempts(env, payload.model);
     if (!attempts.length) {
       return json(
         {
