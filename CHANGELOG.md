@@ -2,6 +2,11 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 17.0.3 - 2026-12-15
+
+- Heroes & Combos and Research & Towers: tapping a sub-tab while the page is still loading now opens it. Before, that tap was ignored and the page stayed on the default sub-tab.
+- VTS Eden Hub: the same early tap is also kept when you tapped something else on the page first.
+
 ## 17.0.2 - 2026-12-14
 
 - Combo Generator: generated combos show up again in the Modern look. The cards were there but stayed invisible, because Modern switched off the animation that fades them in.

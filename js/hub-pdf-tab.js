@@ -50,6 +50,18 @@ export function createHubTabButton({
   return button;
 }
 
+/**
+ * The sub-tab tapped before this hub's controller loaded, if any, consumed once.
+ * js/shell-v14.js records it; from here on the hub handles its own clicks.
+ */
+export function takeEarlySubtabTap(root) {
+  root.dataset.hubBooted = '1';
+  const taps = globalThis.VTS_EARLY_SUBTAB_TAPS;
+  const name = taps?.[root.id] || '';
+  if (name) delete taps[root.id];
+  return name;
+}
+
 /** An empty, hidden tab panel. */
 export function createHubTabPanel({ id, attribute, name, className, labelledBy }) {
   const panel = document.createElement('section');

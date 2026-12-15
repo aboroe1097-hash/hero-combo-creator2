@@ -16,7 +16,12 @@
 // link, footer link and command-palette entry still resolves; app.js maps the
 // old tab names onto this hub through document.body.dataset.heroesCombosSubtab.
 
-import { createHubTabButton, createHubTabPanel, mountHubPdfPanel } from './hub-pdf-tab.js';
+import {
+  createHubTabButton,
+  createHubTabPanel,
+  mountHubPdfPanel,
+  takeEarlySubtabTap,
+} from './hub-pdf-tab.js';
 
 export const HEROES_COMBOS_SUBTABS = Object.freeze([
   'manual',
@@ -210,6 +215,7 @@ export function bootHeroesCombosHub() {
     if (button) openHeroesCombosSubtab(button.dataset.atlasMode);
   });
 
+  // A tap made while the hub was loading is newer than the page's own route.
   const intent = readHeroesCombosIntent();
-  openHeroesCombosSubtab(intent || HEROES_COMBOS_DEFAULT_SUBTAB);
+  openHeroesCombosSubtab(takeEarlySubtabTap(root) || intent || HEROES_COMBOS_DEFAULT_SUBTAB);
 }
