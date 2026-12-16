@@ -1,10 +1,19 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.4";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.5";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "17.0.5",
+    "date": "2026-12-16",
+    "highlights": [
+      "VTS Admin: the Appearance button is no longer hidden behind your account badge. It now sits beside the light/dark button, and the account badge has its own space.",
+      "Arcade and the Eden pages: the account badge of admins no longer covers the links below the language picker.",
+      "VTS Admin on phones and small tablets: the header fills the full width, without the empty gap or the stretched label."
+    ]
+  },
   {
     "version": "17.0.4",
     "date": "2026-12-15",
@@ -93,13 +102,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "The Heroes & Combos sheet is now just the top combos, in four side-by-side columns: Mixed troops, Archers, Footmen and Cavalry. The roster summary table, the \"Any troop\" group and the skins pages are gone from the default sheet, Mixed has its own violet colour, and the header na…",
       "VTS Admin signups list: each player shows their total power with a troops / heroes / tech / buildings / dragon / specialty breakdown, their level and how they signed up; the list is sorted strongest first with a one-line summary (signups, average power, public-board count). Buil…",
       "Combo Generator: the filter header is tighter. Seasons take one row with their catch-up notes underneath, and Paid/Free, Troops and Skins share the row below instead of leaving large empty boxes."
-    ]
-  },
-  {
-    "version": "16.7.8",
-    "date": "2026-12-11",
-    "highlights": [
-      "On desktop Eden season pages, the candidate stats in the vote panel now show two per row instead of five squeezed into the side column, so every tile is readable and each \"i\" info button can be tapped."
     ]
   }
 ].map((release) =>

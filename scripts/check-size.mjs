@@ -612,18 +612,20 @@ const LIMITS = {
     // 16.7.10: the shared Panelo layer measures 687.3 / 783.4 KiB; retain ~1.7 KiB.
     // 16.7.12: the shared Panelo loader, motion and icon rules measure
     // 693.9 / 790.0 KiB; retain ~1 KiB.
-    'eden-x1.html': { desktop: 697 * 1024, mobile: 793 * 1024 },
+    // 17.0.5: the deck header rules that keep the account chip off the controls
+    // measure 697.4/793.5 (Eden) and 489.7/585.8 KiB (Arcade); +1 KiB each.
+    'eden-x1.html': { desktop: 698 * 1024, mobile: 794 * 1024 },
     // Eden X2 is the same page shell and the same module graph as Eden X1, so
     // it inherits the audited Eden budget rather than getting its own.
     // 16.6.2: same shared-stylesheet growth as eden-x1.html.
-    'eden-x2.html': { desktop: 697 * 1024, mobile: 793 * 1024 },
-    'eden-season.html': { desktop: 697 * 1024, mobile: 793 * 1024 },
+    'eden-x2.html': { desktop: 698 * 1024, mobile: 794 * 1024 },
+    'eden-season.html': { desktop: 698 * 1024, mobile: 794 * 1024 },
     // Arcade measures 437.3/530.0 KiB with the audited 14.2.8 shared graph;
     // retain less than 2 KiB of route-specific headroom.
     // 16.7.10: the shared Panelo layer measures 479.7 KiB desktop; retain ~1.3 KiB.
     // 16.7.12: the shared Panelo loader, motion and icon rules measure 486.3 KiB
     // desktop; retain ~1.7 KiB.
-    'arcade.html': { desktop: 489 * 1024, mobile: 585 * 1024 },
+    'arcade.html': { desktop: 490 * 1024, mobile: 586 * 1024 },
     // The Battle saved-profile checklist lifts the audited standalone route to
     // 54.9 KiB on desktop and mobile; retain roughly 1 KiB of headroom.
     // The account chip stylesheet lifts the standalone Battle route to 57.5 KiB.

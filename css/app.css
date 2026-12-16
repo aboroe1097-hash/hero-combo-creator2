@@ -17189,6 +17189,35 @@ body.admin-standalone-page .command-actions {
   }
 }
 
+/* The Appearance trigger (js/ui-appearance.js) gets a fourth column beside the
+   theme toggle. Auto-placed, it fell into the account chip's row and the chip
+   covered it. Between these widths the row is a wrapping flex line. */
+@media (max-width: 640px), (min-width: 1181px) {
+  body.admin-standalone-page
+    .admin-command-actions
+    .admin-control-row:has(.ui-appearance-trigger) {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) 44px 44px !important;
+  }
+
+  .admin-control-row .ui-appearance-trigger {
+    grid-area: 1 / 4;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Phones already hide the deck label; on small tablets it sat beside the
+   controls as a tall stretched pill. */
+@media (min-width: 641px) and (max-width: 768px) {
+  .admin-command-actions > .command-kicker {
+    display: none !important;
+  }
+
+  .admin-command-actions > .admin-control-row {
+    flex: 1 1 100%;
+  }
+}
+
 .command-kicker {
   align-self: stretch !important;
   justify-content: center;

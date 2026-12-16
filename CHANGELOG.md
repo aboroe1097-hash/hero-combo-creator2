@@ -2,6 +2,12 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 17.0.5 - 2026-12-16
+
+- VTS Admin: the Appearance button is no longer hidden behind your account badge. It now sits beside the light/dark button, and the account badge has its own space.
+- Arcade and the Eden pages: the account badge of admins no longer covers the links below the language picker.
+- VTS Admin on phones and small tablets: the header fills the full width, without the empty gap or the stretched label.
+
 ## 17.0.4 - 2026-12-15
 
 - Interface polish with two small animation libraries, Motion (its Web Animations build) and Ola. Every effect is short, runs only while it plays, and is switched off by "reduce motion", Save-Data and background tabs.
