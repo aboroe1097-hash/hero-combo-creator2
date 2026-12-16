@@ -74,3 +74,28 @@ body.admin-standalone-page
     grid-row: 3 !important;
   }
 }
+
+/* An admin badge makes the chip wider than the first column, so it ran over the
+   back link. Admins get the chip on its own row with the links below it. */
+body .admin-command-actions .admin-control-row > .shell-account-slot:has(.vts-account-chip__admin) {
+  grid-column: 1 / -1 !important;
+}
+
+body.admin-standalone-page
+  .admin-command-actions
+  .admin-control-row
+  > .shell-account-slot:has(.vts-account-chip__admin)
+  ~ .admin-back-tools {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 768px) {
+  body.admin-standalone-page
+    .admin-command-actions
+    .admin-control-row
+    > .shell-account-slot:has(.vts-account-chip__admin)
+    ~ .admin-back-tools:last-of-type {
+    grid-column: 1 / -1 !important;
+    grid-row: 5 !important;
+  }
+}

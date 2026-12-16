@@ -212,7 +212,7 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   assert.match(sizeCheck, /deployFileCount: 911/);
   // 16.7.12: the six standalone pages load the Panelo layer and its page rules.
   assert.match(sizeCheck, /'profile\.html': \{ desktop: 68 \* 1024, mobile: 68 \* 1024 \}/);
-  assert.match(sizeCheck, /'arcade\.html': \{ desktop: 489 \* 1024, mobile: 585 \* 1024 \}/);
+  assert.match(sizeCheck, /'arcade\.html': \{ desktop: 490 \* 1024, mobile: 586 \* 1024 \}/);
   assert.match(
     sizeCheck,
     /'battle-simulator\.html': \{ desktop: 110 \* 1024, mobile: 110 \* 1024 \}/

@@ -32,6 +32,22 @@ body.admin-standalone-page #adminAccountChip .vts-account-chip__copy small {
   color: #475569;
 }
 
+/* The chip has a row to itself: a name plus the Superadmin badge is wider than
+   the first column, and it used to spill over the control beside it. */
+body.admin-standalone-page .admin-command-actions .admin-control-row > #adminAccountChip {
+  grid-column: 1 / -1;
+  max-width: 100%;
+}
+
+/* The deck's only link, so it takes the full row on phones too. */
+body.admin-standalone-page
+  .admin-command-actions
+  .admin-control-row
+  > #adminAccountChip
+  ~ .admin-back-tools {
+  grid-column: 1 / -1 !important;
+}
+
 @media (max-width: 768px) {
   #adminAccountChip.vts-account-chip-mount {
     position: static;
