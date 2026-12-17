@@ -93,3 +93,45 @@ test('counter normalization supports arrays and annotated objects', () => {
   );
   assert.equal(normalizeCounter(['A', 'B']), null);
 });
+
+test('hero-level counter rules list the best-ranked counter lineups', () => {
+  const arthurCounters = getCountersForCombo(['King Arthur', 'Cleopatra VII', 'Theodora']);
+  const alexanderRule = arthurCounters.filter((c) => c.reasonId === 'alexanderVsArthur');
+  assert.equal(alexanderRule.length, 2);
+  assert.ok(alexanderRule.every((c) => c.heroes.includes('Alexander')));
+  assert.ok(alexanderRule.every((c) => !c.heroes.includes('King Arthur')));
+  assert.ok(alexanderRule.every((c) => c.confidenceId === 'generalRule'));
+  // Exact matchups keep listing first.
+  assert.equal(arthurCounters[0].reasonId, 'duelArthurCleoTheodora');
+
+  const alexanderCounters = getCountersForCombo(['Alexander', 'Bleeding Steed', 'Warhammer']);
+  assert.ok(alexanderCounters.length >= 1);
+  assert.ok(
+    alexanderCounters.every((c) => c.reasonId === 'cyrusVsAlexander' && c.heroes.includes('Cyrus'))
+  );
+
+  for (const target of [
+    ['Cyrus', 'Ragnar', 'Caesar'],
+    ['Octavius', 'Cleopatra VII', 'Caesar'],
+  ]) {
+    const beowulfRule = getCountersForCombo(target).filter(
+      (c) => c.reasonId === 'beowulfVsCaesarCyrus'
+    );
+    assert.equal(beowulfRule.length, 2, target.join('/'));
+    assert.ok(
+      beowulfRule.every(
+        (c) =>
+          c.heroes.includes('Beowulf') &&
+          !c.heroes.includes('Caesar') &&
+          !c.heroes.includes('Cyrus')
+      )
+    );
+  }
+});
+
+test('a hero rule does not apply when the combo already fields the counter hero', () => {
+  const counters = getCountersForCombo(['King Arthur', 'Theodora', 'Alexander']);
+  assert.ok(counters.every((c) => c.reasonId !== 'alexanderVsArthur'));
+  const keys = counters.map((c) => comboKey(c.heroes));
+  assert.equal(new Set(keys).size, keys.length);
+});

@@ -830,66 +830,132 @@ const COMBO_TOOL_EXTRA_PACKS = Object.freeze({
     'skinType.mythic': 'خرافي',
     'skinType.legendary': 'أسطوري',
     'skinType.everlasting': 'خالد',
+    'counter.reason.cyrusVsAlexander': 'تشكيلات Cyrus متفوقة عادةً على تشكيلات Alexander',
+    'counter.reason.alexanderVsArthur': 'تشكيلات Alexander متفوقة على تشكيلات King Arthur',
+    'counter.reason.beowulfVsCaesarCyrus':
+      'تشكيلات Beowulf متفوقة غالبًا على تشكيلات Caesar و Cyrus',
+    'counter.confidence.generalRule': 'قاعدة عامة',
   }),
   de: Object.freeze({
     'app.noVisibleHeroes': 'Keine sichtbaren Helden passen zu den aktuellen Filtern.',
     'skinType.mythic': 'Mythisch',
     'skinType.legendary': 'Legendär',
     'skinType.everlasting': 'Ewig',
+    'counter.reason.cyrusVsAlexander':
+      'Cyrus-Aufstellungen kontern Alexander-Aufstellungen in der Regel',
+    'counter.reason.alexanderVsArthur': 'Alexander-Aufstellungen kontern King-Arthur-Aufstellungen',
+    'counter.reason.beowulfVsCaesarCyrus':
+      'Beowulf-Aufstellungen kontern meist Caesar- und Cyrus-Aufstellungen',
+    'counter.confidence.generalRule': 'Allgemeine Regel',
   }),
   es: Object.freeze({
     'app.noVisibleHeroes': 'Ningún héroe visible coincide con los filtros actuales.',
     'skinType.mythic': 'Mítico',
     'skinType.legendary': 'Legendario',
     'skinType.everlasting': 'Eterno',
+    'counter.reason.cyrusVsAlexander':
+      'Las formaciones de Cyrus suelen contrarrestar a las de Alexander',
+    'counter.reason.alexanderVsArthur':
+      'Las formaciones de Alexander contrarrestan a las de King Arthur',
+    'counter.reason.beowulfVsCaesarCyrus':
+      'Las formaciones de Beowulf suelen contrarrestar a las de Caesar y Cyrus',
+    'counter.confidence.generalRule': 'Regla general',
   }),
   fr: Object.freeze({
     'app.noVisibleHeroes': 'Aucun héros visible ne correspond aux filtres actuels.',
     'skinType.mythic': 'Mythique',
     'skinType.legendary': 'Légendaire',
     'skinType.everlasting': 'Éternel',
+    'counter.reason.cyrusVsAlexander':
+      'Les compositions Cyrus contrent généralement les compositions Alexander',
+    'counter.reason.alexanderVsArthur':
+      'Les compositions Alexander contrent les compositions King Arthur',
+    'counter.reason.beowulfVsCaesarCyrus':
+      'Les compositions Beowulf contrent généralement les compositions Caesar et Cyrus',
+    'counter.confidence.generalRule': 'Règle générale',
   }),
   id: Object.freeze({
     'app.noVisibleHeroes': 'Tidak ada hero yang terlihat yang cocok dengan filter saat ini.',
     'skinType.mythic': 'Mitos',
     'skinType.legendary': 'Legendaris',
     'skinType.everlasting': 'Abadi',
+    'counter.reason.cyrusVsAlexander': 'Formasi Cyrus umumnya meng-counter formasi Alexander',
+    'counter.reason.alexanderVsArthur': 'Formasi Alexander meng-counter formasi King Arthur',
+    'counter.reason.beowulfVsCaesarCyrus':
+      'Formasi Beowulf biasanya meng-counter formasi Caesar dan Cyrus',
+    'counter.confidence.generalRule': 'Aturan umum',
   }),
   it: Object.freeze({
     'app.noVisibleHeroes': 'Nessun eroe visibile corrisponde ai filtri attuali.',
     'skinType.mythic': 'Mitico',
     'skinType.legendary': 'Leggendario',
     'skinType.everlasting': 'Eterno',
+    'counter.reason.cyrusVsAlexander':
+      'Le formazioni di Cyrus in genere contrastano quelle di Alexander',
+    'counter.reason.alexanderVsArthur':
+      'Le formazioni di Alexander contrastano quelle di King Arthur',
+    'counter.reason.beowulfVsCaesarCyrus':
+      'Le formazioni di Beowulf di solito contrastano quelle di Caesar e Cyrus',
+    'counter.confidence.generalRule': 'Regola generale',
   }),
   kr: Object.freeze({
     'app.noVisibleHeroes': '현재 필터와 일치하는 표시 영웅이 없습니다.',
     'skinType.mythic': '신화',
     'skinType.legendary': '전설',
     'skinType.everlasting': '영원',
+    'counter.reason.cyrusVsAlexander': 'Cyrus 조합은 대체로 Alexander 조합을 상대로 유리합니다',
+    'counter.reason.alexanderVsArthur': 'Alexander 조합은 King Arthur 조합을 상대로 유리합니다',
+    'counter.reason.beowulfVsCaesarCyrus':
+      'Beowulf 조합은 보통 Caesar 및 Cyrus 조합을 상대로 유리합니다',
+    'counter.confidence.generalRule': '일반 규칙',
   }),
   pt: Object.freeze({
     'app.noVisibleHeroes': 'Nenhum herói visível corresponde aos filtros atuais.',
     'skinType.mythic': 'Mítico',
     'skinType.legendary': 'Lendário',
     'skinType.everlasting': 'Eterno',
+    'counter.reason.cyrusVsAlexander':
+      'Formações de Cyrus geralmente counteram formações de Alexander',
+    'counter.reason.alexanderVsArthur': 'Formações de Alexander counteram formações de King Arthur',
+    'counter.reason.beowulfVsCaesarCyrus':
+      'Formações de Beowulf geralmente counteram formações de Caesar e Cyrus',
+    'counter.confidence.generalRule': 'Regra geral',
   }),
   ru: Object.freeze({
     'app.noVisibleHeroes': 'Нет видимых героев, подходящих под текущие фильтры.',
     'skinType.mythic': 'Мифический',
     'skinType.legendary': 'Легендарный',
     'skinType.everlasting': 'Вечный',
+    'counter.reason.cyrusVsAlexander':
+      'Составы Cyrus обычно имеют преимущество против составов Alexander',
+    'counter.reason.alexanderVsArthur':
+      'Составы Alexander имеют преимущество против составов King Arthur',
+    'counter.reason.beowulfVsCaesarCyrus':
+      'Составы Beowulf обычно имеют преимущество против составов Caesar и Cyrus',
+    'counter.confidence.generalRule': 'Общее правило',
   }),
   tr: Object.freeze({
     'app.noVisibleHeroes': 'Görünür kahramanlardan hiçbiri mevcut filtrelerle eşleşmiyor.',
     'skinType.mythic': 'Mitik',
     'skinType.legendary': 'Efsanevi',
     'skinType.everlasting': 'Sonsuz',
+    'counter.reason.cyrusVsAlexander':
+      'Cyrus dizilimleri genellikle Alexander dizilimlerine karşı üstündür',
+    'counter.reason.alexanderVsArthur':
+      'Alexander dizilimleri King Arthur dizilimlerine karşı üstündür',
+    'counter.reason.beowulfVsCaesarCyrus':
+      'Beowulf dizilimleri genellikle Caesar ve Cyrus dizilimlerine karşı üstündür',
+    'counter.confidence.generalRule': 'Genel kural',
   }),
   zh: Object.freeze({
     'app.noVisibleHeroes': '当前筛选条件下没有可见英雄。',
     'skinType.mythic': '神话',
     'skinType.legendary': '传说',
     'skinType.everlasting': '永恒',
+    'counter.reason.cyrusVsAlexander': 'Cyrus 阵容通常克制 Alexander 阵容',
+    'counter.reason.alexanderVsArthur': 'Alexander 阵容克制 King Arthur 阵容',
+    'counter.reason.beowulfVsCaesarCyrus': 'Beowulf 阵容通常克制 Caesar 和 Cyrus 阵容',
+    'counter.confidence.generalRule': '通用规则',
   }),
 });
 

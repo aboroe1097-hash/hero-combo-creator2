@@ -1,10 +1,19 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.5";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.6";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "17.0.6",
+    "date": "2026-12-17",
+    "highlights": [
+      "Combo Generator, skin mode: Rozen Blade with its skin, plus Ramses II and Beowulf, now ranks above Warden + Ramses II + Beowulf. Only the Rozen Blade skin is needed. Without that skin, Warden + Ramses II + Beowulf stays on top as before.",
+      "Counters: three general rules are added. Cyrus lineups counter Alexander lineups, Alexander lineups counter King Arthur lineups, and Beowulf lineups counter Caesar and Cyrus lineups. Any combo with Alexander, King Arthur, Caesar or Cyrus now lists the two best-ranked lineups for…",
+      "The shipped combo ranking (js/combos-db.js) now matches the ranking published live from VTS Admin on 21 November, plus the Rozen Blade change above."
+    ]
+  },
   {
     "version": "17.0.5",
     "date": "2026-12-16",
@@ -93,15 +102,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
     "highlights": [
       "New look across the toolkit, inspired by modern dashboard design: flat cards with thin borders, calmer colours, cleaner headings, quieter header buttons, segmented hub tabs and filter chips that light up softly when selected. The Combo Generator, Heroes, Research, Eden pages, Ar…",
       "New Appearance button (palette icon) next to the theme toggle: pick Modern or Classic, choose an accent colour (five presets or any custom colour) and switch between comfortable and compact spacing. Your choice stays on this device; Classic brings back the previous look exactly."
-    ]
-  },
-  {
-    "version": "16.7.9",
-    "date": "2026-12-12",
-    "highlights": [
-      "The Heroes & Combos sheet is now just the top combos, in four side-by-side columns: Mixed troops, Archers, Footmen and Cavalry. The roster summary table, the \"Any troop\" group and the skins pages are gone from the default sheet, Mixed has its own violet colour, and the header na…",
-      "VTS Admin signups list: each player shows their total power with a troops / heroes / tech / buildings / dragon / specialty breakdown, their level and how they signed up; the list is sorted strongest first with a one-line summary (signups, average power, public-board count). Buil…",
-      "Combo Generator: the filter header is tighter. Seasons take one row with their catch-up notes underneath, and Paid/Free, Troops and Skins share the row below instead of leaving large empty boxes."
     ]
   }
 ].map((release) =>

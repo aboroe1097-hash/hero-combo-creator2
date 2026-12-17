@@ -20,12 +20,13 @@
  * @type {ComboEntry[]}
  */
 export const rankedCombos = [
-  { heroes: ['Warden', 'Ramses II', 'Beowulf'], note: 'X8 catch-up lane, S tier (source score 328.7).' },
   // --- SKIN MODE RANK OVERRIDES ---
   // skin code slots: 3 = must own skin, 2 = recommended skin, 1 = optional skin.
   // Missing skin metadata behaves like 111, so the combo keeps its normal rank with or without skins.
   { heroes: ['Rozen Blade', 'Ramses II', 'Beowulf'], skin: '333', note: 'Top skin-mode lane. Rozen Blade, Ramses II and Beowulf skins all required.' },
   { heroes: ['Rozen Blade', 'Ramses II', 'Beowulf'], skin: '323', note: 'Rozen Blade and Beowulf skins are required; Ramses II is recommended.' },
+  { heroes: ['Rozen Blade', 'Ramses II', 'Beowulf'], skin: '311', note: 'Rozen Blade skin is required. With it, this lane outranks Warden + Ramses II + Beowulf.' },
+  { heroes: ['Warden', 'Ramses II', 'Beowulf'], note: 'X8 catch-up lane, S tier (source score 328.7).' },
   { heroes: ['Theodora', 'Warhammer', 'Alexander'], note: 'X8 catch-up lane, A tier (source score 282.1).' },
   { heroes: ['Cyrus', 'Ragnar', 'Caesar'], note: 'X8 catch-up lane, A tier (source score 288.8).' },
   { heroes: ['Alexander', 'Ragnar', 'Theodora'], note: 'X8 catch-up lane, S tier (source score 340.6).' },
@@ -37,22 +38,23 @@ export const rankedCombos = [
   { heroes: ['King Arthur', 'Theodora', 'Alexander'] , skin: '121'},
   { heroes: ['Beowulf', 'Ramses II', 'Theodora'], skin: '333', note: 'Highest observed S0-X1 sustain combo: Theodora skin required; Ramses II recommended; Beowulf optional.' },
   { heroes: ['King Arthur', 'Cleopatra VII', 'Theodora'], skin: '113', note: 'S0-X1 top combo when Theodora skin is owned. Arthur and Cleopatra skins are optional bonuses.' },
-  
-  { heroes: ['King Arthur', 'Cleopatra VII', 'Caesar'], skin: '222', note: 'S0-X1 top combo when Theodora skin is owned. Arthur and Cleopatra skins are optional bonuses.' },
   { heroes: ['Hunk', 'Warden', 'Beowulf'], note: 'X8 catch-up lane, B tier (source score 233.8).' },
+  
   { heroes: ['Hunk', 'Ramses II', 'Beowulf'], skin: '221', note: 'Immortal Guardian skin is required. Ramses II is recommended; Beowulf is optional.' },
   { heroes: ['Immortal Guardian', 'Ramses II', 'Beowulf'], skin: '321', note: 'Immortal Guardian skin is required. Ramses II is recommended; Beowulf is optional.' },
-  { heroes: ['King Arthur', 'Ragnar', 'Bleeding Steed'], note: 'X8 catch-up lane, C tier (source score 224.5).' },
-  { heroes: ['Bleeding Steed', 'Warden', 'King Arthur'], note: 'X8 catch-up lane, B tier (source score 255.5).' },
-  { heroes: ['Hunk', 'Warden', 'King Arthur'], note: 'X8 catch-up lane, B tier (source score 241.8).' },
+  { heroes: ['King Arthur', 'Cleopatra VII', 'Caesar'], skin: '222', note: 'S0-X1 top combo when Theodora skin is owned. Arthur and Cleopatra skins are optional bonuses.' },
   
-  { heroes: ['King Arthur', 'Cleopatra VII', 'Bleeding Steed'], skin: '233', note: 'Requested 2333 skin lane mapped to the app three-slot skin code: Arthur recommended, Cleopatra and Bleeding Steed recommended.' },
   { heroes: ['Octavius', 'Rozen Blade', 'Caesar'], skin: '232', note: 'Rozen Blade skin is required. Octavius and Caesar skins are recommended.' },
-
   { heroes: ['Beowulf', 'Ramses II', 'Theodora'], note: 'Beowulf front-row skill spam triggers Theodora healing, producing a stable high-damage sustain combo.' },
+
   { heroes: ['King Arthur', 'Cleopatra VII', 'Alexander'] },
   { heroes: ['Liberator', 'Theodora', 'Alexander'], note: 'X8 catch-up lane, C tier (source score 202.4).' },
   { heroes: ['King Arthur', 'Bleeding Steed', 'Alexander'], skin: '222' },
+  { heroes: ['King Arthur', 'Ragnar', 'Bleeding Steed'], note: 'X8 catch-up lane, C tier (source score 224.5).' },
+  { heroes: ['Bleeding Steed', 'Warden', 'King Arthur'], note: 'X8 catch-up lane, B tier (source score 255.5).' },
+  { heroes: ['Hunk', 'Warden', 'King Arthur'], note: 'X8 catch-up lane, B tier (source score 241.8).' },
+  { heroes: ['King Arthur', 'Cleopatra VII', 'Bleeding Steed'], skin: '233', note: 'Requested 2333 skin lane mapped to the app three-slot skin code: Arthur recommended, Cleopatra and Bleeding Steed recommended.' },
+  { heroes: ['King Arthur', 'Hunk', 'Cleopatra VII'], skin: '212' },
   { heroes: ['Octavius', 'Warden', 'Caesar'], note: 'X8 catch-up lane, C tier (source score 174.1).' },
   { heroes: ['Boudica', 'Jade Eagle', 'Ramses II'], skin: '222' },
   { heroes: ['Hunk', 'Bleeding Steed', 'Alexander'], skin: '222' },
@@ -73,13 +75,13 @@ export const rankedCombos = [
   { heroes: ['Octavius', 'Ragnar', 'Caesar'], note: 'X8 catch-up lane, C tier (source score 201.9).' },
   { heroes: ['Theodora', 'Cyrus', 'Bjorn'], note: 'X8 catch-up lane, A tier (source score 265.2).' },
   { heroes: ['Octavius', 'Cleopatra VII', 'Caesar'] },
-  { heroes: ['King Arthur', 'Bleeding Steed', 'Desert Storm'] },
   { heroes: ['Ramses II', 'Leonidas', 'Jade Eagle'] },
   { heroes: ['Theodora', 'Cyrus', 'Caesar'], note: 'X8 catch-up lane, A tier (source score 262.7).' },
   { heroes: ['Octavius', 'Theodora', 'Caesar'] },
   { heroes: ['Cleopatra VII', 'Warhammer', 'The Avalanche'], note: 'X8 catch-up lane, B tier (source score 249).' },
   { heroes: ['The Brave', 'Bjorn', 'Warhammer'], note: 'X8 catch-up lane, B tier (source score 239.8).' },
   { heroes: ['Lawman', 'Warhammer', 'The Avalanche'], note: 'X8 catch-up lane, A tier (source score 258.8).' },
+  { heroes: ['Cyrus', 'Lancelot', 'Warhammer'], note: 'X8 catch-up lane, C tier (source score 221).' },
   { heroes: ['Bjorn', 'Lancelot', 'Warhammer'], note: 'X8 catch-up lane, B tier (source score 227.6).' },
   { heroes: ['Theodora', 'Boudica', 'Jade Eagle'] },
   { heroes: ['Ramses II', 'Cleopatra VII', 'Jade Eagle'] },
@@ -155,7 +157,6 @@ export const rankedCombos = [
   { heroes: ['Rozen Blade', 'Warden', 'Rainforest Ranger'], note: 'X8 catch-up lane, C tier (source score 151.4).' },
   { heroes: ['Liberator', 'Warden', 'Caesar'], note: 'X8 catch-up lane, C tier (source score 149.9).' },
   { heroes: ['Octavius', 'Warden', 'Rainforest Ranger'], note: 'X8 catch-up lane, C tier (source score 147.4).' },
-  { heroes: ['Cyrus', 'Lancelot', 'Warhammer'], note: 'X8 catch-up lane, C tier (source score 221).' },
   { heroes: ['Lawman', 'Cleopatra VII', 'Warhammer'], note: 'X8 catch-up lane, C tier (source score 213.3).' },
   { heroes: ['Army Breaker', 'Alfred', 'Warhammer'], note: 'X8 catch-up lane, C tier (source score 208).' },
   { heroes: ['Wind-Walker', 'Warhammer', 'The Avalanche'], note: 'X8 catch-up lane, C tier (source score 202.4).' },
