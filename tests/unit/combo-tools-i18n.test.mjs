@@ -15,7 +15,7 @@ import { getCountersForCombo, validateCounterDatabase } from '../../js/counter-d
 const LOCALES = ['ar', 'de', 'es', 'fr', 'id', 'it', 'kr', 'pt', 'ru', 'tr', 'zh'];
 
 test('combo-tool packs cover every stable display ID with matching placeholders', () => {
-  assert.equal(COMBO_TOOL_MESSAGE_IDS.length, 76);
+  assert.equal(COMBO_TOOL_MESSAGE_IDS.length, 80);
   for (const locale of LOCALES) {
     assert.deepEqual(auditComboToolsPack(COMBO_TOOL_PACKS[locale], locale), {
       locale,

@@ -258,7 +258,9 @@ const LIMITS = {
   // 17.0.4: the interface polish adds Motion's WAAPI-only animate and spring
   // (one lazy chunk with the toast, press and tab-underline effects) and Ola
   // for the eased card spotlight in the entry: 12419.4 KiB. Retain ~4 KiB.
-  totalJsBytes: 12423 * 1024,
+  // 17.0.6: the hero-level counter rules and their 11-locale strings measure
+  // 12426.2 KiB in CI. Retain ~4 KiB.
+  totalJsBytes: 12430 * 1024,
   // Specialization Towers, Skin Atlas, and the player/Admin All-Star surfaces
   // ship as lazy CSS chunks without changing the primary route's initial CSS
   // graph. The touch-safe Specialization inspector, mobile command view, and
@@ -427,7 +429,9 @@ const LIMITS = {
   // 17.0.2 (readable light theme, pointer, admin quick tools): about +15 KiB.
   // 17.0.4 (Motion and Ola interface polish): +22.7 KiB over 17.0.2 measured
   // locally; the ceiling moves by the same amount and keeps 17.0.2's headroom.
-  totalDeployBytes: 34395 * 1024,
+  // 17.0.6 (hero-level counter rules, 11-locale strings, Rozen skin lane):
+  // 34,405.8 KiB in CI. Retain ~4 KiB.
+  totalDeployBytes: 34410 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.

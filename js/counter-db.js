@@ -1,6 +1,7 @@
 // js/counter-db.js
 // Maintains exact 3-hero combo counter matchups.
 import { allHeroesData } from './heroes-data.js';
+import { baseRankedCombos } from './combos-db.js';
 
 /**
  * Each entry: target combo (3 heroes) -> counter lineups.
@@ -223,6 +224,37 @@ export const COMBO_COUNTERS = [
   },
 ];
 
+/**
+ * Hero-level counter rules: a lineup built around `counterHero` is generally
+ * favored into any lineup that fields one of `targetHeroes`. They apply to every
+ * combo, not one exact trio, so the counter lineups shown for them are the
+ * best-ranked lineups (in the live normal-mode ranking) that field the counter
+ * hero and none of the target heroes. Exact matchups above always list first.
+ */
+export const HERO_COUNTER_RULES = Object.freeze([
+  {
+    counterHero: 'Cyrus',
+    targetHeroes: ['Alexander'],
+    reason: 'Cyrus lineups generally counter Alexander lineups',
+    confidence: 'General rule',
+  },
+  {
+    counterHero: 'Alexander',
+    targetHeroes: ['King Arthur'],
+    reason: 'Alexander lineups counter King Arthur lineups',
+    confidence: 'General rule',
+  },
+  {
+    counterHero: 'Beowulf',
+    targetHeroes: ['Caesar', 'Cyrus'],
+    reason: 'Beowulf lineups usually counter Caesar and Cyrus lineups',
+    confidence: 'General rule',
+  },
+]);
+
+/** How many lineups each hero-level rule contributes to one combo's counters. */
+export const HERO_RULE_COUNTER_LIMIT = 2;
+
 const COUNTER_REASON_IDS = Object.freeze({
   'Arthur sustain and pressure are favored into Ramses + Beowulf lines': 'arthurVsRamses',
   'Duel report shows this cavalry line winning into the Arthur/Cleo/Theodora sustain core':
@@ -244,12 +276,16 @@ const COUNTER_REASON_IDS = Object.freeze({
   'Heavy sustain outlasts their damage output': 'heavySustainOutlasts',
   'Leonidas disrupts their initial burst setup': 'leonidasDisrupts',
   'Cleo cleanses debuffs and outheals the pressure': 'cleoCleanses',
+  'Cyrus lineups generally counter Alexander lineups': 'cyrusVsAlexander',
+  'Alexander lineups counter King Arthur lineups': 'alexanderVsArthur',
+  'Beowulf lineups usually counter Caesar and Cyrus lineups': 'beowulfVsCaesarCyrus',
 });
 
 const COUNTER_CONFIDENCE_IDS = Object.freeze({
   'Duel screenshot': 'duelScreenshot',
   'VTS testing': 'vtsTesting',
   'Soft counter': 'softCounter',
+  'General rule': 'generalRule',
 });
 
 export function comboKey(heroes) {
@@ -284,12 +320,52 @@ const _lookup = new Map(
   })
 );
 
+/**
+ * Counter lineups the hero-level rules give one combo: for each rule whose target
+ * hero is in the combo (and whose counter hero is not), the best-ranked lineups
+ * that field the counter hero and none of the rule's target heroes.
+ */
+export function getHeroRuleCounters(
+  heroes,
+  { exclude = new Set(), ranking = baseRankedCombos } = {}
+) {
+  if (!Array.isArray(heroes) || heroes.length !== 3) return [];
+  const inCombo = new Set(heroes);
+  const seen = new Set(exclude);
+  seen.add(comboKey(heroes));
+  const out = [];
+  for (const rule of HERO_COUNTER_RULES) {
+    if (inCombo.has(rule.counterHero)) continue;
+    if (!rule.targetHeroes.some((name) => inCombo.has(name))) continue;
+    let added = 0;
+    for (const combo of ranking || []) {
+      if (added >= HERO_RULE_COUNTER_LIMIT) break;
+      const lineup = combo?.heroes;
+      if (!Array.isArray(lineup) || lineup.length !== 3) continue;
+      if (!lineup.includes(rule.counterHero)) continue;
+      if (lineup.some((name) => rule.targetHeroes.includes(name))) continue;
+      const key = comboKey(lineup);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(
+        normalizeCounter({ heroes: lineup, reason: rule.reason, confidence: rule.confidence })
+      );
+      added += 1;
+    }
+  }
+  return out;
+}
+
 export function getCountersForCombo(heroes) {
   if (!Array.isArray(heroes) || heroes.length !== 3) return [];
-  return (_lookup.get(comboKey(heroes)) || []).map((counter) => ({
+  const exact = (_lookup.get(comboKey(heroes)) || []).map((counter) => ({
     ...counter,
     heroes: [...counter.heroes],
   }));
+  const ruled = getHeroRuleCounters(heroes, {
+    exclude: new Set(exact.map((counter) => comboKey(counter.heroes))),
+  });
+  return [...exact, ...ruled];
 }
 
 export function getAllCounterMatchups() {
@@ -366,6 +442,17 @@ export function validateCounterDatabase() {
         );
       }
     });
+  });
+
+  HERO_COUNTER_RULES.forEach((rule, ruleIndex) => {
+    [rule.counterHero, ...(rule.targetHeroes || [])].forEach((name) => {
+      if (!heroNames.has(name))
+        issues.push(`Unknown hero "${name}" in hero rule ${ruleIndex + 1}.`);
+    });
+    if (!COUNTER_REASON_IDS[rule.reason])
+      issues.push(`Hero rule ${ruleIndex + 1} has no stable reason display ID.`);
+    if (!COUNTER_CONFIDENCE_IDS[rule.confidence])
+      issues.push(`Hero rule ${ruleIndex + 1} has no stable confidence display ID.`);
   });
 
   return issues;

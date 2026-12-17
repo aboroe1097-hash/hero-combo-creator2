@@ -86,6 +86,10 @@ export const COMBO_TOOL_ENGLISH = Object.freeze({
   'skinType.mythic': 'Mythic',
   'skinType.legendary': 'Legendary',
   'skinType.everlasting': 'Everlasting',
+  'counter.reason.cyrusVsAlexander': 'Cyrus lineups generally counter Alexander lineups',
+  'counter.reason.alexanderVsArthur': 'Alexander lineups counter King Arthur lineups',
+  'counter.reason.beowulfVsCaesarCyrus': 'Beowulf lineups usually counter Caesar and Cyrus lineups',
+  'counter.confidence.generalRule': 'General rule',
 });
 
 export const COMBO_TOOL_MESSAGE_IDS = Object.freeze(Object.keys(COMBO_TOOL_ENGLISH));
