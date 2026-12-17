@@ -173,7 +173,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 12397 since 17.0.1: the Royal Institute tab, its maps and the Shield of Trial map measure 12393.0 KiB.
   // 12402 since 17.0.2: the first-visit appearance pointer measures 12398.0 KiB.
   // 12423 since 17.0.4: the Motion and Ola interface polish measures 12419.4 KiB.
-  assert.match(sizeCheck, /totalJsBytes: 12423 \* 1024/);
+  // 12430 since 17.0.6: the hero-level counter rules and their strings measure 12426.2 KiB.
+  assert.match(sizeCheck, /totalJsBytes: 12430 \* 1024/);
   // 427 since 16.5.0 Phase 0: removing the unconsumed .u-* utilities from
   // atmosphere.css and four dead compatibility tokens from _tokens.css measured
   // 431,155 -> 428,135 bytes, so the ceiling drops by the verified reclaim.
@@ -193,7 +194,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 34351 since 17.0.1: the Royal Tech and artifact game-style screens measure 34,346.9 KiB in CI.
   // 34372 since 17.0.2: light-theme fixes, pointer and admin quick tools add about 15 KiB.
   // 34395 since 17.0.4: the interface polish adds 22.7 KiB over 17.0.2.
-  assert.match(sizeCheck, /totalDeployBytes: 34395 \* 1024/);
+  // 34410 since 17.0.6: the counter rules measure 34,405.8 KiB in CI.
+  assert.match(sizeCheck, /totalDeployBytes: 34410 \* 1024/);
   // 736 since the 2027 signup revival: sharing js/all-star-boh-model.js between
   // the member route, the admin dashboard and the AI public-data adapter emits
   // two chunks no single route owned before (measured 733 files, three spare).
