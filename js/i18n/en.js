@@ -53,7 +53,6 @@ const en = {
   adminCloudSynced: 'Cloud synced',
   adminCloudLocalCache: 'Showing local cache - click Refresh to sync cloud',
   adminCloudRefreshHint: 'Click Refresh to retry cloud sync',
-  adminApiPrompt: 'Optional: If you want to upload images, insert Qwen API Key here:',
   adminApiPh: 'Paste your API here',
   adminApiBtn: 'Confirm & Attach',
   adminBtnRoster: 'Roster',
@@ -507,11 +506,11 @@ const en = {
   adminRosterSnapshotsTitle: 'Roster Snapshots',
   adminOcrServiceReady: 'OCR service ready',
   adminOcrUnavailable: 'OCR unavailable',
-  adminOcrConfigureWorker: 'configure DASHSCOPE_API_KEY in the Worker',
+  adminOcrConfigureWorker: 'configure DEEPSEEK_API_KEY in the Worker',
   adminOcrNetworkError:
     'OCR service could not be reached. Check the connection, refresh, then try again.',
   adminOcrWorkerPermissionError:
-    'HTTP 403: OCR Worker upstream denied access. Check DASHSCOPE_BASE_URL, DASHSCOPE_API_KEY permissions, and redeploy the Worker.',
+    'HTTP 403: OCR Worker upstream denied access. Check DEEPSEEK_API_KEY and redeploy the Worker.',
   adminOcrOriginBlockedError:
     'HTTP 403: OCR Worker blocked {origin}. Add this site to ALLOWED_ORIGINS and redeploy the Worker.',
   adminOcrUnknownRequestError: 'unknown OCR request error',

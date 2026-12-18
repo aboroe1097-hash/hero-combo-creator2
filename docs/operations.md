@@ -8,7 +8,7 @@
 |---|---|---|
 | Public Firebase web settings | .env.example names; local ignored environment or production build settings | Public configuration is not authorization |
 | App Check debug token | Local ignored environment and Firebase registration | Do not publish it in screenshots or logs |
-| Qwen/DeepSeek provider keys | Server secret storage | Never prefix secrets with VITE_ or put them in browser data |
+| DeepSeek provider key (DEEPSEEK_API_KEY) | Server secret storage | Never prefix secrets with VITE_ or put them in browser data |
 | Admin/superadmin roles | Firebase custom claims via authorized server handling | Local UI flags cannot grant privileges |
 | Member unlock secrets | Firebase Functions secret bindings | See functions/README.md |
 | Worker bindings/origins | wrangler.jsonc and deployed service configuration | Review source/deployed drift explicitly |

@@ -22,7 +22,7 @@ import {
   log,
   sha256,
   trimRosterSnapshots,
-  qwenVisionRequest,
+  ocrVisionRequest,
   describeOcrRequestError,
   tryRepairJson,
   getSimilarity,
@@ -2112,7 +2112,7 @@ Rules:
 - Preserve symbols and spacing in names when visible.
 - Remove exact duplicate rows only. The same name under a different heading, shift, time, or target is a separate row.
 - If no player names are visible, return {"entries":[]}.`;
-      const raw = await qwenVisionRequest([
+      const raw = await ocrVisionRequest([
         {
           role: 'user',
           content: [
@@ -4414,7 +4414,7 @@ Rules:
 - Put only the player name text in "name"; preserve symbols, spacing, decorative brackets, and non-Latin characters exactly.
 - Ignore the two alliance banners at the top, the total scores, per-minute rates, deployed member counts, teleports, territory coverage, the Blue/Red tabs, avatars, buttons, the phone status bar, and any decorative text.
 - If no member rows are visible, return {"entries":[]}.`;
-      const raw = await qwenVisionRequest([
+      const raw = await ocrVisionRequest([
         {
           role: 'user',
           content: [
@@ -4508,7 +4508,7 @@ Rules:
 - Preserve symbols, spacing, and non-Latin characters in names.
 - Ignore title bars, phone time, avatars, buttons, headers, and decorative text.
 - If no contribution rows are visible, return {"entries":[]}.`;
-      const raw = await qwenVisionRequest([
+      const raw = await ocrVisionRequest([
         {
           role: 'user',
           content: [

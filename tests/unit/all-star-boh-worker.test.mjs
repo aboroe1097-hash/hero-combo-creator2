@@ -4,16 +4,15 @@ import { readFileSync } from 'node:fs';
 
 import worker, {
   BohOcrRateLimiter,
-  buildBohStatsOcrDashscopePayload,
+  buildBohStatsOcrPayload,
   checkAdminOcrRateLimit,
   checkBohStatsOcrRateLimit,
   clearBohStatsOcrRateLimitForTests,
   isSameProjectFirebasePreviewOrigin,
-  bohStatsOcrRetryModel,
   normalizeBohStatsOcrProviderResponse,
   salvageTruncatedStatsPayload,
   validateBohStatsOcrPayload,
-} from '../../workers/qwen-cors-proxy.js';
+} from '../../workers/ocr-proxy.js';
 import {
   FIREBASE_APPCHECK_JWKS_URL,
   FIREBASE_AUTH_JWKS_URL,
@@ -26,7 +25,7 @@ const PROJECT_NUMBER = '109700001';
 const APP_ID = '1:109700001:web:bohtest';
 const SEASON_ID = 'all-star-2026';
 const UID = 'boh-player-1';
-const PROVIDER_URL = 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions';
+const PROVIDER_URL = 'https://api.deepseek.com/chat/completions';
 const FIRESTORE_GRANT_URL = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/boh_allstar_member_grants/${UID}`;
 
 function base64Url(value) {
@@ -70,10 +69,9 @@ const signer = await createSigner();
 function baseEnv(overrides = {}) {
   return {
     ALLOWED_ORIGINS: ORIGIN,
-    DASHSCOPE_API_KEY: 'provider-secret',
-    DASHSCOPE_BASE_URL: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1',
-    DASHSCOPE_MODEL: 'generic-model-must-not-win',
-    BOH_DASHSCOPE_MODEL: 'server-owned-boh-model',
+    DEEPSEEK_API_KEY: 'provider-secret',
+    DEEPSEEK_OCR_MODEL: 'generic-model-must-not-win',
+    BOH_DEEPSEEK_MODEL: 'server-owned-boh-model',
     FIREBASE_PROJECT_ID: PROJECT_ID,
     // Exercise the aliases already used by this OCR Worker.
     FIREBASE_APP_CHECK_PROJECT_NUMBER: PROJECT_NUMBER,
@@ -626,8 +624,8 @@ test('fixed request schema rejects extra keys, remote URLs, and client prompt co
     (error) => error?.code === 'invalid_image_data'
   );
 
-  const serverPayload = buildBohStatsOcrDashscopePayload(imageData(), {
-    BOH_DASHSCOPE_MODEL: 'server-model',
+  const serverPayload = buildBohStatsOcrPayload(imageData(), {
+    BOH_DEEPSEEK_MODEL: 'server-model',
   });
   assert.equal(serverPayload.model, 'server-model');
   assert.equal(serverPayload.temperature, 0);
@@ -909,15 +907,6 @@ test('a reply cut off at max_tokens keeps the values it finished writing', () =>
 });
 
 test('an unusable stats reply is retried once on the fallback model', async () => {
-  assert.equal(
-    bohStatsOcrRetryModel(
-      { DASHSCOPE_FALLBACK_MODELS: 'qwen-vl-plus,qwen-vl-max' },
-      'qwen-vl-plus'
-    ),
-    'qwen-vl-max'
-  );
-  assert.equal(bohStatsOcrRetryModel({}, 'qwen-vl-plus'), '');
-
   const tokens = await signedTokens();
   const originalWarn = console.warn;
   console.warn = () => {};
@@ -937,14 +926,14 @@ test('an unusable stats reply is retried once on the fallback model', async () =
       async (providerCalls) => {
         const response = await worker.fetch(
           authorizedRequest(validBody(), tokens),
-          baseEnv({ DASHSCOPE_FALLBACK_MODELS: 'qwen-vl-max' })
+          baseEnv({ DEEPSEEK_OCR_FALLBACK_MODELS: 'deepseek-pro' })
         );
         const body = await response.json();
         assert.equal(response.status, 200);
         assert.equal(body.extracted.totalCastlePower, 123456789);
         assert.deepEqual(
           providerCalls.map((call) => JSON.parse(call.init.body).model),
-          ['server-owned-boh-model', 'qwen-vl-max']
+          ['server-owned-boh-model', 'deepseek-pro']
         );
       }
     );
@@ -954,7 +943,7 @@ test('an unusable stats reply is retried once on the fallback model', async () =
       async (providerCalls) => {
         const response = await worker.fetch(
           authorizedRequest(validBody(), tokens),
-          baseEnv({ DASHSCOPE_FALLBACK_MODELS: 'qwen-vl-max' })
+          baseEnv({ DEEPSEEK_OCR_FALLBACK_MODELS: 'deepseek-pro' })
         );
         assert.equal(response.status, 502);
         assert.equal((await response.json()).code, 'invalid_provider_response');
@@ -966,11 +955,11 @@ test('an unusable stats reply is retried once on the fallback model', async () =
   }
 });
 
-test('screenshot OCR tries DeepSeek first when its key is set, then falls back to DashScope', async () => {
+test('screenshot OCR asks DeepSeek with thinking off, then its next model', async () => {
   const tokens = await signedTokens();
   const deepseekEnv = baseEnv({
     DEEPSEEK_API_KEY: ' deepseek-secret ',
-    DASHSCOPE_FALLBACK_MODELS: 'qwen-vl-max',
+    DEEPSEEK_OCR_FALLBACK_MODELS: 'deepseek-pro',
   });
   const originalWarn = console.warn;
   const warned = [];
@@ -982,18 +971,18 @@ test('screenshot OCR tries DeepSeek first when its key is set, then falls back t
         const response = await worker.fetch(authorizedRequest(validBody(), tokens), deepseekEnv);
         assert.equal(response.status, 200);
         assert.equal(providerCalls.length, 1);
-        assert.equal(providerCalls[0].url, 'https://api.deepseek.com/chat/completions');
+        assert.equal(providerCalls[0].url, PROVIDER_URL);
         assert.equal(providerCalls[0].init.headers.Authorization, 'Bearer deepseek-secret');
         const sent = JSON.parse(providerCalls[0].init.body);
-        assert.equal(sent.model, 'deepseek-flash');
+        assert.equal(sent.model, 'server-owned-boh-model');
         assert.deepEqual(sent.thinking, { type: 'disabled' });
         assert.deepEqual(sent.response_format, { type: 'json_object' });
       }
     );
 
     await withMockFetch(
-      (url) =>
-        url.startsWith('https://api.deepseek.com/')
+      (url, init) =>
+        JSON.parse(init.body).model === 'server-owned-boh-model'
           ? new Response('PRIVATE_DEEPSEEK_ERROR', { status: 400 })
           : Response.json(providerEnvelope()),
       async (providerCalls) => {
@@ -1004,15 +993,16 @@ test('screenshot OCR tries DeepSeek first when its key is set, then falls back t
         assert.deepEqual(
           providerCalls.map((call) => [call.url, JSON.parse(call.init.body).model]),
           [
-            ['https://api.deepseek.com/chat/completions', 'deepseek-flash'],
             [PROVIDER_URL, 'server-owned-boh-model'],
+            [PROVIDER_URL, 'deepseek-pro'],
           ]
         );
-        assert.equal(JSON.parse(providerCalls[1].init.body).thinking, undefined);
-        assert.equal(providerCalls[1].init.headers.Authorization, 'Bearer provider-secret');
+        assert.deepEqual(JSON.parse(providerCalls[1].init.body).thinking, { type: 'disabled' });
       }
     );
-    assert.ok(warned.some((line) => /deepseek deepseek-flash failed .*HTTP 400/u.test(line)));
+    assert.ok(
+      warned.some((line) => /deepseek server-owned-boh-model failed .*HTTP 400/u.test(line))
+    );
     assert.equal(warned.join('\n').includes('PRIVATE_DEEPSEEK_ERROR'), false);
 
     await withMockFetch(
@@ -1020,13 +1010,11 @@ test('screenshot OCR tries DeepSeek first when its key is set, then falls back t
       async (providerCalls) => {
         const response = await worker.fetch(
           authorizedRequest(validBody(), tokens),
-          baseEnv({ DEEPSEEK_API_KEY: 'deepseek-secret', BOH_DEEPSEEK_OCR: 'off' })
+          baseEnv({ DEEPSEEK_API_KEY: '' })
         );
-        assert.equal(response.status, 200);
-        assert.deepEqual(
-          providerCalls.map((call) => call.url),
-          [PROVIDER_URL]
-        );
+        assert.equal(response.status, 503);
+        assert.equal((await response.json()).code, 'boh_ocr_not_configured');
+        assert.equal(providerCalls.length, 0);
       }
     );
   } finally {
@@ -1269,7 +1257,7 @@ test('All-Star OCR returns a private 503 before provider work when durable bindi
 
 test('Wrangler provisions production Durable Objects through declarative SQLite exports', () => {
   const config = readFileSync('wrangler.jsonc', 'utf8');
-  const workerEntrySource = readFileSync('workers/qwen-cors-proxy-entry.js', 'utf8');
+  const workerEntrySource = readFileSync('workers/ocr-proxy-entry.js', 'utf8');
   assert.match(config, /"name":\s*"AI_USER_QUOTA"[\s\S]*?"class_name":\s*"AiQuotaDurableObject"/u);
   assert.match(
     config,
@@ -1360,7 +1348,6 @@ function adminOcrRequest(tokens, body = null) {
     },
     body: JSON.stringify(
       body || {
-        model: 'qwen-vl-plus',
         messages: [{ role: 'user', content: [{ type: 'text', text: 'read this' }] }],
       }
     ),

@@ -1,6 +1,6 @@
-import worker from './qwen-cors-proxy.js';
+import worker from './ocr-proxy.js';
 
-export * from './qwen-cors-proxy.js';
+export * from './ocr-proxy.js';
 export { AiQuotaDurableObject } from './ai/quota-do.js';
 
 export default worker;

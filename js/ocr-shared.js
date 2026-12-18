@@ -91,7 +91,7 @@ export function sanitizeForFirestore(value) {
 }
 
 // --- OCR ---
-export const QWEN_WORKER_URL = 'https://delicate-term-725f.aboroe1097.workers.dev';
+export const OCR_WORKER_URL = 'https://delicate-term-725f.aboroe1097.workers.dev';
 const SUPPORTED_OCR_IMAGE_MIME = new Set(['image/png', 'image/jpeg', 'image/jpg', 'image/webp']);
 
 function hasSupportedOcrImageExtension(file) {
@@ -169,7 +169,7 @@ export async function readOcrImageDataUrl(file) {
 
 export async function checkOcrService(options = {}) {
   try {
-    const res = await fetch(`${QWEN_WORKER_URL}/status`, { cache: 'no-store' });
+    const res = await fetch(`${OCR_WORKER_URL}/status`, { cache: 'no-store' });
     if (!res.ok) return { configured: false, error: `Worker status ${res.status}` };
     const data = await res.json();
     const hasOcrSecret = data.configured === true;
@@ -208,7 +208,7 @@ export async function checkOcrService(options = {}) {
     const error =
       data.error ||
       (!hasOcrSecret
-        ? 'Worker is missing DASHSCOPE_API_KEY'
+        ? 'Worker is missing DEEPSEEK_API_KEY'
         : 'Firebase App Check is missing FIREBASE_APP_CHECK_PROJECT_NUMBER');
     return { configured: false, error };
   } catch (err) {
@@ -226,9 +226,9 @@ export async function checkOcrService(options = {}) {
   }
 }
 
-function createQwenVisionRequestError(message, options = {}) {
+function createOcrVisionRequestError(message, options = {}) {
   const err = new Error(message);
-  err.name = 'QwenVisionRequestError';
+  err.name = 'OcrVisionRequestError';
   if (Number.isFinite(options.status)) err.status = options.status;
   if (Number.isFinite(options.retryAfter)) err.retryAfter = options.retryAfter;
   if (options.details) err.details = options.details;
@@ -300,13 +300,13 @@ async function getOcrAppCheckToken(options = {}) {
     const appCheckToken = await getFirebaseAppCheckToken();
     if (appCheckToken) return appCheckToken;
     const reason = describeFirebaseAppCheckStatus(getFirebaseSetupStatus?.());
-    throw createQwenVisionRequestError(
+    throw createOcrVisionRequestError(
       `Firebase App Check token unavailable. ${reason} The reCAPTCHA Enterprise site key creates the token; it is not the token sent to the OCR Worker.`,
       { status: 401, retryable: false, localConfiguration: true }
     );
   } catch (err) {
-    if (err?.name === 'QwenVisionRequestError') throw err;
-    throw createQwenVisionRequestError(
+    if (err?.name === 'OcrVisionRequestError') throw err;
+    throw createOcrVisionRequestError(
       `Firebase App Check token unavailable. ${describeFirebaseAppCheckTokenError(err)}`,
       { status: 401, retryable: false, localConfiguration: true }
     );
@@ -325,24 +325,24 @@ async function getOcrIdToken(options = {}) {
   }
   if (idToken) return idToken;
   // The OCR Worker spends the provider budget only for admin accounts.
-  throw createQwenVisionRequestError(
+  throw createOcrVisionRequestError(
     'Sign in with an admin account to use OCR. The OCR Worker only accepts signed-in admins.',
     { status: 401, retryable: false }
   );
 }
 
-export async function qwenVisionRequest(messages, options = {}) {
+export async function ocrVisionRequest(messages, options = {}) {
   assertClientOperationAvailable('uploads');
   const appCheckToken = await getOcrAppCheckToken(options);
   const idToken = await getOcrIdToken(options);
-  const res = await fetch(QWEN_WORKER_URL, {
+  const res = await fetch(OCR_WORKER_URL, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${idToken}`,
       'X-Firebase-AppCheck': appCheckToken,
     },
-    body: JSON.stringify({ model: 'qwen-vl-plus', messages }),
+    body: JSON.stringify({ messages }),
     signal: options.signal,
   });
   const rawText = await res.text();
@@ -359,8 +359,8 @@ export async function qwenVisionRequest(messages, options = {}) {
       (typeof errorPayload === 'string' ? errorPayload : '') ||
       (errorPayload ? JSON.stringify(errorPayload) : '') ||
       rawText ||
-      `Qwen API Error (HTTP ${res.status})`;
-    throw createQwenVisionRequestError(msg, {
+      `OCR request failed (HTTP ${res.status})`;
+    throw createOcrVisionRequestError(msg, {
       status: res.status,
       retryAfter: parseRetryAfterSeconds(res.headers.get('Retry-After')),
       details: body?.details,
@@ -407,16 +407,6 @@ export function describeOcrRequestError(err, t = null) {
         'adminOcrNetworkError',
         {},
         'OCR service could not be reached. Check the connection, refresh, then try again.'
-      )
-    );
-  }
-  if (err?.status === 403 && /workers endpoint access denied/i.test(message)) {
-    return withDetails(
-      formatOcrErrorMessage(
-        t,
-        'adminOcrWorkerPermissionError',
-        {},
-        'HTTP 403: OCR Worker upstream denied access. Check DASHSCOPE_BASE_URL, DASHSCOPE_API_KEY permissions, and redeploy the Worker.'
       )
     );
   }

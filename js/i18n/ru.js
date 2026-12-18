@@ -46,7 +46,6 @@ const ru = {
   adminCloudSynced: 'Облако синхронизировано',
   adminCloudLocalCache: 'Показан локальный кэш - нажмите Обновить',
   adminCloudRefreshHint: 'Нажмите Обновить, чтобы повторить синхронизацию',
-  adminApiPrompt: 'Необязательно: для загрузки изображений вставьте API-код сюда:',
   adminApiPh: 'Вставьте API сюда',
   adminApiBtn: 'Подтвердить и Прикрепить',
   adminBtnRoster: 'Состав',
@@ -210,10 +209,10 @@ const ru = {
   adminRosterSnapshotsTitle: 'Снимки состава',
   adminOcrServiceReady: 'Сервис OCR готов',
   adminOcrUnavailable: 'OCR недоступен',
-  adminOcrConfigureWorker: 'Настройте DASHSCOPE_API_KEY в Worker',
+  adminOcrConfigureWorker: 'Настройте DEEPSEEK_API_KEY в Worker',
   adminOcrNetworkError: 'Нет связи с OCR. Обновите страницу и попробуйте еще раз.',
   adminOcrWorkerPermissionError:
-    'HTTP 403: upstream отклонил запрос OCR Worker. Проверьте DASHSCOPE_BASE_URL, права DASHSCOPE_API_KEY и заново разверните Worker.',
+    'HTTP 403: upstream отклонил запрос OCR Worker. Проверьте DEEPSEEK_API_KEY и заново разверните Worker.',
   adminOcrOriginBlockedError:
     'HTTP 403: OCR Worker заблокировал {origin}. Добавьте сайт в ALLOWED_ORIGINS и сделайте deploy.',
   adminOcrUnknownRequestError: 'неизвестная ошибка OCR',

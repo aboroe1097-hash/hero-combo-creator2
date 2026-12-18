@@ -46,7 +46,6 @@ const tr = {
   adminCloudSynced: 'Bulut senkronize edildi',
   adminCloudLocalCache: "Yerel önbellek gösteriliyor - Yenile'ye tıkla",
   adminCloudRefreshHint: "Bulut senkronizasyonunu tekrar denemek için Yenile'ye tıkla",
-  adminApiPrompt: 'İsteğe bağlı: Resim yüklemek isterseniz API kodunu buraya girin:',
   adminApiPh: "API'yi buraya yapıştırın",
   adminApiBtn: 'Onayla ve Ekle',
   adminBtnRoster: 'Kadro',
@@ -209,11 +208,11 @@ const tr = {
   adminRosterSnapshotsTitle: 'Roster Snapshots',
   adminOcrServiceReady: 'OCR hizmeti hazır',
   adminOcrUnavailable: 'OCR kullanılamıyor',
-  adminOcrConfigureWorker: 'Worker içinde DASHSCOPE_API_KEY yapılandırın',
+  adminOcrConfigureWorker: 'Worker içinde DEEPSEEK_API_KEY yapılandırın',
   adminOcrNetworkError:
     'OCR service could not be reached. Check the connection, refresh, then try again.',
   adminOcrWorkerPermissionError:
-    'HTTP 403: OCR Worker upstream denied access. Check DASHSCOPE_BASE_URL, DASHSCOPE_API_KEY permissions, and redeploy the Worker.',
+    'HTTP 403: OCR Worker upstream denied access. Check DEEPSEEK_API_KEY and redeploy the Worker.',
   adminOcrOriginBlockedError:
     'HTTP 403: OCR Worker blocked {origin}. Add this site to ALLOWED_ORIGINS and redeploy the Worker.',
   adminOcrUnknownRequestError: 'unknown OCR request error',
@@ -2642,7 +2641,7 @@ Object.assign(tr, {
   adminOcrNetworkError:
     'OCR hizmetine ulaşılamadı. Bağlantıyı kontrol et, sayfayı yenile ve yeniden dene.',
   adminOcrWorkerPermissionError:
-    'HTTP 403: OCR Worker’ın üst hizmet erişimi reddedildi. DASHSCOPE_BASE_URL ve DASHSCOPE_API_KEY izinlerini kontrol edip Worker’ı yeniden dağıt.',
+    'HTTP 403: OCR Worker’ın üst hizmet erişimi reddedildi. DEEPSEEK_API_KEY anahtarını kontrol edip Worker’ı yeniden dağıt.',
   adminOcrOriginBlockedError:
     'HTTP 403: OCR Worker {origin} kaynağını engelledi. Bu siteyi ALLOWED_ORIGINS listesine ekleyip Worker’ı yeniden dağıt.',
   adminOcrUnknownRequestError: 'bilinmeyen OCR istek hatası',

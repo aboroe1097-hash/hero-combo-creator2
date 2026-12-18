@@ -46,7 +46,6 @@ const id = {
   adminCloudSynced: 'Cloud tersinkron',
   adminCloudLocalCache: 'Menampilkan cache lokal - klik Segarkan untuk sinkron',
   adminCloudRefreshHint: 'Klik Segarkan untuk mencoba sinkronisasi lagi',
-  adminApiPrompt: 'Opsional: Jika ingin mengunggah gambar, masukkan kode API di sini:',
   adminApiPh: 'Tempel API Anda di sini',
   adminApiBtn: 'Konfirmasi & Lampirkan',
   adminBtnRoster: 'Daftar Anggota',
@@ -209,11 +208,11 @@ const id = {
   adminRosterSnapshotsTitle: 'Roster Snapshots',
   adminOcrServiceReady: 'Layanan OCR siap',
   adminOcrUnavailable: 'OCR tidak tersedia',
-  adminOcrConfigureWorker: 'konfigurasikan DASHSCOPE_API_KEY di Worker',
+  adminOcrConfigureWorker: 'konfigurasikan DEEPSEEK_API_KEY di Worker',
   adminOcrNetworkError:
     'OCR service could not be reached. Check the connection, refresh, then try again.',
   adminOcrWorkerPermissionError:
-    'HTTP 403: OCR Worker upstream denied access. Check DASHSCOPE_BASE_URL, DASHSCOPE_API_KEY permissions, and redeploy the Worker.',
+    'HTTP 403: OCR Worker upstream denied access. Check DEEPSEEK_API_KEY and redeploy the Worker.',
   adminOcrOriginBlockedError:
     'HTTP 403: OCR Worker blocked {origin}. Add this site to ALLOWED_ORIGINS and redeploy the Worker.',
   adminOcrUnknownRequestError: 'unknown OCR request error',
@@ -2991,7 +2990,7 @@ Object.assign(id, {
   adminOcrNetworkError:
     'Layanan OCR tidak dapat dijangkau. Periksa koneksi, segarkan, lalu coba lagi.',
   adminOcrWorkerPermissionError:
-    'HTTP 403: akses upstream OCR Worker ditolak. Periksa izin DASHSCOPE_BASE_URL dan DASHSCOPE_API_KEY, lalu deploy ulang Worker.',
+    'HTTP 403: akses upstream OCR Worker ditolak. Periksa DEEPSEEK_API_KEY, lalu deploy ulang Worker.',
   adminOcrOriginBlockedError:
     'HTTP 403: OCR Worker memblokir {origin}. Tambahkan situs ini ke ALLOWED_ORIGINS lalu deploy ulang Worker.',
   adminOcrUnknownRequestError: 'error permintaan OCR tidak dikenal',

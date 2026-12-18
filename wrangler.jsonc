@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "delicate-term-725f",
-  "main": "workers/qwen-cors-proxy-entry.js",
+  "main": "workers/ocr-proxy-entry.js",
   "compatibility_date": "2026-06-25",
   "workers_dev": true,
   "preview_urls": false,
@@ -42,15 +42,12 @@
   // coordinator, and fail closed without it. RATE_LIMIT_KV is no longer read.
   "vars": {
     "ALLOWED_ORIGINS": "https://roc-vts.com,https://www.roc-vts.com,https://abocombo.web.app,https://abocombo.firebaseapp.com,http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174,http://localhost:5175,http://127.0.0.1:5175,http://localhost:5176,http://127.0.0.1:5176,http://localhost:5177,http://127.0.0.1:5177,http://localhost:4173,http://127.0.0.1:4173,http://localhost:4174,http://127.0.0.1:4174",
-    "DASHSCOPE_BASE_URL": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
-    "DASHSCOPE_MODEL": "qwen3.7-plus",
-    "DASHSCOPE_FALLBACK_MODELS": "qwen3.8-flash,qwen3.7-flash,qwen-vl-ocr-2025-11-20",
+    "DEEPSEEK_OCR_MODEL": "deepseek-flash",
     "FIREBASE_APP_CHECK_PROJECT_NUMBER": "103195597389",
     "FIREBASE_APP_CHECK_APP_ID": "1:103195597389:web:97788d99356b4e59839a04",
     "FIREBASE_PROJECT_ID": "abocombo",
     "FIREBASE_PROJECT_NUMBER": "103195597389",
     "FIREBASE_APP_ID": "1:103195597389:web:97788d99356b4e59839a04",
-    "BOH_DASHSCOPE_MODEL": "qwen3.7-plus",
     "BOH_OCR_MAX_BODY_BYTES": "6291456",
     "BOH_OCR_MAX_IMAGE_BYTES": "4194304",
     "BOH_OCR_MAX_DIMENSION": "3000",

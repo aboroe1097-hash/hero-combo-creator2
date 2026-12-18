@@ -2,7 +2,7 @@ import {
   state,
   $id,
   log,
-  qwenVisionRequest,
+  ocrVisionRequest,
   describeOcrRequestError,
   getOcrRetryDelayMs,
   isRetryableOcrRequestError,
@@ -172,7 +172,7 @@ async function processFiles(files) {
 
   // Per-image trickle: creep the bar through the current image's segment so a
   // slow scan never looks frozen (the bar previously only moved between
-  // images, which read as "stuck" during long Qwen requests).
+  // images, which read as "stuck" during long OCR requests).
   let segTrickleTimer = null;
   const stopSegTrickle = () => {
     if (segTrickleTimer) {
@@ -252,7 +252,7 @@ EXPECTED JSON SCHEMA:
             attempt,
             max: maxRetries,
           });
-          raw = await qwenVisionRequest(
+          raw = await ocrVisionRequest(
             [
               {
                 role: 'user',
