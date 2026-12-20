@@ -99,6 +99,11 @@ const separateAccounts = [
   'q. Immortal',
   'qmmortal.Banner',
   'Nosferatu',
+  'Mini Loony',
+  'Anne Banner',
+  'Roha Banner',
+  'FALLEN 2.0',
+  'NallikaRava',
 ];
 
 test('confirmed accounts stay distinct even with a main-only roster and stale registry', () => {
@@ -258,8 +263,8 @@ test('clipped fragments and unapproved lookalikes never become confirmed aliases
 });
 
 test('pending alias candidates stay inert until the owner confirms them', () => {
-  // The list is empty today — the 2026-09-03 batch was confirmed in full — but
-  // the guard stays, because OCR keeps producing new spellings and the next one
+  // The 2026-09-03 batch was confirmed in full; the Eden X8 Тихий question is
+  // waiting today. The guard stays, because OCR keeps producing new spellings and the next one
   // lands here first. A name in this list must never resolve: activating one
   // silently would merge two real accounts and move their demolition points
   // into one weighted score.
@@ -283,6 +288,47 @@ test('no name is both confirmed and pending', () => {
     confirmed.has(name.toLowerCase())
   );
   assert.deepEqual(clashes, [], 'a pending candidate leaked into the confirmed list');
+});
+
+test('Eden X8 in-game spellings resolve to the sign-up account without a roster', () => {
+  const previous = state.rosterNames;
+  state.rosterNames = [];
+  try {
+    for (const [spelling, account] of [
+      ['General Zodius', 'Gᴇɴᴇʀᴀʟ Zᴏᴅɪᴜs'],
+      ['Gᴇɴᴇʀᴀʟ Zᴏᴅɪ\ufe0eᴜs', 'Gᴇɴᴇʀᴀʟ Zᴏᴅɪᴜs'],
+      ['RaKi', 'RaKı'],
+      ['.•°•.RaKı.•°•.', 'RaKı'],
+      ['ђυnter killer.', 'Hunter killer.'],
+      ['ђยภtєг ꀘiller.', 'Hunter killer.'],
+      ['Estima4to', 'Estim4to'],
+      ['BlaclDrag0n09', 'BlackDrag0n09'],
+      ['Surtiiiii', 'Surtiiiiii'],
+    ]) {
+      assert.equal(findBestMatch(spelling), account, spelling);
+      assert.equal(
+        resolveCanonicalPlayerIdentity(spelling).playerKey,
+        resolveCanonicalPlayerIdentity(account).playerKey,
+        spelling
+      );
+    }
+    // Banner and second accounts keep their own identity.
+    for (const [alt, main] of [
+      ['Mini Loony', '** Loony **'],
+      ['Anne Banner', 'Anne'],
+      ['Roha Banner', 'Roha'],
+      ['FALLEN 2.0', 'FALLEN'],
+      ['NallikaRava', '~Nallika~'],
+    ]) {
+      assert.notEqual(
+        resolveCanonicalPlayerIdentity(alt).playerKey,
+        resolveCanonicalPlayerIdentity(main).playerKey,
+        alt
+      );
+    }
+  } finally {
+    state.rosterNames = previous;
+  }
 });
 
 test('Eden X2 audit spellings resolve to the account they were splitting from', () => {

@@ -130,7 +130,7 @@ export const CONFIRMED_GROUPS = [
     'Ar Ran Dil+62',
     'Ar Ran Dil★+62',
   ],
-  ['Hunter killer.', 'һаттер killer.'],
+  ['Hunter killer.', 'һаттер killer.', 'ђυnter killer.', 'ђยภtєг ꀘiller.'],
   [
     'M@$T€€~BANNER',
     'M@S$€₹~BANNER',
@@ -187,6 +187,20 @@ export const CONFIRMED_GROUPS = [
   ['BoneSmoker', 'Bone'],
   ['MalakaKiji', 'Kiji'],
 
+  // --- Eden X8 in-game guild groups (2026-12-20) ---------------------------
+  // Read from the owner's screen recording of the in-game guild groups for
+  // Competition 13, against the spellings the sign-ups and roster carry. The
+  // letters differ (small capitals, a dotless ı, Thai letters, one typed letter),
+  // so the decoration-stripping key cannot join them, and the fuzzy roster match
+  // only joins them when the other spelling happens to be in the roster. Each
+  // name below is the only account in the alliance it could be. Estima4to is the
+  // owner-confirmed sign-up spelling of Estim4to (2026-12-18).
+  ['Gᴇɴᴇʀᴀʟ Zᴏᴅɪᴜs', 'Gᴇɴᴇʀᴀʟ Zᴏᴅɪ\ufe0eᴜs', 'General Zodius'],
+  ['RaKı', 'RaKi', '.•°•.RaKı.•°•.'],
+  ['Estim4to', 'Estima4to'],
+  ['BlackDrag0n09', 'BlaclDrag0n09'],
+  ['Surtiiiiii', 'Surtiiiii'],
+
   // --- separations: accounts that must never be folded together ------------
   // Common ownership is not aliasing. Each of these is its own game account,
   // and several were being merged into their owner before this file existed.
@@ -219,6 +233,13 @@ export const CONFIRMED_GROUPS = [
   ['AK Чапай-baner'],
   ['Blaze banner 1'],
   ['Undead_Banner'],
+  // Banner and second accounts in the Eden X8 guild groups (2026-12-20). They
+  // share letters with a main account, so they are pinned to themselves.
+  ['Mini Loony'],
+  ['Anne Banner'],
+  ['Roha Banner'],
+  ['FALLEN 2.0'],
+  ['NallikaRava'],
 ];
 
 // Candidate merges awaiting owner confirmation. Nothing resolves through this.
@@ -226,10 +247,15 @@ export const CONFIRMED_GROUPS = [
 // New OCR spellings belong here first — promoting one into CONFIRMED_GROUPS is an
 // identity decision, not a formatting one.
 //
-// Empty: the last Eden X2 questions (the decorated Kika spellings and Take Ur
+// The last Eden X2 questions (the decorated Kika spellings and Take Ur
 // Shin) were answered on 2026-09-17 as family links, which live in
 // contribution-weighting.js rather than here.
-export const PENDING_GROUPS = Object.freeze([]);
+export const PENDING_GROUPS = Object.freeze([
+  // Eden X8 guild groups (2026-12-20): the game shows Тихий^^ in Team 1, and the
+  // Competition 13 sign-ups carry Тихий58. Only one of each, but the digits
+  // differ, so it waits for the owner.
+  ['Тихий^^', 'Тихий58', 'Is Тихий^^ in the game the same account as the Тихий58 sign-up?'],
+]);
 
 // Pure and hot (every name lookup), so memoised; capped against free-text input.
 const aliasKeyCache = new Map();
