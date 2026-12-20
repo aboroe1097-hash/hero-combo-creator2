@@ -184,6 +184,7 @@ async function main() {
       await page.addInitScript(() => {
         localStorage.setItem('vts_maintenance_bypass', '1');
         localStorage.setItem('vts_intro_v1_seen', '1');
+        localStorage.setItem('vts_ui_hint_seen', '1');
         localStorage.setItem('vts_eden_dataset', 'season5');
       });
       const key = `${screen.name}@${width}`;

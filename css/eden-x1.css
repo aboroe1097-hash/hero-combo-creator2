@@ -6417,6 +6417,51 @@ html.is-embedded .app-shell {
     grid-column: 1 / -1;
   }
 
+  /* 17.0.7: in a half-width card the title sat beside the count and under
+     the step number, so it broke mid-word ("Contrib ution") and the step
+     number covered it. Count and step share the top line; the title gets
+     the full card width underneath. */
+  .eden-x1-page #ocrDashboardRoot .eden-x1-flow-card,
+  .eden-x1-page .eden-x1-flow-card {
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    align-content: start !important;
+    align-items: start !important;
+  }
+
+  .eden-x1-page .eden-x1-flow-card .eden-x1-flow-count,
+  .eden-x1-page #ocrDashboardRoot .eden-x1-flow-card .eden-x1-flow-count {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 2.4rem !important;
+    height: 2.4rem !important;
+    margin: 0 !important;
+  }
+
+  .eden-x1-page .eden-x1-flow-card > .eden-x1-flow-label:not(.eden-x1-flow-action),
+  .eden-x1-page
+    #ocrDashboardRoot
+    .eden-x1-flow-card
+    > .eden-x1-flow-label:not(.eden-x1-flow-action) {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    padding: 0 !important;
+    font-size: 0.86rem !important;
+    line-height: 1.2 !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    hyphens: none !important;
+  }
+
+  .eden-x1-page .eden-x1-flow-card::before {
+    top: 0.6rem !important;
+    right: 0.6rem !important;
+  }
+
+  [dir='rtl'] .eden-x1-page .eden-x1-flow-card::before {
+    right: auto !important;
+    left: 0.6rem !important;
+  }
+
   .eden-x1-page .eden-x1-reward-flow::before,
   .eden-x1-page .eden-x1-reward-flow::after,
   .eden-x1-page .eden-x1-flow-card::after {
