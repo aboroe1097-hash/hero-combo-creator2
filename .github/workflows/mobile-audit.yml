@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   capture:
@@ -26,9 +26,16 @@ jobs:
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:5173/ > /dev/null && break; sleep 1; done
       - name: Capture phone screens
         run: node scripts/mobile-audit/capture.mjs http://127.0.0.1:5173 mobile-audit
-      - uses: actions/upload-artifact@v5
+      - name: Publish shots to the audit branch
         if: always()
-        with:
-          name: mobile-audit
-          path: mobile-audit/
-          retention-days: 5
+        env:
+          LABEL: ${{ github.sha }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          mkdir -p /tmp/shots && cp -r mobile-audit /tmp/shots/run
+          cd /tmp/shots
+          git init -q -b claude/mobile-audit-shots
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -qm "shots $LABEL"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" claude/mobile-audit-shots
