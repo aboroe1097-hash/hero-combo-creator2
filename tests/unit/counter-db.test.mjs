@@ -135,3 +135,46 @@ test('a hero rule does not apply when the combo already fields the counter hero'
   const keys = counters.map((c) => comboKey(c.heroes));
   assert.equal(new Set(keys).size, keys.length);
 });
+
+test('King Arthur + Theodora + Cleopatra VII on Archers counters every Beowulf lineup', async () => {
+  const { baseRankedCombos } = await import('../../js/combos-db.js');
+  const arthurKey = comboKey(['King Arthur', 'Theodora', 'Cleopatra VII']);
+  const beowulfLanes = baseRankedCombos.filter((combo) => combo.heroes.includes('Beowulf'));
+  assert.ok(beowulfLanes.length >= 5);
+  for (const lane of beowulfLanes) {
+    const counters = getCountersForCombo(lane.heroes);
+    const arthur = counters.filter((c) => comboKey(c.heroes) === arthurKey);
+    assert.equal(arthur.length, 1, lane.heroes.join('/'));
+    assert.deepEqual(arthur[0].troops, { 'Cleopatra VII': 'Archers' }, lane.heroes.join('/'));
+    const keys = counters.map((c) => comboKey(c.heroes));
+    assert.equal(new Set(keys).size, keys.length, lane.heroes.join('/'));
+  }
+  // A Beowulf lane with no exact matchup gets the lineup rule after any exact rows.
+  const warden = getCountersForCombo(['Warden', 'Ramses II', 'Beowulf']);
+  assert.equal(warden[0].reasonId, 'arthurTheodoraCleoArchersVsBeowulf');
+  assert.equal(warden[0].confidenceId, 'generalRule');
+  // The duel-screenshot matchup keeps its own reason and gains the troop pick.
+  const guardian = getCountersForCombo(['Immortal Guardian', 'Ramses II', 'Beowulf']);
+  assert.equal(guardian[0].confidenceId, 'duelScreenshot');
+  assert.deepEqual(guardian[0].troops, { 'Cleopatra VII': 'Archers' });
+});
+
+test('the Arthur + Theodora + Cleopatra rule leaves lineups without Beowulf alone', () => {
+  const counters = getCountersForCombo(['Octavius', 'Rozen Blade', 'Caesar']);
+  assert.ok(counters.every((c) => c.reasonId !== 'arthurTheodoraCleoArchersVsBeowulf'));
+});
+
+test('troop picks survive normalization and are copied, not shared', () => {
+  const normalized = normalizeCounter({
+    heroes: ['King Arthur', 'Cleopatra VII', 'Theodora'],
+    troops: { 'Cleopatra VII': 'Archers', 'King Arthur': 'Cavalry' },
+  });
+  // King Arthur always leads Footmen, so only Cleopatra's pick is kept.
+  assert.deepEqual(normalized.troops, { 'Cleopatra VII': 'Archers' });
+  const first = getCountersForCombo(['Hunk', 'Ramses II', 'Beowulf'])[0];
+  first.troops['Cleopatra VII'] = 'Cavalry';
+  assert.equal(
+    getCountersForCombo(['Hunk', 'Ramses II', 'Beowulf'])[0].troops['Cleopatra VII'],
+    'Archers'
+  );
+});

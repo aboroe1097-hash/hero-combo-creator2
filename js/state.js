@@ -7,7 +7,7 @@ import { seasonColors, TechseasonColors } from './constants.js';
 import { comboToolsText } from './i18n/combo-tools/index.js';
 
 // --- APP CONFIG ---
-export const APP_VERSION = '17.0.10';
+export const APP_VERSION = '17.0.11';
 export const ENABLE_RESEARCH_FEATURE = true;
 
 const runtimeState = globalThis.__vtsHeroComboRuntimeState || {};
@@ -383,6 +383,7 @@ export function getCounterLabels() {
       id ? comboToolsText(`counter.reason.${id}`, {}, currentLanguage) : fallback,
     localizeConfidence: (id, fallback) =>
       id ? comboToolsText(`counter.confidence.${id}`, {}, currentLanguage) : fallback,
+    localizeTroop: (troop) => getLocalizedTroop(troop),
   };
 }
 

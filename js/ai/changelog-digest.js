@@ -1,17 +1,25 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.10";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.11";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
   {
-    "version": "17.0.10",
+    "version": "17.0.11",
     "date": "2026-12-20",
     "highlights": [
       "New Eden signup page (eden-signup.html) for every alliance and state: players from merging alliances, other states and VTS members who skipped Competition #13 give their game name, player ID, state, alliance and the game-time hours they are active in Eden. Total power and a note…",
       "VTS Admin → 2027 Signups: a new Eden signups card lists every entry with its hours, marks players who are also in the Competition #13 signup (and shows their competition hours when they differ), greys out a second copy sent from another phone, and exports one Eden availability C…",
       "Firestore rules: a new eden_signups collection. Anyone signed in can create and correct only their own entry; only admins can list or delete entries. The rules need a deploy before the page can save."
+    ]
+  },
+  {
+    "version": "17.0.10",
+    "date": "2026-12-20",
+    "highlights": [
+      "Counters: King Arthur + Theodora + Cleopatra VII, with Cleopatra on Archers, now shows as a counter to every Beowulf lineup, including Warden + Ramses II + Beowulf and Beowulf + Ramses II + Theodora. Lineups that already listed it keep their own reason and now say Cleopatra lead…",
+      "Troop picks for general heroes: a lineup can now say which troop a hero who leads any troop type (such as Cleopatra VII or Isabella I) actually leads. Counter cards and Combo Generator results show the pick as a small coloured tag under that hero. Picks are kept in js/combo-troo…"
     ]
   },
   {
@@ -92,17 +100,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "VTS Admin, Modern look: the Analysis Terminal is replaced by buttons for the tools used most: Upload Structures, Banners List, Pathers and Suggest Points. The activity log is still there, under Website health. Classic is unchanged.",
       "VTS Admin: the activity log's sync status reads \"Live sync on\" instead of \"adminTerminalStatusLive\", and log entries read as words instead of code names.",
       "Light theme: every page was checked in both looks for text you couldn't read. Fixed Class Development (dark text on dark cards), combo counters, the Royal Bounty header, accent-colored links, numbers and buttons, the Hero Atlas season and troop tags, and smaller labels in Materi…"
-    ]
-  },
-  {
-    "version": "17.0.1",
-    "date": "2026-12-14",
-    "highlights": [
-      "Royal Institute has its own tab now, next to Research, so the regular research list no longer has it mixed in. This also fixes the Show/Hide button that didn't work: the button is gone, because the tab itself is how you open and leave the Royal Institute.",
-      "Royal Institute is drawn like the game's Royal Tech screen: a golden ring with the four sections as cards around a glowing orb (each with its % done), the two books as cards underneath, and each section as a map of round nodes on a starry background instead of a table. Tap a nod…",
-      "Artifacts look more like the game's artifact screen: five round slots at the top (Sword of Judgment with how much you've built, Shield of Trial, and three locked slots) with a gold banner naming the open artifact and its type.",
-      "Shield of Trial is now a node map instead of a table: each stage's emblem node sits on the centre line with its soulstone nodes fanned out beside it, and tapping a node shows what the sheet records for it (name, effect, permanent attribute, cost by level and notes). Nodes the sh…",
-      "Everything new is translated into all 13 languages."
     ]
   }
 ].map((release) =>
