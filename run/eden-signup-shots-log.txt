@@ -1,0 +1,6 @@
+
+Running 2 tests using 1 worker
+
+[1/2] tests/p1-eden-signup.spec.js:29:1 › a player from another state signs up for Eden on a phone
+[2/2] tests/p1-eden-signup.spec.js:110:1 › leadership sees Eden signups beside the competition list
+  2 passed (6.4s)
