@@ -26,6 +26,16 @@ jobs:
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:5173/ > /dev/null && break; sleep 1; done
       - name: Capture phone screens
         run: node scripts/mobile-audit/capture.mjs http://127.0.0.1:5173 mobile-audit
+      - name: Re-render the visual baselines in the CI image
+        if: always()
+        env:
+          CI: '1'
+          VTS_VISUAL_DOCKER: '1'
+          PLAYWRIGHT_DEV_PORT: '5174'
+        run: |
+          npx playwright test tests/app-smoke.spec.js tests/app-visual.spec.js --grep "visual regression" --reporter=line --trace off --update-snapshots || true
+          mkdir -p mobile-audit/snapshots
+          cp -r tests/app-smoke.spec.js-snapshots tests/app-visual.spec.js-snapshots mobile-audit/snapshots/
       - name: Publish shots to the audit branch
         if: always()
         env:

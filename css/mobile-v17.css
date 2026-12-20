@@ -342,6 +342,14 @@
     #app .shell-more-tools > .tab-item > .tab-badge {
       z-index: 3 !important;
       display: inline-flex !important;
+      align-items: center !important;
+      height: 16px !important;
+      padding: 0 6px !important;
+      border: 1px solid var(--pn-accent-line, rgba(56, 189, 248, 0.46)) !important;
+      background: var(--pn-accent-soft, rgba(56, 189, 248, 0.15)) !important;
+      color: var(--pn-accent-ink, #7dd3fc) !important;
+      font-size: 0.56rem !important;
+      line-height: 1 !important;
       visibility: visible !important;
       opacity: 1 !important;
     }
@@ -538,6 +546,47 @@
       padding: 0 12px !important;
     }
 
+    /* ---------- Hero Atlas and Hero Tables heading ----------
+       The Heroes/Skins switch sat beside the description and squeezed it
+       to a narrow column; it now gets its own full-width line. */
+    #app .hero-atlas-header.core-tool-header {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 10px !important;
+    }
+
+    #app .hero-atlas-header .heroes-filter-pills--atlas-mode {
+      display: flex !important;
+      width: 100% !important;
+      margin: 0 !important;
+    }
+
+    #app .hero-atlas-header .heroes-filter-pills--atlas-mode > * {
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+    }
+
+    /* ---------- Artifact slot rail ----------
+       Five fixed 54px slots were wider than a 360px screen and, centred in a
+       scroller, lost both end slots. They now share the width evenly. */
+    #app .artifact-rail {
+      padding: 12px !important;
+    }
+
+    #app .artifact-rail-slots {
+      display: grid !important;
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      justify-items: center !important;
+      gap: 8px !important;
+      padding: 8px 0 2px !important;
+      overflow: visible !important;
+    }
+
+    #app .artifact-rail-slot {
+      width: min(100%, 64px) !important;
+    }
+
     /* ---------- Eden map controls ----------
        Reset, Fit and Fullscreen were squeezed into a scroller beside the
        zoom and cut to "Fullscree". Zoom gets its own line and the three
@@ -559,6 +608,16 @@
       width: 100% !important;
       min-width: 0 !important;
     }
+
+    #app .eden-deck-tools .eden-tool-segment {
+      display: flex !important;
+      width: 100% !important;
+    }
+
+    #app .eden-deck-tools .eden-tool-segment > .eden-tool-btn {
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+    }
   }
 
   @media (max-width: 380px) {
@@ -566,7 +625,12 @@
       padding-inline-end: 84px !important;
     }
 
+    /* The old layout dropped the clock below 371px for want of a column;
+       it has its own corner now. */
     #app .command-header #globalGameClock {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
       min-width: 68px !important;
       padding: 0 8px !important;
     }

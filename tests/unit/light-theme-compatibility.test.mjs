@@ -185,7 +185,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 1731 since 17.0.0: the Royal Institute panel and artifact rail measure 1727.0 KiB.
   // 1743 since 17.0.1: the Royal Tech and artifact game-style screens measure 1739.2 KiB.
   // 1751 since 17.0.2: the light-theme text fixes measure 1747.2 KiB.
-  assert.match(sizeCheck, /totalCssBytes: 1751 \* 1024/);
+  // 1766 since 17.0.7: the phone layout pass measures 1762.3 KiB.
+  assert.match(sizeCheck, /totalCssBytes: 1766 \* 1024/);
   // 33480 since 16.6.20: PDFs embed pinned fonts and measure the same everywhere.
   // 33990 since 16.7.10: the Panelo look and Appearance panel measure 33,982.0 KiB.
   // 34152 since 16.7.11: the Eden Season Strategy release measures 34,147.9 KiB.
@@ -195,7 +196,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 34372 since 17.0.2: light-theme fixes, pointer and admin quick tools add about 15 KiB.
   // 34395 since 17.0.4: the interface polish adds 22.7 KiB over 17.0.2.
   // 34410 since 17.0.6: the counter rules measure 34,405.8 KiB in CI.
-  assert.match(sizeCheck, /totalDeployBytes: 34410 \* 1024/);
+  // 34426 since 17.0.7: the phone layout pass adds about 16 KiB.
+  assert.match(sizeCheck, /totalDeployBytes: 34426 \* 1024/);
   // 736 since the 2027 signup revival: sharing js/all-star-boh-model.js between
   // the member route, the admin dashboard and the AI public-data adapter emits
   // two chunks no single route owned before (measured 733 files, three spare).
@@ -211,7 +213,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 17.0.0 adds the lazy Royal Institute chunk and its stylesheet (908), and the
   // motion pass splits the shared view-swap helper into two chunks (910 measured).
   // 17.0.4 adds the lazy interface-polish chunk (911).
-  assert.match(sizeCheck, /deployFileCount: 911/);
+  // 17.0.7 adds the phone-only stylesheet (912).
+  assert.match(sizeCheck, /deployFileCount: 912/);
   // 16.7.12: the six standalone pages load the Panelo layer and its page rules.
   assert.match(sizeCheck, /'profile\.html': \{ desktop: 68 \* 1024, mobile: 68 \* 1024 \}/);
   assert.match(sizeCheck, /'arcade\.html': \{ desktop: 490 \* 1024, mobile: 586 \* 1024 \}/);
