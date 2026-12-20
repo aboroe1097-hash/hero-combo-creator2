@@ -1,0 +1,672 @@
+/* =============================================================
+   17.0.7 phone layout pass.
+
+   One place for the phone layout of the shared shell and the busiest
+   cards, loaded after css/panelo-v16.css.
+
+   Like the Panelo look, every rule sits in the panelo cascade layer and is
+   marked !important: a layered !important beats every unlayered !important
+   (the legacy mobile.css, app.css and shell-v14.css rules), and a later rule
+   in the same layer beats an earlier Panelo rule of equal or lower
+   specificity. Nothing here is gated on the Panelo look, so the Classic look
+   gets the same phone layout. Desktop is untouched: the file only applies up
+   to 640px.
+   ============================================================= */
+
+@layer panelo {
+  @media (max-width: 640px) {
+    /* ---------- Command header: brand row + one control row ----------
+       Before: a version strip, then the logo beside two rows of controls
+       (about 150px tall, brand name cut to "VTS 10...").
+       After: logo, name and version on one line, the clock at its end, and
+       every control on a single 40px row underneath. */
+    #app .command-header {
+      grid-template-columns: 40px minmax(0, 1fr) !important;
+      grid-template-rows: auto auto !important;
+      gap: 8px 10px !important;
+      padding: 10px !important;
+      margin-bottom: 10px !important;
+    }
+
+    #app .command-logo {
+      grid-column: 1 / -1 !important;
+      grid-row: 1 !important;
+      grid-template-columns: 40px minmax(0, 1fr) !important;
+      grid-template-rows: auto auto !important;
+      justify-items: start !important;
+      align-items: center !important;
+      column-gap: 10px !important;
+      row-gap: 1px !important;
+      max-width: none !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding-inline-end: 92px !important;
+    }
+
+    #app .command-logo picture,
+    #app .command-logo .main-logo {
+      grid-column: 1 !important;
+      grid-row: 1 / 3 !important;
+      width: 40px !important;
+      height: 40px !important;
+      border-radius: 12px !important;
+    }
+
+    #app .command-header .command-logo .shell-brand-title {
+      grid-column: 2 !important;
+      grid-row: 1 !important;
+      align-self: end !important;
+      width: auto !important;
+      max-width: 100% !important;
+      font-size: 1rem !important;
+      font-weight: 800 !important;
+      line-height: 1.1 !important;
+      letter-spacing: 0.01em !important;
+      text-align: start !important;
+    }
+
+    /* The version strip becomes the subtitle under the name. */
+    #app .command-header .version-ribbon {
+      grid-column: 2 / -1 !important;
+      grid-row: 1 !important;
+      align-self: end !important;
+      justify-self: start !important;
+      width: auto !important;
+      max-width: calc(100% - 92px) !important;
+      margin: 0 0 2px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      background: none !important;
+      box-shadow: none !important;
+      color: var(--pn-fg-muted, var(--text-secondary)) !important;
+      font-family: var(--font-ui, inherit) !important;
+      font-size: 0.66rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.01em !important;
+      line-height: 1.2 !important;
+      text-align: start !important;
+      transform: translateY(0) !important;
+    }
+
+    #app .command-header .version-ribbon::before,
+    #app .command-header .version-ribbon::after {
+      display: none !important;
+    }
+
+    /* Keep the name on the top half of the logo so the subtitle has room. */
+    #app .command-header .command-logo .shell-brand-title {
+      margin-bottom: 14px !important;
+    }
+
+    #app .command-actions,
+    #app .app-control-row {
+      position: static !important;
+    }
+
+    #app .command-actions {
+      grid-column: 1 / -1 !important;
+      grid-row: 2 !important;
+    }
+
+    #app .app-control-row,
+    #app .app-control-row:has(.ui-appearance-trigger) {
+      grid-template-columns: minmax(0, 1fr) repeat(5, 40px) !important;
+      grid-template-rows: 40px !important;
+      grid-auto-rows: 40px !important;
+      gap: 6px !important;
+    }
+
+    /* The clock leaves the control row for the top-right of the header. */
+    #app .command-header #globalGameClock {
+      position: absolute !important;
+      top: 10px !important;
+      right: 10px !important;
+      left: auto !important;
+      grid-column: auto !important;
+      grid-row: auto !important;
+      width: auto !important;
+      min-width: 76px !important;
+      height: 30px !important;
+      min-height: 30px !important;
+      padding: 0 10px !important;
+      font-size: 0.75rem !important;
+      line-height: 30px !important;
+      border-radius: 999px !important;
+    }
+
+    [dir='rtl'] #app .command-header #globalGameClock {
+      right: auto !important;
+      left: 10px !important;
+    }
+
+    #app .app-control-row .lang-select-wrapper,
+    #app .app-control-row:has(.ui-appearance-trigger) .lang-select-wrapper {
+      grid-column: 1 !important;
+      grid-row: 1 !important;
+    }
+
+    /* The globe icon cost the label its room ("En..."); the label and caret
+       say the same thing. */
+    #app .app-control-row .lang-select-icon {
+      display: none !important;
+    }
+
+    #app .app-control-row .language-menu-button {
+      grid-template-columns: minmax(0, 1fr) 12px !important;
+      gap: 4px !important;
+      padding: 0 10px !important;
+    }
+
+    #app .app-control-row .language-menu-label {
+      overflow: hidden !important;
+      font-size: 0.78rem !important;
+      font-weight: 700 !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+    }
+
+    #app #commandPaletteTrigger {
+      grid-column: 2 !important;
+      grid-row: 1 !important;
+    }
+
+    #app #shareCurrentViewBtn {
+      grid-column: 3 !important;
+      grid-row: 1 !important;
+    }
+
+    #app .shell-account-slot {
+      grid-column: 4 !important;
+      grid-row: 1 !important;
+    }
+
+    #app #themeToggle {
+      grid-column: 5 !important;
+      grid-row: 1 !important;
+    }
+
+    #app .app-control-row .ui-appearance-trigger {
+      grid-column: 6 !important;
+      grid-row: 1 !important;
+    }
+
+    #app #installAppBtn {
+      grid-column: 1 / -1 !important;
+      grid-row: 2 !important;
+    }
+
+    #app .app-control-row .lang-select-wrapper,
+    #app .app-control-row .lang-select-wrapper > div,
+    #app .app-control-row .lang-select-shell,
+    #app .language-menu-button,
+    #app #commandPaletteTrigger,
+    #app #shareCurrentViewBtn,
+    #app #themeToggle,
+    #app .app-control-row .ui-appearance-trigger,
+    #app .shell-account-slot.vts-account-chip-mount,
+    #app .shell-account-slot .vts-account-chip {
+      height: 40px !important;
+      min-height: 40px !important;
+    }
+
+    #app #commandPaletteTrigger,
+    #app #shareCurrentViewBtn,
+    #app #themeToggle,
+    #app .app-control-row .ui-appearance-trigger,
+    #app .shell-account-slot.vts-account-chip-mount,
+    #app .shell-account-slot .vts-account-chip {
+      width: 40px !important;
+      min-width: 40px !important;
+    }
+
+    /* ---------- Hub sub-tabs: wrapping chips ----------
+       Equal grid cells left a third row and empty halves at phone width;
+       chips that size to their label fill each row and need fewer rows. */
+    #app .vts-hub-subtabs,
+    #app .vts-hub-subtabs--3,
+    #app .vts-hub-subtabs--4 {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 4px !important;
+      padding: 4px !important;
+      margin-bottom: 12px !important;
+    }
+
+    #app .vts-hub-subtab {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      min-height: 40px !important;
+      padding: 8px 12px !important;
+      font-size: 0.8rem !important;
+      line-height: 1.15 !important;
+      white-space: nowrap !important;
+    }
+
+    #app .vts-hub-subtab > svg {
+      display: none !important;
+    }
+
+    #app .vts-hub-subtab[hidden] {
+      display: none !important;
+    }
+
+    /* ---------- Bottom navigation ----------
+       Labels at one size that fits two lines at 360px, the icon and label
+       centred as one block, and the unread dot pinned to the icon. */
+    #app #tabNavScroll .tab-pill,
+    #app .shell-more-button {
+      justify-content: center !important;
+      gap: 4px !important;
+      height: 58px !important;
+      min-height: 58px !important;
+      padding: 6px 2px 5px !important;
+      font-size: 0.66rem !important;
+      font-weight: 700 !important;
+      line-height: 1.12 !important;
+      letter-spacing: 0 !important;
+      text-align: center !important;
+    }
+
+    #app #tabNavScroll .tab-pill > span,
+    #app .shell-more-button > span {
+      display: -webkit-box !important;
+      max-width: 100% !important;
+      overflow: hidden !important;
+      -webkit-box-orient: vertical !important;
+      -webkit-line-clamp: 2 !important;
+      text-overflow: clip !important;
+      white-space: normal !important;
+      overflow-wrap: normal !important;
+    }
+
+    #app #tabNavScroll .tab-pill svg,
+    #app .shell-more-button svg {
+      flex: 0 0 20px !important;
+      width: 20px !important;
+      height: 20px !important;
+    }
+
+    #app .tool-nav-inner {
+      min-height: calc(64px + var(--ff-safe-bottom, 0px)) !important;
+      border-radius: 20px !important;
+    }
+
+    #app #tabNavScroll .tab-badge {
+      top: 7px !important;
+      right: calc(50% - 17px) !important;
+      left: auto !important;
+    }
+
+    [dir='rtl'] #app #tabNavScroll .tab-badge {
+      right: auto !important;
+      left: calc(50% - 17px) !important;
+    }
+
+    /* ---------- More tools sheet: one tile style ---------- */
+    #app .shell-more-tools,
+    #app .shell-more-links {
+      gap: 8px !important;
+    }
+
+    #app .shell-more-tools .shell-more-tool,
+    #app .shell-more-tools > .tab-item > .shell-more-tool,
+    #app .shell-more-links .shell-more-link {
+      justify-content: flex-start !important;
+      gap: 10px !important;
+      min-height: 56px !important;
+      height: auto !important;
+      padding: 10px 12px !important;
+      border: 1px solid var(--pn-border, var(--shell-line)) !important;
+      border-radius: 14px !important;
+      background: var(--pn-card-2, var(--shell-glass-soft)) !important;
+      font-size: 0.8rem !important;
+      font-weight: 700 !important;
+      line-height: 1.2 !important;
+      text-align: start !important;
+      flex-direction: row !important;
+    }
+
+    #app .shell-more-tools .shell-more-tool,
+    #app .shell-more-tools .shell-more-tool > span {
+      color: var(--pn-fg, var(--text-primary)) !important;
+    }
+
+    #app .shell-more-tools .shell-more-tool > span {
+      display: block !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      white-space: normal !important;
+      overflow-wrap: normal !important;
+    }
+
+    #app .shell-more-tools .shell-more-tool {
+      z-index: 1 !important;
+    }
+
+    #app .shell-more-tools > .tab-item > .tab-badge {
+      z-index: 5 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      height: 16px !important;
+      padding: 0 6px !important;
+      border: 1px solid var(--pn-accent-line, rgba(56, 189, 248, 0.46)) !important;
+      background: var(--pn-accent-soft, rgba(56, 189, 248, 0.15)) !important;
+      color: var(--pn-accent-ink, #7dd3fc) !important;
+      font-size: 0.56rem !important;
+      line-height: 1 !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+
+    #app .shell-more-tools > .tab-badge-wrap > .shell-more-tool {
+      padding-block-start: 10px !important;
+    }
+
+    #app .shell-more-tools .tab-badge,
+    #app .shell-more-tool-badge {
+      top: 5px !important;
+      right: 6px !important;
+    }
+
+    /* ---------- Generator result cards ----------
+       Before: a wide rank column, three 72px portraits in a scroller that
+       clipped the third and drew a scrollbar under the names, then a
+       centred score block and an empty row for the closed counters.
+       After: rank and score on one line, the three heroes sharing the full
+       card width, and the counters chip under them. */
+    #app .generated-combo-card {
+      position: relative !important;
+      display: grid !important;
+      grid-template-columns: 28px auto minmax(0, 1fr) !important;
+      grid-template-areas:
+        'rank value bar'
+        'heroes heroes heroes'
+        'badge badge badge'
+        'counters counters counters' !important;
+      align-items: center !important;
+      column-gap: 10px !important;
+      row-gap: 10px !important;
+      width: 100% !important;
+      max-width: none !important;
+      min-height: 0 !important;
+      margin: 0 0 10px !important;
+      padding: 12px !important;
+    }
+
+    #app .generated-combo-card .saved-combo-number {
+      grid-area: rank !important;
+      position: static !important;
+      width: 28px !important;
+      height: 28px !important;
+      margin: 0 !important;
+      font-size: 0.8rem !important;
+      transform: none !important;
+      justify-self: start !important;
+    }
+
+    #app .generated-combo-card .gen-score-panel,
+    #app .generated-combo-card .gen-score-main {
+      display: contents !important;
+    }
+
+    #app .generated-combo-card .gen-score-meta {
+      display: none !important;
+    }
+
+    #app .generated-combo-card .gen-score-value {
+      grid-area: value !important;
+      margin: 0 !important;
+      font-size: 1.15rem !important;
+      line-height: 1 !important;
+      font-variant-numeric: tabular-nums !important;
+    }
+
+    #app .generated-combo-card .gen-score-bar {
+      grid-area: bar !important;
+      width: 100% !important;
+      height: 6px !important;
+      margin: 0 !important;
+    }
+
+    #app .generated-combo-card .counter-summary-badge {
+      grid-area: badge !important;
+      justify-self: center !important;
+      min-height: 32px !important;
+      margin: 0 !important;
+      padding: 6px 12px !important;
+      font-size: 0.7rem !important;
+      letter-spacing: 0.04em !important;
+    }
+
+    #app .generated-combo-card .saved-combo-slots {
+      grid-area: heroes !important;
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: visible !important;
+      border: 0 !important;
+      background: none !important;
+      box-shadow: none !important;
+    }
+
+    #app .generated-combo-card .saved-combo-slot-item {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: 6px !important;
+      width: auto !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      background: none !important;
+      box-shadow: none !important;
+    }
+
+    #app .generated-combo-card .saved-combo-slot-item img {
+      width: min(72px, 100%) !important;
+      height: auto !important;
+      aspect-ratio: 1 !important;
+      object-fit: cover !important;
+    }
+
+    #app .generated-combo-card .saved-combo-slot-item span,
+    #app .generated-combo-card .gen-combo-slot-label {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      border: 0 !important;
+      background: none !important;
+      box-shadow: none !important;
+      font-size: 0.74rem !important;
+      font-weight: 600 !important;
+      line-height: 1.2 !important;
+      text-align: center !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+    }
+
+    #app .generated-combo-card .generated-counter-row {
+      grid-area: counters !important;
+      margin: 0 !important;
+    }
+
+    /* A closed counter list has no visible content; drop its row so the card
+       does not end with an empty band. The chip still opens it. */
+    #app .generated-combo-card .generated-counter-row:not(:has(.combo-counters-panel:not(.hidden))) {
+      display: none !important;
+    }
+
+    /* ---------- Manual builder dock ----------
+       While the fixed combo dock is open, Velo's launcher sat on top of its
+       Share button. Lift the launcher above the dock instead. */
+    body:has(#comboFooterBar:not(.hidden)) .ai-drawer-launcher-shell {
+      bottom: calc(220px + env(safe-area-inset-bottom)) !important;
+    }
+
+    /* ---------- Hero Atlas and Hero Tables toolbar ----------
+       The hero count was a half-width pill; it is a small chip now, and Sort
+       takes the room. */
+    #app .heroes-toolbar-actions {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      gap: 6px !important;
+      overflow: visible !important;
+    }
+
+    #app .heroes-toolbar-actions .heroes-count-badge {
+      flex: 0 0 auto !important;
+      width: auto !important;
+      min-width: 0 !important;
+      height: 32px !important;
+      min-height: 32px !important;
+      padding: 0 10px !important;
+      border-radius: 999px !important;
+      font-size: 0.72rem !important;
+      line-height: 32px !important;
+      white-space: nowrap !important;
+    }
+
+    #app .heroes-toolbar-actions .heroes-sort-control {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      width: auto !important;
+    }
+
+    #app .heroes-toolbar-actions .heroes-export-btn {
+      flex: 0 0 auto !important;
+      width: auto !important;
+      min-height: 40px !important;
+      padding: 0 12px !important;
+    }
+
+    /* ---------- Hero Atlas and Hero Tables heading ----------
+       The Heroes/Skins switch sat beside the description and squeezed it
+       to a narrow column; it now gets its own full-width line. */
+    #app .hero-atlas-header.core-tool-header {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 10px !important;
+    }
+
+    #app .hero-atlas-header .heroes-filter-pills--atlas-mode {
+      display: flex !important;
+      width: 100% !important;
+      margin: 0 !important;
+    }
+
+    #app .hero-atlas-header .heroes-filter-pills--atlas-mode > * {
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+    }
+
+    /* ---------- Artifact slot rail ----------
+       Five fixed 54px slots were wider than a 360px screen and, centred in a
+       scroller, lost both end slots. They now share the width evenly. */
+    #app .artifact-rail {
+      padding: 12px !important;
+    }
+
+    #app .artifact-rail-slots {
+      display: grid !important;
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      justify-items: center !important;
+      gap: 8px !important;
+      padding: 8px 0 2px !important;
+      overflow: visible !important;
+    }
+
+    #app .artifact-rail-slot {
+      width: min(100%, 64px) !important;
+    }
+
+    /* ---------- Eden map controls ----------
+       Reset, Fit and Fullscreen were squeezed into a scroller beside the
+       zoom and cut to "Fullscree". Zoom gets its own line and the three
+       view buttons share the next one. */
+    #app .eden-deck-nav .eden-zoom-cluster {
+      grid-column: 1 / -1 !important;
+    }
+
+    #app .eden-deck-nav .eden-deck-cluster-end {
+      grid-column: 1 / -1 !important;
+      display: grid !important;
+      grid-auto-flow: column !important;
+      grid-auto-columns: minmax(0, 1fr) !important;
+      gap: 6px !important;
+      overflow: visible !important;
+    }
+
+    #app .eden-deck-nav .eden-deck-cluster-end .eden-tool-btn {
+      width: 100% !important;
+      min-width: 0 !important;
+    }
+
+    #app .eden-deck-tools .eden-deck-label {
+      display: none !important;
+    }
+
+    #app .eden-deck-tools .eden-tool-segment {
+      display: flex !important;
+      width: 100% !important;
+    }
+
+    #app .eden-deck-tools .eden-tool-segment > .eden-tool-btn {
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+    }
+  }
+
+  @media (max-width: 380px) {
+    #app .command-logo {
+      padding-inline-end: 84px !important;
+    }
+
+    /* The old layout dropped the clock below 371px for want of a column;
+       it has its own corner now. */
+    #app .command-header #globalGameClock {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      min-width: 68px !important;
+      padding: 0 8px !important;
+    }
+
+    #app .app-control-row,
+    #app .app-control-row:has(.ui-appearance-trigger) {
+      grid-template-columns: minmax(0, 1fr) repeat(5, 38px) !important;
+      gap: 5px !important;
+    }
+
+    #app #commandPaletteTrigger,
+    #app #shareCurrentViewBtn,
+    #app #themeToggle,
+    #app .app-control-row .ui-appearance-trigger,
+    #app .shell-account-slot.vts-account-chip-mount,
+    #app .shell-account-slot .vts-account-chip {
+      width: 38px !important;
+      min-width: 38px !important;
+    }
+
+    #app .vts-hub-subtab {
+      padding: 8px 10px !important;
+      font-size: 0.76rem !important;
+    }
+
+    #app .generated-combo-card .saved-combo-slot-item span,
+    #app .generated-combo-card .gen-combo-slot-label {
+      font-size: 0.7rem !important;
+    }
+  }
+}

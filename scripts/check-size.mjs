@@ -308,7 +308,9 @@ const LIMITS = {
   // slots and the Shield of Trial map measure 1739.2 KiB; retain ~4 KiB.
   // 17.0.2: light-theme text fixes, the pointer and the admin quick tools
   // measure 1747.2 KiB; retain ~4 KiB. Route caps move by the measured minimum.
-  totalCssBytes: 1751 * 1024,
+  // 17.0.7: the phone layout pass (css/mobile-v17.css, phone-only) and the
+  // Eden reward-card fix measure 1762.3 KiB; retain ~4 KiB.
+  totalCssBytes: 1766 * 1024,
   // The 16.0.0 token-authority commit retires 39 per-rule light overrides and
   // consolidates the dashboard/Eden token blocks; total CSS measures 1429.6
   // KiB locally. Admin and Eden routes each shed roughly 0.3-0.5 kB while the
@@ -431,7 +433,9 @@ const LIMITS = {
   // locally; the ceiling moves by the same amount and keeps 17.0.2's headroom.
   // 17.0.6 (hero-level counter rules, 11-locale strings, Rozen skin lane):
   // 34,405.8 KiB in CI. Retain ~4 KiB.
-  totalDeployBytes: 34410 * 1024,
+  // 17.0.7 (phone layout pass): the phone-only stylesheet is 12.9 KiB built,
+  // plus the Eden reward-card fix and release notes, about +16 KiB in all.
+  totalDeployBytes: 34426 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.
@@ -537,7 +541,8 @@ const LIMITS = {
   // small chunks of their own: 910 measured.
   // 17.0.4 adds the lazy interface-polish chunk (Motion, Ola and the toast,
   // press and tab-underline effects): 911.
-  deployFileCount: 911,
+  // 17.0.7 adds the phone-only stylesheet css/mobile-v17.css: 912.
+  deployFileCount: 912,
   routeCssBytes: {
     'index.html': { desktop: 530 * 1024, mobile: 625 * 1024 },
     // The audited v14.2.15 profile route links 24,013 bytes of responsive
@@ -618,12 +623,13 @@ const LIMITS = {
     // 693.9 / 790.0 KiB; retain ~1 KiB.
     // 17.0.5: the deck header rules that keep the account chip off the controls
     // measure 697.4/793.5 (Eden) and 489.7/585.8 KiB (Arcade); +1 KiB each.
-    'eden-x1.html': { desktop: 698 * 1024, mobile: 794 * 1024 },
+    // 17.0.7: the Eden reward-card phone fix measures 698.2/794.3 KiB; +1 KiB.
+    'eden-x1.html': { desktop: 699 * 1024, mobile: 795 * 1024 },
     // Eden X2 is the same page shell and the same module graph as Eden X1, so
     // it inherits the audited Eden budget rather than getting its own.
     // 16.6.2: same shared-stylesheet growth as eden-x1.html.
-    'eden-x2.html': { desktop: 698 * 1024, mobile: 794 * 1024 },
-    'eden-season.html': { desktop: 698 * 1024, mobile: 794 * 1024 },
+    'eden-x2.html': { desktop: 699 * 1024, mobile: 795 * 1024 },
+    'eden-season.html': { desktop: 699 * 1024, mobile: 795 * 1024 },
     // Arcade measures 437.3/530.0 KiB with the audited 14.2.8 shared graph;
     // retain less than 2 KiB of route-specific headroom.
     // 16.7.10: the shared Panelo layer measures 479.7 KiB desktop; retain ~1.3 KiB.

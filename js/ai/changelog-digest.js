@@ -1,10 +1,22 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.6";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.7";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "17.0.7",
+    "date": "2026-12-20",
+    "highlights": [
+      "Phones: a new layout pass across the app. Desktop is unchanged.",
+      "Combo Generator results: each card shows the rank and score on one line, the three heroes share the full card width so the third portrait is no longer cut off, and full names fit under the portraits. The scrollbar that ran under the names and the empty space under closed counter…",
+      "Header: about a third shorter. The logo, name and version share one line with the game clock at its end, and every button sits on one row below. The clock now also shows on the narrowest phones, and the language button shows the full language name.",
+      "Hub sections (Heroes & Combos, Research & Towers): the section buttons size to their names, so Research & Towers needs two rows instead of three.",
+      "Bottom bar: labels are one size and fit on two lines at 360px; the dots sit on their icons.",
+      "More tools: every tool is the same tile, with readable labels and its NEW, BETA or HUB tag."
+    ]
+  },
   {
     "version": "17.0.6",
     "date": "2026-12-17",
@@ -94,14 +106,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "Eden Hub: the Eden Playbook is now the first sub-tab and the landing page until the season's board is published. Clicking \"Current Season\" always opens now: before the public board is up it shows \"Eden X8 is underway\" (or \"coming soon\" while the season is still being set up) wit…",
       "Eden Playbook: tick off each phase's tasks (remembered on this device), a progress ring shows how far you are with a \"Continue\" button to the next unfinished phase, and every phase has previous/next buttons. A new \"Season Strategy\" view turns the community Eden guide into a step…",
       "Eden Operations Lab: a clear three-step flow (choose your role, start the next operation, fill in the planner). Pick Builder, Tiler or Attacker to see only your operations, an \"Up next\" card starts the next unfinished one, operations are grouped into Opening, Growth and War colu…"
-    ]
-  },
-  {
-    "version": "16.7.10",
-    "date": "2026-12-12",
-    "highlights": [
-      "New look across the toolkit, inspired by modern dashboard design: flat cards with thin borders, calmer colours, cleaner headings, quieter header buttons, segmented hub tabs and filter chips that light up softly when selected. The Combo Generator, Heroes, Research, Eden pages, Ar…",
-      "New Appearance button (palette icon) next to the theme toggle: pick Modern or Classic, choose an accent colour (five presets or any custom colour) and switch between comfortable and compact spacing. Your choice stays on this device; Classic brings back the previous look exactly."
     ]
   }
 ].map((release) =>

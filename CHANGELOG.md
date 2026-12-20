@@ -2,6 +2,19 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 17.0.7 - 2026-12-20
+
+- Phones: a new layout pass across the app. Desktop is unchanged.
+- Combo Generator results: each card shows the rank and score on one line, the three heroes share the full card width so the third portrait is no longer cut off, and full names fit under the portraits. The scrollbar that ran under the names and the empty space under closed counters are gone.
+- Header: about a third shorter. The logo, name and version share one line with the game clock at its end, and every button sits on one row below. The clock now also shows on the narrowest phones, and the language button shows the full language name.
+- Hub sections (Heroes & Combos, Research & Towers): the section buttons size to their names, so Research & Towers needs two rows instead of three.
+- Bottom bar: labels are one size and fit on two lines at 360px; the dots sit on their icons.
+- More tools: every tool is the same tile, with readable labels and its NEW, BETA or HUB tag.
+- Manual Builder: Velo moves above the combo dock instead of covering its Share button.
+- Hero Atlas and Hero Tables: the Heroes/Skins switch gets its own line, the hero count is a small chip beside Sort, and Hero Tables shows three facts per line, so a phone screen shows about twice as many heroes.
+- Artifacts: all five slots fit on narrow phones instead of losing the first and last.
+- VTS Eden Hub: the reward cards no longer break words ("Contrib ution") or hide titles under the step number, and the map's Reset, Fit, Fullscreen and Guide buttons share one full row instead of a cut-off scroller.
+
 ## 17.0.6 - 2026-12-17
 
 - Combo Generator, skin mode: Rozen Blade with its skin, plus Ramses II and Beowulf, now ranks above Warden + Ramses II + Beowulf. Only the Rozen Blade skin is needed. Without that skin, Warden + Ramses II + Beowulf stays on top as before.
