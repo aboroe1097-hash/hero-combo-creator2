@@ -2441,6 +2441,28 @@
               </div>
             </div>
           </div>
+
+          <!-- Eden-only signups from eden-signup.html: merging alliances, other
+               states and members who skipped the competition. Read from
+               eden_signups/{round}/entries (admin-only list). -->
+          <div class="dash-card" id="dashEdenSignupsCard">
+            <div class="dash-card-hdr">
+              <div>
+                <h2 class="dash-card-title"><span>Eden signups (all alliances)</span></h2>
+                <p class="dash-card-subtitle">
+                  From the short Eden form at <a href="eden-signup.html" target="_blank" rel="noopener">eden-signup.html</a>.
+                  Rows that match a competition signup are marked, so nobody is counted twice.
+                </p>
+              </div>
+              <button id="dashEdenSignupsExportBtn" class="dash-btn" type="button">
+                Export Eden availability CSV
+              </button>
+            </div>
+            <p id="dashEdenSignupsStatus" class="dash-upload-status hidden" role="status"></p>
+            <div data-eden-signups-body>
+              <div class="dash-empty">Loading Eden signups…</div>
+            </div>
+          </div>
         </div>
       </div>
       <div class="dash-subtab-panel hidden" id="dashSubtabThroneBuffs"><section id="dashThroneRoot"></section></div>

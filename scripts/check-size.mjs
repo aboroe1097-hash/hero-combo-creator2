@@ -260,7 +260,9 @@ const LIMITS = {
   // for the eased card spotlight in the entry: 12419.4 KiB. Retain ~4 KiB.
   // 17.0.6: the hero-level counter rules and their 11-locale strings measure
   // 12426.2 KiB in CI. Retain ~4 KiB.
-  totalJsBytes: 12430 * 1024,
+  // 17.0.9: the Eden-only signup page (eden-signup.html, its model and the
+  // lazy admin card) measures 12446.1 KiB. Retain ~4 KiB.
+  totalJsBytes: 12450 * 1024,
   // Specialization Towers, Skin Atlas, and the player/Admin All-Star surfaces
   // ship as lazy CSS chunks without changing the primary route's initial CSS
   // graph. The touch-safe Specialization inspector, mobile command view, and
@@ -310,7 +312,9 @@ const LIMITS = {
   // measure 1747.2 KiB; retain ~4 KiB. Route caps move by the measured minimum.
   // 17.0.7: the phone layout pass (css/mobile-v17.css, phone-only) and the
   // Eden reward-card fix measure 1762.3 KiB; retain ~4 KiB.
-  totalCssBytes: 1766 * 1024,
+  // 17.0.9: the Eden signup page stylesheet and the admin Eden signups card
+  // rules measure 1766.6 KiB. Retain ~3.4 KiB.
+  totalCssBytes: 1770 * 1024,
   // The 16.0.0 token-authority commit retires 39 per-rule light overrides and
   // consolidates the dashboard/Eden token blocks; total CSS measures 1429.6
   // KiB locally. Admin and Eden routes each shed roughly 0.3-0.5 kB while the

@@ -174,7 +174,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 12402 since 17.0.2: the first-visit appearance pointer measures 12398.0 KiB.
   // 12423 since 17.0.4: the Motion and Ola interface polish measures 12419.4 KiB.
   // 12430 since 17.0.6: the hero-level counter rules and their strings measure 12426.2 KiB.
-  assert.match(sizeCheck, /totalJsBytes: 12430 \* 1024/);
+  // 12450 since 17.0.9: the Eden-only signup page and its admin card measure 12446.1 KiB.
+  assert.match(sizeCheck, /totalJsBytes: 12450 \* 1024/);
   // 427 since 16.5.0 Phase 0: removing the unconsumed .u-* utilities from
   // atmosphere.css and four dead compatibility tokens from _tokens.css measured
   // 431,155 -> 428,135 bytes, so the ceiling drops by the verified reclaim.
@@ -186,7 +187,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 1743 since 17.0.1: the Royal Tech and artifact game-style screens measure 1739.2 KiB.
   // 1751 since 17.0.2: the light-theme text fixes measure 1747.2 KiB.
   // 1766 since 17.0.7: the phone layout pass measures 1762.3 KiB.
-  assert.match(sizeCheck, /totalCssBytes: 1766 \* 1024/);
+  // 1770 since 17.0.9: the Eden signup page and admin card styles measure 1766.6 KiB.
+  assert.match(sizeCheck, /totalCssBytes: 1770 \* 1024/);
   // 33480 since 16.6.20: PDFs embed pinned fonts and measure the same everywhere.
   // 33990 since 16.7.10: the Panelo look and Appearance panel measure 33,982.0 KiB.
   // 34152 since 16.7.11: the Eden Season Strategy release measures 34,147.9 KiB.

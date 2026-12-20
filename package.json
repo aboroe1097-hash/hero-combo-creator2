@@ -1,6 +1,6 @@
 {
   "name": "hero-combo-creator",
-  "version": "17.0.8",
+  "version": "17.0.9",
   "description": "Rise of Castles / Rise of Empires - RoC VTS Toolkit & Specialization Calculator",
   "private": true,
   "type": "module",
@@ -62,7 +62,8 @@
     "rules:emulator:throne": "firebase emulators:exec --only firestore --project demo-throne-admin \"node scripts/rules-emulator/throne-buffs.mjs\"",
     "rules:emulator:ballots": "firebase emulators:exec --only firestore --project demo-ballot-claims \"node scripts/rules-emulator/ballot-claims.mjs\"",
     "rules:emulator:rollover": "firebase emulators:exec --only firestore --project demo-comp-rollover \"node scripts/rules-emulator/competition-rollover.mjs\"",
-    "rules:emulator:all": "npm run rules:emulator && npm run rules:emulator:combos && npm run rules:emulator:eden && npm run rules:emulator:throne && npm run rules:emulator:ballots && npm run rules:emulator:rollover"
+    "rules:emulator:edensignup": "firebase emulators:exec --only firestore --project demo-eden-signup \"node scripts/rules-emulator/eden-signup.mjs\"",
+    "rules:emulator:all": "npm run rules:emulator && npm run rules:emulator:combos && npm run rules:emulator:eden && npm run rules:emulator:throne && npm run rules:emulator:ballots && npm run rules:emulator:rollover && npm run rules:emulator:edensignup"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

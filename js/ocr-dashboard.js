@@ -8804,6 +8804,7 @@ function renderBohSignupsSnapshot(root, snapshot) {
     superadmin: dashSuperAdmin === true,
   });
   ensureCompetitionScheduleView().render(root, snapshot);
+  renderEdenSignupsSection(root, snapshot);
 }
 
 function bohSignupsSeason(value) {
@@ -8842,7 +8843,86 @@ async function loadBohSignupsSnapshot() {
         )
       );
   }
-  return { season, config, signups, schedule };
+  // Eden-only signups (eden-signup.html). Their own collection and rules: a
+  // failed read (for example before those rules are deployed) leaves the
+  // competition list untouched and the Eden card says what went wrong.
+  let edenSignups = null;
+  try {
+    const { loadEdenSignups } = await loadEdenSignupAdmin();
+    edenSignups = await loadEdenSignups({ firestore, db });
+  } catch (error) {
+    edenSignups = { error: error?.code || 'read_failed' };
+  }
+  return { season, config, signups, schedule, edenSignups };
+}
+
+let edenSignupAdminPromise = null;
+
+function loadEdenSignupAdmin() {
+  edenSignupAdminPromise ??= import('./eden-signup-admin.js').catch((error) => {
+    edenSignupAdminPromise = null;
+    throw error;
+  });
+  return edenSignupAdminPromise;
+}
+
+function renderEdenSignupsSection(root, snapshot) {
+  const host = root?.querySelector?.('#dashEdenSignupsCard');
+  if (!host) return;
+  void loadEdenSignupAdmin()
+    .then(({ renderEdenSignupsCard }) =>
+      renderEdenSignupsCard(host, snapshot, { canDelete: Boolean(state.adminUser) })
+    )
+    .catch(() => {});
+}
+
+function setEdenSignupsStatus(message = '', type = 'info') {
+  const el = $id('dashEdenSignupsStatus');
+  if (!el) return;
+  el.textContent = message;
+  el.className = `dash-upload-status ${message ? type : 'hidden'}`;
+}
+
+function bindEdenSignupsControls() {
+  const host = $id('dashEdenSignupsCard');
+  if (!host || host.dataset.bound) return;
+  host.dataset.bound = '1';
+  $id('dashEdenSignupsExportBtn')?.addEventListener('click', async () => {
+    try {
+      const { buildEdenAvailability, downloadEdenAvailabilityCsv } = await loadEdenSignupAdmin();
+      const snapshot = state.bohSignupsSnapshot || {};
+      const rows =
+        host.edenAvailability ||
+        buildEdenAvailability({
+          entries: snapshot.edenSignups?.entries || [],
+          signups: snapshot.signups || [],
+        });
+      downloadEdenAvailabilityCsv(rows, snapshot.edenSignups?.round);
+      setEdenSignupsStatus(`Downloaded ${rows.length} players.`, 'success');
+    } catch (err) {
+      setEdenSignupsStatus(showCloudSyncFailure(err, 'Eden export failed'), 'error');
+    }
+  });
+  host.addEventListener('click', async (event) => {
+    const button = event.target.closest?.('[data-eden-signup-delete]');
+    if (!button) return;
+    const name = button.dataset.edenSignupName || button.dataset.edenSignupDelete;
+    if (!window.confirm(`Delete the Eden signup of ${name}?`)) return;
+    button.disabled = true;
+    try {
+      const { deleteEdenSignup } = await loadEdenSignupAdmin();
+      await deleteEdenSignup(
+        await window.getVtsAdminFirestoreContext(),
+        button.dataset.edenSignupDelete,
+        state.bohSignupsSnapshot?.edenSignups?.round
+      );
+      setEdenSignupsStatus(`Deleted ${name}.`, 'success');
+      await loadBohSignupsAdmin({ force: true });
+    } catch (err) {
+      button.disabled = false;
+      setEdenSignupsStatus(showCloudSyncFailure(err, 'Eden signup delete failed'), 'error');
+    }
+  });
 }
 
 async function loadBohSignupsAdmin(options = {}) {
@@ -8924,6 +9004,7 @@ async function postAdminFunction(endpoint, payload, fallbackCode) {
 function bindBohSignupsControls() {
   const root = $id('dashBohSignupsRoot');
   if (!root) return;
+  bindEdenSignupsControls();
   const refresh = $id('dashBohSignupsRefreshBtn');
   if (refresh && !refresh.dataset.bound) {
     refresh.dataset.bound = '1';

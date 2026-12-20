@@ -2,6 +2,12 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 17.0.9 - 2026-12-20
+
+- New Eden signup page (eden-signup.html) for every alliance and state: players from merging alliances, other states and VTS members who skipped Competition #13 give their game name, player ID, state, alliance and the game-time hours they are active in Eden. Total power and a note are optional. It works on a phone in about a minute, shows each hour in the player's own time as well, and a player can come back on the same phone to change their entry.
+- VTS Admin → 2027 Signups: a new Eden signups card lists every entry with its hours, marks players who are also in the Competition #13 signup (and shows their competition hours when they differ), greys out a second copy sent from another phone, and exports one Eden availability CSV that joins competition building-hit hours with Eden form hours, one row per player.
+- Firestore rules: a new eden_signups collection. Anyone signed in can create and correct only their own entry; only admins can list or delete entries. The rules need a deploy before the page can save.
+
 ## 17.0.8 - 2026-12-20
 
 - Screenshot uploads: player names as the game shows them in the Eden X8 guild groups now match the sign-up spelling. General Zodius (small capitals), RaKı (dotless i), Hunter killer (Thai letters), Estim4to, BlackDrag0n09 and Surtiiiiii each count as one player, even when the other spelling is not in the roster.
