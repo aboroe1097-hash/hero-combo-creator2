@@ -199,7 +199,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 34395 since 17.0.4: the interface polish adds 22.7 KiB over 17.0.2.
   // 34410 since 17.0.6: the counter rules measure 34,405.8 KiB in CI.
   // 34426 since 17.0.7: the phone layout pass adds about 16 KiB.
-  assert.match(sizeCheck, /totalDeployBytes: 34426 \* 1024/);
+  // 34464 since 17.0.9: the Eden signup page measures 34460.0 KiB.
+  assert.match(sizeCheck, /totalDeployBytes: 34464 \* 1024/);
   // 736 since the 2027 signup revival: sharing js/all-star-boh-model.js between
   // the member route, the admin dashboard and the AI public-data adapter emits
   // two chunks no single route owned before (measured 733 files, three spare).
@@ -216,7 +217,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // motion pass splits the shared view-swap helper into two chunks (910 measured).
   // 17.0.4 adds the lazy interface-polish chunk (911).
   // 17.0.7 adds the phone-only stylesheet (912).
-  assert.match(sizeCheck, /deployFileCount: 912/);
+  // 17.0.9 adds the Eden signup page's five files (917).
+  assert.match(sizeCheck, /deployFileCount: 917/);
   // 16.7.12: the six standalone pages load the Panelo layer and its page rules.
   assert.match(sizeCheck, /'profile\.html': \{ desktop: 68 \* 1024, mobile: 68 \* 1024 \}/);
   assert.match(sizeCheck, /'arcade\.html': \{ desktop: 490 \* 1024, mobile: 586 \* 1024 \}/);
