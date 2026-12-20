@@ -609,6 +609,10 @@
       min-width: 0 !important;
     }
 
+    #app .eden-deck-tools .eden-deck-label {
+      display: none !important;
+    }
+
     #app .eden-deck-tools .eden-tool-segment {
       display: flex !important;
       width: 100% !important;

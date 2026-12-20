@@ -158,6 +158,11 @@ function auditInPage() {
       x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height),
       display: st.display, visibility: st.visibility, opacity: st.opacity, z: st.zIndex,
       position: st.position, parent: el.parentElement?.className || '',
+      color: st.color, bg: st.backgroundColor, font: st.fontSize, text: el.textContent.trim().slice(0, 20),
+      hit: (() => {
+        const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return t ? `${t.tagName}.${String(t.className).slice(0, 60)}` : null;
+      })(),
     };
   }
   return {
