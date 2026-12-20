@@ -29,7 +29,12 @@ export const CONFIRMED_GROUPS = [
   ['• IU •', '· IU ·', '•IU•', '. IU .', 'IU'],
   ['=EstimatoR=', '==EstimatoR==', '=-EstimatoR=-', '==-EstimatoR=-', '-=EstimatoR=-'],
   ['Anne', '↑Anne ↑', 'ˆ Anne ˆ', '^ Anne ^', '^Anne^', '^Anne ^', '∧nne∧', '∧Anne∧', '†Anne†'],
-  ['!!WAEL!!', '!!WAEL !!', '!! WAEL !!'],
+  // Two separate WAEL accounts (owner-confirmed 2026-12-20). The game shows the
+  // 493M account as "‼WAEL‼" and the 294M account as "‼WAEL ‼", with a space
+  // before the closing marks; that space is the only thing that tells them
+  // apart, so the second account also gets its own identity key below.
+  ['!!WAEL!!', '‼WAEL‼', '!! WAEL!!'],
+  ['!!WAEL !!', '‼WAEL ‼', '!! WAEL !!', '‼ WAEL ‼'],
   ['=THOR=', '__=THOR=__', '___=THOR=___'],
   ['BiG BOiiE', 'BIG BOiiE'],
   ['Victoria', '~Victoria~'],
@@ -200,6 +205,8 @@ export const CONFIRMED_GROUPS = [
   ['Estim4to', 'Estima4to'],
   ['BlackDrag0n09', 'BlaclDrag0n09'],
   ['Surtiiiiii', 'Surtiiiii'],
+  // Owner-confirmed 2026-12-20: the game name and the sign-up are one account.
+  ['Тихий58', 'Тихий^^', 'Тихий'],
 
   // --- separations: accounts that must never be folded together ------------
   // Common ownership is not aliasing. Each of these is its own game account,
@@ -227,7 +234,12 @@ export const CONFIRMED_GROUPS = [
   // duty lists is the same account. "q.Immortal" (no space) is the spelling the
   // duty review confirmed three rows under; it is the same name without its
   // space, and without it those duties scored to a phantom account (16.5.9).
-  ['blaze banner 2', 'q. Immortal', 'q. Immortalis', 'Immortal', 'q.Immortal'],
+  //
+  // Q. Immortal is back as its own account (owner-confirmed 2026-12-20), so the
+  // q. Immortal spellings now belong to that account and only "Immortal" in
+  // banner duty lists still means blaze banner 2.
+  ['blaze banner 2', 'Immortal'],
+  ['Q. Immortal', 'q. Immortalis', 'q.Immortal'],
   ['qImmortal.Banner', 'qmmortal.Banner'],
   ['Liskylli banner'],
   ['AK Чапай-baner'],
@@ -247,15 +259,11 @@ export const CONFIRMED_GROUPS = [
 // New OCR spellings belong here first — promoting one into CONFIRMED_GROUPS is an
 // identity decision, not a formatting one.
 //
-// The last Eden X2 questions (the decorated Kika spellings and Take Ur
+// Empty: the Eden X8 Тихий question was answered on 2026-12-20, and the last
+// Eden X2 questions (the decorated Kika spellings and Take Ur
 // Shin) were answered on 2026-09-17 as family links, which live in
 // contribution-weighting.js rather than here.
-export const PENDING_GROUPS = Object.freeze([
-  // Eden X8 guild groups (2026-12-20): the game shows Тихий^^ in Team 1, and the
-  // Competition 13 sign-ups carry Тихий58. Only one of each, but the digits
-  // differ, so it waits for the owner.
-  ['Тихий^^', 'Тихий58', 'Is Тихий^^ in the game the same account as the Тихий58 sign-up?'],
-]);
+export const PENDING_GROUPS = Object.freeze([]);
 
 // Pure and hot (every name lookup), so memoised; capped against free-text input.
 const aliasKeyCache = new Map();
@@ -357,7 +365,13 @@ export function resolveConfirmedPlayerAlias(name) {
   return confirmedAliases.get(key) || '';
 }
 
-// Most account keys ignore decorations, but these two accounts differ only by them.
+// Most account keys ignore decorations, but these accounts differ from another
+// account only by them, so each gets its own key.
+export const PROTECTED_ACCOUNT_KEYS = Object.freeze({
+  '꧁༺ Kika ༻꧂': 'kikaalt',
+  '!!WAEL !!': 'waelspaced',
+});
+
 export function protectedVtsAccountKey(name, fallbackKey) {
-  return resolveConfirmedPlayerAlias(name) === '꧁༺ Kika ༻꧂' ? 'kikaalt' : fallbackKey;
+  return PROTECTED_ACCOUNT_KEYS[resolveConfirmedPlayerAlias(name)] || fallbackKey;
 }

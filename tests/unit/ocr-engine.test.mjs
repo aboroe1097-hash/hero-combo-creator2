@@ -506,8 +506,9 @@ test('known player aliases stay merged when canonical rows share one attack', ()
     { name: 'Феюшка))', value: 2000, rank: 6 },
   ];
 
-  // q. Immortal was renamed blaze banner 2 (owner-confirmed 2026-09-15).
-  assert.equal(resolvePlayerNameForAttack(attackPlayers[1], attackPlayers), 'blaze banner 2');
+  // q. Immortalis is an OCR spelling of Q. Immortal, which is its own account
+  // again (owner-confirmed 2026-12-20).
+  assert.equal(resolvePlayerNameForAttack(attackPlayers[1], attackPlayers), 'Q. Immortal');
   assert.equal(resolvePlayerNameForAttack(attackPlayers[3], attackPlayers), 'DvD18 x2');
   assert.equal(resolvePlayerNameForAttack(attackPlayers[5], attackPlayers), 'Феечка))');
 });
