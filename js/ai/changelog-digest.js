@@ -1,10 +1,18 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.9";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.10";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "17.0.10",
+    "date": "2026-12-20",
+    "highlights": [
+      "Counters: King Arthur + Theodora + Cleopatra VII, with Cleopatra on Archers, now shows as a counter to every Beowulf lineup, including Warden + Ramses II + Beowulf and Beowulf + Ramses II + Theodora. Lineups that already listed it keep their own reason and now say Cleopatra lead…",
+      "Troop picks for general heroes: a lineup can now say which troop a hero who leads any troop type (such as Cleopatra VII or Isabella I) actually leads. Counter cards and Combo Generator results show the pick as a small coloured tag under that hero. Picks are kept in js/combo-troo…"
+    ]
+  },
   {
     "version": "17.0.9",
     "date": "2026-12-20",
@@ -94,18 +102,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "Artifacts look more like the game's artifact screen: five round slots at the top (Sword of Judgment with how much you've built, Shield of Trial, and three locked slots) with a gold banner naming the open artifact and its type.",
       "Shield of Trial is now a node map instead of a table: each stage's emblem node sits on the centre line with its soulstone nodes fanned out beside it, and tapping a node shows what the sheet records for it (name, effect, permanent attribute, cost by level and notes). Nodes the sh…",
       "Everything new is translated into all 13 languages."
-    ]
-  },
-  {
-    "version": "17.0.0",
-    "date": "2026-12-14",
-    "highlights": [
-      "Artifacts tab, redesigned: a bar at the top switches between this season's two artifacts, the headings and panels are calmer, and with the Modern look the tab now uses the same colours and accent as the rest of the toolkit (Classic keeps its gold look). The Sword of Judgment pla…",
-      "Shield of Trial, the season's second artifact, has its own page with everything the community \"Shield of Trial\" sheet recorded by Raven G shows so far: node names, effects, permanent attributes and level costs, with the totals the sheet gives (232 Sword of Judgment Emblems and 5…",
-      "Royal Institute, new in the Research tab: the Glorious Gala and Vanguard's Arrival books from the community \"Royal Tech + Tech + Artifact + Dragon\" workbook by Ivan & CrazyDD (ΜΟΛΩΝ ΛΑΒΕ). Set your level on each node to see what's left per section and per book; every section mat…",
-      "Vanguard's Arrival shows the SSS unlock path for each troop type: nodes that max at level 5 at level 2, nodes that max at level 10 at level 5, then the unlock node, which is 27,794 Fearless Medals from zero, as the sheet says. One button sets the path without lowering any level …",
-      "The Artifacts tab and the Royal Institute link to the Eden Playbook by Thunder for planning the first tiles of the season.",
-      "The Royal Institute is easy to find your way around: each book is a card showing what's left and how far along you are, Vanguard's Arrival opens with an SSS board (one card per troop type with its cost and a Set unlock path button), a row of section buttons shows one section at …"
     ]
   }
 ].map((release) =>

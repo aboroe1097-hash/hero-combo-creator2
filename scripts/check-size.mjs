@@ -607,7 +607,8 @@ const LIMITS = {
     // 16.7.10: the shared Panelo layer measures 716.0 / 812.1 KiB; retain ~2 KiB.
     // 16.7.12: the Admin sidebar stylesheet plus the shared loader, motion and
     // icon rules measure 731.1 / 827.2 KiB; retain ~1.9 KiB.
-    'admin.html': { desktop: 737 * 1024, mobile: 833 * 1024 },
+    // 17.0.10: the combo troop tag rules bring admin to 737.0 / 833.1 KiB; retain ~1 KiB.
+    'admin.html': { desktop: 738 * 1024, mobile: 834 * 1024 },
     // Eden used to carry every admin dashboard style, because it imports
     // ocr-dashboard.css for weighted-contribution detail; 16.0.14 had lifted the
     // ceiling to 806/909 KiB for admin-only rules alone. 16.0.15 moves the
@@ -635,7 +636,8 @@ const LIMITS = {
     // 16.7.10: the shared Panelo layer measures 479.7 KiB desktop; retain ~1.3 KiB.
     // 16.7.12: the shared Panelo loader, motion and icon rules measure 486.3 KiB
     // desktop; retain ~1.7 KiB.
-    'arcade.html': { desktop: 490 * 1024, mobile: 586 * 1024 },
+    // 17.0.10: the combo troop tag rules measure 490.0 / 586.1 KiB; retain ~1 KiB.
+    'arcade.html': { desktop: 491 * 1024, mobile: 587 * 1024 },
     // The Battle saved-profile checklist lifts the audited standalone route to
     // 54.9 KiB on desktop and mobile; retain roughly 1 KiB of headroom.
     // The account chip stylesheet lifts the standalone Battle route to 57.5 KiB.

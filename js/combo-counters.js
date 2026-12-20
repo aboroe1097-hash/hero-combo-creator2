@@ -9,6 +9,7 @@ import {
   getCountersForCombo,
   validateCounterDatabase,
 } from './counter-db.js';
+import { generalHeroTroopTags } from './combo-troops.js';
 
 export {
   getAllCounterMatchups,
@@ -40,6 +41,7 @@ const DEFAULT_LABELS = {
   target: 'Target',
   localizeReason: (_id, fallback) => fallback,
   localizeConfidence: (_id, fallback) => fallback,
+  localizeTroop: (troop) => troop,
 };
 
 let counterPanelSeq = 0;
@@ -69,22 +71,48 @@ export function getTopCounters(heroes, getComboRankInfo, limit = Infinity) {
       reasonId: counter.reasonId,
       confidence: counter.confidence,
       confidenceId: counter.confidenceId,
+      troops: counter.troops || null,
       rank: info?.rank ?? null,
       score: info?.score ?? null,
     };
   });
 }
 
-function renderHeroChips(heroes, getHeroImageUrl, variant = '') {
+const TROOP_TAG_CLASS = Object.freeze({
+  Footmen: 'troop-color--footmen',
+  Archers: 'troop-color--archers',
+  Cavalry: 'troop-color--cavalry',
+});
+
+/**
+ * The small troop tag under a general hero (one who can lead any troop) when the
+ * lineup says which troop that hero leads. Empty for every other slot.
+ */
+export function renderTroopTag(troop, labels = DEFAULT_LABELS) {
+  if (!troop || !TROOP_TAG_CLASS[troop]) return '';
+  const text = labels.localizeTroop?.(troop) || troop;
+  return `<span class="combo-troop-tag ${TROOP_TAG_CLASS[troop]}" data-troop="${escapeHtml(troop)}">${escapeHtml(text)}</span>`;
+}
+
+function renderHeroChips(
+  heroes,
+  getHeroImageUrl,
+  variant = '',
+  troops = null,
+  labels = DEFAULT_LABELS
+) {
   const variantClass = variant ? ` counter-hero-chip--${variant}` : '';
+  const tags = generalHeroTroopTags(heroes, troops);
   return heroes
-    .map(
-      (name) => `
-    <span class="counter-hero-chip${variantClass}" title="${escapeHtml(name)}">
+    .map((name, i) => {
+      const tag = renderTroopTag(tags[i], labels);
+      const title = tag ? `${name} · ${labels.localizeTroop?.(tags[i]) || tags[i]}` : name;
+      return `
+    <span class="counter-hero-chip${variantClass}" title="${escapeHtml(title)}">
       <img src="${escapeHtml(getHeroImageUrl(name))}" alt="${escapeHtml(name)}" class="counter-hero-chip-img" loading="lazy">
-      <span class="counter-hero-chip-name">${escapeHtml(name)}</span>
-    </span>`
-    )
+      <span class="counter-hero-chip-name">${escapeHtml(name)}</span>${tag}
+    </span>`;
+    })
     .join('');
 }
 
@@ -128,7 +156,7 @@ function renderCounterCard(counter, index, getHeroImageUrl, labels, options = {}
     </div>
     <div class="counter-lineup-block">
       <span class="counter-lineup-label">${escapeHtml(labels.lineup)}</span>
-      <div class="counter-card-heroes">${renderHeroChips(counter.heroes, getHeroImageUrl, 'counter')}</div>
+      <div class="counter-card-heroes">${renderHeroChips(counter.heroes, getHeroImageUrl, 'counter', counter.troops, labels)}</div>
     </div>
     ${footerHtml}
   </article>`;
@@ -170,7 +198,7 @@ export function renderCountersInline(
       </div>
       <div class="counter-target-preview">
         <span>${escapeHtml(t.targetCombo)}</span>
-        <div class="counter-target-chips">${renderHeroChips(heroes, getHeroImageUrl, 'target-mini')}</div>
+        <div class="counter-target-chips">${renderHeroChips(heroes, getHeroImageUrl, 'target-mini', null, t)}</div>
       </div>
     </div>
     <div class="counter-cards">${rows}</div>
@@ -237,13 +265,13 @@ export function renderCounterMatchupList(
           <div class="counter-matchup-side counter-matchup-side--winner">
             <span class="counter-matchup-side-title">${escapeHtml(options.counterLabel || t.counter)}</span>
             <span class="counter-matchup-rank">${counterInfo?.rank ? `#${counterInfo.rank}` : escapeHtml(t.unranked)}</span>
-            <div class="counter-card-heroes">${renderHeroChips(matchup.counter, getHeroImageUrl, 'counter')}</div>
+            <div class="counter-card-heroes">${renderHeroChips(matchup.counter, getHeroImageUrl, 'counter', matchup.troops, t)}</div>
           </div>
           <div class="counter-matchup-vs">${escapeHtml(t.beats)}</div>
           <div class="counter-matchup-side">
             <span class="counter-matchup-side-title">${escapeHtml(options.targetLabel || t.target)}</span>
             <span class="counter-matchup-rank">${targetInfo?.rank ? `#${targetInfo.rank}` : escapeHtml(t.unranked)}</span>
-            <div class="counter-card-heroes">${renderHeroChips(matchup.target, getHeroImageUrl, 'target')}</div>
+            <div class="counter-card-heroes">${renderHeroChips(matchup.target, getHeroImageUrl, 'target', null, t)}</div>
           </div>
         </div>
         ${renderCounterReason(matchup.reason, matchup.reasonId, t)}
