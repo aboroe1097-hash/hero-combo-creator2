@@ -261,8 +261,8 @@ const LIMITS = {
   // 17.0.6: the hero-level counter rules and their 11-locale strings measure
   // 12426.2 KiB in CI. Retain ~4 KiB.
   // 17.0.11: the Eden-only signup page (eden-signup.html, its model and the
-  // lazy admin card) measures 12446.1 KiB. Retain ~4 KiB.
-  totalJsBytes: 12450 * 1024,
+  // lazy admin card) measures 12449.8 KiB in CI on top of 17.0.10. Retain ~4 KiB.
+  totalJsBytes: 12454 * 1024,
   // Specialization Towers, Skin Atlas, and the player/Admin All-Star surfaces
   // ship as lazy CSS chunks without changing the primary route's initial CSS
   // graph. The touch-safe Specialization inspector, mobile command view, and
@@ -440,8 +440,9 @@ const LIMITS = {
   // 17.0.7 (phone layout pass): the phone-only stylesheet is 12.9 KiB built,
   // plus the Eden reward-card fix and release notes, about +16 KiB in all.
   // 17.0.11: the Eden signup page (HTML, stylesheet, page script, model and
-  // the lazy admin card chunk) measures 34460.0 KiB in CI. Retain ~4 KiB.
-  totalDeployBytes: 34464 * 1024,
+  // the lazy admin card chunk) measures 34464.5 KiB in CI on top of 17.0.10.
+  // Retain ~3.5 KiB.
+  totalDeployBytes: 34468 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.
