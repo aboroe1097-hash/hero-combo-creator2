@@ -97,6 +97,9 @@ const separateAccounts = [
   '꧁Kika-banner2꧂',
   'Kika2.0',
   'q. Immortal',
+  'blaze banner 2',
+  '!!WAEL!!',
+  '!!WAEL !!',
   'qmmortal.Banner',
   'Nosferatu',
   'Mini Loony',
@@ -263,8 +266,8 @@ test('clipped fragments and unapproved lookalikes never become confirmed aliases
 });
 
 test('pending alias candidates stay inert until the owner confirms them', () => {
-  // The 2026-09-03 batch was confirmed in full; the Eden X8 Тихий question is
-  // waiting today. The guard stays, because OCR keeps producing new spellings and the next one
+  // The list is empty today: the 2026-09-03 batch and the Eden X8 Тихий
+  // question were both answered. The guard stays, because OCR keeps producing new spellings and the next one
   // lands here first. A name in this list must never resolve: activating one
   // silently would merge two real accounts and move their demolition points
   // into one weighted score.
@@ -304,6 +307,11 @@ test('Eden X8 in-game spellings resolve to the sign-up account without a roster'
       ['Estima4to', 'Estim4to'],
       ['BlaclDrag0n09', 'BlackDrag0n09'],
       ['Surtiiiii', 'Surtiiiiii'],
+      ['Тихий^^', 'Тихий58'],
+      ['Тихий', 'Тихий58'],
+      ['‼WAEL‼', '!!WAEL!!'],
+      ['‼WAEL ‼', '!!WAEL !!'],
+      ['q. Immortal', 'Q. Immortal'],
     ]) {
       assert.equal(findBestMatch(spelling), account, spelling);
       assert.equal(
@@ -356,7 +364,7 @@ test('Eden X2 audit spellings resolve to the account they were splitting from', 
 test('owner answers for the Eden X2 duty names hold (2026-09-15)', () => {
   for (const [spelling, account] of [
     ['Immortal', 'blaze banner 2'],
-    ['q. Immortal', 'blaze banner 2'],
+    ['q. Immortal', 'Q. Immortal'],
     ['Red', 'REDBULLS'],
     ['DVD181', 'DvD18'],
     ['DVD', 'DvD18'],

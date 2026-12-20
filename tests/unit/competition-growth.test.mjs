@@ -238,7 +238,9 @@ test('names match through case, spacing, the (VTS) prefix and confirmed aliases'
   assert.equal(competitionNameKey('  (VTS)  Malak   Abo '), competitionNameKey('malak abo'));
   // A confirmed alias group resolves to its canonical spelling.
   assert.equal(competitionNameKey('~Victoria~'), competitionNameKey('Victoria'));
-  assert.equal(competitionNameKey('!!WAEL !!'), competitionNameKey('!!WAEL!!'));
+  assert.equal(competitionNameKey('!! WAEL!!'), competitionNameKey('!!WAEL!!'));
+  // The two WAEL accounts differ only by the space before the closing marks.
+  assert.notEqual(competitionNameKey('!!WAEL !!'), competitionNameKey('!!WAEL!!'));
   const index = buildVtsScoreBaselineIndex([upload('old-v', '~Victoria~', 800)]);
   const player = submission('u1', 'Victoria', 1_000);
   const pending = resolveBaseline(player, { vtsScore2026ByName: index });

@@ -2,6 +2,12 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 17.0.9 - 2026-12-20
+
+- Screenshot uploads: the two WAEL accounts count as two players. "‼WAEL‼" is one account and "‼WAEL ‼" (with a space before the last marks) is the other; a read that drops that space counts for "‼WAEL‼".
+- Q. Immortal is its own account again and no longer counts as blaze banner 2. "Immortal" in banner duty lists still means blaze banner 2.
+- Тихий^^ and Тихий58 count as one player.
+
 ## 17.0.8 - 2026-12-20
 
 - Screenshot uploads: player names as the game shows them in the Eden X8 guild groups now match the sign-up spelling. General Zodius (small capitals), RaKı (dotless i), Hunter killer (Thai letters), Estim4to, BlackDrag0n09 and Surtiiiiii each count as one player, even when the other spelling is not in the roster.
