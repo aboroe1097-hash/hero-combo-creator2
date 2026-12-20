@@ -339,8 +339,12 @@
       overflow-wrap: normal !important;
     }
 
+    #app .shell-more-tools .shell-more-tool {
+      z-index: 1 !important;
+    }
+
     #app .shell-more-tools > .tab-item > .tab-badge {
-      z-index: 3 !important;
+      z-index: 5 !important;
       display: inline-flex !important;
       align-items: center !important;
       height: 16px !important;
