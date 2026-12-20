@@ -2,6 +2,11 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 17.0.10 - 2026-12-20
+
+- Counters: King Arthur + Theodora + Cleopatra VII, with Cleopatra on Archers, now shows as a counter to every Beowulf lineup, including Warden + Ramses II + Beowulf and Beowulf + Ramses II + Theodora. Lineups that already listed it keep their own reason and now say Cleopatra leads Archers.
+- Troop picks for general heroes: a lineup can now say which troop a hero who leads any troop type (such as Cleopatra VII or Isabella I) actually leads. Counter cards and Combo Generator results show the pick as a small coloured tag under that hero. Picks are kept in js/combo-troops.js for ranked lineups and on each counter row in js/counter-db.js.
+
 ## 17.0.9 - 2026-12-20
 
 - Screenshot uploads: the two WAEL accounts count as two players. "‼WAEL‼" is one account and "‼WAEL ‼" (with a space before the last marks) is the other; a read that drops that space counts for "‼WAEL‼".

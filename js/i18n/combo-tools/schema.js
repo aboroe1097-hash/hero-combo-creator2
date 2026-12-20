@@ -89,6 +89,8 @@ export const COMBO_TOOL_ENGLISH = Object.freeze({
   'counter.reason.cyrusVsAlexander': 'Cyrus lineups generally counter Alexander lineups',
   'counter.reason.alexanderVsArthur': 'Alexander lineups counter King Arthur lineups',
   'counter.reason.beowulfVsCaesarCyrus': 'Beowulf lineups usually counter Caesar and Cyrus lineups',
+  'counter.reason.arthurTheodoraCleoArchersVsBeowulf':
+    'King Arthur + Theodora + Cleopatra VII on Archers counters Beowulf lineups',
   'counter.confidence.generalRule': 'General rule',
 });
 

@@ -834,6 +834,8 @@ const COMBO_TOOL_EXTRA_PACKS = Object.freeze({
     'counter.reason.alexanderVsArthur': 'تشكيلات Alexander متفوقة على تشكيلات King Arthur',
     'counter.reason.beowulfVsCaesarCyrus':
       'تشكيلات Beowulf متفوقة غالبًا على تشكيلات Caesar و Cyrus',
+    'counter.reason.arthurTheodoraCleoArchersVsBeowulf':
+      'King Arthur + Theodora + Cleopatra VII على الرماة يتفوق على تشكيلات Beowulf',
     'counter.confidence.generalRule': 'قاعدة عامة',
   }),
   de: Object.freeze({
@@ -846,6 +848,8 @@ const COMBO_TOOL_EXTRA_PACKS = Object.freeze({
     'counter.reason.alexanderVsArthur': 'Alexander-Aufstellungen kontern King-Arthur-Aufstellungen',
     'counter.reason.beowulfVsCaesarCyrus':
       'Beowulf-Aufstellungen kontern meist Caesar- und Cyrus-Aufstellungen',
+    'counter.reason.arthurTheodoraCleoArchersVsBeowulf':
+      'King Arthur + Theodora + Cleopatra VII mit Bogenschützen kontert Beowulf-Aufstellungen',
     'counter.confidence.generalRule': 'Allgemeine Regel',
   }),
   es: Object.freeze({
@@ -859,6 +863,8 @@ const COMBO_TOOL_EXTRA_PACKS = Object.freeze({
       'Las formaciones de Alexander contrarrestan a las de King Arthur',
     'counter.reason.beowulfVsCaesarCyrus':
       'Las formaciones de Beowulf suelen contrarrestar a las de Caesar y Cyrus',
+    'counter.reason.arthurTheodoraCleoArchersVsBeowulf':
+      'King Arthur + Theodora + Cleopatra VII con arqueros contrarresta las formaciones de Beowulf',
     'counter.confidence.generalRule': 'Regla general',
   }),
   fr: Object.freeze({
@@ -872,6 +878,8 @@ const COMBO_TOOL_EXTRA_PACKS = Object.freeze({
       'Les compositions Alexander contrent les compositions King Arthur',
     'counter.reason.beowulfVsCaesarCyrus':
       'Les compositions Beowulf contrent généralement les compositions Caesar et Cyrus',
+    'counter.reason.arthurTheodoraCleoArchersVsBeowulf':
+      'King Arthur + Theodora + Cleopatra VII sur archers contre les compositions Beowulf',
     'counter.confidence.generalRule': 'Règle générale',
   }),
   id: Object.freeze({
@@ -883,6 +891,8 @@ const COMBO_TOOL_EXTRA_PACKS = Object.freeze({
     'counter.reason.alexanderVsArthur': 'Formasi Alexander meng-counter formasi King Arthur',
     'counter.reason.beowulfVsCaesarCyrus':
       'Formasi Beowulf biasanya meng-counter formasi Caesar dan Cyrus',
+    'counter.reason.arthurTheodoraCleoArchersVsBeowulf':
+      'King Arthur + Theodora + Cleopatra VII dengan pemanah meng-counter formasi Beowulf',
     'counter.confidence.generalRule': 'Aturan umum',
   }),
   it: Object.freeze({
@@ -896,6 +906,8 @@ const COMBO_TOOL_EXTRA_PACKS = Object.freeze({
       'Le formazioni di Alexander contrastano quelle di King Arthur',
     'counter.reason.beowulfVsCaesarCyrus':
       'Le formazioni di Beowulf di solito contrastano quelle di Caesar e Cyrus',
+    'counter.reason.arthurTheodoraCleoArchersVsBeowulf':
+      'King Arthur + Theodora + Cleopatra VII con arcieri contrasta le formazioni di Beowulf',
     'counter.confidence.generalRule': 'Regola generale',
   }),
   kr: Object.freeze({
@@ -907,6 +919,8 @@ const COMBO_TOOL_EXTRA_PACKS = Object.freeze({
     'counter.reason.alexanderVsArthur': 'Alexander 조합은 King Arthur 조합을 상대로 유리합니다',
     'counter.reason.beowulfVsCaesarCyrus':
       'Beowulf 조합은 보통 Caesar 및 Cyrus 조합을 상대로 유리합니다',
+    'counter.reason.arthurTheodoraCleoArchersVsBeowulf':
+      '궁병 Cleopatra VII와 King Arthur + Theodora 조합은 Beowulf 조합을 상대로 유리합니다',
     'counter.confidence.generalRule': '일반 규칙',
   }),
   pt: Object.freeze({
@@ -919,6 +933,8 @@ const COMBO_TOOL_EXTRA_PACKS = Object.freeze({
     'counter.reason.alexanderVsArthur': 'Formações de Alexander counteram formações de King Arthur',
     'counter.reason.beowulfVsCaesarCyrus':
       'Formações de Beowulf geralmente counteram formações de Caesar e Cyrus',
+    'counter.reason.arthurTheodoraCleoArchersVsBeowulf':
+      'King Arthur + Theodora + Cleopatra VII com arqueiros countera formações de Beowulf',
     'counter.confidence.generalRule': 'Regra geral',
   }),
   ru: Object.freeze({
@@ -932,6 +948,8 @@ const COMBO_TOOL_EXTRA_PACKS = Object.freeze({
       'Составы Alexander имеют преимущество против составов King Arthur',
     'counter.reason.beowulfVsCaesarCyrus':
       'Составы Beowulf обычно имеют преимущество против составов Caesar и Cyrus',
+    'counter.reason.arthurTheodoraCleoArchersVsBeowulf':
+      'King Arthur + Theodora + Cleopatra VII на лучниках имеет преимущество против составов Beowulf',
     'counter.confidence.generalRule': 'Общее правило',
   }),
   tr: Object.freeze({
@@ -945,6 +963,8 @@ const COMBO_TOOL_EXTRA_PACKS = Object.freeze({
       'Alexander dizilimleri King Arthur dizilimlerine karşı üstündür',
     'counter.reason.beowulfVsCaesarCyrus':
       'Beowulf dizilimleri genellikle Caesar ve Cyrus dizilimlerine karşı üstündür',
+    'counter.reason.arthurTheodoraCleoArchersVsBeowulf':
+      'Okçu Cleopatra VII ile King Arthur + Theodora, Beowulf dizilimlerine karşı üstündür',
     'counter.confidence.generalRule': 'Genel kural',
   }),
   zh: Object.freeze({
@@ -955,6 +975,8 @@ const COMBO_TOOL_EXTRA_PACKS = Object.freeze({
     'counter.reason.cyrusVsAlexander': 'Cyrus 阵容通常克制 Alexander 阵容',
     'counter.reason.alexanderVsArthur': 'Alexander 阵容克制 King Arthur 阵容',
     'counter.reason.beowulfVsCaesarCyrus': 'Beowulf 阵容通常克制 Caesar 和 Cyrus 阵容',
+    'counter.reason.arthurTheodoraCleoArchersVsBeowulf':
+      'King Arthur + Theodora + 弓兵 Cleopatra VII 克制 Beowulf 阵容',
     'counter.confidence.generalRule': '通用规则',
   }),
 });

@@ -9,7 +9,8 @@ import {
   selectNonOverlappingCombos,
   selectSmartCombos,
 } from './combos-db.js';
-import { renderCountersToggle, getCounterCount } from './combo-counters.js';
+import { renderCountersToggle, getCounterCount, renderTroopTag } from './combo-counters.js';
+import { generalHeroTroopTags } from './combo-troops.js';
 import { hasSkin, getHeroSkins, getSkinCount, getSkinForHero, SKIN_TYPES } from './skins-db.js';
 import { getSkinHeroByName } from './skin-heroes-data.js';
 import {
@@ -545,7 +546,9 @@ export function renderGeneratorResults(bestCombos, meta = {}) {
     const slots = document.createElement('div');
     slots.className = 'saved-combo-slots';
 
-    combo.heroes.forEach((name) => {
+    const troopTags = generalHeroTroopTags(combo.heroes);
+    const counterLabels = getCounterLabels();
+    combo.heroes.forEach((name, slotIndex) => {
       const isSkinResult = generatorSkinsOnly && isGeneratorSkinOwned(name) && hasSkin(name);
       const item = document.createElement('div');
       item.className = `saved-combo-slot-item${isSkinResult ? ' saved-combo-slot-item--skin' : ''}`;
@@ -559,6 +562,8 @@ export function renderGeneratorResults(bestCombos, meta = {}) {
       label.textContent = name;
       item.appendChild(img);
       item.appendChild(label);
+      const troopTag = renderTroopTag(troopTags[slotIndex], counterLabels);
+      if (troopTag) item.insertAdjacentHTML('beforeend', troopTag);
 
       item.addEventListener('pointerenter', (e) => {
         if (e.pointerType === 'touch') return;

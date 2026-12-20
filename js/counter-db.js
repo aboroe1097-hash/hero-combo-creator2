@@ -2,10 +2,15 @@
 // Maintains exact 3-hero combo counter matchups.
 import { allHeroesData } from './heroes-data.js';
 import { baseRankedCombos } from './combos-db.js';
+import { normalizeTroopPicks, validateTroopPicks } from './combo-troops.js';
+
+// King Arthur + Cleopatra VII + Theodora into Beowulf lineups runs Cleopatra on Archers.
+const CLEO_ARCHERS = Object.freeze({ 'Cleopatra VII': 'Archers' });
 
 /**
  * Each entry: target combo (3 heroes) -> counter lineups.
- * Counter rows can be a hero array OR { heroes, reason, confidence }.
+ * Counter rows can be a hero array OR { heroes, reason, confidence, troops }.
+ * `troops` picks the troop a general hero leads in that lineup (js/combo-troops.js).
  */
 export const COMBO_COUNTERS = [
   {
@@ -21,6 +26,7 @@ export const COMBO_COUNTERS = [
     counters: [
       {
         heroes: ['King Arthur', 'Cleopatra VII', 'Theodora'],
+        troops: CLEO_ARCHERS,
         reason: 'Arthur sustain and pressure are favored into Ramses + Beowulf lines',
         confidence: 'Duel screenshot',
       },
@@ -75,6 +81,7 @@ export const COMBO_COUNTERS = [
     counters: [
       {
         heroes: ['King Arthur', 'Cleopatra VII', 'Theodora'],
+        troops: CLEO_ARCHERS,
         reason: 'Arthur sustain and pressure are favored into Ramses + Beowulf lines',
       },
       ['King Arthur', 'Cleopatra VII', 'Alexander'],
@@ -88,6 +95,7 @@ export const COMBO_COUNTERS = [
     counters: [
       {
         heroes: ['King Arthur', 'Cleopatra VII', 'Theodora'],
+        troops: CLEO_ARCHERS,
         reason: 'Arthur sustain and pressure are favored into Ramses + Beowulf lines',
       },
       ['King Arthur', 'Cleopatra VII', 'Alexander'],
@@ -99,6 +107,7 @@ export const COMBO_COUNTERS = [
     counters: [
       {
         heroes: ['King Arthur', 'Cleopatra VII', 'Theodora'],
+        troops: CLEO_ARCHERS,
         reason: 'Arthur sustain and pressure are favored into Ramses + Beowulf lines',
       },
       ['King Arthur', 'Cleopatra VII', 'Alexander'],
@@ -110,6 +119,7 @@ export const COMBO_COUNTERS = [
     counters: [
       {
         heroes: ['King Arthur', 'Cleopatra VII', 'Theodora'],
+        troops: CLEO_ARCHERS,
         reason: 'Arthur sustain and pressure are favored into Ramses + Beowulf lines',
       },
       ['King Arthur', 'Cleopatra VII', 'Alexander'],
@@ -255,6 +265,23 @@ export const HERO_COUNTER_RULES = Object.freeze([
 /** How many lineups each hero-level rule contributes to one combo's counters. */
 export const HERO_RULE_COUNTER_LIMIT = 2;
 
+/**
+ * Lineup-level counter rules: one exact counter lineup (with its troop picks) that
+ * is favored into every lineup fielding one of `targetHeroes`. They list after the
+ * exact matchups above and before the hero-level rules.
+ */
+export const LINEUP_COUNTER_RULES = Object.freeze([
+  {
+    counter: {
+      heroes: ['King Arthur', 'Theodora', 'Cleopatra VII'],
+      troops: CLEO_ARCHERS,
+    },
+    targetHeroes: ['Beowulf'],
+    reason: 'King Arthur + Theodora + Cleopatra VII on Archers counters Beowulf lineups',
+    confidence: 'General rule',
+  },
+]);
+
 const COUNTER_REASON_IDS = Object.freeze({
   'Arthur sustain and pressure are favored into Ramses + Beowulf lines': 'arthurVsRamses',
   'Duel report shows this cavalry line winning into the Arthur/Cleo/Theodora sustain core':
@@ -279,6 +306,8 @@ const COUNTER_REASON_IDS = Object.freeze({
   'Cyrus lineups generally counter Alexander lineups': 'cyrusVsAlexander',
   'Alexander lineups counter King Arthur lineups': 'alexanderVsArthur',
   'Beowulf lineups usually counter Caesar and Cyrus lineups': 'beowulfVsCaesarCyrus',
+  'King Arthur + Theodora + Cleopatra VII on Archers counters Beowulf lineups':
+    'arthurTheodoraCleoArchersVsBeowulf',
 });
 
 const COUNTER_CONFIDENCE_IDS = Object.freeze({
@@ -308,6 +337,8 @@ export function normalizeCounter(raw) {
     const confidenceId = raw.confidenceId || COUNTER_CONFIDENCE_IDS[confidence] || null;
     if (reasonId) normalized.reasonId = reasonId;
     if (confidenceId) normalized.confidenceId = confidenceId;
+    const troops = normalizeTroopPicks(raw.heroes, raw.troops);
+    if (troops) normalized.troops = troops;
     return normalized;
   }
   return null;
@@ -356,16 +387,49 @@ export function getHeroRuleCounters(
   return out;
 }
 
-export function getCountersForCombo(heroes) {
+/**
+ * Counter lineups the lineup-level rules give one combo: each rule's lineup when
+ * the combo fields one of its target heroes and is not that lineup itself.
+ */
+export function getLineupRuleCounters(heroes, { exclude = new Set() } = {}) {
   if (!Array.isArray(heroes) || heroes.length !== 3) return [];
-  const exact = (_lookup.get(comboKey(heroes)) || []).map((counter) => ({
+  const inCombo = new Set(heroes);
+  const seen = new Set(exclude);
+  seen.add(comboKey(heroes));
+  const out = [];
+  for (const rule of LINEUP_COUNTER_RULES) {
+    if (!rule.targetHeroes.some((name) => inCombo.has(name))) continue;
+    const key = comboKey(rule.counter.heroes);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(
+      normalizeCounter({
+        heroes: rule.counter.heroes,
+        troops: rule.counter.troops,
+        reason: rule.reason,
+        confidence: rule.confidence,
+      })
+    );
+  }
+  return out;
+}
+
+function copyCounter(counter) {
+  return {
     ...counter,
     heroes: [...counter.heroes],
-  }));
-  const ruled = getHeroRuleCounters(heroes, {
-    exclude: new Set(exact.map((counter) => comboKey(counter.heroes))),
-  });
-  return [...exact, ...ruled];
+    ...(counter.troops ? { troops: { ...counter.troops } } : {}),
+  };
+}
+
+export function getCountersForCombo(heroes) {
+  if (!Array.isArray(heroes) || heroes.length !== 3) return [];
+  const exact = (_lookup.get(comboKey(heroes)) || []).map(copyCounter);
+  const exclude = new Set(exact.map((counter) => comboKey(counter.heroes)));
+  const lineups = getLineupRuleCounters(heroes, { exclude });
+  lineups.forEach((counter) => exclude.add(comboKey(counter.heroes)));
+  const ruled = getHeroRuleCounters(heroes, { exclude });
+  return [...exact, ...lineups, ...ruled];
 }
 
 export function getAllCounterMatchups() {
@@ -386,6 +450,7 @@ export function getCombosCounteredByHero(heroName) {
         reasonId: counter.reasonId,
         confidence: counter.confidence,
         confidenceId: counter.confidenceId,
+        ...(counter.troops ? { troops: { ...counter.troops } } : {}),
       }))
   );
 }
@@ -401,6 +466,7 @@ export function getCountersAgainstHero(heroName) {
         reasonId: counter.reasonId,
         confidence: counter.confidence,
         confidenceId: counter.confidenceId,
+        ...(counter.troops ? { troops: { ...counter.troops } } : {}),
       }))
     );
 }
@@ -436,6 +502,17 @@ export function validateCounterDatabase() {
           `Entry ${entryIndex + 1}, counter ${counterIndex + 1} has no stable reason display ID.`
         );
       }
+      if (rawCounter && !Array.isArray(rawCounter) && rawCounter.troops) {
+        issues.push(
+          ...validateTroopPicks(
+            [rawCounter],
+            `Entry ${entryIndex + 1}, counter ${counterIndex + 1}`,
+            {
+              single: true,
+            }
+          )
+        );
+      }
       if (counter.confidence && !counter.confidenceId) {
         issues.push(
           `Entry ${entryIndex + 1}, counter ${counterIndex + 1} has no stable confidence display ID.`
@@ -453,6 +530,22 @@ export function validateCounterDatabase() {
       issues.push(`Hero rule ${ruleIndex + 1} has no stable reason display ID.`);
     if (!COUNTER_CONFIDENCE_IDS[rule.confidence])
       issues.push(`Hero rule ${ruleIndex + 1} has no stable confidence display ID.`);
+  });
+
+  LINEUP_COUNTER_RULES.forEach((rule, ruleIndex) => {
+    [...(rule.counter?.heroes || []), ...(rule.targetHeroes || [])].forEach((name) => {
+      if (!heroNames.has(name))
+        issues.push(`Unknown hero "${name}" in lineup rule ${ruleIndex + 1}.`);
+    });
+    issues.push(
+      ...validateTroopPicks([rule.counter], `Lineup rule ${ruleIndex + 1}`, { single: true })
+    );
+    if (rule.targetHeroes?.some((name) => rule.counter?.heroes?.includes(name)))
+      issues.push(`Lineup rule ${ruleIndex + 1} fields one of its own target heroes.`);
+    if (!COUNTER_REASON_IDS[rule.reason])
+      issues.push(`Lineup rule ${ruleIndex + 1} has no stable reason display ID.`);
+    if (!COUNTER_CONFIDENCE_IDS[rule.confidence])
+      issues.push(`Lineup rule ${ruleIndex + 1} has no stable confidence display ID.`);
   });
 
   return issues;
