@@ -34,17 +34,19 @@ test('a player from another state signs up for Eden on a phone', async ({ page }
   await expect(submit).toBeEnabled({ timeout: 20000 });
   await shot(page, testInfo, '1-eden-signup-empty-390');
 
+  // Anyone in the Competition #13 signup is told they don't need this form.
+  await expect(page.locator('.eden-signup-note')).toContainText("you don't need this form");
+  await expect(page.locator('#edenSignupId')).toHaveCount(0);
+
   await page.locator('#edenSignupName').fill('Nova Blade');
-  await page.locator('#edenSignupStateNumber').fill('2088');
   await page.locator('#edenSignupAlliance').fill('Iron Wolves');
   await submit.click();
-  await expect(page.locator('#edenSignupError')).toContainText('player ID');
-  await expect(page.locator('#edenSignupId')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#edenSignupError')).toContainText('state number');
+  await expect(page.locator('#edenSignupStateNumber')).toHaveAttribute('aria-invalid', 'true');
 
-  await page.locator('#edenSignupId').fill('u7k2pq9z');
-  await expect(page.locator('#edenSignupId')).toHaveValue('U7K2PQ9Z');
+  await page.locator('#edenSignupStateNumber').fill('2088');
   await expect(page.locator('#edenSignupError')).toBeHidden();
-  await expect(page.locator('#edenSignupId')).not.toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#edenSignupStateNumber')).not.toHaveAttribute('aria-invalid', 'true');
   const first = page.locator('.eden-signup-window').first();
   await first.locator('[data-eden-from]').selectOption('2');
   await first.locator('[data-eden-to]').selectOption('10');
@@ -72,11 +74,9 @@ test('a player from another state signs up for Eden on a phone', async ({ page }
     round: 'competition-13',
     uid: 'audit-admin',
     gameName: 'Nova Blade',
-    gameId: 'U7K2PQ9Z',
     state: 2088,
     alliance: 'Iron Wolves',
     totalPower: 318450900,
-    inCompetition: false,
     source: 'eden-signup-form',
   });
   expect(stored.activeSlots).toEqual([
@@ -129,7 +129,6 @@ test('leadership sees Eden signups beside the competition list', async ({ page }
       schemaVersion: 1,
       round: 'competition-13',
       uid,
-      inCompetition: false,
       source: 'eden-signup-form',
       createdAt: { seconds: 1 },
       updatedAt: { seconds: values.updated || 1 },
@@ -139,18 +138,15 @@ test('leadership sees Eden signups beside the competition list', async ({ page }
       'eden_signups/competition-13/entries/e1',
       entry('e1', {
         gameName: 'Kika2.0',
-        gameId: 'U8EXCA5K',
         state: 1097,
         alliance: 'Veteran Losers',
         activeSlots: hours(2, 18),
-        inCompetition: true,
       })
     );
     window.__auditRecords.set(
       'eden_signups/competition-13/entries/e2',
       entry('e2', {
         gameName: 'Nova Blade',
-        gameId: 'U7K2PQ9Z',
         state: 2088,
         alliance: 'Iron Wolves',
         totalPower: 318450900,
@@ -165,7 +161,7 @@ test('leadership sees Eden signups beside the competition list', async ({ page }
   await page.locator('#dashToolSelect').selectOption('bohSignups');
   const card = page.locator('#dashEdenSignupsCard');
   await expect(card).toContainText('Nova Blade', { timeout: 20000 });
-  await expect(card).toContainText('Also in Competition #13');
+  await expect(card).toContainText('Already in Competition #13');
   await expect(card).toContainText('Competition hours: 02:00–19:00');
   await expect(card).toContainText('2 Eden signups');
   // Rows fit a phone without sideways scrolling.

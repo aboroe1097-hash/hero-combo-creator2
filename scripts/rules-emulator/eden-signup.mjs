@@ -44,11 +44,9 @@ const entry = (uid, extra = {}) => ({
   round,
   uid,
   gameName: 'Kika2.0',
-  gameId: 'U8EXCA5K',
   state: 1097,
   alliance: 'Veteran Losers',
   activeSlots: ['+2', '+3', '+4'],
-  inCompetition: false,
   source: 'eden-signup-form',
   createdAt: serverTimestamp(),
   updatedAt: serverTimestamp(),
@@ -73,8 +71,8 @@ await expect('an entry for another account is refused', false, () =>
 await expect('an unknown field is refused', false, () =>
   setDoc(doc(guest, path('guest')), entry('guest', { admin: true }))
 );
-await expect('a lower-case player ID is refused', false, () =>
-  setDoc(doc(guest, path('guest')), entry('guest', { gameId: 'u8exca5k' }))
+await expect('a player ID field is refused', false, () =>
+  setDoc(doc(guest, path('guest')), entry('guest', { gameId: 'U8EXCA5K' }))
 );
 await expect('an hour outside +0 … +23 is refused', false, () =>
   setDoc(doc(guest, path('guest')), entry('guest', { activeSlots: ['+24'] }))

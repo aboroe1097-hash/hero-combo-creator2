@@ -10,7 +10,7 @@
     <meta name="vts-app-version" content="17.0.11" />
     <meta
       name="description"
-      content="Eden signup for every alliance: your name, player ID, state, alliance and the hours you are active in Eden. Takes a minute."
+      content="Eden signup for every alliance: your name, state, alliance and the hours you are active in Eden. Takes a minute."
     />
     <meta id="themeColorMeta" name="theme-color" content="#08111f" />
     <title>Eden signup · VTS 1097</title>
@@ -40,9 +40,8 @@
             plays at your hours. It takes about a minute.
           </p>
           <p class="eden-signup-note">
-            Already signed up for Competition #13 on
-            <a href="vtsscore.html">VtsScore</a>? Your hours are already in. Fill this only if your
-            Eden hours are different.
+            Signed up for Competition #13 on <a href="vtsscore.html">VtsScore</a>? Your Eden hours
+            are already in, so you don't need this form.
           </p>
         </div>
       </header>
@@ -75,24 +74,6 @@
                     spellcheck="false"
                     required
                   />
-                </label>
-                <label for="edenSignupId">
-                  <span>Player ID</span>
-                  <input
-                    id="edenSignupId"
-                    name="gameId"
-                    type="text"
-                    maxlength="20"
-                    autocomplete="off"
-                    autocapitalize="characters"
-                    spellcheck="false"
-                    placeholder="e.g. U2VPXADX"
-                    aria-describedby="edenSignupIdHint"
-                    required
-                  />
-                  <small id="edenSignupIdHint" class="eden-signup-hint">
-                    The ID on your profile in the game, letters and numbers.
-                  </small>
                 </label>
                 <label for="edenSignupStateNumber">
                   <span>State</span>
@@ -167,10 +148,6 @@
             <span class="vts-score-step__number" aria-hidden="true">3</span>
             <div>
               <h2>Anything else</h2>
-              <label class="vts-score-consent" for="edenSignupInCompetition">
-                <input id="edenSignupInCompetition" name="inCompetition" type="checkbox" />
-                <span>I also signed up for Competition #13 on VtsScore</span>
-              </label>
               <label class="eden-signup-optional" for="edenSignupNote">
                 <span>Note for leadership <small>(optional)</small></span>
                 <textarea

@@ -63,9 +63,9 @@ function signupPower(signup) {
  *
  * - An entry whose name (aliases resolved, case and "(VTS)" ignored) equals a
  *   competition signup gets `competition` set to that signup.
- * - Two entries with the same player ID, or the same name, are one player who
- *   sent the form twice (another phone, cleared data): the newest stays the
- *   entry, the older ones are marked `duplicateOf`.
+ * - Two entries with the same name are one player who sent the form twice
+ *   (another phone, cleared data): the newest stays the entry, the older ones
+ *   are marked `duplicateOf`.
  */
 export function buildEdenSignupRoster({ entries = [], signups = [] } = {}) {
   const byName = new Map();
@@ -79,10 +79,8 @@ export function buildEdenSignupRoster({ entries = [], signups = [] } = {}) {
   const seen = new Map();
   const rows = sorted.map((entry) => {
     const nameKey = competitionNameKey(entry.gameName);
-    const idKey = String(entry.gameId || '').toUpperCase();
-    const keys = [idKey && `id:${idKey}`, nameKey && `name:${nameKey}`].filter(Boolean);
-    const original = keys.map((key) => seen.get(key)).find(Boolean) || null;
-    if (!original) for (const key of keys) seen.set(key, entry);
+    const original = (nameKey && seen.get(nameKey)) || null;
+    if (nameKey && !original) seen.set(nameKey, entry);
     return {
       entry,
       nameKey,
@@ -114,7 +112,6 @@ export function buildEdenAvailability({ entries = [], signups = [] } = {}) {
     if (competition) covered.add(competition);
     rows.push({
       gameName: entry.gameName || '',
-      gameId: entry.gameId || '',
       state: entry.state ?? '',
       alliance: entry.alliance || '',
       source: competition ? 'Eden form + Competition' : 'Eden form',
@@ -131,7 +128,6 @@ export function buildEdenAvailability({ entries = [], signups = [] } = {}) {
     if (!hours.length) continue;
     rows.push({
       gameName: signup.gameName || '',
-      gameId: '',
       state: signup?.commitment?.currentState || '1097',
       alliance: 'VTS',
       source: 'Competition',
@@ -155,26 +151,24 @@ function csvCell(value) {
 export function edenAvailabilityCsv(rows) {
   const header = [
     'Game name',
-    'Player ID',
     'State',
     'Alliance',
     'Source',
     'Eden hours (game time)',
     'Hours',
-    'Active slots',
+    'Active hours (+N game time)',
     'Total power',
     'Note',
   ];
   const lines = rows.map((row) =>
     [
       row.gameName,
-      row.gameId,
       row.state,
       row.alliance,
       row.source,
       formatSlotWindows(row.hours),
       row.hours.length,
-      row.hours.join(' '),
+      row.hours.map((slot) => slot.slice(1)).join(' '),
       row.totalPower ?? '',
       row.note,
     ]
@@ -209,7 +203,7 @@ function statusChip(row) {
       hits.length &&
       hits.length === slotList(row.entry.activeSlots).length &&
       hits.every((slot) => row.entry.activeSlots.includes(slot));
-    return `<span class="dash-eden-signup-chip is-linked">Also in ${esc(
+    return `<span class="dash-eden-signup-chip is-linked">Already in ${esc(
       EDEN_SIGNUP_ROUND_LABEL
     )}</span>${
       hits.length && !same
@@ -218,9 +212,6 @@ function statusChip(row) {
           )}</span>`
         : ''
     }`;
-  }
-  if (row.entry.inCompetition) {
-    return `<span class="dash-eden-signup-chip is-warn">Says they joined the competition, no match found</span>`;
   }
   return `<span class="dash-eden-signup-chip">Eden only</span>`;
 }
@@ -234,11 +225,9 @@ export function renderEdenSignupRows(roster, { canDelete = false } = {}) {
   const rows = roster
     .map((row) => {
       const { entry } = row;
-      const where = [
-        entry.state ? `State ${entry.state}` : '',
-        entry.alliance || '',
-        entry.gameId ? `ID ${entry.gameId}` : '',
-      ].filter(Boolean);
+      const where = [entry.state ? `State ${entry.state}` : '', entry.alliance || ''].filter(
+        Boolean
+      );
       const power = compactPower(entry.totalPower) || compactPower(signupPower(row.competition));
       return `<li class="dash-eden-signup-row${row.duplicateOf ? ' is-duplicate' : ''}">
         <div class="dash-eden-signup-head">

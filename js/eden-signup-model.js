@@ -1,7 +1,8 @@
 // Eden-only signup: the short form for players who are not in the
 // Competition #13 signup (merging alliances, other states, and VTS members who
-// skipped the competition). It asks for who the player is and the game-time
-// hours they are active in Eden, and nothing else.
+// skipped the competition; anyone in the competition signup is already in). It
+// asks for name, state, alliance and the game-time hours they are active in
+// Eden, and nothing else.
 //
 // One document per signed-in (anonymous) account:
 //   eden_signups/{round}/entries/{uid}
@@ -31,8 +32,6 @@ export const EDEN_SIGNUP_LIMITS = Object.freeze({
   stateMax: 99999,
   powerMax: 100_000_000_000_000,
 });
-
-export const EDEN_SIGNUP_GAME_ID_PATTERN = /^[A-Za-z0-9]{4,20}$/u;
 
 export function edenSignupPath(round, uid) {
   return `${EDEN_SIGNUP_COLLECTION}/${round}/entries/${uid}`;
@@ -154,18 +153,13 @@ function parsePower(value) {
 
 /**
  * Check the form values. Returns { values, problems }: problems is a list of
- * field keys ('gameName', 'gameId', 'state', 'alliance', 'activeSlots',
+ * field keys ('gameName', 'state', 'alliance', 'activeSlots',
  * 'totalPower', 'windows') and is empty when the entry can be saved.
  */
 export function validateEdenSignupInput(input = {}) {
   const problems = [];
   const gameName = cleanEdenText(input.gameName, EDEN_SIGNUP_LIMITS.gameName);
   if (!gameName) problems.push('gameName');
-
-  const gameId = String(input.gameId ?? '')
-    .replace(/\s+/gu, '')
-    .toUpperCase();
-  if (!EDEN_SIGNUP_GAME_ID_PATTERN.test(gameId)) problems.push('gameId');
 
   const stateText = String(input.state ?? '').replace(/[^\d]/gu, '');
   const state = stateText ? Number(stateText) : NaN;
@@ -196,12 +190,10 @@ export function validateEdenSignupInput(input = {}) {
   return {
     values: {
       gameName,
-      gameId,
       state: Number.isSafeInteger(state) ? state : null,
       alliance,
       activeSlots,
       totalPower: power.value,
-      inCompetition: input.inCompetition === true,
       note,
     },
     problems: [...new Set(problems)],
@@ -218,11 +210,9 @@ export function buildEdenSignupDocument({ round, uid, values, timestamps }) {
     round,
     uid,
     gameName: values.gameName,
-    gameId: values.gameId,
     state: values.state,
     alliance: values.alliance,
     activeSlots: [...values.activeSlots],
-    inCompetition: values.inCompetition === true,
     source: EDEN_SIGNUP_SOURCE,
     createdAt: timestamps.createdAt,
     updatedAt: timestamps.updatedAt,
@@ -238,11 +228,9 @@ export function edenSignupToFormValues(entry = {}) {
   const allDay = windows.length === 1 && windows[0].allDay === true;
   return {
     gameName: String(entry.gameName || ''),
-    gameId: String(entry.gameId || ''),
     state: Number.isSafeInteger(entry.state) ? String(entry.state) : '',
     alliance: String(entry.alliance || ''),
     totalPower: Number.isSafeInteger(entry.totalPower) ? String(entry.totalPower) : '',
-    inCompetition: entry.inCompetition === true,
     note: String(entry.note || ''),
     allDay,
     windows: allDay ? [] : windows.map(({ from, to }) => ({ from, to })),

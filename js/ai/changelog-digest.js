@@ -9,8 +9,8 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
     "version": "17.0.11",
     "date": "2026-12-20",
     "highlights": [
-      "New Eden signup page (eden-signup.html) for every alliance and state: players from merging alliances, other states and VTS members who skipped Competition #13 give their game name, player ID, state, alliance and the game-time hours they are active in Eden. Total power and a note…",
-      "VTS Admin → 2027 Signups: a new Eden signups card lists every entry with its hours, marks players who are also in the Competition #13 signup (and shows their competition hours when they differ), greys out a second copy sent from another phone, and exports one Eden availability C…",
+      "New Eden signup page (eden-signup.html) for players outside the Competition #13 signup: merging alliances, other states and VTS members who skipped the competition give their game name, state, alliance and the game-time hours they are active in Eden. Total power and a note are o…",
+      "VTS Admin → 2027 Signups: a new Eden signups card lists every entry with its hours, marks anyone who is already in the Competition #13 signup (and shows their competition hours when they differ), greys out a second copy sent from another phone, and exports one Eden availability …",
       "Firestore rules: a new eden_signups collection. Anyone signed in can create and correct only their own entry; only admins can list or delete entries. The rules need a deploy before the page can save."
     ]
   },

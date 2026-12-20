@@ -18,7 +18,6 @@ import {
 
 const base = {
   gameName: '  Kika2.0 ',
-  gameId: 'u8exca5k',
   state: '1097',
   alliance: 'Veteran Losers',
   windows: [{ from: 2, to: 18 }],
@@ -60,23 +59,15 @@ test('validation cleans the values and lists every problem', () => {
   const { values, problems } = validateEdenSignupInput({ ...base, totalPower: '452,446,417' });
   assert.deepEqual(problems, []);
   assert.equal(values.gameName, 'Kika2.0');
-  assert.equal(values.gameId, 'U8EXCA5K');
   assert.equal(values.state, 1097);
   assert.equal(values.totalPower, 452446417);
   assert.equal(values.activeSlots.length, 16);
 
   const empty = validateEdenSignupInput({ windows: [] });
-  assert.deepEqual(empty.problems.sort(), [
-    'activeSlots',
-    'alliance',
-    'gameId',
-    'gameName',
-    'state',
-  ]);
+  assert.deepEqual(empty.problems.sort(), ['activeSlots', 'alliance', 'gameName', 'state']);
   assert.deepEqual(validateEdenSignupInput({ ...base, totalPower: '12abc' }).problems, [
     'totalPower',
   ]);
-  assert.deepEqual(validateEdenSignupInput({ ...base, gameId: 'U2-VP' }).problems, ['gameId']);
   assert.deepEqual(validateEdenSignupInput({ ...base, state: '0' }).problems, ['state']);
 });
 
@@ -92,9 +83,7 @@ test('the document carries only the fields the rules allow', () => {
     'activeSlots',
     'alliance',
     'createdAt',
-    'gameId',
     'gameName',
-    'inCompetition',
     'round',
     'schemaVersion',
     'source',
@@ -121,7 +110,6 @@ test('the admin roster links competition signups and marks a second copy', () =>
     {
       uid: 'a',
       gameName: 'Kika2.0',
-      gameId: 'U8EXCA5K',
       state: 1097,
       alliance: 'VTS',
       activeSlots: windowToSlots(2, 18),
@@ -130,7 +118,6 @@ test('the admin roster links competition signups and marks a second copy', () =>
     {
       uid: 'b',
       gameName: 'Outsider',
-      gameId: 'ZZZZ1111',
       state: 2001,
       alliance: 'NEW',
       activeSlots: windowToSlots(20, 2),
@@ -139,7 +126,6 @@ test('the admin roster links competition signups and marks a second copy', () =>
     {
       uid: 'c',
       gameName: 'outsider',
-      gameId: 'ZZZZ1111',
       state: 2001,
       alliance: 'NEW',
       activeSlots: windowToSlots(20, 1),
@@ -165,6 +151,7 @@ test('the admin roster links competition signups and marks a second copy', () =>
   assert.equal(available[0].totalPower, 452446417);
 
   const csv = edenAvailabilityCsv([{ ...available[1], note: '=HYPERLINK("x")' }]);
-  assert.match(csv, /^Game name,Player ID/u);
+  assert.match(csv, /^Game name,State,Alliance/u);
   assert.match(csv, /"'=HYPERLINK\(""x""\)"/u);
+  assert.match(csv, /,20 21 22 23 0 1,/u);
 });

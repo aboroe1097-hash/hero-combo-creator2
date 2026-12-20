@@ -32,7 +32,6 @@ const $ = (id) => document.getElementById(id);
 
 const PROBLEM_TEXT = Object.freeze({
   gameName: 'Type your game name.',
-  gameId: 'Type your player ID: the letters and numbers on your game profile.',
   state: 'Type your state number, for example 1097.',
   alliance: 'Type your alliance name or tag.',
   activeSlots: 'Pick at least one time you are active in Eden.',
@@ -42,7 +41,6 @@ const PROBLEM_TEXT = Object.freeze({
 
 const PROBLEM_FIELD = Object.freeze({
   gameName: 'edenSignupName',
-  gameId: 'edenSignupId',
   state: 'edenSignupStateNumber',
   alliance: 'edenSignupAlliance',
   totalPower: 'edenSignupPower',
@@ -167,11 +165,9 @@ function renderPreview() {
 function readForm() {
   return {
     gameName: $('edenSignupName').value,
-    gameId: $('edenSignupId').value,
     state: $('edenSignupStateNumber').value,
     alliance: $('edenSignupAlliance').value,
     totalPower: $('edenSignupPower').value,
-    inCompetition: $('edenSignupInCompetition').checked,
     note: $('edenSignupNote').value,
     allDay: $('edenSignupAllDay').checked,
     windows: readWindows(),
@@ -180,11 +176,9 @@ function readForm() {
 
 function fillForm(values) {
   $('edenSignupName').value = values.gameName || '';
-  $('edenSignupId').value = values.gameId || '';
   $('edenSignupStateNumber').value = values.state || '';
   $('edenSignupAlliance').value = values.alliance || '';
   $('edenSignupPower').value = values.totalPower || '';
-  $('edenSignupInCompetition').checked = values.inCompetition === true;
   $('edenSignupNote').value = values.note || '';
   $('edenSignupAllDay').checked = values.allDay === true;
   renderWindows(values.windows?.length ? values.windows : [{ from: 14, to: 22 }]);
@@ -322,11 +316,6 @@ async function start() {
     $('edenSignupWindows').append(windowRow({ from: 20, to: 23 }));
     syncWindowControls();
     document.querySelector('.eden-signup-window:last-child [data-eden-from]')?.focus();
-  });
-  $('edenSignupId').addEventListener('input', (event) => {
-    const input = event.target;
-    const upper = input.value.toUpperCase();
-    if (upper !== input.value) input.value = upper;
   });
   $('edenSignupEdit').addEventListener('click', showForm);
   // A field the player corrects drops its red mark; the message goes once
