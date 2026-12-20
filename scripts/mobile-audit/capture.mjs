@@ -148,7 +148,20 @@ function auditInPage() {
       return true;
     });
   };
+  const probes = {};
+  for (const sel of ['#shellMoreTools .tab-badge', '.language-menu-label', '#globalGameClock', '.command-header']) {
+    const el = document.querySelector(sel);
+    if (!el) continue;
+    const r = el.getBoundingClientRect();
+    const st = getComputedStyle(el);
+    probes[sel] = {
+      x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height),
+      display: st.display, visibility: st.visibility, opacity: st.opacity, z: st.zIndex,
+      position: st.position, parent: el.parentElement?.className || '',
+    };
+  }
   return {
+    probes,
     docScrollWidth: document.documentElement.scrollWidth,
     viewport: vw,
     docHeight: document.documentElement.scrollHeight,

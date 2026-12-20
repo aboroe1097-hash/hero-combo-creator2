@@ -79,7 +79,10 @@
       background: none !important;
       box-shadow: none !important;
       color: var(--pn-fg-muted, var(--text-secondary)) !important;
-      font-size: 0.62rem !important;
+      font-family: var(--font-ui, inherit) !important;
+      font-size: 0.66rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.01em !important;
       line-height: 1.2 !important;
       text-align: start !important;
       transform: translateY(0) !important;
@@ -140,6 +143,26 @@
     #app .app-control-row:has(.ui-appearance-trigger) .lang-select-wrapper {
       grid-column: 1 !important;
       grid-row: 1 !important;
+    }
+
+    /* The globe icon cost the label its room ("En..."); the label and caret
+       say the same thing. */
+    #app .app-control-row .lang-select-icon {
+      display: none !important;
+    }
+
+    #app .app-control-row .language-menu-button {
+      grid-template-columns: minmax(0, 1fr) 12px !important;
+      gap: 4px !important;
+      padding: 0 10px !important;
+    }
+
+    #app .app-control-row .language-menu-label {
+      overflow: hidden !important;
+      font-size: 0.78rem !important;
+      font-weight: 700 !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
     }
 
     #app #commandPaletteTrigger {
@@ -217,6 +240,10 @@
       font-size: 0.8rem !important;
       line-height: 1.15 !important;
       white-space: nowrap !important;
+    }
+
+    #app .vts-hub-subtab > svg {
+      display: none !important;
     }
 
     #app .vts-hub-subtab[hidden] {
@@ -299,6 +326,26 @@
       flex-direction: row !important;
     }
 
+    #app .shell-more-tools .shell-more-tool,
+    #app .shell-more-tools .shell-more-tool > span {
+      color: var(--pn-fg, var(--text-primary)) !important;
+    }
+
+    #app .shell-more-tools .shell-more-tool > span {
+      display: block !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      white-space: normal !important;
+      overflow-wrap: normal !important;
+    }
+
+    #app .shell-more-tools > .tab-item > .tab-badge {
+      z-index: 3 !important;
+      display: inline-flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+
     #app .shell-more-tools > .tab-badge-wrap > .shell-more-tool {
       padding-block-start: 10px !important;
     }
@@ -375,6 +422,8 @@
       min-height: 32px !important;
       margin: 0 !important;
       padding: 6px 12px !important;
+      font-size: 0.7rem !important;
+      letter-spacing: 0.04em !important;
     }
 
     #app .generated-combo-card .saved-combo-slots {
@@ -448,9 +497,67 @@
     /* ---------- Manual builder dock ----------
        While the fixed combo dock is open, Velo's launcher sat on top of its
        Share button. Lift the launcher above the dock instead. */
-    body:has(.vts-hub-subtab-panel.active #comboFooterBar:not(.hidden))
-      .ai-drawer-launcher-shell {
-      bottom: calc(180px + env(safe-area-inset-bottom)) !important;
+    body:has(#comboFooterBar:not(.hidden)) .ai-drawer-launcher-shell {
+      bottom: calc(220px + env(safe-area-inset-bottom)) !important;
+    }
+
+    /* ---------- Hero Atlas and Hero Tables toolbar ----------
+       The hero count was a half-width pill; it is a small chip now, and Sort
+       takes the room. */
+    #app .heroes-toolbar-actions {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      gap: 6px !important;
+      overflow: visible !important;
+    }
+
+    #app .heroes-toolbar-actions .heroes-count-badge {
+      flex: 0 0 auto !important;
+      width: auto !important;
+      min-width: 0 !important;
+      height: 32px !important;
+      min-height: 32px !important;
+      padding: 0 10px !important;
+      border-radius: 999px !important;
+      font-size: 0.72rem !important;
+      line-height: 32px !important;
+      white-space: nowrap !important;
+    }
+
+    #app .heroes-toolbar-actions .heroes-sort-control {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      width: auto !important;
+    }
+
+    #app .heroes-toolbar-actions .heroes-export-btn {
+      flex: 0 0 auto !important;
+      width: auto !important;
+      min-height: 40px !important;
+      padding: 0 12px !important;
+    }
+
+    /* ---------- Eden map controls ----------
+       Reset, Fit and Fullscreen were squeezed into a scroller beside the
+       zoom and cut to "Fullscree". Zoom gets its own line and the three
+       view buttons share the next one. */
+    #app .eden-deck-nav .eden-zoom-cluster {
+      grid-column: 1 / -1 !important;
+    }
+
+    #app .eden-deck-nav .eden-deck-cluster-end {
+      grid-column: 1 / -1 !important;
+      display: grid !important;
+      grid-auto-flow: column !important;
+      grid-auto-columns: minmax(0, 1fr) !important;
+      gap: 6px !important;
+      overflow: visible !important;
+    }
+
+    #app .eden-deck-nav .eden-deck-cluster-end .eden-tool-btn {
+      width: 100% !important;
+      min-width: 0 !important;
     }
   }
 
