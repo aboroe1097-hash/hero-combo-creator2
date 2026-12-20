@@ -1,17 +1,26 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.9";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.10";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
   {
-    "version": "17.0.9",
+    "version": "17.0.10",
     "date": "2026-12-20",
     "highlights": [
       "New Eden signup page (eden-signup.html) for every alliance and state: players from merging alliances, other states and VTS members who skipped Competition #13 give their game name, player ID, state, alliance and the game-time hours they are active in Eden. Total power and a note…",
       "VTS Admin → 2027 Signups: a new Eden signups card lists every entry with its hours, marks players who are also in the Competition #13 signup (and shows their competition hours when they differ), greys out a second copy sent from another phone, and exports one Eden availability C…",
       "Firestore rules: a new eden_signups collection. Anyone signed in can create and correct only their own entry; only admins can list or delete entries. The rules need a deploy before the page can save."
+    ]
+  },
+  {
+    "version": "17.0.9",
+    "date": "2026-12-20",
+    "highlights": [
+      "Screenshot uploads: the two WAEL accounts count as two players. \"‼WAEL‼\" is one account and \"‼WAEL ‼\" (with a space before the last marks) is the other; a read that drops that space counts for \"‼WAEL‼\".",
+      "Q. Immortal is its own account again and no longer counts as blaze banner 2. \"Immortal\" in banner duty lists still means blaze banner 2.",
+      "Тихий^^ and Тихий58 count as one player."
     ]
   },
   {
@@ -94,18 +103,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "Artifacts look more like the game's artifact screen: five round slots at the top (Sword of Judgment with how much you've built, Shield of Trial, and three locked slots) with a gold banner naming the open artifact and its type.",
       "Shield of Trial is now a node map instead of a table: each stage's emblem node sits on the centre line with its soulstone nodes fanned out beside it, and tapping a node shows what the sheet records for it (name, effect, permanent attribute, cost by level and notes). Nodes the sh…",
       "Everything new is translated into all 13 languages."
-    ]
-  },
-  {
-    "version": "17.0.0",
-    "date": "2026-12-14",
-    "highlights": [
-      "Artifacts tab, redesigned: a bar at the top switches between this season's two artifacts, the headings and panels are calmer, and with the Modern look the tab now uses the same colours and accent as the rest of the toolkit (Classic keeps its gold look). The Sword of Judgment pla…",
-      "Shield of Trial, the season's second artifact, has its own page with everything the community \"Shield of Trial\" sheet recorded by Raven G shows so far: node names, effects, permanent attributes and level costs, with the totals the sheet gives (232 Sword of Judgment Emblems and 5…",
-      "Royal Institute, new in the Research tab: the Glorious Gala and Vanguard's Arrival books from the community \"Royal Tech + Tech + Artifact + Dragon\" workbook by Ivan & CrazyDD (ΜΟΛΩΝ ΛΑΒΕ). Set your level on each node to see what's left per section and per book; every section mat…",
-      "Vanguard's Arrival shows the SSS unlock path for each troop type: nodes that max at level 5 at level 2, nodes that max at level 10 at level 5, then the unlock node, which is 27,794 Fearless Medals from zero, as the sheet says. One button sets the path without lowering any level …",
-      "The Artifacts tab and the Royal Institute link to the Eden Playbook by Thunder for planning the first tiles of the season.",
-      "The Royal Institute is easy to find your way around: each book is a card showing what's left and how far along you are, Vanguard's Arrival opens with an SSS board (one card per troop type with its cost and a Set unlock path button), a row of section buttons shows one section at …"
     ]
   }
 ].map((release) =>

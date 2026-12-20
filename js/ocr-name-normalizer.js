@@ -7,6 +7,7 @@ import {
   markAttackPlayersStable,
   resolvePlayerNameForAttack,
 } from './ocr-shared.js';
+import { protectedVtsAccountKey } from './vts-player-aliases.js';
 
 const LEADING_GUILD_TAG_RE = /^\s*(?:\((?:vts|vet|s)\)|(?:vts|vet|s)\))\s*/i;
 const DUAL_CREDIT_OWNER_RE = /^(.*?)\s*[{(]\s*([^{}()]+?)\s*[})]\s*$/;
@@ -235,6 +236,10 @@ export function getSpecialAccountIdentityKey(name, fallbackKey = '') {
   if (compactKey === 'kika' && KIKA_ALT_MARKER_RE.test(displayName)) {
     return KIKA_ALT_IDENTITY_KEY;
   }
+  // Accounts that differ from another one only by decoration (the second WAEL)
+  // keep the key the alias list pins them to.
+  const protectedKey = protectedVtsAccountKey(displayName, '');
+  if (protectedKey) return protectedKey;
   return fallbackKey || compactKey;
 }
 

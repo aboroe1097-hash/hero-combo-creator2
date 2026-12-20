@@ -458,12 +458,12 @@ test('a duty row credited through an account link reads "linked", not "likely"',
   }
 });
 
-test('"Immortal" duty rows score for the blaze banner 2 account, as the owner answered', async () => {
+test('"Immortal" duty rows score for blaze banner 2, and Q. Immortal is its own account', async () => {
   const { resolveConfirmedPlayerAlias } = await import('../../js/vts-player-aliases.js');
   localStorageData.delete(PLAYER_REGISTRY_KEY);
   try {
-    // Both links in the owner's registry point the same way as the alias group:
-    // q. Immortal is blaze banner 2, a banner of BL&23.
+    // blaze banner 2 is a banner of BL&23. Q. Immortal came back as its own
+    // account (owner-confirmed 2026-12-20).
     writeStoredPlayerRegistry({
       players: [],
       accountLinks: [
@@ -472,10 +472,10 @@ test('"Immortal" duty rows score for the blaze banner 2 account, as the owner an
       ],
     });
     assert.equal(resolveConfirmedPlayerAlias('Immortal'), 'blaze banner 2');
-    assert.equal(resolveConfirmedPlayerAlias('q.Immortal'), 'blaze banner 2');
-    // The reviewer's no-space confirmation no longer scores to a phantom account.
+    assert.equal(resolveConfirmedPlayerAlias('q.Immortal'), 'Q. Immortal');
+    // A reviewer's no-space confirmation scores to the Q. Immortal account, not a phantom.
     assert.deepEqual(dutyEntryScoredNames({ name: 'Immortal', confirmed: 'q.Immortal' }), [
-      'blaze banner 2',
+      'Q. Immortal',
     ]);
     // Exact alias only: a longer unrelated name is not pulled in.
     assert.equal(resolveConfirmedPlayerAlias('Immortal Pete'), '');
