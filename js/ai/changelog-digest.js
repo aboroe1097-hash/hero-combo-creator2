@@ -1,10 +1,19 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.7";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.8";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "17.0.8",
+    "date": "2026-12-20",
+    "highlights": [
+      "Screenshot uploads: player names as the game shows them in the Eden X8 guild groups now match the sign-up spelling. General Zodius (small capitals), RaKı (dotless i), Hunter killer (Thai letters), Estim4to, BlackDrag0n09 and Surtiiiiii each count as one player, even when the oth…",
+      "Mini Loony, Anne Banner, Roha Banner, FALLEN 2.0 and NallikaRava always stay separate from the main accounts they share letters with.",
+      "Тихий^^ and Тихий58 stay separate until the owner says they are one account."
+    ]
+  },
   {
     "version": "17.0.7",
     "date": "2026-12-20",
@@ -97,15 +106,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "The modern look now also covers VTS Score, Profile, Battle Simulator, Downloads, Specialization Towers and Eden Siege: flat cards, calmer colours, solid accent buttons and quieter headers and footers. Each of these pages gets the Appearance button too, so Modern or Classic, the …",
       "Loading screens are simpler: the crest sits in a round tile with a thin spinning arc, the progress bar is a slim accent line, and waiting states slide instead of pulsing. Cards and messages appear with a short, gentle rise, buttons give a small press response, and every outline …",
       "VTS Admin is much less crowded on wide screens: the season workspace and all tools sit in one sticky sidebar, each tool on its own row under its group (Dashboard, Operations, Programs, Alliance Operations, Super Admin), so the work area starts right under the command centre. The…"
-    ]
-  },
-  {
-    "version": "16.7.11",
-    "date": "2026-12-14",
-    "highlights": [
-      "Eden Hub: the Eden Playbook is now the first sub-tab and the landing page until the season's board is published. Clicking \"Current Season\" always opens now: before the public board is up it shows \"Eden X8 is underway\" (or \"coming soon\" while the season is still being set up) wit…",
-      "Eden Playbook: tick off each phase's tasks (remembered on this device), a progress ring shows how far you are with a \"Continue\" button to the next unfinished phase, and every phase has previous/next buttons. A new \"Season Strategy\" view turns the community Eden guide into a step…",
-      "Eden Operations Lab: a clear three-step flow (choose your role, start the next operation, fill in the planner). Pick Builder, Tiler or Attacker to see only your operations, an \"Up next\" card starts the next unfinished one, operations are grouped into Opening, Growth and War colu…"
     ]
   }
 ].map((release) =>
