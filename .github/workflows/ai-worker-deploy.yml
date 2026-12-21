@@ -1,0 +1,62 @@
+name: Deploy AI Worker
+
+# Deploys the AI strategy assistant Worker (vts-ai-strategy-assistant) from
+# wrangler.ai.jsonc. It runs only when someone pushes to the deploy/ai-worker
+# branch or starts it by hand, so a merge to gh-pages never redeploys the
+# Worker by surprise. Uses the same CLOUDFLARE_API_TOKEN and
+# CLOUDFLARE_ACCOUNT_ID repository secrets as the OCR Worker deploy.
+
+on:
+  push:
+    branches: [deploy/ai-worker]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-worker-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WORKER_NAME: vts-ai-strategy-assistant
+      WRANGLER_CONFIG: wrangler.ai.jsonc
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Require the Cloudflare token
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Add the CLOUDFLARE_API_TOKEN repository secret first."
+            exit 1
+          fi
+      - name: Require the Worker's own secrets
+        run: |
+          secrets="$(npx --yes wrangler@4 secret list --config "$WRANGLER_CONFIG")"
+          for name in DEEPSEEK_API_KEY AI_CONTINUATION_SECRET; do
+            if ! printf '%s' "$secrets" | grep -q "\"$name\""; then
+              echo "::error::$WORKER_NAME has no $name secret; the assistant would turn itself off. Nothing was deployed."
+              exit 1
+            fi
+          done
+      - name: Deploy
+        run: npx --yes wrangler@4 deploy --config "$WRANGLER_CONFIG"
+      - name: Check the live Worker health
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            health="$(curl -fsS "https://$WORKER_NAME.aboroe1097.workers.dev/healthz" || true)"
+            if printf '%s' "$health" | grep -q '"enabled":true'; then
+              echo "$WORKER_NAME is live and enabled."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::$WORKER_NAME did not report enabled. Last health: $health"
+          exit 1
