@@ -166,6 +166,13 @@ function main() {
   );
 
   captureVersion(
+    'eden-signup.html',
+    /<meta name="vts-app-version" content="(\d+\.\d+\.\d+)"/,
+    'eden-signup.html app version meta',
+    expectedVersion
+  );
+
+  captureVersion(
     'downloads.html',
     /<meta name="vts-app-version" content="(\d+\.\d+\.\d+)"/,
     'downloads.html app version meta',

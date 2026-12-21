@@ -371,3 +371,95 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Eden signups card (eden-signup.html entries): compact rows, no table, so
+   a phone shows name, chips and the hour strip without sideways scrolling. */
+#ocrDashboardRoot .dash-eden-signup-list {
+  display: grid;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#ocrDashboardRoot .dash-eden-signup-row {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid rgb(148 163 184 / 22%);
+  border-radius: 12px;
+}
+
+#ocrDashboardRoot .dash-eden-signup-row.is-duplicate {
+  opacity: 0.6;
+}
+
+#ocrDashboardRoot .dash-eden-signup-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+#ocrDashboardRoot .dash-eden-signup-name {
+  font-size: 1rem;
+}
+
+#ocrDashboardRoot .dash-eden-signup-power {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
+#ocrDashboardRoot .dash-eden-signup-delete {
+  margin-inline-start: auto;
+}
+
+#ocrDashboardRoot .dash-eden-signup-meta {
+  font-size: 0.82rem;
+  opacity: 0.75;
+}
+
+#ocrDashboardRoot .dash-eden-signup-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+#ocrDashboardRoot .dash-eden-signup-chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid rgb(148 163 184 / 35%);
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+#ocrDashboardRoot .dash-eden-signup-chip.is-linked {
+  border-color: rgb(52 211 153 / 50%);
+  color: #6ee7b7;
+}
+
+#ocrDashboardRoot .dash-eden-signup-chip.is-warn {
+  border-color: rgb(245 165 36 / 50%);
+  color: #fcd34d;
+}
+
+#ocrDashboardRoot .dash-eden-signup-chip.is-muted {
+  opacity: 0.8;
+}
+
+#ocrDashboardRoot .dash-eden-signup-row > * {
+  min-width: 0;
+}
+
+/* Two rows of twelve hours on a phone; one row of 24 from tablet width. */
+#ocrDashboardRoot .dash-eden-signup-row .dash-boh-hours {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+@media (min-width: 641px) {
+  #ocrDashboardRoot .dash-eden-signup-row .dash-boh-hours {
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+  }
+}

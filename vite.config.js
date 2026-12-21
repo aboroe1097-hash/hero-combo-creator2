@@ -99,6 +99,8 @@ export default defineConfig({
         maintenance: resolve(__dirname, 'maintenance.html'),
         admin: resolve(__dirname, 'admin.html'),
         vtsscore: resolve(__dirname, 'vtsscore.html'),
+        // The short Eden-only signup for every alliance and state.
+        'eden-signup': resolve(__dirname, 'eden-signup.html'),
         'vtsscore/index': resolve(__dirname, 'vtsscore/index.html'),
         // Short share links: roc-vts.com/vote opens the Eden X2 ballot directly,
         // roc-vts.com/eden opens the current season view.

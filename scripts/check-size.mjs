@@ -260,7 +260,9 @@ const LIMITS = {
   // for the eased card spotlight in the entry: 12419.4 KiB. Retain ~4 KiB.
   // 17.0.6: the hero-level counter rules and their 11-locale strings measure
   // 12426.2 KiB in CI. Retain ~4 KiB.
-  totalJsBytes: 12430 * 1024,
+  // 17.0.11: the Eden-only signup page (eden-signup.html, its model and the
+  // lazy admin card) measures 12449.8 KiB in CI on top of 17.0.10. Retain ~4 KiB.
+  totalJsBytes: 12454 * 1024,
   // Specialization Towers, Skin Atlas, and the player/Admin All-Star surfaces
   // ship as lazy CSS chunks without changing the primary route's initial CSS
   // graph. The touch-safe Specialization inspector, mobile command view, and
@@ -310,7 +312,9 @@ const LIMITS = {
   // measure 1747.2 KiB; retain ~4 KiB. Route caps move by the measured minimum.
   // 17.0.7: the phone layout pass (css/mobile-v17.css, phone-only) and the
   // Eden reward-card fix measure 1762.3 KiB; retain ~4 KiB.
-  totalCssBytes: 1766 * 1024,
+  // 17.0.11: the Eden signup page stylesheet and the admin Eden signups card
+  // rules measure 1766.6 KiB. Retain ~3.4 KiB.
+  totalCssBytes: 1770 * 1024,
   // The 16.0.0 token-authority commit retires 39 per-rule light overrides and
   // consolidates the dashboard/Eden token blocks; total CSS measures 1429.6
   // KiB locally. Admin and Eden routes each shed roughly 0.3-0.5 kB while the
@@ -435,7 +439,10 @@ const LIMITS = {
   // 34,405.8 KiB in CI. Retain ~4 KiB.
   // 17.0.7 (phone layout pass): the phone-only stylesheet is 12.9 KiB built,
   // plus the Eden reward-card fix and release notes, about +16 KiB in all.
-  totalDeployBytes: 34426 * 1024,
+  // 17.0.11: the Eden signup page (HTML, stylesheet, page script, model and
+  // the lazy admin card chunk) measures 34464.5 KiB in CI on top of 17.0.10.
+  // Retain ~3.5 KiB.
+  totalDeployBytes: 34468 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.
@@ -542,7 +549,9 @@ const LIMITS = {
   // 17.0.4 adds the lazy interface-polish chunk (Motion, Ola and the toast,
   // press and tab-underline effects): 911.
   // 17.0.7 adds the phone-only stylesheet css/mobile-v17.css: 912.
-  deployFileCount: 912,
+  // 17.0.11 adds the Eden signup page: eden-signup.html, its stylesheet, its
+  // script, the shared model chunk and the lazy admin card chunk: 917.
+  deployFileCount: 917,
   routeCssBytes: {
     'index.html': { desktop: 530 * 1024, mobile: 625 * 1024 },
     // The audited v14.2.15 profile route links 24,013 bytes of responsive

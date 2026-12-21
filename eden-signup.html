@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-frame-guard>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.gstatic.com https://www.google.com https://apis.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://www.gstatic.com https://www.google.com https://www.googletagmanager.com https://www.google-analytics.com https://stats.g.doubleclick.net; connect-src 'self' https://*.googleapis.com https://*.gstatic.com https://www.google.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://stats.g.doubleclick.net; frame-src 'self' https://www.google.com https://abocombo.firebaseapp.com; manifest-src 'self'; worker-src 'self'"
+    />
+    <meta name="vts-app-version" content="17.0.11" />
+    <meta
+      name="description"
+      content="Eden signup for every alliance: your name, state, alliance and the hours you are active in Eden. Takes a minute."
+    />
+    <meta id="themeColorMeta" name="theme-color" content="#08111f" />
+    <title>Eden signup · VTS 1097</title>
+    <link rel="icon" href="images/logo.png" />
+    <link rel="stylesheet" href="css/_tokens.css?v=20261216_062445" />
+    <link rel="stylesheet" href="css/vts-score.css?v=20261216_062445" />
+    <link rel="stylesheet" href="css/panelo-v16.css?v=20261216_062445" />
+    <link rel="stylesheet" href="css/panelo-pages-v16.css?v=20261216_062445" />
+    <link rel="stylesheet" href="css/eden-signup.css?v=20261216_062445" />
+    <script src="js/ui-appearance.js?v=20261216_062445" defer></script>
+    <script src="js/theme-prepaint.js?v=20261216_062445"></script>
+  </head>
+  <body class="vts-score-page eden-signup-page">
+    <main id="edenSignupApp" class="vts-score-shell">
+      <header class="vts-score-hero">
+        <div class="vts-score-topbar">
+          <a class="vts-score-brand" href="index.html" aria-label="VTS 1097 toolkit home">
+            <img src="images/logo.png" alt="" width="64" height="64" />
+            <span><strong>Eden signup</strong><small>VTS 1097 · Competition #13</small></span>
+          </a>
+        </div>
+        <div class="vts-score-hero__copy">
+          <p class="vts-score-kicker">EDEN · ALL ALLIANCES AND STATES</p>
+          <h1>Join us in Eden</h1>
+          <p>
+            Tell leadership who you are and when you are active in Eden, so you land on a team that
+            plays at your hours. It takes about a minute.
+          </p>
+          <p class="eden-signup-note">
+            Signed up for Competition #13 on <a href="vtsscore.html">VtsScore</a>? Your Eden hours
+            are already in, so you don't need this form.
+          </p>
+        </div>
+      </header>
+
+      <div
+        id="edenSignupStatus"
+        class="vts-score-status"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+
+      <section id="edenSignupCard" class="vts-score-card vts-score-signup eden-signup-card">
+        <p id="edenSignupState" class="vts-score-field-hint" role="status">Loading the form…</p>
+        <form id="edenSignupForm" novalidate>
+          <div class="vts-score-step">
+            <span class="vts-score-step__number" aria-hidden="true">1</span>
+            <div>
+              <h2>Who you are</h2>
+              <div class="vts-score-signup-grid eden-signup-grid">
+                <label for="edenSignupName">
+                  <span>Game name</span>
+                  <input
+                    id="edenSignupName"
+                    name="gameName"
+                    type="text"
+                    maxlength="40"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    required
+                  />
+                </label>
+                <label for="edenSignupStateNumber">
+                  <span>State</span>
+                  <input
+                    id="edenSignupStateNumber"
+                    name="state"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="5"
+                    autocomplete="off"
+                    placeholder="e.g. 1097"
+                    required
+                  />
+                </label>
+                <label for="edenSignupAlliance">
+                  <span>Alliance</span>
+                  <input
+                    id="edenSignupAlliance"
+                    name="alliance"
+                    type="text"
+                    maxlength="40"
+                    autocomplete="off"
+                    placeholder="Name or tag"
+                    required
+                  />
+                </label>
+              </div>
+              <label class="eden-signup-optional" for="edenSignupPower">
+                <span>Total power <small>(optional)</small></span>
+                <input
+                  id="edenSignupPower"
+                  name="totalPower"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="20"
+                  autocomplete="off"
+                  placeholder="e.g. 452446417"
+                />
+              </label>
+            </div>
+          </div>
+
+          <div class="vts-score-step">
+            <span class="vts-score-step__number" aria-hidden="true">2</span>
+            <div>
+              <h2>When you are active in Eden</h2>
+              <p>Game time (UTC−2), the clock in the game. Your own time is shown below.</p>
+              <label class="vts-score-consent eden-signup-allday" for="edenSignupAllDay">
+                <input id="edenSignupAllDay" name="allDay" type="checkbox" />
+                <span>I can play at any hour</span>
+              </label>
+              <div id="edenSignupWindows" class="eden-signup-windows"></div>
+              <p id="edenSignupLocalTime" class="vts-score-field-hint" aria-live="polite"></p>
+              <button
+                id="edenSignupAddWindow"
+                class="vts-score-secondary eden-signup-secondary"
+                type="button"
+              >
+                + Add another time
+              </button>
+              <div
+                id="edenSignupPreview"
+                class="eden-signup-preview"
+                role="img"
+                aria-label="Your Eden hours"
+              ></div>
+              <p id="edenSignupPreviewText" class="vts-score-field-hint" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="vts-score-step">
+            <span class="vts-score-step__number" aria-hidden="true">3</span>
+            <div>
+              <h2>Anything else</h2>
+              <label class="eden-signup-optional" for="edenSignupNote">
+                <span>Note for leadership <small>(optional)</small></span>
+                <textarea
+                  id="edenSignupNote"
+                  name="note"
+                  maxlength="200"
+                  rows="3"
+                  placeholder="e.g. playing with my alt account, or a friend's team"
+                ></textarea>
+              </label>
+            </div>
+          </div>
+
+          <p id="edenSignupError" class="eden-signup-error" role="alert" hidden></p>
+          <button id="edenSignupSubmit" class="vts-score-submit" type="submit" disabled>
+            Send my Eden signup
+          </button>
+        </form>
+
+        <section id="edenSignupSuccess" class="vts-score-success" tabindex="-1" hidden>
+          <span aria-hidden="true">✓</span>
+          <p class="vts-score-kicker">EDEN SIGNUP SAVED</p>
+          <h2>Thank you, <strong id="edenSignupSuccessName"></strong></h2>
+          <p id="edenSignupSuccessText"></p>
+          <button
+            id="edenSignupEdit"
+            class="vts-score-secondary eden-signup-secondary"
+            type="button"
+          >
+            Change my signup
+          </button>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="js/eden-signup.js?v=20261216_062445"></script>
+  </body>
+</html>

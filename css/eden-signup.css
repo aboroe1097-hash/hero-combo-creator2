@@ -1,0 +1,173 @@
+/* eden-signup.html: the short Eden signup. It reuses the VtsScore card, step
+   and field styles (css/vts-score.css); these rules only add the hour rows,
+   the 24-hour preview strip and the small helper buttons. Phone first. */
+
+.eden-signup-note {
+  margin-top: 12px !important;
+  padding: 10px 12px;
+  border-left: 3px solid var(--vts-accent);
+  border-radius: 0 10px 10px 0;
+  background: rgb(34 211 238 / 8%);
+  font-size: 0.9rem;
+}
+
+.eden-signup-note a {
+  color: var(--vts-accent);
+  font-weight: 800;
+}
+
+.eden-signup-card h2 {
+  font-size: 1.15rem;
+}
+
+.eden-signup-optional {
+  margin-top: 14px !important;
+}
+
+.eden-signup-optional small {
+  color: var(--vts-subtle);
+  font-weight: 600;
+}
+
+.eden-signup-page input[aria-invalid='true'] {
+  border-color: #f87171 !important;
+}
+
+.eden-signup-allday {
+  margin-top: 0 !important;
+}
+
+.eden-signup-windows {
+  display: grid;
+  gap: 10px;
+}
+
+.eden-signup-window {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px;
+  align-items: end;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--vts-border);
+  border-radius: 14px;
+  background: var(--vts-surface-soft);
+}
+
+.eden-signup-window label {
+  margin: 0 !important;
+}
+
+.eden-signup-window label > span {
+  margin-bottom: 5px !important;
+  color: var(--vts-subtle);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.eden-signup-window select {
+  padding: 0 10px !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.eden-signup-page .eden-signup-remove {
+  width: 44px;
+  min-height: 50px;
+  padding: 0;
+  border: 1px solid var(--vts-border-strong) !important;
+  background: transparent !important;
+  color: var(--vts-muted) !important;
+  box-shadow: none !important;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.eden-signup-page .eden-signup-secondary {
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 0 16px;
+  border: 1px solid var(--vts-accent) !important;
+  background: transparent !important;
+  color: var(--vts-accent) !important;
+  box-shadow: none !important;
+}
+
+.eden-signup-hint {
+  display: block;
+  margin-top: 6px;
+  color: var(--vts-subtle);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.eden-signup-preview {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3px;
+  margin-top: 16px;
+}
+
+.eden-signup-preview span {
+  display: grid;
+  min-height: 26px;
+  place-items: center;
+  border-radius: 6px;
+  background: rgb(148 163 184 / 12%);
+  color: var(--vts-subtle);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.eden-signup-preview span.is-on {
+  background: linear-gradient(135deg, var(--vts-accent), var(--vts-accent-strong));
+  color: var(--vts-accent-text);
+}
+
+.eden-signup-error {
+  margin: 18px 0 0 !important;
+  padding: 12px 14px;
+  border: 1px solid rgb(248 113 113 / 45%);
+  border-radius: 12px;
+  background: rgb(248 113 113 / 10%);
+  color: #fecaca !important;
+  font-weight: 700;
+}
+
+:root[data-theme='light'] .eden-signup-error {
+  color: #991b1b !important;
+}
+
+@media (min-width: 641px) {
+  .eden-signup-preview {
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .eden-signup-page .vts-score-shell {
+    width: calc(100% - 20px);
+    padding-top: 12px;
+  }
+
+  .eden-signup-page .vts-score-hero,
+  .eden-signup-page .vts-score-card {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+
+  .eden-signup-page .vts-score-step {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .eden-signup-page .vts-score-step__number {
+    width: 30px;
+    height: 30px;
+    font-size: 0.85rem;
+  }
+
+  .eden-signup-grid {
+    grid-template-columns: 1fr !important;
+  }
+}

@@ -24,6 +24,8 @@ const entryHtmlFiles = [
   // list, which is why its asset stamps had drifted to 14.3.5 while the app
   // shipped 16.x, and why its CSP had no inline-script hashes.
   'vtsscore.html',
+  // The Eden-only signup for every alliance (see vite.config.js).
+  'eden-signup.html',
   'downloads.html',
   // Short-link redirect pages: only their CSP hashes matter here (2026-11-27
   // audit, L2); they reference no stamped assets.
@@ -54,6 +56,7 @@ const baseAppShellFiles = [
   // Every entry page is in the shell so a navigation to it resolves offline;
   // VtsScore joins them now that it carries the member registration.
   '/vtsscore.html',
+  '/eden-signup.html',
 ];
 
 function makeBuildVersion() {
