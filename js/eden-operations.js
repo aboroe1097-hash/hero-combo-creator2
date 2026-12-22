@@ -721,6 +721,15 @@ function render() {
     ${renderMoreTools()}
     ${renderSources()}
   </div>`;
+  // The planner tabs scroll sideways on a phone, and a redraw starts them at
+  // the left again: bring the chosen one back into the row.
+  const nav = mount.querySelector('.eden-ops-tool-nav');
+  const chosen = nav?.querySelector('.active');
+  if (chosen && nav.scrollWidth > nav.clientWidth) {
+    const navBox = nav.getBoundingClientRect();
+    const box = chosen.getBoundingClientRect();
+    nav.scrollLeft += box.left + box.width / 2 - (navBox.left + navBox.width / 2);
+  }
   if (refocus) mount.querySelector(refocus)?.focus({ preventScroll: true });
 }
 

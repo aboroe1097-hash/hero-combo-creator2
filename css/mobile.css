@@ -3682,7 +3682,6 @@ body[data-active-tab='loyalty'] .bug-report-fab {
   font-size: 0.78rem !important;
   font-weight: 700 !important;
   border-radius: 8px !important;
-  white-space: nowrap !important;
 }
 
 .loyalty-inputs {

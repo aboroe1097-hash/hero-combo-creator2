@@ -4,7 +4,7 @@ This is the release history, newest first. Entries describe their release-time b
 
 ## 17.0.12 - 2026-12-22
 
-- Eden Hub, Operations Lab: the page has its design back. Its stylesheet was never part of the published site, so everyone saw plain text and grey buttons. It now ships with the page itself.
+- Eden Hub, Operations Lab: the page has its design back. Its stylesheet was never part of the published site, so everyone saw plain text and grey buttons. It now ships with the page itself. On a phone the chosen planner tab stays in view.
 - Eden Hub, Eden Loyalty: numbers are no longer cut off, labels no longer break in the middle of a word or touch their boxes, and the pictures are full size, with each production source right under its own picture. The layout follows the room it has, so it fits a phone, a tablet, a computer and a phone browser with "Desktop site" turned on.
 - Eden Loyalty: every preset button is visible without scrolling, and the live summary boxes lose their empty space. The h, m and s beside the time boxes now follow the chosen language.
 - Phones: the bottom bar shows both lines of "Heroes & Combos Hub" and "Research & Towers Hub" in full.

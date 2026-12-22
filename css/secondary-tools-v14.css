@@ -602,11 +602,10 @@
 }
 .loyalty-level-row,
 .loyalty-source-tile {
-  padding: 0.5rem 0.4rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: center;
+  min-width: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
 }
 .loyalty-level-row {
   display: grid;
@@ -617,7 +616,6 @@
   padding: 0.3rem 0.35rem 0.3rem 0.6rem;
   text-align: start;
 }
-
 .loyalty-level-label,
 .loyalty-field-label,
 .loyalty-source-label {
@@ -628,16 +626,23 @@
   letter-spacing: 0.02em;
   overflow-wrap: break-word;
 }
+/* The pictures always run left to right, so the boxes under them do too, also
+   in Arabic: Source 1 has to stay under the first plot. */
 .loyalty-source-grid {
+  direction: ltr;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.45rem;
 }
+.loyalty-source-label {
+  unicode-bidi: plaintext;
+}
 .loyalty-source-tile {
-  padding: 0.55rem;
+  padding: 0.5rem 0.4rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  text-align: center;
 }
 .loyalty-source-label {
   font-size: 0.72rem;
