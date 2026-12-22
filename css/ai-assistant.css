@@ -9,6 +9,7 @@
   --ai-surface: #121e31;
   --ai-surface-raised: #1a2940;
   --ai-hairline: rgba(206, 221, 238, 0.15);
+  --ai-outline: rgba(206, 221, 238, 0.42);
   --ai-text: #f3f5f8;
   --ai-text-dim: #a7b6c8;
   --ai-accent: #f3bf5c;
@@ -20,6 +21,7 @@
   --ai-danger: #ff9187;
   --ai-warn: #f5c451;
   --ai-radius: 14px;
+  color-scheme: dark;
 }
 
 [data-theme='light'] .ai-assistant,
@@ -28,6 +30,7 @@
   --ai-surface: #ffffff;
   --ai-surface-raised: #f4f7fb;
   --ai-hairline: rgba(24, 46, 72, 0.17);
+  --ai-outline: rgba(24, 46, 72, 0.55);
   --ai-text: #17283a;
   --ai-text-dim: #526478;
   --ai-accent: #8a5a10;
@@ -37,7 +40,8 @@
   --ai-ice: #22698f;
   --ai-violet: #6b4aa3;
   --ai-danger: #b3261e;
-  --ai-warn: #97650a;
+  --ai-warn: #8f5f08;
+  color-scheme: light;
 }
 
 .ai-assistant {
@@ -163,10 +167,12 @@
   height: 21px;
 }
 
-.ai-tool-button:hover {
-  color: var(--ai-text);
-  border-color: var(--ai-hairline);
-  background: var(--ai-surface);
+@media (hover: hover) {
+  .ai-tool-button:hover {
+    color: var(--ai-text);
+    border-color: var(--ai-hairline);
+    background: var(--ai-surface);
+  }
 }
 
 /* -- The mark: a bird that is also a castle tower (js/assistant-mark.js) -- */
@@ -224,7 +230,7 @@
 .ai-button {
   min-height: 44px;
   padding: 0 1rem;
-  border: 1px solid var(--ai-hairline);
+  border: 1px solid var(--ai-outline);
   border-radius: 12px;
   background: var(--ai-surface-raised);
   color: var(--ai-text);
@@ -234,8 +240,10 @@
   cursor: pointer;
 }
 
-.ai-button:hover {
-  border-color: var(--ai-accent);
+@media (hover: hover) {
+  .ai-button:hover {
+    border-color: var(--ai-accent);
+  }
 }
 
 .ai-button--quiet {
@@ -248,8 +256,10 @@
   background: var(--ai-accent);
 }
 
-.ai-button--primary:hover {
-  background: var(--ai-accent-strong);
+@media (hover: hover) {
+  .ai-button--primary:hover {
+    background: var(--ai-accent-strong);
+  }
 }
 
 /* -- Banners -- */
@@ -368,7 +378,7 @@
 .ai-mode {
   min-height: 44px;
   padding: 0 0.95rem;
-  border: 1px solid var(--ai-hairline);
+  border: 1px solid var(--ai-outline);
   border-radius: 999px;
   background: transparent;
   color: var(--ai-text);
@@ -378,8 +388,10 @@
   cursor: pointer;
 }
 
-.ai-mode:hover {
-  border-color: var(--ai-accent);
+@media (hover: hover) {
+  .ai-mode:hover {
+    border-color: var(--ai-accent);
+  }
 }
 
 .ai-mode[aria-pressed='true'] {
@@ -434,8 +446,10 @@
   transform: rotate(-45deg);
 }
 
-.ai-suggestion:hover {
-  color: var(--ai-accent);
+@media (hover: hover) {
+  .ai-suggestion:hover {
+    color: var(--ai-accent);
+  }
 }
 
 .ai-suggestion:disabled {
@@ -664,6 +678,8 @@
 }
 
 .ai-lineup-side {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   padding: 0.7rem;
   border: 1px solid var(--ai-hairline);
@@ -722,6 +738,7 @@
 
 .ai-lineup-hero {
   display: grid;
+  justify-items: start;
   min-width: 0;
   line-height: 1.25;
 }
@@ -748,9 +765,19 @@
   line-height: 1.4;
 }
 
-/* -- How solid the facts are, then which page they came from -- */
-.ai-trust,
-.ai-sources {
+.ai-lineup .ai-answer-action {
+  width: 100%;
+  margin-block-start: auto;
+  padding-inline: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.ai-lineup-rank + .ai-answer-action {
+  margin-block-start: 0.6rem;
+}
+
+/* -- One line: how solid the facts are, then where on the site they came from -- */
+.ai-trust {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -758,9 +785,6 @@
   color: var(--ai-text-dim);
   font-size: 0.78rem;
   line-height: 1.4;
-}
-
-.ai-trust {
   padding-block-start: 0.65rem;
   border-block-start: 1px solid var(--ai-hairline);
 }
@@ -807,14 +831,6 @@
   border-radius: 50%;
 }
 
-.ai-sources {
-  margin-block-start: -0.25rem;
-}
-
-.ai-source-chip {
-  color: var(--ai-text-dim);
-}
-
 /* -- What to do next -- */
 .ai-message-actions {
   display: flex;
@@ -835,8 +851,10 @@
   cursor: pointer;
 }
 
-.ai-answer-action:hover {
-  background: var(--ai-accent-soft);
+@media (hover: hover) {
+  .ai-answer-action:hover {
+    background: var(--ai-accent-soft);
+  }
 }
 
 .ai-followups {
@@ -849,7 +867,7 @@
   min-height: 44px;
   max-width: 100%;
   padding: 0.45rem 0.9rem;
-  border: 0;
+  border: 1px solid var(--ai-outline);
   border-radius: 14px;
   background: var(--ai-surface);
   color: var(--ai-text);
@@ -860,13 +878,10 @@
   cursor: pointer;
 }
 
-[data-theme='light'] .ai-followup {
-  background: #ffffff;
-  box-shadow: inset 0 0 0 1px var(--ai-hairline);
-}
-
-.ai-followup:hover {
-  color: var(--ai-accent);
+@media (hover: hover) {
+  .ai-followup:hover {
+    color: var(--ai-accent);
+  }
 }
 
 .ai-message-toolbar {
@@ -881,29 +896,44 @@
   color: var(--ai-text-dim);
   font: inherit;
   font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--ai-outline);
+  text-underline-offset: 0.25em;
   cursor: pointer;
 }
 
-.ai-message-copy:hover {
-  color: var(--ai-text);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+@media (hover: hover) {
+  .ai-message-copy:hover {
+    color: var(--ai-text);
+  }
 }
 
 .ai-jump-latest {
   position: sticky;
   bottom: 0.5rem;
-  align-self: center;
-  min-height: 44px;
-  padding: 0.4rem 1rem;
-  border: 1px solid var(--ai-hairline);
-  border-radius: 999px;
+  display: grid;
+  flex: 0 0 44px;
+  align-self: flex-end;
+  width: 44px;
+  height: 44px;
+  margin-inline-end: 0.35rem;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--ai-outline);
+  border-radius: 50%;
   background: var(--ai-surface-raised);
   color: var(--ai-text);
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 600;
   cursor: pointer;
+}
+
+.ai-jump-latest.hidden {
+  display: none;
+}
+
+.ai-jump-latest svg {
+  width: 20px;
+  height: 20px;
 }
 
 /* -- Composer -- */
@@ -919,14 +949,14 @@
   align-items: flex-end;
   gap: 0.35rem;
   padding: 0.35rem;
-  border: 1px solid var(--ai-hairline);
+  border: 1px solid var(--ai-outline);
   border-radius: 22px;
   background: var(--ai-surface);
 }
 
 .ai-composer:focus-within {
   border-color: var(--ai-accent);
-  box-shadow: 0 0 0 1px var(--ai-accent);
+  box-shadow: inset 0 0 0 1px var(--ai-accent);
 }
 
 .ai-composer textarea {
@@ -993,9 +1023,11 @@
   fill: currentcolor;
 }
 
-.ai-send-button:hover,
-.ai-stop-button:hover {
-  background: var(--ai-accent-strong);
+@media (hover: hover) {
+  .ai-send-button:hover,
+  .ai-stop-button:hover {
+    background: var(--ai-accent-strong);
+  }
 }
 
 .ai-send-button:disabled {
@@ -1077,7 +1109,7 @@
   flex: 0 0 auto;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--ai-hairline);
+  border: 1px solid var(--ai-outline);
   border-radius: 12px;
   background: transparent;
   color: var(--ai-text);
@@ -1148,8 +1180,15 @@
 }
 
 .ai-consent-option--unavailable {
-  opacity: 0.6;
   cursor: not-allowed;
+}
+
+.ai-consent-option--unavailable strong {
+  color: var(--ai-text-dim);
+}
+
+.ai-consent-option .ai-consent-missing {
+  color: var(--ai-warn);
 }
 
 .ai-dialog-actions {
@@ -1219,6 +1258,7 @@
 
 .ai-drawer__close,
 [data-theme='light'] .ai-drawer__close {
+  inset-block-start: calc(max(1rem, env(safe-area-inset-top)) + 0.3rem);
   border-radius: 12px;
   color: var(--ai-text-dim);
 }
@@ -1251,7 +1291,7 @@
   }
 
   .ai-drawer__close {
-    inset-block-start: max(0.5rem, env(safe-area-inset-top));
+    inset-block-start: calc(max(0.6rem, env(safe-area-inset-top)) + 0.1rem);
     inset-inline-end: 0.5rem;
   }
 
@@ -1297,21 +1337,6 @@
 
   .ai-message-copy {
     min-height: 44px;
-  }
-
-  .ai-source-chip {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-
-  /* The names sit on one finger-tall line that slides sideways when it is long. */
-  .ai-sources {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    margin-block: -0.5rem;
-    white-space: nowrap;
-    scrollbar-width: none;
   }
 
   .ai-lineup {
@@ -1373,6 +1398,13 @@
   .ai-lineup-compare > div[aria-hidden='true'] {
     justify-self: center;
     transform: rotate(90deg);
+  }
+}
+
+/* A short phone keeps the starter questions and gives up the drawing. */
+@media (max-width: 620px) and (max-height: 720px) {
+  .aide-mark--hero {
+    display: none;
   }
 }
 

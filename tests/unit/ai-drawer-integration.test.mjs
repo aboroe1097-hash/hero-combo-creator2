@@ -254,10 +254,8 @@ test('the chat pins the version badge and phone tap-target fixes', () => {
     assistantCss,
     /@media \(max-width: 620px\)\s*\{[\s\S]*?\.ai-message-copy\s*\{[^}]*?min-height: 44px/
   );
-  assert.match(
-    assistantCss,
-    /@media \(max-width: 620px\)\s*\{[\s\S]*?\.ai-source-chip\s*\{[^}]*?display: inline-flex[^}]*?align-items: center[^}]*?min-height: 44px/
-  );
+  assert.match(assistantCss, /\.ai-followup \{[^}]*?min-height: 44px/);
+  assert.match(assistantCss, /\.ai-answer-action \{[^}]*?min-height: 44px/);
 });
 
 test('legacy Bug and Data floating pills are no longer initialized', () => {

@@ -33,6 +33,7 @@ import {
   deriveEvidence,
   deriveLineupCard,
   loadHeroPortraits,
+  textDirection,
 } from './ai/answer-view.js';
 import { createAssistantMark } from './assistant-mark.js';
 import {
@@ -49,7 +50,6 @@ const FALLBACKS = Object.freeze({
   'ai.copied': 'Copied',
   'ai.copyAnswer': 'Copy answer',
   'ai.answerCopied': 'Answer copied',
-  'ai.usedAppData': 'Used App Data',
   'ai.generalMode': 'General advice only',
   'ai.personalMode': 'Using selected saved data',
   'ai.status.connecting': 'Connecting',
@@ -474,6 +474,15 @@ class AiAssistantController {
     }
     const nav = event.target.closest('[data-ai-nav]');
     if (nav) this.navigate(nav.dataset.aiNav);
+    const lineup = event.target.closest('[data-ai-lineup-side]');
+    if (lineup) {
+      const index = Number(lineup.closest('[data-message-index]')?.dataset.messageIndex);
+      const side = this.messages[index]?.lineupCard?.sides[Number(lineup.dataset.aiLineupSide)];
+      if (side) {
+        this.runMessageAction({ type: 'use-generator', heroes: side.rows.map((row) => row.hero) });
+      }
+      return;
+    }
     const action = event.target.closest('[data-ai-action-index]');
     if (action) {
       const messageIndex = Number(action.dataset.messageIndex);
@@ -878,7 +887,9 @@ class AiAssistantController {
                 candidate.type === action.type &&
                 candidate.tab === action.tab &&
                 candidate.href === action.href
-            ) === index
+            ) === index &&
+            // Each lineup on the card has its own button, so none is loaded by surprise.
+            !(message.lineupCard && action.type === 'use-generator')
         )
         .slice(0, 3);
       message.followups = ownFollowups.length
@@ -913,7 +924,7 @@ class AiAssistantController {
       this.activeStopCode = '';
       this.activeToolResults = [];
       this.updateComposerState();
-      this.elements.composer.focus({ preventScroll: true });
+      this.focusComposer();
     }
   }
 
@@ -1011,7 +1022,6 @@ class AiAssistantController {
     const item = document.createElement('li');
     item.className = `ai-message ai-message--${message.role}`;
     item.dataset.messageIndex = String(index);
-    item.dir = 'auto';
 
     const label = document.createElement('span');
     label.className = message.role === 'user' ? 'ai-message-label sr-only' : 'ai-message-label';
@@ -1022,6 +1032,7 @@ class AiAssistantController {
     const body = document.createElement('div');
     body.className = 'ai-message-body';
     const markdown = pending ? message.preview : message.text;
+    if (markdown) body.dir = textDirection(markdown);
     if (pending && !markdown) {
       body.classList.add('ai-message-body--pending');
       const typingLabel = document.createElement('span');
@@ -1044,10 +1055,9 @@ class AiAssistantController {
       item.append(createLineupCard(message.lineupCard, translate, message.portraits));
     }
     if (message.evidence?.length) {
-      item.append(createEvidence(message.evidence, translate, documentLanguage()));
-    }
-    if (message.sources?.length) {
-      item.append(this.createSources(message.sources, Boolean(message.evidence?.length)));
+      item.append(
+        createEvidence(message.evidence, message.sources || [], translate, documentLanguage())
+      );
     }
     if (message.actions?.length) item.append(this.createActions(message.actions, index));
     if (message.followups?.length) item.append(this.createFollowups(message.followups));
@@ -1086,23 +1096,6 @@ class AiAssistantController {
     if (this.userNearBottom) this.scrollToLatest();
   }
 
-  /** The pages behind an answer; the evidence line above already introduces them. */
-  createSources(sources, introduced = false) {
-    const section = document.createElement('div');
-    section.className = 'ai-sources';
-    const label = document.createElement('span');
-    label.className = introduced ? 'ai-sources-label sr-only' : 'ai-sources-label';
-    label.textContent = translate('ai.usedAppData', FALLBACKS['ai.usedAppData']);
-    section.append(label);
-    sources.forEach((source) => {
-      const chip = document.createElement('span');
-      chip.className = 'ai-source-chip';
-      chip.textContent = source.label;
-      section.append(chip);
-    });
-    return section;
-  }
-
   createActions(actions, messageIndex) {
     const group = document.createElement('div');
     group.className = 'ai-message-actions';
@@ -1126,6 +1119,7 @@ class AiAssistantController {
       button.type = 'button';
       button.className = 'ai-followup';
       button.textContent = followup;
+      button.dir = textDirection(followup);
       button.dataset.aiPrompt = followup;
       group.append(button);
     });
@@ -1154,17 +1148,29 @@ class AiAssistantController {
     return Array.from(new Set(followups)).slice(0, 3);
   }
 
+  /** The end of the chat, or the point where the last question reaches the top. */
+  latestScrollTop() {
+    const conversation = this.elements.conversation;
+    const end = conversation.scrollHeight - conversation.clientHeight;
+    const question = [...this.elements.transcript.querySelectorAll('.ai-message--user')].at(-1);
+    if (!question) return end;
+    const offset = question.getBoundingClientRect().top - conversation.getBoundingClientRect().top;
+    return Math.max(0, Math.min(end, conversation.scrollTop + offset - 8));
+  }
+
+  /**
+   * Follows a new answer only until its question reaches the top, so a finished answer
+   * is read from its first line. `force` (Jump to latest) goes to the very end.
+   */
   scrollToLatest(force = false) {
     if (!this.messages.length || (!this.tabVisible && !force)) return;
     const conversation = this.elements.conversation;
     const reduceMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    conversation.scrollTo?.({
-      top: conversation.scrollHeight,
-      behavior: force && !reduceMotion ? 'smooth' : 'auto',
-    });
-    if (!conversation.scrollTo) conversation.scrollTop = conversation.scrollHeight;
-    this.userNearBottom = true;
-    this.elements.jump.classList.add('hidden');
+    const top = force ? conversation.scrollHeight : this.latestScrollTop();
+    conversation.scrollTo?.({ top, behavior: force && !reduceMotion ? 'smooth' : 'auto' });
+    if (!conversation.scrollTo) conversation.scrollTop = top;
+    this.userNearBottom = force || isNearBottom(conversation);
+    this.elements.jump.classList.toggle('hidden', this.userNearBottom);
   }
 
   showError(code, retryAfter = null) {
@@ -1255,6 +1261,16 @@ class AiAssistantController {
           this.grants.has(category) ||
           (preselectPreferred && category === preferredCategory));
       option.classList.toggle('ai-consent-option--unavailable', !available);
+      let reason = option.querySelector('.ai-consent-missing');
+      if (available) reason?.remove();
+      else {
+        if (!reason) {
+          reason = document.createElement('small');
+          reason.className = 'ai-consent-missing';
+          option.querySelector('span').append(reason);
+        }
+        reason.textContent = translate('ai.consent.notSetUp', 'Not set up on this device');
+      }
     });
     this.elements.consentSetup.classList.toggle(
       'hidden',
@@ -1348,7 +1364,7 @@ class AiAssistantController {
     this.syncConsentUi();
     this.elements.mode.textContent = translate('ai.generalMode', FALLBACKS['ai.generalMode']);
     this.closeConfirm({ restoreFocus: false });
-    this.elements.composer.focus({ preventScroll: true });
+    this.focusComposer();
   }
 
   async runMessageAction(action) {
@@ -1443,7 +1459,9 @@ class AiAssistantController {
     });
   }
 
+  /** Only with a mouse or trackpad: on a phone, focus would raise the keyboard over the chat. */
   focusComposer() {
+    if (globalThis.matchMedia?.('(pointer: coarse)').matches) return;
     this.elements.composer?.focus({ preventScroll: true });
   }
 }

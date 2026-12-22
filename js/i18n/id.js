@@ -2053,7 +2053,6 @@ const id = {
   'ai.error.timeout': 'Asisten terlalu lama merespons. Silakan coba lagi.',
   'ai.error.provider': 'Rukh sementara tidak tersedia. Coba lagi nanti.',
   'ai.error.generic': 'Terjadi kesalahan. Silakan coba lagi.',
-  'ai.usedAppData': 'Data Aplikasi yang Digunakan',
   'ai.sources': 'Sumber',
   'ai.source.heroAtlas': 'Atlas Hero',
   'ai.source.comboRankings': 'Peringkat Combo',

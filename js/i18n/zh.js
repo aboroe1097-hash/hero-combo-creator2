@@ -1984,7 +1984,6 @@ const zh = {
   'ai.error.timeout': '助手响应超时，请重试。',
   'ai.error.provider': 'Rukh 暂时不可用，请稍后重试。',
   'ai.error.generic': '出现问题，请重试。',
-  'ai.usedAppData': '使用的应用数据',
   'ai.sources': '来源',
   'ai.source.heroAtlas': '英雄图鉴',
   'ai.source.comboRankings': '阵容排名',

@@ -2084,7 +2084,6 @@ const es = {
   'ai.error.timeout': 'El asistente tardó demasiado en responder. Vuelve a intentarlo.',
   'ai.error.provider': 'Rukh no está disponible temporalmente. Inténtalo más tarde.',
   'ai.error.generic': 'Algo salió mal. Inténtalo de nuevo.',
-  'ai.usedAppData': 'Datos de la aplicación usados',
   'ai.sources': 'Fuentes',
   'ai.source.heroAtlas': 'Atlas de héroes',
   'ai.source.comboRankings': 'Clasificación de combos',

@@ -2062,7 +2062,6 @@ const pt = {
   'ai.error.timeout': 'O assistente demorou demais para responder. Tente novamente.',
   'ai.error.provider': 'Rukh está temporariamente indisponível. Tente mais tarde.',
   'ai.error.generic': 'Algo deu errado. Tente novamente.',
-  'ai.usedAppData': 'Dados do aplicativo usados',
   'ai.sources': 'Fontes',
   'ai.source.heroAtlas': 'Atlas de Heróis',
   'ai.source.comboRankings': 'Ranking de Combos',

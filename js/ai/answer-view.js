@@ -133,7 +133,12 @@ function textElement(tag, className, text) {
   return element;
 }
 
-export function createEvidence(evidence, translate, language) {
+/** Which way to set a text: any Arabic or Hebrew letter wins, because hero names are Latin. */
+export function textDirection(text) {
+  return /[\u0590-\u08FF]/u.test(String(text || '')) ? 'rtl' : 'ltr';
+}
+
+export function createEvidence(evidence, sources, translate, language) {
   const group = document.createElement('div');
   group.className = 'ai-trust';
   group.append(textElement('span', 'ai-trust-label', translate('ai.trust.label', 'Based on')));
@@ -146,6 +151,9 @@ export function createEvidence(evidence, translate, language) {
     const badge = textElement('span', `ai-trust-badge ai-trust-badge--${kind}`, label);
     group.append(badge);
   }
+  for (const source of sources) {
+    group.append(textElement('span', 'ai-trust-source', source.label));
+  }
   return group;
 }
 
@@ -153,7 +161,7 @@ export function createLineupCard(card, translate, portraits = new Map()) {
   const figure = document.createElement('div');
   figure.className = 'ai-lineup';
   figure.dataset.sides = String(card.sides.length);
-  for (const entry of card.sides) {
+  card.sides.forEach((entry, sideIndex) => {
     const column = document.createElement('section');
     column.className = `ai-lineup-side${entry.label ? ` ai-lineup-side--${entry.label}` : ''}`;
     if (entry.label) {
@@ -180,7 +188,7 @@ export function createLineupCard(card, translate, portraits = new Map()) {
       const name = textElement('strong', '', hero);
       name.dir = 'ltr';
       copy.append(rowLabel, name);
-      if (troop && troop !== 'All') copy.append(textElement('small', '', troop));
+      if (troop) copy.append(textElement('small', '', translate(`troop${troop}`, troop)));
       item.append(copy);
       list.append(item);
     }
@@ -199,8 +207,22 @@ export function createLineupCard(card, translate, portraits = new Map()) {
         )
       );
     }
+    if (entry.label !== 'enemy') {
+      const use = textElement(
+        'button',
+        'ai-answer-action',
+        translate('ai.action.useGenerator', 'Use in Generator')
+      );
+      use.type = 'button';
+      use.dataset.aiLineupSide = String(sideIndex);
+      use.setAttribute(
+        'aria-label',
+        `${use.textContent}: ${entry.rows.map((row) => row.hero).join(', ')}`
+      );
+      column.append(use);
+    }
     figure.append(column);
-  }
+  });
   return figure;
 }
 

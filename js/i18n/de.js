@@ -2227,7 +2227,6 @@ const de = {
   'ai.error.timeout': 'Der Assistent hat zu lange gebraucht. Bitte versuche es erneut.',
   'ai.error.provider': 'Rukh ist vorübergehend nicht verfügbar. Versuche es später erneut.',
   'ai.error.generic': 'Etwas ist schiefgegangen. Bitte versuche es erneut.',
-  'ai.usedAppData': 'Verwendete App-Daten',
   'ai.sources': 'Quellen',
   'ai.source.heroAtlas': 'Heldenatlas',
   'ai.source.comboRankings': 'Kombo-Ranglisten',

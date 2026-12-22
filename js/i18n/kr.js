@@ -2025,7 +2025,6 @@ const kr = {
   'ai.error.timeout': '응답 시간이 너무 길었습니다. 다시 시도하세요.',
   'ai.error.provider': 'Rukh를 일시적으로 사용할 수 없습니다. 나중에 다시 시도하세요.',
   'ai.error.generic': '문제가 발생했습니다. 다시 시도하세요.',
-  'ai.usedAppData': '사용된 앱 데이터',
   'ai.sources': '출처',
   'ai.source.heroAtlas': '영웅 도감',
   'ai.source.comboRankings': '조합 순위',

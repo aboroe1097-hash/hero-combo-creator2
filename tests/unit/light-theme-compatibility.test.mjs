@@ -174,8 +174,9 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 12402 since 17.0.2: the first-visit appearance pointer measures 12398.0 KiB.
   // 12423 since 17.0.4: the Motion and Ola interface polish measures 12419.4 KiB.
   // 12430 since 17.0.6: the hero-level counter rules and their strings measure 12426.2 KiB.
+  // 12546 since 17.0.12: the assistant's lazy look-ups and knowledge measure 12541.2 KiB.
   // 12454 since 17.0.11: the Eden-only signup page and its admin card measure 12449.8 KiB.
-  assert.match(sizeCheck, /totalJsBytes: 12454 \* 1024/);
+  assert.match(sizeCheck, /totalJsBytes: 12546 \* 1024/);
   // 427 since 16.5.0 Phase 0: removing the unconsumed .u-* utilities from
   // atmosphere.css and four dead compatibility tokens from _tokens.css measured
   // 431,155 -> 428,135 bytes, so the ceiling drops by the verified reclaim.
@@ -199,8 +200,9 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 34395 since 17.0.4: the interface polish adds 22.7 KiB over 17.0.2.
   // 34410 since 17.0.6: the counter rules measure 34,405.8 KiB in CI.
   // 34426 since 17.0.7: the phone layout pass adds about 16 KiB.
+  // 34557 since 17.0.12: the assistant's lazy chunks measure 34551.5 KiB.
   // 34468 since 17.0.11: the Eden signup page measures 34464.5 KiB.
-  assert.match(sizeCheck, /totalDeployBytes: 34468 \* 1024/);
+  assert.match(sizeCheck, /totalDeployBytes: 34557 \* 1024/);
   // 736 since the 2027 signup revival: sharing js/all-star-boh-model.js between
   // the member route, the admin dashboard and the AI public-data adapter emits
   // two chunks no single route owned before (measured 733 files, three spare).
@@ -218,7 +220,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 17.0.4 adds the lazy interface-polish chunk (911).
   // 17.0.7 adds the phone-only stylesheet (912).
   // 17.0.11 adds the Eden signup page's five files (917).
-  assert.match(sizeCheck, /deployFileCount: 917/);
+  // 17.0.12 adds the assistant's lazy chunks and its mark (932).
+  assert.match(sizeCheck, /deployFileCount: 932/);
   // 16.7.12: the six standalone pages load the Panelo layer and its page rules.
   assert.match(sizeCheck, /'profile\.html': \{ desktop: 68 \* 1024, mobile: 68 \* 1024 \}/);
   assert.match(sizeCheck, /'arcade\.html': \{ desktop: 491 \* 1024, mobile: 587 \* 1024 \}/);

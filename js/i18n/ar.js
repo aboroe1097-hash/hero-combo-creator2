@@ -2016,7 +2016,6 @@ const ar = {
   'ai.error.timeout': 'استغرق المساعد وقتًا طويلًا للرد. أعد المحاولة.',
   'ai.error.provider': 'Rukh غير متاح مؤقتًا. حاول مرة أخرى لاحقًا.',
   'ai.error.generic': 'حدث خطأ ما. حاول مرة أخرى.',
-  'ai.usedAppData': 'بيانات التطبيق المستخدمة',
   'ai.sources': 'المصادر',
   'ai.source.heroAtlas': 'دليل الأبطال',
   'ai.source.comboRankings': 'تصنيفات التشكيلات',

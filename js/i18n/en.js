@@ -2458,7 +2458,6 @@ const en = {
   'ai.error.timeout': 'The assistant took too long to respond. Please retry.',
   'ai.error.provider': 'Rukh is temporarily unavailable. Please try again later.',
   'ai.error.generic': 'Something went wrong. Please try again.',
-  'ai.usedAppData': 'Used App Data',
   'ai.sources': 'Sources',
   'ai.source.heroAtlas': 'Hero Atlas',
   'ai.source.comboRankings': 'Combo Rankings',

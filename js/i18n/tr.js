@@ -2041,7 +2041,6 @@ const tr = {
   'ai.error.timeout': 'Asistanın yanıtı çok uzun sürdü. Lütfen yeniden deneyin.',
   'ai.error.provider': 'Rukh geçici olarak kullanılamıyor. Daha sonra yeniden deneyin.',
   'ai.error.generic': 'Bir sorun oluştu. Lütfen yeniden deneyin.',
-  'ai.usedAppData': 'Kullanılan Uygulama Verileri',
   'ai.sources': 'Kaynaklar',
   'ai.source.heroAtlas': 'Kahraman Atlası',
   'ai.source.comboRankings': 'Kombo Sıralamaları',

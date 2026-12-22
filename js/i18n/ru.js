@@ -2049,7 +2049,6 @@ const ru = {
   'ai.error.timeout': 'Помощник не успел ответить. Повторите попытку.',
   'ai.error.provider': 'Rukh временно недоступен. Попробуйте позже.',
   'ai.error.generic': 'Что-то пошло не так. Попробуйте снова.',
-  'ai.usedAppData': 'Использованные данные приложения',
   'ai.sources': 'Источники',
   'ai.source.heroAtlas': 'Атлас героев',
   'ai.source.comboRankings': 'Рейтинг комбинаций',

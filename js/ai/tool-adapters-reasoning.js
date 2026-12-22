@@ -163,7 +163,12 @@ export async function analyzeLineupAdapter(rawArguments, context = {}) {
     const enemy = resolveLineup(args.enemyHeroes, 'enemyHeroes', resolveHero);
     const enemyTroops = resolveTroops(args.enemyTroops, enemy, 'enemyTroops', combos);
     warnings.push(...enemyTroops.notes);
-    data.enemy = { heroes: enemy };
+    data.enemy = {
+      heroes: enemy,
+      troops: Object.fromEntries(
+        enemy.map((hero) => [hero, enemyTroops.picks?.[hero] || combos.heroTroopType(hero)])
+      ),
+    };
     data.versusEnemy = engine.compareMatchup(heroes, enemy, {
       troops: own.picks,
       enemyTroops: enemyTroops.picks,
