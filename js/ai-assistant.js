@@ -50,7 +50,7 @@ const FALLBACKS = Object.freeze({
   'ai.status.comparingHeroes': 'Comparing selected heroes',
   'ai.status.writing': 'Writing answer',
   'ai.status.generating': 'Generating answer',
-  'ai.status.veloThinking': 'Velo is warming up a tiny fire…',
+  'ai.status.veloThinking': 'Rukh is warming up a tiny fire…',
   'ai.status.answerReady': 'Answer ready',
   'ai.status.stopped': 'Stopped',
   'ai.status.onlineRestored': 'Connection restored',
@@ -64,7 +64,7 @@ const FALLBACKS = Object.freeze({
   'ai.error.globalBudget': 'The shared AI budget is currently paused. Please try again later.',
   'ai.error.oversizedInput': 'This request is too large. Shorten it and try again.',
   'ai.error.malformedTool': 'The assistant requested app data in an unsupported format.',
-  'ai.error.safety': 'Velo could not answer that safely. Try rephrasing the request.',
+  'ai.error.safety': 'Rukh could not answer that safely. Try rephrasing the request.',
   'ai.error.interrupted': 'The response was stopped before it finished.',
   'ai.error.timeout': 'The AI service took too long to respond.',
   'ai.error.provider': 'The AI provider is temporarily unavailable.',
@@ -127,7 +127,7 @@ let activeController = null;
 let veloCopy = null;
 let veloCopyPromise = null;
 
-/** Velo's lazy locale pack; the drawer's first bytes never include it. */
+/** Rukh's lazy locale pack; the drawer's first bytes never include it. */
 function loadVeloCopy() {
   if (!veloCopyPromise) {
     veloCopyPromise = import('./i18n/velo-copy.js')
@@ -147,7 +147,7 @@ function loadVeloCopy() {
 
 function translate(key, fallback = FALLBACKS[key] || key, variables = {}) {
   const dictionary = translations[currentLanguage] || translations.en || {};
-  // Velo's own pack (js/i18n/velo-copy.js) wins for its locale, so Croatian
+  // Rukh's own pack (js/i18n/velo-copy.js) wins for its locale, so Croatian
   // gets its reviewed labels instead of the catalog's English fallback. The
   // pack loads after the drawer opens (loadVeloCopy); until then the catalog
   // and the English fallbacks answer.
@@ -800,7 +800,7 @@ class AiAssistantController {
       }
 
       const message = this.messages[assistantIndex];
-      // Velo may end with a [[next: …]] line of its own follow-up questions;
+      // Rukh may end with a [[next: …]] line of its own follow-up questions;
       // it never reaches the transcript, the copy button or the history.
       const { text: answerText, followups: veloFollowups } = splitVeloFollowups(bufferedText);
       message.text = answerText;
@@ -929,7 +929,7 @@ class AiAssistantController {
     const label = document.createElement('span');
     label.className = 'ai-message-label';
     label.textContent =
-      message.role === 'user' ? translate('ai.you', 'You') : translate('ai.assistantLabel', 'Velo');
+      message.role === 'user' ? translate('ai.you', 'You') : translate('ai.assistantLabel', 'Rukh');
     if (message.role === 'assistant') label.prepend(createVeloMascot('message'));
     const pending = message.role === 'assistant' && message.pending === true;
     const body = document.createElement('div');

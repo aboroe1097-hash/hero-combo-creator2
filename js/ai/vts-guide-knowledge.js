@@ -228,7 +228,7 @@ const entries = [
       'Master Warfare was targeted at roughly 70% or higher, with the extra demolition technology maxed for Eden structure work.',
       'Master City Defense was held near 42-44%; the guide advised against unlocking the fifth defensive legion at that stage.',
       'Advanced Soldier Training was capped near 65% because of its cost and the expected limited use of enhanced troops in Eden.',
-      'The original node-path image was not supplied, so Velo must not invent the missing layout. Use the current Research catalog and saved progress for exact node advice.',
+      'The original node-path image was not supplied, so Rukh must not invent the missing layout. Use the current Research catalog and saved progress for exact node advice.',
     ],
     tags: [
       'research',
@@ -292,7 +292,7 @@ const entries = [
       'For a 10-million-troop example, the guide suggested approximately 40% Cavalry, 40% Archers, and 20% Footmen.',
       'It advised shifting much of the next Research investment toward Archers, Footmen, or general buffs unless a Caesar or Immortal plan justified a different focus.',
       'Its spender-oriented Imperial priority was Ramses II, then Caesar, then King Arthur. Treat that order as dated strategy opinion, not a permanent power ranking.',
-      'The formation shown in the original photo was not supplied, so Velo must not identify or reconstruct it.',
+      'The formation shown in the original photo was not supplied, so Rukh must not identify or reconstruct it.',
     ],
     tags: [
       'dragon master',
@@ -383,7 +383,7 @@ const entries = [
     guidance: [
       'Concentrate limited talent resources where they improve fighting instead of distributing them evenly by default.',
       'Explorer was the line the source advised ignoring for this combat-first objective.',
-      'The other two talent names and the exact upgrade path appeared only in a missing photo, so Velo must not invent them.',
+      'The other two talent names and the exact upgrade path appeared only in a missing photo, so Rukh must not invent them.',
       "Confirm the current talent descriptions and the player's objective before applying this old combat-first recommendation.",
     ],
     tags: [
@@ -551,7 +551,7 @@ const entries = [
     summary:
       'An S1 leveling method paired two heroes being trained with an unidentified Blue support hero whose source note reported 50% more experience from monster attacks.',
     guidance: [
-      'The supporting hero was shown only in a missing photo, so Velo must not guess or name that hero.',
+      'The supporting hero was shown only in a missing photo, so Rukh must not guess or name that hero.',
       'The source instructed players to attack level 15 monsters with the leveling formation.',
       'Rotate the same two leveling heroes plus the XP support hero between available legions to keep farming.',
       'Use Gathering Equipment for the marches; the source author specifically reported using an Orange gathering hat.',

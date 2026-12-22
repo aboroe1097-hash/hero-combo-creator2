@@ -1,7 +1,7 @@
 const LAUNCHER_COMPACT_KEY = 'vts_ai_launcher_compact';
 
 const launcherMarkup = `<div id="aiDrawerLauncherShell" class="ai-drawer-launcher-shell">
-  <button id="aiDrawerLauncher" class="ai-drawer-launcher" type="button" aria-controls="aiDrawer" aria-expanded="false" aria-label="Talk with Velo">
+  <button id="aiDrawerLauncher" class="ai-drawer-launcher" type="button" aria-controls="aiDrawer" aria-expanded="false" aria-label="Ask Rukh">
     <span class="velo-mascot velo-mascot--launcher" aria-hidden="true">
       <span class="velo-mascot__stage">
         <img class="velo-mascot__body" src="assets/velo/velo-body-160.webp" alt="" width="160" height="162" decoding="async" draggable="false" />
@@ -18,10 +18,10 @@ const launcherMarkup = `<div id="aiDrawerLauncherShell" class="ai-drawer-launche
     </span>
     <span class="ai-drawer-launcher__copy">
       <span class="ai-drawer-launcher__eyebrow">VTS Assistant</span>
-      <span class="ai-drawer-launcher__label">Talk with Velo</span>
+      <span class="ai-drawer-launcher__label">Ask Rukh</span>
     </span>
   </button>
-  <button id="aiDrawerLauncherCompact" class="ai-drawer-launcher__compact-toggle" type="button" aria-label="Collapse Velo launcher" aria-pressed="false">
+  <button id="aiDrawerLauncherCompact" class="ai-drawer-launcher__compact-toggle" type="button" aria-label="Collapse Rukh launcher" aria-pressed="false">
     <span aria-hidden="true">›</span>
   </button>
 </div>`;
@@ -54,8 +54,8 @@ function setCompact(compact, persist = false) {
   shell?.classList.toggle('is-compact', compact);
   compactButton?.setAttribute('aria-pressed', String(compact));
   const label = compact
-    ? translate('ai.launcherExpand', 'Expand Velo launcher')
-    : translate('ai.launcherCollapse', 'Collapse Velo launcher');
+    ? translate('ai.launcherExpand', 'Expand Rukh launcher')
+    : translate('ai.launcherCollapse', 'Collapse Rukh launcher');
   if (compactButton) {
     compactButton.setAttribute('aria-label', label);
     compactButton.title = label;
@@ -69,7 +69,7 @@ function setCompact(compact, persist = false) {
 }
 
 function localizeLauncher() {
-  const label = translate('ai.nav', 'Talk with Velo');
+  const label = translate('ai.nav', 'Ask Rukh');
   const kicker = translate('ai.kicker', 'VTS Assistant');
   launcher?.setAttribute('aria-label', label);
   const copy = launcher?.querySelector('.ai-drawer-launcher__label');
@@ -107,7 +107,7 @@ launcher?.addEventListener('click', async () => {
     const module = await loadDrawer();
     await module.openAiDrawer();
   } catch (error) {
-    console.error('Velo drawer failed to load', error);
+    console.error('Rukh drawer failed to load', error);
   }
 });
 
