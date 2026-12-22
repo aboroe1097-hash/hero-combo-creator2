@@ -17,7 +17,8 @@ test('Eden Operations is a lazy, deep-linkable Eden Hub subtab', () => {
   assert.match(hub, /'operations'/);
   assert.match(hub, /async function loadOperations/);
   assert.match(hub, /import\('\.\/eden-operations\.js'\)/);
-  assert.match(hub, /eden-operations\.css/);
+  // Imported by its module, so the published build ships it with the page.
+  assert.match(app, /^import '\.\.\/css\/eden-operations\.css';/m);
   assert.match(app, /params\.set\('subtab', 'operations'\)/);
   assert.match(app, /params\.set\('tool', toolId\)/);
 });

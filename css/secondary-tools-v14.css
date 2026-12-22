@@ -417,10 +417,11 @@
 
 /* --- Eden Loyalty ----------------------------------------------------- */
 
-#loyaltySection {
-  padding: clamp(0.75rem, 1.7vw, 1.5rem);
-}
+/* The calculator lives inside a hub sub-tab whose width depends on the window
+   and on the summary column, so its layout follows its own width (container
+   queries), not the screen's. "Desktop site" on a phone lays out at ~980px. */
 .loyalty-root {
+  container: loyalty / inline-size;
   width: min(100%, 88rem);
   max-width: 88rem;
   min-width: 0;
@@ -493,14 +494,13 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  flex-wrap: wrap;
   min-width: 0;
   margin-bottom: var(--panel-gap);
   padding: 0.65rem 0.85rem;
-  overflow-x: auto;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-control);
   background: var(--panel-fill-quiet);
-  scrollbar-width: thin;
 }
 .loyalty-presets-label {
   flex: 0 0 auto;
@@ -561,10 +561,20 @@
 }
 .loyalty-media-row {
   display: grid;
-  grid-template-columns: minmax(7rem, 0.38fr) minmax(0, 1fr);
+  grid-template-columns: clamp(5.5rem, 34%, 10rem) minmax(0, 1fr);
   gap: 0.85rem;
   min-width: 0;
-  align-items: start;
+  align-items: stretch;
+}
+/* Each production picture shows three sources side by side: keep it whole and
+   put the three boxes under it, one per source. */
+.loyalty-media-row--compact {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+}
+.loyalty-camp-fields {
+  display: grid;
+  gap: 0.5rem;
 }
 .loyalty-camp-media,
 .loyalty-source-media,
@@ -575,32 +585,36 @@
 }
 .loyalty-panel-image {
   width: 100%;
-  height: 100%;
-  min-height: 7.5rem;
-  max-height: 11rem;
-  object-fit: cover;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-control);
   background: var(--surface-2);
 }
+.loyalty-panel-image--camp {
+  height: 100%;
+  max-height: 14.5rem;
+  object-fit: cover;
+  object-position: left center;
+}
 .loyalty-level-row,
 .loyalty-source-tile {
-  min-width: 0;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-control);
-  background: var(--surface-soft);
+  padding: 0.5rem 0.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
 }
 .loyalty-level-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 5rem;
+  grid-template-columns: minmax(0, 1fr) clamp(3.6rem, 32%, 5rem);
+  gap: 0.5rem;
   align-items: center;
   min-height: var(--tap-min);
-  padding: 0.35rem 0.6rem;
-  margin-bottom: 0.45rem;
+  padding: 0.3rem 0.35rem 0.3rem 0.6rem;
 }
-.loyalty-level-row:last-child {
-  margin-bottom: 0;
-}
+
 .loyalty-level-label,
 .loyalty-field-label,
 .loyalty-source-label {
@@ -608,7 +622,8 @@
   color: var(--text-secondary);
   font-size: 0.8rem;
   font-weight: 600;
-  overflow-wrap: anywhere;
+  letter-spacing: 0.02em;
+  overflow-wrap: break-word;
 }
 .loyalty-source-grid {
   display: grid;
@@ -630,42 +645,59 @@
 .loyalty-divider {
   height: 1px;
   background: var(--border-subtle);
-  margin: 0.75rem 0;
+  margin: 0;
 }
 
 .loyalty-feature-card {
-  display: grid;
-  grid-template-columns: minmax(6.5rem, 0.35fr) minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-control);
   background: var(--surface-soft);
   overflow: hidden;
-  margin-bottom: 0.6rem;
 }
-.loyalty-feature-card:last-child {
-  margin-bottom: 0;
+/* Saved Units has a small square picture, so it sits beside the field. */
+.loyalty-feature-card--amber {
+  flex-direction: row;
 }
+
 .loyalty-feature-media {
   min-width: 0;
-  padding: 0.75rem;
+  padding: 0.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-inline-end: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
   background: color-mix(in srgb, var(--loyalty-card-accent, var(--brand)) 8%, var(--surface-2));
 }
+.loyalty-feature-media--narrow {
+  flex: 0 0 6rem;
+  border-bottom: 0;
+  border-inline-end: 1px solid var(--border-subtle);
+}
 .loyalty-feature-image {
-  width: 100%;
-  height: 4.5rem;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 8.5rem;
   object-fit: contain;
 }
 .loyalty-feature-body {
+  flex: 1 1 auto;
   min-width: 0;
-  padding: 0.85rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  padding: 0.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(6.5rem, 9.5rem);
+  align-items: center;
+  gap: 0.6rem;
+  text-align: start;
+}
+.loyalty-feature-body--roomy {
+  grid-template-columns: minmax(0, 1fr);
+}
+.loyalty-field {
+  min-width: 0;
   text-align: start;
 }
 .loyalty-field-sub {
@@ -708,6 +740,9 @@
   font-variant-numeric: tabular-nums;
   box-sizing: border-box;
 }
+#loyaltySection .loyalty-input--tile {
+  padding-inline: 0.25rem;
+}
 #loyaltySection .loyalty-input--time {
   padding-right: 1.6rem;
 }
@@ -743,16 +778,18 @@
 }
 .loyalty-stat {
   min-width: 0;
-  min-height: 4.8rem;
   padding: 0.7rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  align-items: baseline;
+  gap: 0.3rem 0.45rem;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-control);
   background: var(--surface-soft);
 }
 .loyalty-stat-label {
+  grid-column: 1 / -1;
   color: var(--text-dim);
   font-size: 0.68rem;
   font-weight: 700;
@@ -790,6 +827,38 @@
 .loyalty-calc-btn:hover {
   filter: brightness(1.1);
   transform: translateY(-1px);
+}
+
+@container loyalty (max-width: 72rem) {
+  .loyalty-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .loyalty-aside {
+    order: -1;
+  }
+  .loyalty-sticky {
+    position: static;
+  }
+  .loyalty-sticky-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@container loyalty (max-width: 42rem) {
+  /* Label on its own line, then two buttons per row: nothing to scroll to. */
+  .loyalty-presets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .loyalty-presets-label {
+    grid-column: 1 / -1;
+  }
+  .loyalty-preset-btn {
+    min-width: 0;
+    white-space: normal;
+  }
+  .loyalty-sticky-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .loyalty-results {
@@ -1499,9 +1568,6 @@
   .strife-lane-grid {
     grid-template-columns: 1fr;
   }
-  .loyalty-layout {
-    grid-template-columns: minmax(0, 1fr) 17.5rem;
-  }
   .eden-control-deck {
     grid-template-columns: 1fr;
   }
@@ -1522,7 +1588,6 @@
 
 @media (max-width: 768px) {
   #strifeSection,
-  #loyaltySection,
   #edenMapSection {
     padding: 0.65rem !important;
   }
@@ -1670,14 +1735,14 @@
     font-size: clamp(1.25rem, 6vw, 1.55rem) !important;
   }
   .loyalty-desc {
-    font-size: 0.69rem !important;
+    font-size: 0.8rem !important;
     line-height: 1.4 !important;
   }
   .loyalty-eden-link-btn {
     width: auto !important;
     min-height: var(--tap-min) !important;
     padding: 0.5rem 0.6rem !important;
-    font-size: 0.62rem !important;
+    font-size: 0.8rem !important;
   }
   .loyalty-layout {
     display: flex !important;
@@ -1698,15 +1763,14 @@
     gap: 0.3rem !important;
   }
   .loyalty-stat {
-    min-height: 4.25rem !important;
-    padding: 0.4rem !important;
+    padding: 0.55rem !important;
   }
   .loyalty-stat-label {
-    font-size: 0.48rem !important;
+    font-size: 0.68rem !important;
     letter-spacing: 0 !important;
   }
   .loyalty-stat-value {
-    font-size: 0.72rem !important;
+    font-size: 1rem !important;
   }
   .loyalty-presets {
     margin-bottom: 0.5rem !important;
@@ -1716,7 +1780,7 @@
   .loyalty-preset-btn {
     min-height: var(--tap-min) !important;
     padding: 0.45rem 0.6rem !important;
-    font-size: 0.6rem !important;
+    font-size: 0.78rem !important;
   }
   .loyalty-inputs {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -1728,40 +1792,10 @@
   }
   .loyalty-panel-title {
     margin-bottom: 0.6rem !important;
-    font-size: 0.66rem !important;
-  }
-  .loyalty-media-row,
-  .loyalty-media-row--compact {
-    grid-template-columns: 5.35rem minmax(0, 1fr) !important;
-    gap: 0.5rem !important;
-  }
-  .loyalty-panel-image {
-    min-height: 5.75rem !important;
-    max-height: 7.75rem !important;
+    font-size: 0.8rem !important;
   }
   .loyalty-level-row {
     min-height: var(--tap-min) !important;
-  }
-  .loyalty-feature-card {
-    grid-template-columns: 5.1rem minmax(0, 1fr) !important;
-  }
-  .loyalty-feature-media,
-  .loyalty-feature-media--wide,
-  .loyalty-feature-media--narrow {
-    padding: 0.4rem !important;
-    border-right: 0 !important;
-    border-bottom: 0 !important;
-    border-inline-end: 1px solid var(--border-subtle) !important;
-  }
-  .loyalty-feature-image {
-    height: 4.6rem !important;
-    max-height: 4.6rem !important;
-  }
-  .loyalty-feature-body,
-  .loyalty-feature-body--wide,
-  .loyalty-feature-body--narrow {
-    padding: 0.55rem !important;
-    text-align: start !important;
   }
   #loyaltySection input,
   #loyaltySection select,
@@ -1994,7 +2028,6 @@
 
 @media (max-width: 390px) {
   #strifeSection,
-  #loyaltySection,
   #edenMapSection {
     padding-inline: 0.5rem !important;
   }
@@ -2004,16 +2037,6 @@
   .strife-hero-frame {
     width: 3.1rem !important;
     height: 3.1rem !important;
-  }
-  .loyalty-media-row,
-  .loyalty-media-row--compact {
-    grid-template-columns: 4.7rem minmax(0, 1fr) !important;
-  }
-  .loyalty-source-grid {
-    gap: 0.25rem !important;
-  }
-  .loyalty-feature-card {
-    grid-template-columns: 4.7rem minmax(0, 1fr) !important;
   }
   .eden-page-desc,
   .eden-map-header > div:first-child p {

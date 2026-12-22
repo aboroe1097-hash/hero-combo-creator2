@@ -504,13 +504,6 @@ async function loadOperations(panel) {
   if (operationsLoaded || operationsLoading) return;
   operationsLoading = true;
   try {
-    if (!document.getElementById('edenOperationsStyles')) {
-      const stylesheet = document.createElement('link');
-      stylesheet.id = 'edenOperationsStyles';
-      stylesheet.rel = 'stylesheet';
-      stylesheet.href = 'css/eden-operations.css';
-      document.head.appendChild(stylesheet);
-    }
     const module = await import('./eden-operations.js');
     module.initEdenOperations?.(panel.querySelector('#edenOperationsRoot'));
     operationsLoaded = true;
