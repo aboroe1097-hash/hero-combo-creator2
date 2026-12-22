@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import { filterAllowedToolGroupsForAuth, handleRequest } from '../../workers/ai-handler.js';
@@ -6,6 +7,7 @@ import { ProviderStreamAssembler, buildGeminiRequest, pickModel } from '../../wo
 import {
   ProviderStreamAssembler as DeepseekStreamAssembler,
   buildDeepseekRequest,
+  clearModelCheckForTests,
   pickModel as pickDeepseekModel,
 } from '../../workers/ai/deepseek.js';
 import { validateToolArguments } from '../../workers/ai/tools.js';
@@ -724,9 +726,9 @@ test('authenticated initial turn enforces Firebase tokens and streams normalized
   }
 });
 
-test('DeepSeek request translation maps roles, tools, and reasoner temperature correctly', () => {
+test('DeepSeek request translation maps roles and tools with thinking off', () => {
   const request = buildDeepseekRequest({
-    model: 'deepseek-chat',
+    model: 'deepseek-flash',
     providerInput: [
       { type: 'user_input', content: [{ type: 'text', text: 'Hello' }] },
       { type: 'model_output', content: [{ type: 'text', text: 'Hi' }] },
@@ -749,7 +751,7 @@ test('DeepSeek request translation maps roles, tools, and reasoner temperature c
     activeTab: 'generator',
   });
 
-  assert.equal(request.model, 'deepseek-chat');
+  assert.equal(request.model, 'deepseek-flash');
   assert.equal(request.stream, true);
   assert.equal(request.temperature, 0.7);
   assert.equal(request.messages[0].role, 'system');
@@ -778,24 +780,76 @@ test('DeepSeek request translation maps roles, tools, and reasoner temperature c
   assert.equal(request.tools[0].type, 'function');
   assert.ok(typeof request.tools[0].function.name === 'string');
 
-  const reasonerRequest = buildDeepseekRequest({
-    model: 'deepseek-reasoner',
-    providerInput: [{ type: 'user_input', content: [{ type: 'text', text: 'Think' }] }],
-    allowedToolGroups: ['static'],
-    locale: 'en',
-  });
-  assert.equal(reasonerRequest.model, 'deepseek-reasoner');
-  assert.equal('temperature' in reasonerRequest, false);
+  // Without this, DeepSeek asks for the reasoning of earlier turns, which Velo does not keep.
+  assert.deepEqual(request.thinking, { type: 'disabled' });
 });
 
-test('DeepSeek model routing picks fast model for simple turns', () => {
-  const env = { AI_MODEL: 'deepseek-chat', AI_MODEL_FAST: 'deepseek-chat' };
+test('DeepSeek model routing accepts current models and refuses retired ones', () => {
   const simple = [{ type: 'user_input', content: [{ type: 'text', text: 'Who is Abo?' }] }];
-  assert.equal(pickDeepseekModel(env, simple), 'deepseek-chat');
-  assert.throws(
-    () => pickDeepseekModel({ AI_MODEL: 'invalid-model' }, simple),
-    /The AI model is not configured/
-  );
+  const long = [{ type: 'user_input', content: [{ type: 'text', text: 'x'.repeat(400) }] }];
+  const env = { AI_MODEL: 'deepseek-v4-pro', AI_MODEL_FAST: 'deepseek-flash' };
+  assert.equal(pickDeepseekModel(env, simple), 'deepseek-flash');
+  assert.equal(pickDeepseekModel(env, long), 'deepseek-v4-pro');
+  assert.equal(pickDeepseekModel({}, simple), 'deepseek-flash');
+  for (const model of ['invalid-model', 'deepseek-chat', 'deepseek-reasoner']) {
+    assert.throws(
+      () => pickDeepseekModel({ AI_MODEL: model }, simple),
+      /The AI model is not configured/
+    );
+  }
+});
+
+test('the deployed Velo model is one the Worker accepts', () => {
+  const config = readFileSync(new URL('../../wrangler.ai.jsonc', import.meta.url), 'utf8');
+  const [, model] = config.match(/"AI_MODEL": "([^"]+)"/u);
+  assert.equal(pickDeepseekModel({ AI_MODEL: model }, []), model);
+});
+
+test('the health check can ask the model for one token, and reports a retired model', async () => {
+  const env = {
+    ...enabledEnv(),
+    AI_PROVIDER: 'deepseek',
+    AI_MODEL: 'deepseek-flash',
+    DEEPSEEK_API_KEY: 'test-only-deepseek-key',
+  };
+  const health = async (path, overrides = {}) =>
+    (
+      await handleRequest(new Request(`https://worker.test${path}`), { ...env, ...overrides })
+    ).json();
+  const originalFetch = globalThis.fetch;
+  const originalError = console.error;
+  console.error = () => {};
+  const calls = [];
+  let reply = () => Response.json({ choices: [{ message: { content: 'OK' } }] });
+  globalThis.fetch = async (url, init) => {
+    calls.push({ url: String(url), body: JSON.parse(init.body) });
+    return reply();
+  };
+  try {
+    clearModelCheckForTests();
+    assert.deepEqual(await health('/healthz'), { ok: true, enabled: true });
+    assert.equal(calls.length, 0);
+
+    const ready = { ok: true, enabled: true, modelReady: true };
+    assert.deepEqual(await health('/healthz?check=model'), ready);
+    assert.deepEqual(await health('/healthz?check=model'), ready);
+    assert.equal(calls.length, 1, 'the answer is cached');
+    assert.equal(calls[0].body.model, 'deepseek-flash');
+    assert.equal(calls[0].body.max_tokens, 1);
+
+    clearModelCheckForTests();
+    reply = () => Response.json({ error: { message: 'Model Not Exist' } }, { status: 400 });
+    assert.deepEqual(await health('/healthz?check=model'), { ...ready, modelReady: false });
+
+    clearModelCheckForTests();
+    const limited = { AI_ABUSE_LIMITER: { limit: async () => ({ success: false }) } };
+    assert.deepEqual(await health('/healthz?check=model', limited), { ok: true, enabled: true });
+    assert.equal(calls.length, 2, 'nothing is asked over the limit');
+  } finally {
+    globalThis.fetch = originalFetch;
+    console.error = originalError;
+    clearModelCheckForTests();
+  }
 });
 
 test('DeepSeek stream assembler accumulates fragmented tool call arguments across SSE deltas', () => {
@@ -971,7 +1025,7 @@ test('handler switches provider between gemini and deepseek on env.AI_PROVIDER',
   const deepseekEnv = {
     ...enabledEnv(),
     AI_PROVIDER: 'deepseek',
-    AI_MODEL: 'deepseek-chat',
+    AI_MODEL: 'deepseek-flash',
     DEEPSEEK_API_KEY: 'test-only-deepseek-key',
     GEMINI_API_KEY: undefined,
   };
@@ -1083,7 +1137,7 @@ test('DeepSeek tool turn and continuation round trip correctly', async () => {
   const deepseekEnv = {
     ...enabledEnv(),
     AI_PROVIDER: 'deepseek',
-    AI_MODEL: 'deepseek-chat',
+    AI_MODEL: 'deepseek-flash',
     DEEPSEEK_API_KEY: 'test-only-deepseek-key',
     GEMINI_API_KEY: undefined,
   };

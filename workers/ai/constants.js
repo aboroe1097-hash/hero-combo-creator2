@@ -22,6 +22,9 @@ export const LIMITS = Object.freeze({
   providerRoundMs: 90_000,
   wholeTurnMs: 180_000,
   continuationTtlMs: 5 * 60_000,
+  modelCheckMs: 15_000,
+  modelCheckCacheMs: 5 * 60_000,
+  modelCheckRetryMs: 20_000,
   userTurnsPerUtcDay: 40,
   initialTurnsPerMinute: 12,
   globalTurnsPerUtcDay: 500,
@@ -32,7 +35,10 @@ export const LIMITS = Object.freeze({
 });
 
 export const ALLOWED_MODELS = Object.freeze(['gemini-3.1-flash-lite', 'gemini-3.5-flash']);
-export const ALLOWED_DEEPSEEK_MODELS = Object.freeze(['deepseek-chat', 'deepseek-reasoner']);
+// DeepSeek retired deepseek-chat and deepseek-reasoner on 2026-07-24. deepseek-flash
+// always points at its latest Flash model.
+export const ALLOWED_DEEPSEEK_MODELS = Object.freeze(['deepseek-flash', 'deepseek-v4-pro']);
+export const DEFAULT_DEEPSEEK_MODEL = 'deepseek-flash';
 
 export const SUPPORTED_LOCALES = Object.freeze([
   'ar',

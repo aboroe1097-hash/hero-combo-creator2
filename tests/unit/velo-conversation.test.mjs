@@ -28,7 +28,7 @@ test('Velo knows today in UTC and game time, to the hour', () => {
 test('both providers send the same instruction, with TODAY, and the livelier temperature', () => {
   const input = [{ type: 'user_input', content: [{ type: 'text', text: 'hi' }] }];
   const common = { providerInput: input, allowedToolGroups: ['static'], locale: 'de', now: NOW };
-  const deepseek = buildDeepseekRequest({ model: 'deepseek-chat', ...common });
+  const deepseek = buildDeepseekRequest({ model: 'deepseek-flash', ...common });
   const gemini = buildGeminiRequest({ model: 'gemini-3.5-flash', ...common });
   assert.equal(deepseek.messages[0].content, gemini.system_instruction);
   assert.match(gemini.system_instruction, /\n\nTODAY\nTuesday 2026-12-15, 01:00 UTC/);

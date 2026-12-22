@@ -51,12 +51,12 @@ jobs:
       - name: Check the live Worker health
         run: |
           for attempt in 1 2 3 4 5 6; do
-            health="$(curl -fsS "https://$WORKER_NAME.aboroe1097.workers.dev/healthz" || true)"
-            if printf '%s' "$health" | grep -q '"enabled":true'; then
-              echo "$WORKER_NAME is live and enabled."
+            health="$(curl -fsS "https://$WORKER_NAME.aboroe1097.workers.dev/healthz?check=model" || true)"
+            if printf '%s' "$health" | grep -q '"enabled":true' && printf '%s' "$health" | grep -q '"modelReady":true'; then
+              echo "$WORKER_NAME is live, enabled, and its model answered."
               exit 0
             fi
             sleep 10
           done
-          echo "::error::$WORKER_NAME did not report enabled. Last health: $health"
+          echo "::error::$WORKER_NAME did not report enabled with a working model. Last health: $health"
           exit 1
