@@ -265,7 +265,9 @@ const LIMITS = {
   // 17.0.13: the assistant's lineup, medal and site-data look-ups, its 57 knowledge
   // notes and hero skills, and their 13-locale copy (all lazy, none on first load)
   // measure 12541.2 KiB in CI. Retain ~5 KiB.
-  totalJsBytes: 12546 * 1024,
+  // 17.0.14: the two production comparisons and their 12-locale copy (lazy, with
+  // Eden Loyalty) measure 12546.1 KiB. Retain ~5 KiB.
+  totalJsBytes: 12551 * 1024,
   // Specialization Towers, Skin Atlas, and the player/Admin All-Star surfaces
   // ship as lazy CSS chunks without changing the primary route's initial CSS
   // graph. The touch-safe Specialization inspector, mobile command view, and
