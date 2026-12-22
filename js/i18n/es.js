@@ -2044,7 +2044,6 @@ const es = {
   'ai.suggestion.json': 'Muestra esta formación recomendada como JSON.',
   'ai.suggestion.arcade':
     '¿Crees que puedes superar las mejores puntuaciones del Arcade? Vamos a comprobarlo.',
-  'ai.moreIdeas': 'Más ideas',
   'ai.composerLabel': 'Escribir a Rukh',
   'ai.composerPlaceholder': 'Haz una pregunta de estrategia…',
   'ai.send': 'Enviar',

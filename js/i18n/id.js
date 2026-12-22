@@ -2014,7 +2014,6 @@ const id = {
   'ai.suggestion.strife': 'Apa yang efektif melawan Gambosate di Strife?',
   'ai.suggestion.json': 'Tampilkan formasi rekomendasi ini sebagai JSON.',
   'ai.suggestion.arcade': 'Yakin bisa mengalahkan skor tertinggi Arcade? Ayo buktikan.',
-  'ai.moreIdeas': 'Ide lainnya',
   'ai.composerLabel': 'Kirim pesan ke Rukh',
   'ai.composerPlaceholder': 'Ajukan pertanyaan strategi…',
   'ai.send': 'Kirim',

@@ -1947,7 +1947,6 @@ const zh = {
   'ai.suggestion.strife': '在 Strife 中什么阵容能对付 Gambosate？',
   'ai.suggestion.json': '以 JSON 显示这个推荐阵容。',
   'ai.suggestion.arcade': '觉得你能打破街机最高分吗？来试试看。',
-  'ai.moreIdeas': '更多建议',
   'ai.composerLabel': '给 Rukh 发消息',
   'ai.composerPlaceholder': '输入策略问题…',
   'ai.send': '发送',

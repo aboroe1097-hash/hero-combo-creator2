@@ -2420,7 +2420,6 @@ const en = {
   'ai.suggestion.strife': 'What works against Gambosate in Strife?',
   'ai.suggestion.json': 'Show this recommended lineup as JSON.',
   'ai.suggestion.arcade': 'Think you can beat the Arcade high scores? Let’s find out.',
-  'ai.moreIdeas': 'More ideas',
   'ai.composerLabel': 'Message Rukh',
   'ai.composerPlaceholder': 'Ask a strategy question…',
   'ai.send': 'Send',

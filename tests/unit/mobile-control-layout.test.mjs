@@ -247,7 +247,7 @@ test('Manual Builder keeps a compact floating drop dock without stealing hero-li
   assert.match(manualBuilder, /if \(suppressTouchClickHero === hero\.name\)/);
 });
 
-test('Combo Generator mobile controls stay in document flow without an empty Velo launcher', () => {
+test('Combo Generator mobile controls stay in document flow without an empty assistant launcher', () => {
   assert.match(
     mobileCss,
     /#generatorSection \.core-tool-commandbar \{[\s\S]*?position: relative;[\s\S]*?top: auto;[\s\S]*?box-shadow: none;/
@@ -257,7 +257,7 @@ test('Combo Generator mobile controls stay in document flow without an empty Vel
     /#generatorSection:has\(#genSelectedCount:not\(\.hidden\)\) \.gen-buttons-row \{[\s\S]*?position: fixed;/
   );
   assert.doesNotMatch(shellCss, /body #generatorSection:has\(#genSelectedCount:not\(\.hidden\)\)/);
-  assert.match(aiLauncherCss, /\.ai-drawer-launcher \.velo-mascot__stage \{\s*animation: none;/);
+  assert.match(aiLauncherCss, /\.ai-drawer-launcher \.aide-mark__eyes \{\s*animation: none;/);
   assert.match(
     aiLauncherCss,
     /body:has\(#generatorSection:not\(\[hidden\]\):not\(\.hidden\)\):has\(#shellMoreTools\) \.ai-drawer-launcher-shell \{[\s\S]*?position: relative;/

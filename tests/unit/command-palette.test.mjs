@@ -41,7 +41,7 @@ test('command palette exposes deterministic tool destinations', () => {
   assert.match(destinations, /key:\s*'tabDownloads'[\s\S]*?href:\s*'downloads\.html'/);
   assert.match(
     destinations,
-    /key:\s*'tabAi'[\s\S]*?kind:\s*'drawer'[\s\S]*?fallback:\s*'Talk with Velo'/
+    /key:\s*'tabAi'[\s\S]*?kind:\s*'drawer'[\s\S]*?fallback:\s*'Ask Rukh'/
   );
   assert.match(
     destinations,
@@ -59,7 +59,7 @@ test('command palette exposes deterministic tool destinations', () => {
   );
 });
 
-test('Talk with Velo opens the AI drawer instead of navigating', () => {
+test('Ask Rukh opens the AI drawer instead of navigating', () => {
   const go = between('function go(dest)', 'function isOpen()');
 
   assert.match(

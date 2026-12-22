@@ -1,7 +1,7 @@
 import '../css/ai-drawer.css';
 import { loadTranslationsForLanguage, translations } from './translations.js';
 import { currentLanguage } from './state.js';
-import { mountVeloMascots } from './velo-mascot.js';
+import { mountAssistantMarks } from './assistant-mark.js';
 
 await loadTranslationsForLanguage(currentLanguage);
 
@@ -89,7 +89,7 @@ async function loadAssistant() {
     const response = await fetch('tabs/ai-assistant.html');
     if (!response.ok) throw new Error(`AI template failed to load (${response.status}).`);
     content.innerHTML = await response.text();
-    mountVeloMascots(content);
+    mountAssistantMarks(content);
     localize(content);
     assistantModule = await import('./ai-assistant.js');
     assistantModule.initAiAssistant(content.querySelector('#aiAssistantRoot'));
@@ -109,10 +109,6 @@ function setOpen(open) {
   document.body.classList.toggle('ai-drawer-open', open);
   syncDrawerMode();
   assistantModule?.notifyAiTabVisibility?.(open);
-  if (open) {
-    drawer.dataset.veloGreeting = 'true';
-    globalThis.setTimeout(() => delete drawer.dataset.veloGreeting, 850);
-  }
 }
 
 export async function openAiDrawer() {

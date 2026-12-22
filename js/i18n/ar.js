@@ -1978,7 +1978,6 @@ const ar = {
   'ai.suggestion.strife': 'ما الذي ينجح ضد Gambosate في Strife؟',
   'ai.suggestion.json': 'اعرض هذه التشكيلة الموصى بها بصيغة JSON.',
   'ai.suggestion.arcade': 'هل تظن أنك تستطيع تحطيم أعلى نتائج الأركيد؟ لنكتشف ذلك.',
-  'ai.moreIdeas': 'أفكار أخرى',
   'ai.composerLabel': 'راسل Rukh',
   'ai.composerPlaceholder': 'اكتب سؤالًا استراتيجيًا…',
   'ai.send': 'إرسال',

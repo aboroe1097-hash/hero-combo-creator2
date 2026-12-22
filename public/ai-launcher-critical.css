@@ -1,5 +1,5 @@
-/* Eager launcher containment. Keep this separate from the large shared bundle so Velo's
- * intrinsic raster dimensions can never escape while the assistant animation loads lazily. */
+/* The assistant's launcher button and mark, plus the loading-screen motion. Kept separate from
+ * the large shared bundle so both are styled before the assistant itself loads. */
 .ai-drawer-launcher-shell {
   position: fixed;
   inset-inline-end: calc(1rem + env(safe-area-inset-right));
@@ -15,16 +15,15 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
   min-height: 58px;
-  padding: 0.25rem 1rem 0.25rem 0.55rem;
-  border: 1px solid rgba(126, 226, 244, 0.42);
-  border-radius: 999px;
-  color: #f2fbff;
-  background: linear-gradient(135deg, #193653, #0c243c 58%, #132032);
-  box-shadow:
-    0 14px 36px rgba(2, 12, 24, 0.48),
-    0 0 24px rgba(47, 193, 221, 0.18);
+  padding-block: 0.35rem;
+  padding-inline: 0.6rem 1.05rem;
+  border: 1px solid rgba(243, 191, 92, 0.46);
+  border-radius: 18px;
+  color: #fff6e4;
+  background: #101c2e;
+  box-shadow: 0 14px 34px rgba(2, 8, 18, 0.5);
   font: 700 0.84rem/1 var(--font-ui, 'Sora', system-ui, sans-serif);
   cursor: pointer;
   touch-action: manipulation;
@@ -57,7 +56,7 @@
   place-items: center;
   border: 0;
   border-radius: 50%;
-  color: #dff9ff;
+  color: #ffe6b3;
   background: transparent;
   font: 800 1.25rem/1 var(--font-ui, 'Sora', system-ui, sans-serif);
   cursor: pointer;
@@ -68,9 +67,9 @@
   width: 30px;
   height: 30px;
   place-items: center;
-  border: 1px solid rgba(126, 226, 244, 0.42);
+  border: 1px solid rgba(243, 191, 92, 0.46);
   border-radius: 50%;
-  background: #102a43;
+  background: #101c2e;
   box-shadow: 0 6px 18px rgba(2, 12, 24, 0.34);
   transform: rotate(180deg);
 }
@@ -87,135 +86,40 @@
   transform: rotate(180deg);
 }
 
-.ai-drawer-launcher .velo-mascot {
+.aide-mark {
   position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 3rem;
+  aspect-ratio: 1;
+}
+
+.aide-mark svg {
   display: block;
-  flex: 0 0 3.15rem;
-  width: 3.15rem;
-  height: 3.15rem;
-  margin: -0.22rem 0 -0.18rem -0.28rem;
+  width: 100%;
+  height: 100%;
   overflow: visible;
-  isolation: isolate;
 }
 
-[dir='rtl'] .ai-drawer-launcher .velo-mascot {
-  margin: -0.22rem -0.28rem -0.18rem 0;
+.aide-mark__eyes,
+.aide-mark__wing {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
 }
 
-.ai-drawer-launcher .velo-mascot__stage {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform-origin: 50% 82%;
-  animation: velo-sky-reset 20s ease-in-out infinite;
+.aide-mark__eyes {
+  animation: aide-blink 6.5s ease-in-out infinite;
 }
 
-.ai-drawer-launcher .velo-mascot img {
-  position: absolute;
-  display: block;
-  max-width: none;
-  pointer-events: none;
-}
-
-.ai-drawer-launcher .velo-mascot__body {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  transform-origin: 50% 82%;
-  animation: velo-body-story 20s ease-in-out infinite;
-}
-
-.ai-drawer-launcher .velo-mascot__body--angry {
-  z-index: 2;
-  opacity: 0;
-  filter: sepia(0.78) saturate(3.3) hue-rotate(312deg);
-  animation:
-    velo-body-story 20s ease-in-out infinite,
-    velo-anger-tint 20s ease-in-out infinite;
-}
-
-.ai-drawer-launcher .velo-mascot__helmet {
-  z-index: 4;
-  inset-block-start: 0;
-  inset-inline-start: 11%;
-  width: 78%;
-  height: auto;
-  transform: translateY(-29%);
-  transform-origin: 50% 18%;
-  animation: velo-helmet-story 20s cubic-bezier(0.22, 0.75, 0.24, 1) infinite;
-}
-
-.ai-drawer-launcher .velo-mascot__burst {
-  z-index: 6;
-  inset: -22%;
-  width: 144%;
-  height: 144%;
-  object-fit: contain;
-  filter: drop-shadow(0 0 0.4rem rgba(255, 165, 52, 0.38));
-  opacity: 0;
-  transform: scale(0.2) rotate(-12deg);
-  animation: velo-rage-burst 20s ease-out infinite;
-}
-
-/* Velo's own horns peek above the oversized helmet while small eye glints show through its
- * openings. Reusing the body art keeps the interaction visually native to the mascot. */
-.velo-mascot__helmet-reaction {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  display: block;
-  opacity: 0;
-  pointer-events: none;
-  transform-origin: 50% 28%;
-  animation: velo-helmet-reaction 20s ease-in-out infinite;
-}
-
-.velo-mascot__horn {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: brightness(1.16) saturate(1.08) drop-shadow(0 1px 1px rgba(2, 8, 18, 0.55));
-}
-
-.velo-mascot__horn--left {
-  clip-path: polygon(18% 0, 42% 0, 39% 34%, 21% 35%);
-}
-
-.velo-mascot__horn--right {
-  clip-path: polygon(58% 0, 82% 0, 79% 35%, 61% 34%);
-}
-
-.velo-mascot__eye {
-  position: absolute;
-  inset-block-start: 18%;
-  width: 9%;
-  aspect-ratio: 1.35;
-  border-radius: 50% 50% 42% 42%;
-  background: radial-gradient(circle at 58% 42%, #ffffff 0 13%, #64e9ff 17% 45%, #0789b5 62%);
-  box-shadow:
-    0 0 0.16em #9af4ff,
-    0 0 0.42em rgba(75, 221, 255, 0.82);
-  animation: velo-helmet-eye-glint 20s ease-in-out infinite;
-}
-
-.velo-mascot__eye--left {
-  inset-inline-start: 27%;
-  transform: rotate(8deg);
-}
-
-.velo-mascot__eye--right {
-  inset-inline-end: 27%;
-  transform: rotate(-8deg);
+.ai-drawer-launcher .aide-mark--launcher {
+  width: 2.7rem;
+  height: 2.7rem;
 }
 
 .ai-drawer-launcher:hover,
 .ai-drawer-launcher:focus-visible {
   transform: translateY(-2px);
-  outline: 2px solid #7de6f6;
+  outline: 2px solid #f3bf5c;
   outline-offset: 3px;
 }
 
@@ -227,7 +131,7 @@
 }
 
 .ai-drawer-launcher__eyebrow {
-  color: #8eafc8;
+  color: #a9b9cc;
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.11em;
@@ -239,82 +143,36 @@
 }
 
 [data-theme='light'] .ai-drawer-launcher {
-  color: #17364a;
-  border-color: rgba(12, 126, 157, 0.28);
-  background: linear-gradient(135deg, #ffffff, #ecf8fb 58%, #f7fbfd);
-  box-shadow:
-    0 14px 32px rgba(29, 78, 103, 0.2),
-    0 0 22px rgba(47, 193, 221, 0.1);
+  color: #17283a;
+  border-color: rgba(143, 91, 16, 0.36);
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(28, 48, 72, 0.2);
 }
 
 [data-theme='light'] .ai-drawer-launcher__eyebrow {
-  color: #557487;
+  color: #56677a;
 }
 
 [data-theme='light'] .ai-drawer-launcher__compact-toggle span {
-  color: #17364a;
-  border-color: rgba(12, 126, 157, 0.28);
+  color: #6f4508;
+  border-color: rgba(143, 91, 16, 0.36);
   background: #ffffff;
 }
 
-@keyframes velo-header-thinking {
+/* One quick blink, then stillness. Transform only, so it never repaints the page. */
+@keyframes aide-blink {
   0%,
+  94%,
   100% {
-    transform: translateY(0) rotate(-1deg) scale(1);
+    transform: scaleY(1);
   }
-  45% {
-    transform: translateY(-3%) rotate(1.5deg) scale(1.015);
-  }
-  68% {
-    transform: translateY(-1%) rotate(-0.5deg) scale(0.995, 1.02);
+  96.5% {
+    transform: scaleY(0.08);
   }
 }
 
-@keyframes velo-typing-bob {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-1deg);
-  }
-  48% {
-    transform: translateY(-0.14rem) rotate(1deg);
-  }
-}
-
-@keyframes velo-typing-breathe {
-  0%,
-  20%,
-  100% {
-    transform: translateX(0) scale(1);
-  }
-  34% {
-    transform: translateX(-2%) scale(1.025, 0.98);
-  }
-  48% {
-    transform: translateX(2%) scale(0.985, 1.02);
-  }
-}
-
-@keyframes velo-fire-puff {
-  0%,
-  18% {
-    opacity: 0;
-    transform: translate(0, 0.08rem) scale(0.08) rotate(-14deg);
-  }
-  38% {
-    opacity: 0.94;
-    transform: translate(0.22rem, 0) scale(0.4) rotate(-4deg);
-  }
-  76% {
-    opacity: 0.72;
-    transform: translate(0.72rem, -0.08rem) scale(0.78) rotate(8deg);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(1rem, -0.16rem) scale(1) rotate(14deg);
-  }
-}
-
-/* Shared Velo motion stays eager so page, tab, comment, and Arcade loaders animate immediately. */
+/* Velo the dragon walks across every loading screen. His motion stays eager so page, tab,
+ * comment, and Arcade loaders animate immediately. */
 .vts-loader__velo-body {
   transform-origin: 50% 82%;
   animation: vts-loader-velo-step 0.76s ease-in-out infinite;
@@ -386,281 +244,6 @@
   }
 }
 
-/* 20s helmet story: calm 2s, slip/fix, calm 3s, slip/fix, calm 4s, rage/burst,
- * away 4s, then a one-second drop-in before the cycle repeats. */
-@keyframes velo-sky-reset {
-  0%,
-  74% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-  75% {
-    opacity: 0;
-    transform: translateY(-6%) scale(0.68);
-  }
-  75.1%,
-  95% {
-    opacity: 0;
-    transform: translateY(-160%) scale(0.88);
-  }
-  96% {
-    opacity: 0;
-    transform: translateY(-150%) scale(0.9);
-  }
-  97% {
-    opacity: 1;
-    transform: translateY(-18%) scale(0.96, 1.04);
-  }
-  99% {
-    opacity: 1;
-    transform: translateY(7%) scale(1.07, 0.92);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes velo-body-story {
-  0%,
-  10% {
-    transform: rotate(0) scale(1);
-  }
-  12% {
-    transform: translateY(2%) rotate(-2deg) scale(1.02, 0.98);
-  }
-  14% {
-    transform: translateX(-7%) translateY(-2%) rotate(-8deg) scale(0.98, 1.03);
-  }
-  15.5% {
-    transform: translateX(5%) translateY(-4%) rotate(6deg) scale(0.98, 1.04);
-  }
-  17% {
-    transform: translateY(1%) rotate(-2deg) scale(1.03, 0.97);
-  }
-  18%,
-  33% {
-    transform: rotate(0) scale(1);
-  }
-  35% {
-    transform: translateY(2%) rotate(3deg) scale(1.025, 0.975);
-  }
-  37% {
-    transform: translateX(8%) translateY(-3%) rotate(9deg) scale(0.975, 1.04);
-  }
-  38.5% {
-    transform: translateX(-6%) translateY(-4%) rotate(-7deg) scale(0.98, 1.045);
-  }
-  40% {
-    transform: translateY(1%) rotate(2deg) scale(1.03, 0.97);
-  }
-  41%,
-  61% {
-    transform: rotate(0) scale(1);
-  }
-  63% {
-    transform: translateY(2%) rotate(-3deg) scale(1.03, 0.97);
-  }
-  64.5% {
-    transform: translateX(-3%) rotate(-5deg);
-  }
-  65.5% {
-    transform: translateX(3%) rotate(5deg);
-  }
-  66.5% {
-    transform: translateX(-4%) rotate(-6deg);
-  }
-  67.5% {
-    transform: translateX(4%) rotate(6deg);
-  }
-  69% {
-    transform: translateY(-6%) rotate(-3deg) scale(1.08, 1.04);
-  }
-  71% {
-    transform: translateY(2%) scale(1.06, 0.94);
-  }
-  72%,
-  100% {
-    transform: rotate(0) scale(1);
-  }
-}
-
-@keyframes velo-helmet-story {
-  /* Correct for 2s. */
-  0%,
-  10% {
-    transform: translateY(-29%) rotate(0);
-  }
-  11%,
-  14% {
-    transform: translateY(-3%) rotate(1.2deg);
-  }
-  15.5% {
-    transform: translateY(-42%) rotate(-3deg);
-  }
-  /* Correct for 3s. */
-  18%,
-  33% {
-    transform: translateY(-29%) rotate(0);
-  }
-  34%,
-  37% {
-    transform: translateY(-2%) rotate(-1.4deg);
-  }
-  38.5% {
-    transform: translateY(-44%) rotate(3deg);
-  }
-  41% {
-    transform: translateY(-29%) rotate(0);
-  }
-  /* Correct for 4s. */
-  41%,
-  61% {
-    transform: translateY(-29%) rotate(0);
-  }
-  62%,
-  66% {
-    transform: translateY(-1%) rotate(1.8deg);
-  }
-  67% {
-    transform: translateY(-4%) rotate(-2.6deg);
-  }
-  69% {
-    transform: translateY(-46%) rotate(-3.5deg);
-  }
-  71%,
-  100% {
-    transform: translateY(-29%) rotate(0);
-  }
-}
-
-@keyframes velo-helmet-reaction {
-  0%,
-  10%,
-  18%,
-  33%,
-  41%,
-  61%,
-  75%,
-  100% {
-    opacity: 0;
-    transform: translateY(7%) scale(0.82, 0.96);
-  }
-  11%,
-  14% {
-    opacity: 0.66;
-    transform: translateY(3%) rotate(-1deg) scale(0.92, 1);
-  }
-  16% {
-    opacity: 0.3;
-    transform: translateY(-1%) rotate(1deg) scale(0.96, 1.02);
-  }
-  34%,
-  37% {
-    opacity: 0.82;
-    transform: translateY(0) rotate(1.5deg) scale(0.98, 1.05);
-  }
-  39% {
-    opacity: 0.38;
-    transform: translateY(-2%) rotate(-1deg) scale(1, 1.06);
-  }
-  62% {
-    opacity: 0.92;
-    transform: translateY(-2%) rotate(-1deg) scale(1.03, 1.08);
-  }
-  66% {
-    opacity: 1;
-    transform: translateY(-4%) rotate(2deg) scale(1.08, 1.13);
-  }
-  69%,
-  74% {
-    opacity: 1;
-    transform: translateY(-5%) rotate(-1deg) scale(1.12, 1.16);
-  }
-}
-
-@keyframes velo-helmet-eye-glint {
-  0%,
-  67%,
-  100% {
-    background: radial-gradient(circle at 58% 42%, #ffffff 0 13%, #64e9ff 17% 45%, #0789b5 62%);
-    box-shadow:
-      0 0 0.16em #9af4ff,
-      0 0 0.42em rgba(75, 221, 255, 0.82);
-    filter: brightness(0.95);
-    scale: 1 0.76;
-  }
-  13%,
-  36% {
-    filter: brightness(1.35);
-    scale: 1.08 1;
-  }
-  68%,
-  74% {
-    background: radial-gradient(circle at 58% 42%, #fff3ef 0 10%, #ff4a3d 17% 48%, #a60000 68%);
-    box-shadow:
-      0 0 0.18em #ff6b52,
-      0 0 0.58em rgba(255, 31, 24, 0.95);
-    filter: brightness(1.45) saturate(1.4);
-    scale: 1.16 1.05;
-  }
-}
-
-@keyframes velo-anger-tint {
-  0%,
-  10%,
-  18%,
-  33%,
-  41%,
-  61%,
-  75%,
-  100% {
-    opacity: 0;
-  }
-  12% {
-    opacity: 0.36;
-  }
-  15% {
-    opacity: 0.54;
-  }
-  35% {
-    opacity: 0.5;
-  }
-  38% {
-    opacity: 0.72;
-  }
-  63% {
-    opacity: 0.68;
-  }
-  67% {
-    opacity: 0.94;
-  }
-  72% {
-    opacity: 1;
-  }
-}
-
-@keyframes velo-rage-burst {
-  0%,
-  71% {
-    opacity: 0;
-    transform: scale(0.2) rotate(-12deg);
-  }
-  72% {
-    opacity: 1;
-    transform: scale(1.04) rotate(3deg);
-  }
-  73.5% {
-    opacity: 1;
-    transform: scale(1.24) rotate(7deg);
-  }
-  75%,
-  100% {
-    opacity: 0;
-    transform: scale(1.5) rotate(11deg);
-  }
-}
-
 @media (max-width: 640px) {
   body.keyboard-open .ai-drawer-launcher-shell {
     visibility: hidden !important;
@@ -684,7 +267,7 @@
     bottom: calc(96px + env(safe-area-inset-bottom));
   }
 
-  body:has(#shellMoreTools) .ai-drawer-launcher .velo-mascot__stage {
+  body:has(#shellMoreTools) .ai-drawer-launcher .aide-mark__eyes {
     animation: none;
   }
 
@@ -725,7 +308,7 @@
     z-index: auto;
   }
 
-  body:has(#shellMoreTools) .ai-drawer-launcher .velo-mascot__stage {
+  body:has(#shellMoreTools) .ai-drawer-launcher .aide-mark__eyes {
     animation: none;
   }
 }
@@ -736,11 +319,7 @@
     transition: none;
   }
 
-  .ai-drawer-launcher .velo-mascot__stage,
-  .ai-drawer-launcher .velo-mascot__body,
-  .ai-drawer-launcher .velo-mascot__helmet,
-  .ai-drawer-launcher .velo-mascot__helmet-reaction,
-  .ai-drawer-launcher .velo-mascot__eye {
+  .aide-mark__eyes {
     animation: none;
   }
 }

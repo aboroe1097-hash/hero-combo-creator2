@@ -2077,7 +2077,6 @@ const fr = {
   'ai.suggestion.json': 'Afficher cette formation recommandée en JSON.',
   'ai.suggestion.arcade':
     'Tu penses pouvoir battre les meilleurs scores de l’Arcade ? On va voir ça.',
-  'ai.moreIdeas': 'Plus d’idées',
   'ai.composerLabel': 'Écrire à Rukh',
   'ai.composerPlaceholder': 'Posez une question stratégique…',
   'ai.send': 'Envoyer',

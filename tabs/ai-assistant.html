@@ -1,33 +1,27 @@
-<div id="aiAssistantRoot" class="ai-assistant" data-disclosure-version="1" data-velo-state="idle">
+<div id="aiAssistantRoot" class="ai-assistant" data-disclosure-version="1" data-ai-state="idle">
   <header class="ai-header">
-    <span data-velo-mascot="header"></span>
+    <span data-assistant-mark="header"></span>
     <div class="ai-header-copy">
-      <div class="ai-kicker-row">
-        <span class="ai-kicker" data-i18n="ai.kicker">VTS Assistant</span>
-        <span class="ai-version-badge" aria-label="Rukh 1.1">Rukh 1.1</span>
+      <div class="ai-title-row">
+        <h2 class="ai-title" data-i18n="ai.assistantLabel">Rukh</h2>
+        <span class="ai-version-badge" aria-label="Rukh 2.0">2.0</span>
       </div>
-      <h2 class="ai-title" data-i18n="ai.title">Ask Rukh</h2>
-      <p class="ai-disclaimer">
-        <span class="ai-brand-mark" aria-hidden="true"></span>
-        <span data-i18n="ai.disclaimer">Rukh can make mistakes. Check important advice.</span>
-      </p>
+      <span class="ai-kicker" data-i18n="ai.kicker">VTS Assistant</span>
     </div>
     <div class="ai-header-actions">
-      <button
-        type="button"
-        id="aiPrivacyBtn"
-        class="ai-button ai-button--quiet"
-        data-i18n="ai.privacySettings"
-      >
-        Privacy
+      <button type="button" id="aiNewChatBtn" class="ai-tool-button ai-tool-button--labelled">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6" />
+          <path d="M18.4 3.6a1.8 1.8 0 0 1 2.5 2.5L13 14l-3.5.9.9-3.5z" />
+        </svg>
+        <span class="ai-tool-label" data-i18n="ai.newChat">New Chat</span>
       </button>
-      <button
-        type="button"
-        id="aiNewChatBtn"
-        class="ai-button ai-button--quiet"
-        data-i18n="ai.newChat"
-      >
-        New Chat
+      <button type="button" id="aiPrivacyBtn" class="ai-tool-button">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 3l7.5 2.8v5.7c0 4.5-3 7.9-7.5 9.5-4.5-1.6-7.5-5-7.5-9.5V5.8z" />
+          <path d="M9 12l2.2 2.2L15.2 10" />
+        </svg>
+        <span class="sr-only" data-i18n="ai.privacySettings">Privacy</span>
       </button>
     </div>
   </header>
@@ -56,18 +50,157 @@
 
   <main id="aiConversation" class="ai-conversation">
     <section id="aiWelcome" class="ai-welcome" aria-labelledby="aiWelcomeTitle">
-      <span data-velo-mascot="hero"></span>
-      <h3 id="aiWelcomeTitle" data-i18n="ai.welcomeTitle">Ready when you are.</h3>
+      <span data-assistant-mark="hero"></span>
+      <h3 id="aiWelcomeTitle" data-velo-i18n="ai.welcomeTitle">What are we planning?</h3>
       <p data-velo-i18n="ai.welcomeIntro">
-        I’m Rukh, your VTS Assistant. Ask me about heroes, counters, research, Eden or Competition
-        #13, or let me write your next rally call or recruitment post.
+        I’m Rukh. Ask me anything about the game, test an idea, or give me a what-if. I work from
+        this site’s data, VTS tests and dated community guides, and I tell you which.
       </p>
       <div
-        id="aiSuggestions"
-        class="ai-suggestions"
-        aria-label="Suggested questions"
-        data-i18n-aria="ai.suggestionsLabel"
+        class="ai-modes"
+        role="group"
+        aria-label="What do you need?"
+        data-velo-i18n-aria="ai.modes"
       >
+        <button
+          type="button"
+          class="ai-mode"
+          data-ai-mode="ask"
+          aria-pressed="true"
+          data-velo-i18n="ai.mode.ask"
+        >
+          Ask
+        </button>
+        <button
+          type="button"
+          class="ai-mode"
+          data-ai-mode="whatif"
+          aria-pressed="false"
+          data-velo-i18n="ai.mode.whatif"
+        >
+          What if
+        </button>
+        <button
+          type="button"
+          class="ai-mode"
+          data-ai-mode="counter"
+          aria-pressed="false"
+          data-velo-i18n="ai.mode.counter"
+        >
+          Counter
+        </button>
+        <button
+          type="button"
+          class="ai-mode"
+          data-ai-mode="plan"
+          aria-pressed="false"
+          data-velo-i18n="ai.mode.plan"
+        >
+          Plan
+        </button>
+        <button
+          type="button"
+          class="ai-mode"
+          data-ai-mode="write"
+          aria-pressed="false"
+          data-velo-i18n="ai.mode.write"
+        >
+          Write
+        </button>
+      </div>
+      <div class="ai-suggestions" data-ai-starters="ask">
+        <button
+          type="button"
+          class="ai-suggestion"
+          data-ai-prompt="What is the difference between silence and disarm?"
+          data-ai-key="ai.start.terms"
+          data-velo-i18n="ai.start.terms"
+        >
+          What is the difference between silence and disarm?
+        </button>
+        <button
+          type="button"
+          class="ai-suggestion"
+          data-ai-prompt="Which heroes come out in X8?"
+          data-ai-key="ai.start.season"
+          data-velo-i18n="ai.start.season"
+        >
+          Which heroes come out in X8?
+        </button>
+        <button
+          type="button"
+          class="ai-suggestion"
+          data-ai-prompt="Compare Cleopatra and Theodora."
+          data-ai-key="ai.suggestion.compare"
+        >
+          Compare Cleopatra and Theodora.
+        </button>
+        <button
+          type="button"
+          class="ai-suggestion"
+          data-ai-nav="arcade"
+          data-i18n="ai.suggestion.arcade"
+        >
+          Think you can beat the Arcade high scores? Let’s find out.
+        </button>
+      </div>
+      <div class="ai-suggestions hidden" data-ai-starters="whatif">
+        <button
+          type="button"
+          class="ai-suggestion"
+          data-ai-prompt="What if I swap Cleopatra for Jane next to Arthur and Theodora?"
+          data-ai-key="ai.start.swap"
+          data-velo-i18n="ai.start.swap"
+        >
+          What if I swap Cleopatra for Jane next to Arthur and Theodora?
+        </button>
+        <button
+          type="button"
+          class="ai-suggestion"
+          data-ai-prompt="What if Theodora stands in front of Arthur?"
+          data-ai-key="ai.start.row"
+          data-velo-i18n="ai.start.row"
+        >
+          What if Theodora stands in front of Arthur?
+        </button>
+        <button
+          type="button"
+          class="ai-suggestion"
+          data-ai-prompt="Can Octavius, Rozen Blade and Caesar beat Arthur, Cleopatra and Theodora?"
+          data-ai-key="ai.start.fight"
+          data-velo-i18n="ai.start.fight"
+        >
+          Can Octavius, Rozen Blade and Caesar beat Arthur, Cleopatra and Theodora?
+        </button>
+      </div>
+      <div class="ai-suggestions hidden" data-ai-starters="counter">
+        <button
+          type="button"
+          class="ai-suggestion"
+          data-ai-prompt="My opponent runs Beowulf. What do I send?"
+          data-ai-key="ai.start.unknownEnemy"
+          data-velo-i18n="ai.start.unknownEnemy"
+        >
+          My opponent runs Beowulf. What do I send?
+        </button>
+        <button
+          type="button"
+          class="ai-suggestion"
+          data-ai-prompt="Counter Arthur / Cleopatra VII / Theodora."
+          data-ai-key="ai.suggestion.counter"
+        >
+          Counter Arthur / Cleopatra VII / Theodora.
+        </button>
+        <button
+          type="button"
+          class="ai-suggestion"
+          data-ai-prompt="What works against Gambosate in Strife?"
+          data-ai-key="ai.suggestion.strife"
+        >
+          What works against Gambosate in Strife?
+        </button>
+      </div>
+      <div class="ai-suggestions hidden" data-ai-starters="plan">
         <button
           type="button"
           class="ai-suggestion"
@@ -76,6 +209,15 @@
           data-ai-categories="selected_heroes"
         >
           Explore my best hero combos using the heroes I own.
+        </button>
+        <button
+          type="button"
+          class="ai-suggestion"
+          data-ai-prompt="I have 20,000 cavalry medals. What should I finish first?"
+          data-ai-key="ai.start.medals"
+          data-velo-i18n="ai.start.medals"
+        >
+          I have 20,000 cavalry medals. What should I finish first?
         </button>
         <button
           type="button"
@@ -95,26 +237,8 @@
         >
           Review my overall account progress using my heroes, research, and DM inventory.
         </button>
-        <button
-          type="button"
-          class="ai-suggestion"
-          data-ai-prompt="Counter Arthur / Cleopatra VII / Theodora."
-          data-ai-key="ai.suggestion.counter"
-        >
-          Counter Arthur / Cleopatra VII / Theodora.
-        </button>
       </div>
-      <button
-        type="button"
-        id="aiMoreIdeasBtn"
-        class="ai-more-ideas"
-        aria-expanded="false"
-        aria-controls="aiMoreIdeas"
-        data-i18n="ai.moreIdeas"
-      >
-        More ideas
-      </button>
-      <div id="aiMoreIdeas" class="ai-suggestions ai-suggestions--more hidden">
+      <div class="ai-suggestions hidden" data-ai-starters="write">
         <button
           type="button"
           class="ai-suggestion"
@@ -132,30 +256,6 @@
           data-velo-i18n="ai.suggestion.recruit"
         >
           Draft a recruitment post for VTS 1097.
-        </button>
-        <button
-          type="button"
-          class="ai-suggestion"
-          data-ai-prompt="Compare Cleopatra and Theodora."
-          data-ai-key="ai.suggestion.compare"
-        >
-          Compare Cleopatra and Theodora.
-        </button>
-        <button
-          type="button"
-          class="ai-suggestion"
-          data-ai-prompt="What works against Gambosate in Strife?"
-          data-ai-key="ai.suggestion.strife"
-        >
-          What works against Gambosate in Strife?
-        </button>
-        <button
-          type="button"
-          class="ai-suggestion"
-          data-ai-nav="arcade"
-          data-i18n="ai.suggestion.arcade"
-        >
-          Think you can beat the Arcade high scores? Let’s find out.
         </button>
       </div>
     </section>
@@ -194,7 +294,7 @@
   </div>
 
   <footer class="ai-composer-shell">
-    <div id="aiStatus" class="ai-status" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="aiStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
     <form id="aiComposerForm" class="ai-composer" novalidate>
       <label class="sr-only" for="aiComposer" data-i18n="ai.composerLabel">Message Rukh</label>
       <textarea
@@ -207,15 +307,26 @@
         data-i18n-ph="ai.composerPlaceholder"
         placeholder="Message Rukh about a lineup, counter, or plan…"
       ></textarea>
-      <span id="aiComposerCount" class="ai-character-count" aria-hidden="true">0/4000</span>
-      <button type="submit" id="aiSendBtn" class="ai-send-button" data-i18n="ai.send">Send</button>
-      <button type="button" id="aiStopBtn" class="ai-stop-button hidden" data-i18n="ai.stop">
-        Stop
+      <span id="aiComposerCount" class="ai-character-count hidden" aria-hidden="true">0/4000</span>
+      <button type="submit" id="aiSendBtn" class="ai-send-button">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 19V5.5M6 11.5L12 5.5l6 6" />
+        </svg>
+        <span class="sr-only" data-i18n="ai.send">Send</span>
+      </button>
+      <button type="button" id="aiStopBtn" class="ai-stop-button hidden">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="7" y="7" width="10" height="10" rx="2" />
+        </svg>
+        <span class="sr-only" data-i18n="ai.stop">Stop</span>
       </button>
     </form>
     <div class="ai-composer-meta">
       <span id="aiModeLabel" data-i18n="ai.generalMode">General advice only</span>
       <span id="aiQuotaLabel" class="ai-quota" aria-live="off"></span>
+      <span class="ai-disclaimer" data-i18n="ai.disclaimer"
+        >Rukh can make mistakes. Check important advice.</span
+      >
     </div>
   </footer>
 

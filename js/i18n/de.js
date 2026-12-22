@@ -2187,7 +2187,6 @@ const de = {
   'ai.suggestion.json': 'Zeige diese empfohlene Formation als JSON.',
   'ai.suggestion.arcade':
     'Glaubst du, du kannst die Arcade-Highscores schlagen? Finden wir es heraus.',
-  'ai.moreIdeas': 'Mehr Ideen',
   'ai.composerLabel': 'Rukh schreiben',
   'ai.composerPlaceholder': 'Stelle eine Strategiefrage…',
   'ai.send': 'Senden',

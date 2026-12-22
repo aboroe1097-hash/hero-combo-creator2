@@ -1804,7 +1804,7 @@ test.describe('app smoke tabs', () => {
     await expect(launcher).toHaveCSS('visibility', 'visible');
   });
 
-  test('Ctrl+K opens Talk with Velo and returns keyboard focus to the palette trigger', async ({
+  test('Ctrl+K opens Ask Rukh and returns keyboard focus to the palette trigger', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -1820,8 +1820,8 @@ test.describe('app smoke tabs', () => {
 
     await page.keyboard.press('Control+k');
     await expect(page.locator('.cmdk-input')).toBeFocused();
-    await page.locator('.cmdk-input').fill('Talk with Velo');
-    await expect(page.locator('.cmdk-item-label').first()).toHaveText('Talk with Velo');
+    await page.locator('.cmdk-input').fill('Ask Rukh');
+    await expect(page.locator('.cmdk-item-label').first()).toHaveText('Ask Rukh');
     await page.keyboard.press('Enter');
 
     const drawer = page.locator('#aiDrawer');
@@ -1857,7 +1857,7 @@ test.describe('app smoke tabs', () => {
           transcript.classList.remove('hidden');
           transcript.innerHTML = `
             <li class="ai-message ai-message--assistant" dir="auto">
-              <span class="ai-message-label">Velo</span>
+              <span class="ai-message-label">Rukh</span>
               <div class="ai-message-body">
                 <p>Formation snapshot for the tap-target probe.</p>
                 <div class="ai-table-wrap" dir="auto"><table><thead><tr><th>Hero</th><th>Role</th></tr></thead><tbody><tr><td>Arthur</td><td>Tank</td></tr><tr><td>Cleopatra</td><td>Support</td></tr></tbody></table></div>

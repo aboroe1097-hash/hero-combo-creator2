@@ -1,21 +1,10 @@
+import { assistantMarkMarkup } from './assistant-mark.js';
+
 const LAUNCHER_COMPACT_KEY = 'vts_ai_launcher_compact';
 
 const launcherMarkup = `<div id="aiDrawerLauncherShell" class="ai-drawer-launcher-shell">
   <button id="aiDrawerLauncher" class="ai-drawer-launcher" type="button" aria-controls="aiDrawer" aria-expanded="false" aria-label="Ask Rukh">
-    <span class="velo-mascot velo-mascot--launcher" aria-hidden="true">
-      <span class="velo-mascot__stage">
-        <img class="velo-mascot__body" src="assets/velo/velo-body-160.webp" alt="" width="160" height="162" decoding="async" draggable="false" />
-        <img class="velo-mascot__body velo-mascot__body--angry" src="assets/velo/velo-body-160.webp" alt="" width="160" height="162" decoding="async" draggable="false" />
-        <img class="velo-mascot__helmet" src="assets/velo/velo-helmet-160.webp" alt="" width="160" height="120" decoding="async" draggable="false" />
-        <span class="velo-mascot__helmet-reaction">
-          <img class="velo-mascot__horn velo-mascot__horn--left" src="assets/velo/velo-body-160.webp" alt="" width="160" height="162" decoding="async" draggable="false" />
-          <img class="velo-mascot__horn velo-mascot__horn--right" src="assets/velo/velo-body-160.webp" alt="" width="160" height="162" decoding="async" draggable="false" />
-          <span class="velo-mascot__eye velo-mascot__eye--left"></span>
-          <span class="velo-mascot__eye velo-mascot__eye--right"></span>
-        </span>
-        <img class="velo-mascot__burst" src="assets/velo/velo-burst-160.webp" alt="" width="160" height="158" decoding="async" draggable="false" />
-      </span>
-    </span>
+    ${assistantMarkMarkup('launcher')}
     <span class="ai-drawer-launcher__copy">
       <span class="ai-drawer-launcher__eyebrow">VTS Assistant</span>
       <span class="ai-drawer-launcher__label">Ask Rukh</span>

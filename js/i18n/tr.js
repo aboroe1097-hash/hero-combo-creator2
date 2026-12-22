@@ -2002,7 +2002,6 @@ const tr = {
   'ai.suggestion.strife': 'Strife’da Gambosate’e karşı ne işe yarar?',
   'ai.suggestion.json': 'Bu önerilen dizilimi JSON olarak göster.',
   'ai.suggestion.arcade': 'Arcade rekorlarını geçebileceğini mi düşünüyorsun? Hadi görelim.',
-  'ai.moreIdeas': 'Daha fazla fikir',
   'ai.composerLabel': 'Rukh ile mesajlaş',
   'ai.composerPlaceholder': 'Bir strateji sorusu sorun…',
   'ai.send': 'Gönder',

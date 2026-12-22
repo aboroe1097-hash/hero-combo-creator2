@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
+import { ASSISTANT_NAME, ASSISTANT_VERSION } from '../../js/ai/brand.js';
+
 const index = readFileSync('index.html', 'utf8');
 const shellCss = readFileSync('css/shell-v14.css', 'utf8');
 const appCss = readFileSync('css/app.css', 'utf8');
@@ -11,16 +13,19 @@ const specializationJs = readFileSync('js/app-specialization.js', 'utf8');
 const medalIndexJs = readFileSync('js/specialization-towers-medal-index.js', 'utf8');
 const standaloneCopy = readFileSync('js/i18n/standalone-copy.js', 'utf8');
 const aiAssistantTemplate = readFileSync('tabs/ai-assistant.html', 'utf8');
-const veloPrompt = readFileSync('workers/ai/prompt.js', 'utf8');
+const assistantPrompt = readFileSync('workers/ai/prompt.js', 'utf8');
 const edenHubTemplate = readFileSync('tabs/eden-map.html', 'utf8');
 
 const countId = (id) => (index.match(new RegExp(`id="${id}"`, 'g')) || []).length;
 
-test('Velo frontend badge matches the deployed 1.1 prompt contract', () => {
-  assert.match(aiAssistantTemplate, /aria-label="Velo 1\.1">Velo 1\.1</);
-  assert.doesNotMatch(aiAssistantTemplate, /Beta 0\.4/);
-  assert.doesNotMatch(veloPrompt, /Velo b0\.4/);
-  assert.match(veloPrompt, /Velo 1\.1/);
+test('the assistant badge matches the name and version the prompt answers with', () => {
+  assert.match(
+    aiAssistantTemplate,
+    new RegExp(`aria-label="${ASSISTANT_NAME} ${ASSISTANT_VERSION}">${ASSISTANT_VERSION}<`)
+  );
+  assert.doesNotMatch(aiAssistantTemplate, /Beta 0\.4|Velo/);
+  assert.match(assistantPrompt, /ASSISTANT_NAME/);
+  assert.match(assistantPrompt, /ASSISTANT_VERSION/);
 });
 
 test('v14 shell assets load last without replacing established tool ids', () => {

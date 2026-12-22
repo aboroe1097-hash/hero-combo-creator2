@@ -2023,7 +2023,6 @@ const pt = {
   'ai.suggestion.strife': 'O que funciona contra Gambosate no Strife?',
   'ai.suggestion.json': 'Mostre esta formação recomendada em JSON.',
   'ai.suggestion.arcade': 'Acha que consegue bater os recordes do Arcade? Vamos descobrir.',
-  'ai.moreIdeas': 'Mais ideias',
   'ai.composerLabel': 'Enviar mensagem ao Rukh',
   'ai.composerPlaceholder': 'Faça uma pergunta de estratégia…',
   'ai.send': 'Enviar',

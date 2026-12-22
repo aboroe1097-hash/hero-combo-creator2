@@ -1986,7 +1986,6 @@ const kr = {
   'ai.suggestion.strife': 'Strife에서 Gambosate에게 무엇이 효과적이야?',
   'ai.suggestion.json': '이 추천 진형을 JSON으로 보여 줘.',
   'ai.suggestion.arcade': '아케이드 최고 점수를 깰 수 있을까요? 한번 해보죠.',
-  'ai.moreIdeas': '아이디어 더 보기',
   'ai.composerLabel': 'Rukh에게 메시지 보내기',
   'ai.composerPlaceholder': '전략 질문을 입력하세요…',
   'ai.send': '보내기',

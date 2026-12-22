@@ -2010,7 +2010,6 @@ const ru = {
   'ai.suggestion.strife': 'Что работает против Gambosate в Strife?',
   'ai.suggestion.json': 'Покажи рекомендованную формацию в формате JSON.',
   'ai.suggestion.arcade': 'Думаешь, сможешь побить рекорды Аркады? Давай проверим.',
-  'ai.moreIdeas': 'Ещё идеи',
   'ai.composerLabel': 'Написать Rukh',
   'ai.composerPlaceholder': 'Задайте вопрос по стратегии…',
   'ai.send': 'Отправить',

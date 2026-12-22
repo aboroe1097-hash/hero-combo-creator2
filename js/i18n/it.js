@@ -2171,7 +2171,6 @@ const it = {
   'ai.suggestion.strife': 'Cosa funziona contro Gambosate in Strife?',
   'ai.suggestion.json': 'Mostra questa formazione consigliata in formato JSON.',
   'ai.suggestion.arcade': 'Pensi di poter battere i record dell’Arcade? Scopriamolo.',
-  'ai.moreIdeas': 'Altre idee',
   'ai.composerLabel': 'Messaggio a Rukh',
   'ai.composerPlaceholder': 'Fai una domanda di strategia…',
   'ai.send': 'Invia',
