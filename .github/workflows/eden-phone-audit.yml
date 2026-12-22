@@ -1,0 +1,57 @@
+name: eden-phone-audit (temporary)
+# Temporary: renders this branch and gh-pages from their real builds. Removed before merge.
+on:
+  push:
+    branches: [claude/eden-phone-audit]
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.0-noble
+      options: --ipc=host
+    env:
+      CI: '1'
+      VTS_VISUAL_DOCKER: '1'
+      VITE_FIREBASE_API_KEY: dummy
+      VITE_FIREBASE_AUTH_DOMAIN: dummy.firebaseapp.com
+      VITE_FIREBASE_PROJECT_ID: dummy
+      VITE_FIREBASE_STORAGE_BUCKET: dummy.firebasestorage.app
+      VITE_FIREBASE_MESSAGING_SENDER_ID: '000000000000'
+      VITE_FIREBASE_APP_ID: 1:000000000000:web:dummy
+      VITE_FIREBASE_MEASUREMENT_ID: G-DUMMY
+      VITE_RECAPTCHA_SITE_KEY: dummy
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - run: |
+          git config --global --add safe.directory '*'
+          command -v python || ln -s "$(command -v python3)" /usr/local/bin/python
+          npm ci --no-audit --no-fund
+          mkdir -p /tmp/shots
+      - name: Build this branch and gh-pages
+        run: |
+          npx vite build > /tmp/after.log 2>&1 && node scripts/post-build.mjs && mv dist /tmp/dist-after
+          if [ ! -f NO_SUCH_FILE ]; then
+            git stash -u -q || true; git checkout -q origin/gh-pages
+            npx vite build > /tmp/before.log 2>&1 && node scripts/post-build.mjs && mv dist /tmp/dist-before
+            git checkout -q -f "$GITHUB_SHA"
+          fi
+      - name: Capture
+        run: |
+          (cd /tmp/dist-after && python3 -m http.server 4201 > /dev/null 2>&1 &)
+          (cd /tmp/dist-before 2>/dev/null && python3 -m http.server 4202 > /dev/null 2>&1 &)
+          sleep 2
+          node scripts/eden-phone-audit/capture.mjs http://127.0.0.1:4201 /tmp/shots/after
+          [ -d /tmp/dist-before ] && node scripts/eden-phone-audit/capture.mjs http://127.0.0.1:4202 /tmp/shots/before
+          true
+      - name: Publish
+        if: always()
+        run: |
+          cd /tmp/shots && git init -q -b claude/eden-phone-fix-shots
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -qm "shots $GITHUB_SHA"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" claude/eden-phone-fix-shots
