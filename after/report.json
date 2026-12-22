@@ -1,0 +1,180 @@
+{
+ "loyalty-360": {
+  "vw": 360,
+  "docWidth": 360,
+  "clippedInputs": [],
+  "brokenWords": [],
+  "outside": [],
+  "navClipped": [],
+  "css": 0,
+  "opsStyled": null,
+  "missing": []
+ },
+ "loyalty-360-results": {
+  "vw": 360,
+  "docWidth": 360,
+  "clippedInputs": [],
+  "brokenWords": [],
+  "outside": [],
+  "navClipped": [],
+  "css": 0,
+  "opsStyled": null
+ },
+ "loyalty-700": {
+  "vw": 700,
+  "docWidth": 700,
+  "clippedInputs": [],
+  "brokenWords": [],
+  "outside": [],
+  "navClipped": [],
+  "css": 0,
+  "opsStyled": null,
+  "missing": []
+ },
+ "loyalty-700-results": {
+  "vw": 700,
+  "docWidth": 700,
+  "clippedInputs": [],
+  "brokenWords": [],
+  "outside": [],
+  "navClipped": [],
+  "css": 0,
+  "opsStyled": null
+ },
+ "loyalty-980": {
+  "vw": 980,
+  "docWidth": 980,
+  "clippedInputs": [],
+  "brokenWords": [],
+  "outside": [],
+  "navClipped": [],
+  "css": 0,
+  "opsStyled": null,
+  "missing": []
+ },
+ "loyalty-980-results": {
+  "vw": 980,
+  "docWidth": 980,
+  "clippedInputs": [],
+  "brokenWords": [],
+  "outside": [],
+  "navClipped": [],
+  "css": 0,
+  "opsStyled": null
+ },
+ "loyalty-1366": {
+  "vw": 1366,
+  "docWidth": 1366,
+  "clippedInputs": [],
+  "brokenWords": [],
+  "outside": [],
+  "navClipped": [],
+  "css": 0,
+  "opsStyled": null,
+  "missing": []
+ },
+ "loyalty-1366-results": {
+  "vw": 1366,
+  "docWidth": 1366,
+  "clippedInputs": [],
+  "brokenWords": [],
+  "outside": [],
+  "navClipped": [],
+  "css": 0,
+  "opsStyled": null
+ },
+ "loyalty-360-ar": {
+  "vw": 360,
+  "docWidth": 360,
+  "clippedInputs": [],
+  "brokenWords": [],
+  "outside": [],
+  "navClipped": [],
+  "css": 0,
+  "opsStyled": null,
+  "missing": []
+ },
+ "loyalty-360-ar-results": {
+  "vw": 360,
+  "docWidth": 360,
+  "clippedInputs": [],
+  "brokenWords": [],
+  "outside": [],
+  "navClipped": [],
+  "css": 0,
+  "opsStyled": null
+ },
+ "loyalty-360-es": {
+  "vw": 360,
+  "docWidth": 360,
+  "clippedInputs": [],
+  "brokenWords": [],
+  "outside": [],
+  "navClipped": [
+   "Centro de héroes y combos: 36>24",
+   "Centro de investigación y torres: 36>24"
+  ],
+  "css": 0,
+  "opsStyled": null,
+  "missing": []
+ },
+ "loyalty-360-es-results": {
+  "vw": 360,
+  "docWidth": 360,
+  "clippedInputs": [],
+  "brokenWords": [],
+  "outside": [],
+  "navClipped": [
+   "Centro de héroes y combos: 36>24",
+   "Centro de investigación y torres: 36>24"
+  ],
+  "css": 0,
+  "opsStyled": null
+ },
+ "loyalty-360-ru": {
+  "vw": 360,
+  "docWidth": 360,
+  "clippedInputs": [],
+  "brokenWords": [],
+  "outside": [],
+  "navClipped": [
+   "Хаб исследований и башен: 36>24"
+  ],
+  "css": 0,
+  "opsStyled": null,
+  "missing": []
+ },
+ "loyalty-360-ru-results": {
+  "vw": 360,
+  "docWidth": 360,
+  "clippedInputs": [],
+  "brokenWords": [],
+  "outside": [],
+  "navClipped": [
+   "Хаб исследований и башен: 36>24"
+  ],
+  "css": 0,
+  "opsStyled": null
+ },
+ "loyalty-360-light": {
+  "vw": 360,
+  "docWidth": 360,
+  "clippedInputs": [],
+  "brokenWords": [],
+  "outside": [],
+  "navClipped": [],
+  "css": 0,
+  "opsStyled": null,
+  "missing": []
+ },
+ "loyalty-360-light-results": {
+  "vw": 360,
+  "docWidth": 360,
+  "clippedInputs": [],
+  "brokenWords": [],
+  "outside": [],
+  "navClipped": [],
+  "css": 0,
+  "opsStyled": null
+ }
+}
