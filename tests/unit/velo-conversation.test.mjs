@@ -8,7 +8,7 @@ import {
 } from '../../workers/ai/prompt.js';
 import { buildDeepseekRequest } from '../../workers/ai/deepseek.js';
 import { buildGeminiRequest } from '../../workers/ai/gemini.js';
-import { splitVeloFollowups } from '../../js/ai/followup-marker.js';
+import { splitFollowups } from '../../js/ai/followup-marker.js';
 
 const NOW = new Date('2026-12-15T01:42:10Z');
 
@@ -61,7 +61,7 @@ test('the instruction covers casual talk, creative help, thinking ahead and next
 
 test('Velo follow-up line becomes chips and never reaches the answer text', () => {
   assert.deepEqual(
-    splitVeloFollowups(
+    splitFollowups(
       'Front Arthur, Middle Theodora.\n\n[[next: Free-only version? | Counter for cavalry | Compare with Cleo]]'
     ),
     {
@@ -70,20 +70,20 @@ test('Velo follow-up line becomes chips and never reaches the answer text', () =
     }
   );
   // Bounded: at most three, deduplicated, markdown stripped.
-  assert.deepEqual(splitVeloFollowups('x\n[[NEXT: **a** | a | b | c | d]]  ').followups, [
+  assert.deepEqual(splitFollowups('x\n[[NEXT: **a** | a | b | c | d]]  ').followups, [
     'a',
     'b',
     'c',
   ]);
   // A marker cut off mid-stream is removed without inventing chips.
-  assert.deepEqual(splitVeloFollowups('Answer\n[[next: one | tw'), {
+  assert.deepEqual(splitFollowups('Answer\n[[next: one | tw'), {
     text: 'Answer',
     followups: [],
   });
   // Brackets inside an answer are left alone.
-  assert.deepEqual(splitVeloFollowups('See [[note]] here.\nMore.'), {
+  assert.deepEqual(splitFollowups('See [[note]] here.\nMore.'), {
     text: 'See [[note]] here.\nMore.',
     followups: [],
   });
-  assert.deepEqual(splitVeloFollowups('plain'), { text: 'plain', followups: [] });
+  assert.deepEqual(splitFollowups('plain'), { text: 'plain', followups: [] });
 });

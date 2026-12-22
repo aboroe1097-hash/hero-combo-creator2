@@ -2145,7 +2145,7 @@ const de = {
   dmEnhanceShortfall: 'Fehlmenge',
   dmEnhanceReached: 'Ziel bereits erreicht',
   dmEnhanceCredit: 'Danke an Roha und Redbull für die Daten zum DM-Werkzeug.',
-  tabAi: 'Talk with Velo',
+  tabAi: 'Ask Velo',
   'ai.nav': 'Mit Velo sprechen',
   'ai.launcherCollapse': 'Velo-Schaltfläche einklappen',
   'ai.launcherExpand': 'Velo-Schaltfläche ausklappen',
@@ -2179,7 +2179,7 @@ const de = {
   'ai.category.research': 'Forschungsfortschritt',
   'ai.category.researchDescription':
     'Gespeicherte Forschungsstufen und bekannte Restkosten teilen.',
-  'ai.welcomeTitle': 'Bereit, wenn du es bist.',
+  'ai.welcomeTitle': 'Was planen wir?',
   'ai.welcomeBody':
     'Ich bin Velo, dein Strategie-Begleiter im VTS Assistant. Frag mich zu Helden, Aufstellungen, Kontern, Forschung, Materialien oder Eden.',
   'ai.suggestion.bestLineups': 'Erstelle meine drei besten überschneidungsfreien X1-Formationen.',
@@ -2192,7 +2192,6 @@ const de = {
   'ai.suggestion.json': 'Zeige diese empfohlene Formation als JSON.',
   'ai.suggestion.arcade':
     'Glaubst du, du kannst die Arcade-Highscores schlagen? Finden wir es heraus.',
-  'ai.moreIdeas': 'Mehr Ideen',
   'ai.composerLabel': 'Velo schreiben',
   'ai.composerPlaceholder': 'Stelle eine Strategiefrage…',
   'ai.send': 'Senden',
@@ -2206,7 +2205,7 @@ const de = {
   'ai.currentSelection': 'Aktuelle Auswahl',
   'ai.proposedSelection': 'Vorgeschlagene Auswahl',
   'ai.status.generating': 'Wird erstellt…',
-  'ai.status.veloThinking': 'Velo heizt ein kleines Feuer an…',
+  'ai.status.veloThinking': 'Velo liest die Karte…',
   'ai.status.connecting': 'Verbindung wird hergestellt',
   'ai.status.rankedCombos': 'Ranglisten-Kombos werden geprüft',
   'ai.status.selectedHeroes': 'Ausgewählte Helden werden verglichen',
@@ -2233,7 +2232,6 @@ const de = {
   'ai.error.timeout': 'Der Assistent hat zu lange gebraucht. Bitte versuche es erneut.',
   'ai.error.provider': 'Velo ist vorübergehend nicht verfügbar. Versuche es später erneut.',
   'ai.error.generic': 'Etwas ist schiefgegangen. Bitte versuche es erneut.',
-  'ai.usedAppData': 'Verwendete App-Daten',
   'ai.sources': 'Quellen',
   'ai.source.heroAtlas': 'Heldenatlas',
   'ai.source.comboRankings': 'Kombo-Ranglisten',

@@ -65,7 +65,6 @@ export const BASELINE = new Set([
   'css/research-v14.css:research-complete-breathe',
   'css/secondary-tools-v14.css:secondary-status-pulse',
   'css/vts-score.css:vtsProgressSlide',
-  'public/ai-launcher-critical.css:velo-helmet-eye-glint',
 ]);
 
 export function collectStylesheetFiles(dir = rootDir) {

@@ -2164,7 +2164,7 @@ const it = {
     'Condividi il piano di creazione DM salvato e i materiali mancanti.',
   'ai.category.researchDescription':
     'Condividi i livelli di ricerca salvati e i costi residui noti.',
-  'ai.welcomeTitle': 'Quando vuoi, sono pronto.',
+  'ai.welcomeTitle': 'Che cosa pianifichiamo?',
   'ai.welcomeBody':
     'Sono Velo, il tuo assistente VTS. Chiedimi di eroi, formazioni, counter, ricerche, materiali o Eden.',
   'ai.suggestion.bestLineups': 'Crea le mie tre migliori formazioni X1 senza eroi sovrapposti.',
@@ -2176,7 +2176,6 @@ const it = {
   'ai.suggestion.strife': 'Cosa funziona contro Gambosate in Strife?',
   'ai.suggestion.json': 'Mostra questa formazione consigliata in formato JSON.',
   'ai.suggestion.arcade': 'Pensi di poter battere i record dell’Arcade? Scopriamolo.',
-  'ai.moreIdeas': 'Altre idee',
   'ai.composerLabel': 'Messaggio a Velo',
   'ai.composerPlaceholder': 'Fai una domanda di strategia…',
   'ai.send': 'Invia',
@@ -2187,7 +2186,7 @@ const it = {
   'ai.confirmSelectionTitle': 'Conferma la selezione del Generatore',
   'ai.currentSelection': 'Selezione attuale',
   'ai.proposedSelection': 'Selezione proposta',
-  'ai.status.veloThinking': 'Velo sta ravvivando un piccolo fuoco…',
+  'ai.status.veloThinking': 'Velo sta leggendo la mappa…',
   'ai.status.connecting': 'Connessione in corso',
   'ai.status.rankedCombos': 'Controllo delle combo classificate',
   'ai.status.selectedHeroes': 'Confronto degli eroi selezionati',
@@ -2216,7 +2215,6 @@ const it = {
   'ai.error.timeout': 'L’assistente ha impiegato troppo tempo a rispondere. Riprova.',
   'ai.error.provider': 'Velo è temporaneamente non disponibile. Riprova più tardi.',
   'ai.error.generic': 'Si è verificato un errore. Riprova.',
-  'ai.usedAppData': 'Dati dell’app utilizzati',
   'ai.sources': 'Fonti',
   'ai.source.heroAtlas': 'Atlante eroi',
   'ai.source.comboRankings': 'Classifiche combo',

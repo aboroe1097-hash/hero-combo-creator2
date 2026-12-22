@@ -2001,7 +2001,7 @@ const es = {
   youtubeSelectPlaylist: 'Seleccionar lista',
   youtubeSelected: 'Seleccionado',
   youtubeWatchOnYouTube: 'Ver en YouTube',
-  tabAi: 'Talk with Velo',
+  tabAi: 'Ask Velo',
   'ai.nav': 'Habla con Velo',
   'ai.launcherCollapse': 'Contraer el acceso a Velo',
   'ai.launcherExpand': 'Ampliar el acceso a Velo',
@@ -2036,7 +2036,7 @@ const es = {
   'ai.category.research': 'Progreso de investigación',
   'ai.category.researchDescription':
     'Compartir niveles de investigación guardados y costes restantes conocidos.',
-  'ai.welcomeTitle': 'Listo cuando tú lo estés.',
+  'ai.welcomeTitle': '¿Qué planeamos?',
   'ai.welcomeBody':
     'Soy Velo, tu compañero de estrategia de VTS Assistant. Pregúntame sobre héroes, formaciones, counters, investigación, materiales o Eden.',
   'ai.suggestion.bestLineups': 'Crea mis tres mejores formaciones X1 sin héroes repetidos.',
@@ -2049,7 +2049,6 @@ const es = {
   'ai.suggestion.json': 'Muestra esta formación recomendada como JSON.',
   'ai.suggestion.arcade':
     '¿Crees que puedes superar las mejores puntuaciones del Arcade? Vamos a comprobarlo.',
-  'ai.moreIdeas': 'Más ideas',
   'ai.composerLabel': 'Escribir a Velo',
   'ai.composerPlaceholder': 'Haz una pregunta de estrategia…',
   'ai.send': 'Enviar',
@@ -2063,7 +2062,7 @@ const es = {
   'ai.currentSelection': 'Selección actual',
   'ai.proposedSelection': 'Selección propuesta',
   'ai.status.generating': 'Generando…',
-  'ai.status.veloThinking': 'Velo está encendiendo una llamita…',
+  'ai.status.veloThinking': 'Velo está leyendo el mapa…',
   'ai.status.connecting': 'Conectando',
   'ai.status.rankedCombos': 'Consultando combos clasificados',
   'ai.status.selectedHeroes': 'Comparando héroes seleccionados',
@@ -2090,7 +2089,6 @@ const es = {
   'ai.error.timeout': 'El asistente tardó demasiado en responder. Vuelve a intentarlo.',
   'ai.error.provider': 'Velo no está disponible temporalmente. Inténtalo más tarde.',
   'ai.error.generic': 'Algo salió mal. Inténtalo de nuevo.',
-  'ai.usedAppData': 'Datos de la aplicación usados',
   'ai.sources': 'Fuentes',
   'ai.source.heroAtlas': 'Atlas de héroes',
   'ai.source.comboRankings': 'Clasificación de combos',

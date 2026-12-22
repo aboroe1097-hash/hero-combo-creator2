@@ -38,6 +38,11 @@ import {
   getMyCompetitionAdapter,
 } from './tool-adapters-competition.js';
 import { getBuildingCostsAdapter, getEdenOperationsAdapter } from './tool-adapters-operations.js';
+import {
+  analyzeLineupAdapter,
+  getGameDataAdapter,
+  planMedalBudgetAdapter,
+} from './tool-adapters-reasoning.js';
 import { createToolError, createToolSuccess } from './tool-envelope.js';
 import { AiToolInputError } from './tool-utils.js';
 
@@ -155,6 +160,21 @@ const DEFINITIONS = {
     execute: getMyCompetitionAdapter,
     requiredGroups: () => [AI_TOOL_GROUPS.STATIC, AI_TOOL_GROUPS.MY_COMPETITION],
   },
+  analyze_lineup: {
+    execute: analyzeLineupAdapter,
+    requiredGroups: (args) => [
+      AI_TOOL_GROUPS.STATIC,
+      ...(args?.ownedOnly === true ? [AI_TOOL_GROUPS.SELECTED_HEROES] : []),
+    ],
+  },
+  plan_medal_budget: {
+    execute: planMedalBudgetAdapter,
+    requiredGroups: () => [AI_TOOL_GROUPS.STATIC],
+  },
+  get_game_data: {
+    execute: getGameDataAdapter,
+    requiredGroups: () => [AI_TOOL_GROUPS.STATIC],
+  },
 };
 
 export const AI_TOOL_EXECUTORS = Object.freeze(
@@ -208,7 +228,7 @@ export const AI_TOOL_DECLARATIONS = Object.freeze([
   Object.freeze({
     name: 'get_vts_guide_context',
     description:
-      'Search curated public VTS guide knowledge. Results include gameplay phase, target season, source dates, and whether current leadership confirmation is required.',
+      'Search VTS guides and dated public community guides. Results include origin, source, date, gameplay phase and whether current leadership confirmation is required.',
     parameters: Object.freeze({
       type: 'object',
       required: ['query'],
@@ -253,12 +273,12 @@ export const AI_TOOL_DECLARATIONS = Object.freeze([
   }),
   Object.freeze({
     name: 'get_combo_counters',
-    description: 'Look up exact evidence for one three-hero target formation.',
+    description: 'Look up recorded counters and counter rules for one to three known enemy heroes.',
     parameters: Object.freeze({
       type: 'object',
       required: ['targetHeroes'],
       properties: {
-        targetHeroes: { type: 'array', minItems: 3, maxItems: 3, items: { type: 'string' } },
+        targetHeroes: { type: 'array', minItems: 1, maxItems: 3, items: { type: 'string' } },
         ownedOnly: { type: 'boolean' },
       },
       additionalProperties: false,
@@ -538,6 +558,68 @@ export const AI_TOOL_DECLARATIONS = Object.freeze([
     description:
       "Read the signed-in member's own Competition #13 registration after explicit consent: filled power fields, ROC level, active times, consent, and their own Growth Board result.",
     parameters: Object.freeze({ type: 'object', properties: {}, additionalProperties: false }),
+  }),
+  Object.freeze({
+    name: 'analyze_lineup',
+    description:
+      'Judge a three-hero lineup, a what-if change to it, or a fight against an enemy lineup, from recorded data. Never predicts a winner.',
+    parameters: Object.freeze({
+      type: 'object',
+      required: ['heroes'],
+      properties: {
+        ...Object.fromEntries(
+          ['heroes', 'troops', 'changedHeroes', 'changedTroops', 'enemyHeroes', 'enemyTroops'].map(
+            (key) => [key, { type: 'array', minItems: 3, maxItems: 3, items: { type: 'string' } }]
+          )
+        ),
+        ownedOnly: { type: 'boolean' },
+      },
+      additionalProperties: false,
+    }),
+  }),
+  Object.freeze({
+    name: 'plan_medal_budget',
+    description:
+      'Work out what a medal budget buys in Specialization Towers, or how far it goes toward opening SSS troops.',
+    parameters: Object.freeze({
+      type: 'object',
+      required: ['target', 'troop', 'budget'],
+      properties: {
+        target: { type: 'string', enum: ['specialization', 'royal_institute_sss'] },
+        troop: { type: 'string', enum: ['archers', 'footmen', 'cavalry'] },
+        routeId: { type: 'string', enum: ['spender', 'f2p'] },
+        budget: { type: 'number', minimum: 0 },
+        dailyIncome: { type: 'number', minimum: 0 },
+        completed: { type: 'array', minItems: 1, maxItems: 32, items: { type: 'string' } },
+      },
+      additionalProperties: false,
+    }),
+  }),
+  Object.freeze({
+    name: 'get_game_data',
+    description:
+      'Read season heroes, Royal Institute books, artifacts, class development, Royal Bounty, throne buffs or Eden tiles.',
+    parameters: Object.freeze({
+      type: 'object',
+      required: ['topic'],
+      properties: {
+        topic: {
+          type: 'string',
+          enum: [
+            'season_heroes',
+            'royal_institute',
+            'artifacts',
+            'class_development',
+            'royal_bounty',
+            'throne_buffs',
+            'eden_tiles',
+          ],
+        },
+        query: { type: 'string', minLength: 1, maxLength: 80 },
+        amount: { type: 'integer', minimum: 0, maximum: 1_000_000 },
+      },
+      additionalProperties: false,
+    }),
   }),
 ]);
 

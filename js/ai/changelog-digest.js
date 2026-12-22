@@ -1,16 +1,28 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.13";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.14";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
   {
-    "version": "17.0.13",
+    "version": "17.0.14",
     "date": "2026-12-22",
     "highlights": [
       "Eden Loyalty: Production vs Processing now shows two comparisons, in the live summary and in the results. \"Whole production\" counts all six sources and \"Supply units only\" counts sources 1, 2, 3 and 6. Each has its own sum, its share of the daily processing as a bar, and its own…",
       "Eden Loyalty: a note under the production sources says which ones make supply units for camp upgrades (1, 2, 3 and 6) and which make construction materials (4 and 5). Upgrade times are worked out as before, from supply units alone."
+    ]
+  },
+  {
+    "version": "17.0.13",
+    "date": "2026-12-22",
+    "highlights": [
+      "Velo is now version 2.0, with a new voice, a new chat and a new drawing of the same dragon.",
+      "Velo judges lineups and ideas. Give three heroes and it says where they stand on the list, which skills cannot reach, which troop buffs miss, what the lineup lacks and what beats it.",
+      "Velo works through what-ifs: swap a hero, move a row, change a troop, or fight a lineup you name. A drawing under the answer shows the lineup before and after, with its position on the list.",
+      "One or two enemy heroes are enough to ask for a counter; you no longer need the whole lineup.",
+      "New knowledge: 36 dated notes on battle rules, status effects, Eden, medals and seasons from public guides, and skills for 21 heroes the site had none for. Medal budgets, Royal Tech, artifacts, class paths, bounties, throne titles and Eden tiles can be asked about too.",
+      "Every answer says what it rests on: recorded fights, site data, a general rule, or community guides with their month."
     ]
   },
   {
@@ -86,18 +98,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "VTS Admin: the Appearance button is no longer hidden behind your account badge. It now sits beside the light/dark button, and the account badge has its own space.",
       "Arcade and the Eden pages: the account badge of admins no longer covers the links below the language picker.",
       "VTS Admin on phones and small tablets: the header fills the full width, without the empty gap or the stretched label."
-    ]
-  },
-  {
-    "version": "17.0.4",
-    "date": "2026-12-15",
-    "highlights": [
-      "Interface polish with two small animation libraries, Motion (its Web Animations build) and Ola. Every effect is short, runs only while it plays, and is switched off by \"reduce motion\", Save-Data and background tabs.",
-      "Messages at the bottom of the screen spring in, and the ones already showing slide up to make room instead of jumping; when one leaves, the rest glide into the gap. A message no longer disappears while you point at it or tab into it (for example the Undo button), and screen read…",
-      "Changing tools in the top bar, the underline travels from the old tab to the new one instead of blinking across. When the bar has to scroll to show the new tab, the underline simply appears as before.",
-      "The main action buttons (Generate, Random, Smart, Download, the selection buttons, the dialog buttons, Save, Image, Clear and the hub's section buttons) spring back with a small bounce when you let go, on top of the press they already had.",
-      "The soft light that follows your mouse over hub cards and the hero detail card, and the card's small tilt, now ease toward the pointer instead of snapping to it.",
-      "The animation code loads after the page is ready, so it never slows the first screen."
     ]
   }
 ].map((release) =>

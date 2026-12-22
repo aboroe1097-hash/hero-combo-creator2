@@ -1804,7 +1804,7 @@ test.describe('app smoke tabs', () => {
     await expect(launcher).toHaveCSS('visibility', 'visible');
   });
 
-  test('Ctrl+K opens Talk with Velo and returns keyboard focus to the palette trigger', async ({
+  test('Ctrl+K opens Ask Velo and returns keyboard focus to the palette trigger', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -1820,8 +1820,8 @@ test.describe('app smoke tabs', () => {
 
     await page.keyboard.press('Control+k');
     await expect(page.locator('.cmdk-input')).toBeFocused();
-    await page.locator('.cmdk-input').fill('Talk with Velo');
-    await expect(page.locator('.cmdk-item-label').first()).toHaveText('Talk with Velo');
+    await page.locator('.cmdk-input').fill('Ask Velo');
+    await expect(page.locator('.cmdk-item-label').first()).toHaveText('Ask Velo');
     await page.keyboard.press('Enter');
 
     const drawer = page.locator('#aiDrawer');
@@ -1862,13 +1862,14 @@ test.describe('app smoke tabs', () => {
                 <p>Formation snapshot for the tap-target probe.</p>
                 <div class="ai-table-wrap" dir="auto"><table><thead><tr><th>Hero</th><th>Role</th></tr></thead><tbody><tr><td>Arthur</td><td>Tank</td></tr><tr><td>Cleopatra</td><td>Support</td></tr></tbody></table></div>
               </div>
-              <div class="ai-sources"><span class="ai-sources-label">Used app data</span><span class="ai-source-chip">Hero Atlas</span></div>
+              <div class="ai-trust"><span class="ai-trust-label">Based on</span><span class="ai-trust-badge ai-trust-badge--site">Site data</span><span class="ai-trust-source">Hero Atlas</span></div>
+              <div class="ai-followups"><button type="button" class="ai-followup">Compare two heroes</button></div>
               <div class="ai-message-toolbar"><button type="button" class="ai-message-copy">Copy answer</button></div>
             </li>`;
         });
         metrics = await page.evaluate(() => {
           const copy = document.querySelector('.ai-message-copy');
-          const chip = document.querySelector('.ai-source-chip');
+          const chip = document.querySelector('.ai-followup');
           const wrap = document.querySelector('.ai-table-wrap');
           return {
             copyHeight: copy.getBoundingClientRect().height,
@@ -1884,7 +1885,7 @@ test.describe('app smoke tabs', () => {
         // the retry waits for the styles instead of accepting the first read.
         const tapAt = `at ${viewport.width}px`;
         expect(metrics.copyHeight, `copy button height ${tapAt}`).toBeGreaterThanOrEqual(44);
-        expect(metrics.chipHeight, `source chip height ${tapAt}`).toBeGreaterThanOrEqual(44);
+        expect(metrics.chipHeight, `follow-up button height ${tapAt}`).toBeGreaterThanOrEqual(44);
       }).toPass({ timeout: 10000 });
       const at = `at ${viewport.width}px`;
       expect(metrics.pageScrollWidth, `page horizontal overflow ${at}`).toBeLessThanOrEqual(
