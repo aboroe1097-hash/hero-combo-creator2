@@ -1,10 +1,18 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.12";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.13";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "17.0.13",
+    "date": "2026-12-22",
+    "highlights": [
+      "Eden Loyalty: Production vs Processing now shows two comparisons, in the live summary and in the results. \"Whole production\" counts all six sources and \"Supply units only\" counts sources 1, 2, 3 and 6. Each has its own sum, its share of the daily processing as a bar, and its own…",
+      "Eden Loyalty: a note under the production sources says which ones make supply units for camp upgrades (1, 2, 3 and 6) and which make construction materials (4 and 5). Upgrade times are worked out as before, from supply units alone."
+    ]
+  },
   {
     "version": "17.0.12",
     "date": "2026-12-22",
@@ -90,14 +98,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "The main action buttons (Generate, Random, Smart, Download, the selection buttons, the dialog buttons, Save, Image, Clear and the hub's section buttons) spring back with a small bounce when you let go, on top of the press they already had.",
       "The soft light that follows your mouse over hub cards and the hero detail card, and the card's small tilt, now ease toward the pointer instead of snapping to it.",
       "The animation code loads after the page is ready, so it never slows the first screen."
-    ]
-  },
-  {
-    "version": "17.0.3",
-    "date": "2026-12-15",
-    "highlights": [
-      "Heroes & Combos and Research & Towers: tapping a sub-tab while the page is still loading now opens it. Before, that tap was ignored and the page stayed on the default sub-tab.",
-      "VTS Eden Hub: the same early tap is also kept when you tapped something else on the page first."
     ]
   }
 ].map((release) =>

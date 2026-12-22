@@ -728,6 +728,11 @@ const zh = {
   resSurplus: '盈余',
   resDeficit: '赤字',
   resTotalDaily: '总日产量:',
+  loyaltyProdWhole: '全部产量',
+  loyaltyProdSupply: '仅补给单位',
+  loyaltyProdShare: '占处理量的 {pct}',
+  loyaltyProdNote:
+    '来源 1、2、3 和 6 产出用于升级阵营的补给单位。来源 4 和 5 产出用于工坊和堡垒的建筑材料。',
   resTimeMax: '到达最大忠诚度 (8000) 所需时间',
   step: '步骤',
   upgrade: '升级',
