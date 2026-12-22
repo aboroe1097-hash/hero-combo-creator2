@@ -86,6 +86,22 @@ export function resolveAiTurnEndpoint(candidate, baseHref = globalThis.location?
   }
 }
 
+// The model only ever sees `data`, so a failed lookup has to carry its reason there and
+// a warning has to travel as a note. Without them it can only guess why nothing came back.
+function wireData(result) {
+  const data = result?.data && typeof result.data === 'object' ? result.data : {};
+  if (result?.ok !== true) {
+    const { code, message } = result?.error || {};
+    return code || message ? { ...data, error: { code, message } } : data;
+  }
+  const warnings = Array.isArray(result.meta?.warnings) ? result.meta.warnings.slice(0, 4) : [];
+  return {
+    ...data,
+    ...(warnings.length ? { notes: warnings } : {}),
+    ...(result.meta?.asOf ? { asOf: result.meta.asOf } : {}),
+  };
+}
+
 export function boundAiToolResults(results) {
   let combined = 0;
   return (Array.isArray(results) ? results : []).map((result) => {
@@ -93,7 +109,7 @@ export function boundAiToolResults(results) {
       callId: result?.callId || null,
       name: result?.name || 'unknown',
       ok: result?.ok === true,
-      data: result?.data && typeof result.data === 'object' ? result.data : {},
+      data: wireData(result),
     };
     let bytes = Infinity;
     try {
