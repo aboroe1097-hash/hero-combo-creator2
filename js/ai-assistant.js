@@ -1046,7 +1046,9 @@ class AiAssistantController {
     if (message.evidence?.length) {
       item.append(createEvidence(message.evidence, translate, documentLanguage()));
     }
-    if (message.sources?.length) item.append(this.createSources(message.sources));
+    if (message.sources?.length) {
+      item.append(this.createSources(message.sources, Boolean(message.evidence?.length)));
+    }
     if (message.actions?.length) item.append(this.createActions(message.actions, index));
     if (message.followups?.length) item.append(this.createFollowups(message.followups));
     if (message.role === 'assistant' && !pending && message.text) {
@@ -1084,11 +1086,12 @@ class AiAssistantController {
     if (this.userNearBottom) this.scrollToLatest();
   }
 
-  createSources(sources) {
+  /** The pages behind an answer; the evidence line above already introduces them. */
+  createSources(sources, introduced = false) {
     const section = document.createElement('div');
     section.className = 'ai-sources';
     const label = document.createElement('span');
-    label.className = 'ai-sources-label';
+    label.className = introduced ? 'ai-sources-label sr-only' : 'ai-sources-label';
     label.textContent = translate('ai.usedAppData', FALLBACKS['ai.usedAppData']);
     section.append(label);
     sources.forEach((source) => {
@@ -1152,7 +1155,7 @@ class AiAssistantController {
   }
 
   scrollToLatest(force = false) {
-    if (!this.tabVisible && !force) return;
+    if (!this.messages.length || (!this.tabVisible && !force)) return;
     const conversation = this.elements.conversation;
     const reduceMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     conversation.scrollTo?.({
@@ -1198,7 +1201,10 @@ class AiAssistantController {
 
   updateQuotaFromHeaders(headers) {
     if (!headers?.get) return;
-    const remaining = Number(headers.get('X-AI-Quota-Remaining'));
+    // A missing header is not a zero.
+    const remainingHeader = headers.get('X-AI-Quota-Remaining');
+    if (!remainingHeader) return;
+    const remaining = Number(remainingHeader);
     const reset = headers.get('X-AI-Quota-Reset');
     if (Number.isFinite(remaining)) this.updateQuota({ remaining, reset });
   }

@@ -8,7 +8,7 @@ const TURNS = {
   swap: {
     ask: 'What if I swap Cleopatra for Jane next to Arthur and Theodora?',
     call: ['analyze_lineup', { heroes: ['King Arthur', 'Cleopatra VII', 'Theodora'], changedHeroes: ['King Arthur', "Jeanne d'Arc", 'Theodora'] }],
-    text: "I'd keep **Cleopatra**. The lineup you have sits 15th of 293 on the list, and the one with Jane isn't on it at all.\n\n- **What you lose:** Cleopatra's control, and her share of the damage reduction.\n- **What Jane adds:** faster preparation, but only for herself, because she leads Cavalry and the other two lead Footmen.\n- **New worry:** Alexander lineups counter Arthur lineups. That's a general rule, not a recorded fight.\n\nI haven't seen a fight recorded with this exact trio, so test it on a friend before you spend on Jane.\n[[next: What if Cleopatra leads Archers? | What beats Arthur, Cleopatra and Theodora? | Who can replace Cleopatra?]]",
+    text: "I'd keep **Cleopatra**. The lineup you have sits {rank} on the list, and the one with Jane isn't on it at all.\n\n- **What you lose:** Cleopatra's control, and her share of the damage reduction.\n- **What Jane adds:** faster preparation, but only for herself, because she leads Cavalry and the other two lead Footmen.\n- **New worry:** Alexander lineups counter Arthur lineups. That's a general rule, not a recorded fight.\n\nI haven't seen a fight recorded with this exact trio, so test it on a friend before you spend on Jane.\n[[next: What if Cleopatra leads Archers? | What beats Arthur, Cleopatra and Theodora? | Who can replace Cleopatra?]]",
   },
   fight: {
     ask: 'Can Octavius, Rozen Blade and Caesar beat Arthur, Cleopatra and Theodora?',
@@ -66,9 +66,12 @@ async function open(page, { theme = 'dark', lang = 'en', width = 390, height = 8
       });
     }
     await new Promise((resolve) => setTimeout(resolve, delay));
+    // The model quotes the number the look-up returned, so the hand-written answer does too.
+    const rank = request.input.results?.[0]?.data?.lineup?.siteRank;
+    const text = turn.text.replace('{rank}', rank ? `${rank.position}th of ${rank.outOf}` : '');
     return route.fulfill({
       headers,
-      body: sse([['start', {}], ['text_delta', { text: turn.text }], ['done', { status: 'completed' }]]),
+      body: sse([['start', {}], ['text_delta', { text }], ['done', { status: 'completed' }]]),
     });
   });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
@@ -88,6 +91,8 @@ const shot = (page, name) => page.screenshot({ path: `shots/${name}.png` });
 for (const theme of ['dark', 'light']) {
   test(`welcome phone ${theme}`, async ({ page }) => {
     await open(page, { theme });
+    await page.locator('[data-hub-subtab="manual"]').click();
+    await page.waitForTimeout(600);
     await shot(page, `phone-${theme}-home`);
     await openChat(page);
     await shot(page, `phone-${theme}-welcome`);

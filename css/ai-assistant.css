@@ -182,6 +182,11 @@
   width: clamp(5rem, 22vw, 6.5rem);
 }
 
+/* The greeting lifts the wings past the drawing's own edge. */
+.aide-mark--hero svg {
+  overflow: visible;
+}
+
 .aide-mark--hero .aide-mark__wing {
   transform-origin: 100% 40%;
   animation: aide-greet 0.9s ease-out 1;
@@ -921,6 +926,7 @@
 
 .ai-composer:focus-within {
   border-color: var(--ai-accent);
+  box-shadow: 0 0 0 1px var(--ai-accent);
 }
 
 .ai-composer textarea {
@@ -941,7 +947,15 @@
   line-height: 1.4;
 }
 
+.ai-composer textarea:is(:focus, :focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
 .ai-composer textarea::placeholder {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--ai-text-dim);
   opacity: 1;
 }
@@ -1273,8 +1287,12 @@
     padding-block: 0.5rem 1rem;
   }
 
+  .ai-modes {
+    gap: 0.35rem;
+  }
+
   .ai-mode {
-    padding-inline: 0.8rem;
+    padding-inline: 0.68rem;
   }
 
   .ai-message-copy {
