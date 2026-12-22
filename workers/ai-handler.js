@@ -241,6 +241,7 @@ async function handleTurn(request, env, origin) {
       allowedToolGroups: prepared.allowedToolGroups,
       locale: prepared.locale,
       activeTab: prepared.activeTab ?? null,
+      round: payload.round,
       requestSignal: request.signal,
     });
   } catch (error) {

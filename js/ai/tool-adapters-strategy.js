@@ -4,6 +4,12 @@ import {
   readSelectedHeroState,
 } from './saved-state.js';
 import {
+  COMMUNITY_HERO_PLACEMENT,
+  COMMUNITY_HERO_SKILLS,
+  COMMUNITY_HERO_SOURCE,
+  HERO_DATA_CONFLICTS,
+} from './community-heroes.js';
+import {
   AiToolInputError,
   boolArgument,
   boundedInteger,
@@ -90,7 +96,11 @@ export async function getHeroDetailsAdapter(rawArguments) {
       type: skin.type,
       availableInCatalog: true,
     }));
-    const skills = Array.isArray(extended?.skills) ? extended.skills.map(mapSkill) : [];
+    const siteSkills = Array.isArray(extended?.skills) ? extended.skills.map(mapSkill) : [];
+    // The site's own skill text always wins; community summaries only fill a gap.
+    const communitySkills = siteSkills.length ? null : COMMUNITY_HERO_SKILLS[canonicalName];
+    const skills = communitySkills ? communitySkills.map(mapSkill) : siteSkills;
+    const placement = extended?.placement || COMMUNITY_HERO_PLACEMENT[canonicalName] || null;
     resolved.push({
       requestedName,
       name: canonicalName,
@@ -98,12 +108,16 @@ export async function getHeroDetailsAdapter(rawArguments) {
       releaseSeason: base.releaseSeason || base.season,
       troop: base.Type,
       acquisition: base.State,
-      placement: extended?.placement || null,
+      placement,
       skills,
+      skillSource: siteSkills.length ? 'site' : communitySkills ? 'community' : 'none',
+      ...(HERO_DATA_CONFLICTS[canonicalName]
+        ? { dataConflict: HERO_DATA_CONFLICTS[canonicalName] }
+        : {}),
       skins: availableSkins,
       completeness: {
         base: 'complete',
-        placement: extended?.placement ? 'complete' : 'unknown',
+        placement: placement ? 'complete' : 'unknown',
         skills: skills.length ? 'partial' : 'unknown',
         skins: 'complete',
       },
@@ -114,6 +128,12 @@ export async function getHeroDetailsAdapter(rawArguments) {
   if (missing.length) warnings.push(`No canonical hero data was found for: ${missing.join(', ')}.`);
   if (resolved.some((hero) => hero.completeness.skills !== 'complete')) {
     warnings.push('Extended hero skill coverage is incomplete; missing skills were not inferred.');
+  }
+  const fromCommunity = resolved.filter((hero) => hero.skillSource === 'community');
+  if (fromCommunity.length) {
+    warnings.push(
+      `Skills for ${fromCommunity.map((hero) => hero.name).join(', ')} are community summaries from ${COMMUNITY_HERO_SOURCE.name}, read ${COMMUNITY_HERO_SOURCE.readDate}. Say so when you use them.`
+    );
   }
   return result({ heroes: resolved, missingNames: missing }, 'heroes-db', {
     filters: { names },
@@ -401,34 +421,78 @@ export async function getComboRecommendationsAdapter(rawArguments, context = {})
   );
 }
 
+function counterEvidence(confidence) {
+  if (confidence === 'General rule') return 'general_rule';
+  if (confidence === 'Soft counter') return 'soft_counter';
+  return confidence ? 'recorded_test' : 'listed_without_note';
+}
+
+function mapCounter(counter) {
+  return {
+    ...orderedFormation(counter.heroes),
+    ...(counter.troops ? { troops: { ...counter.troops } } : {}),
+    reason: counter.reason,
+    confidence: counter.confidence,
+    evidence: counterEvidence(counter.confidence),
+  };
+}
+
+/**
+ * Counters for one or two known enemy heroes. A player rarely sees the whole enemy
+ * lineup, so this answers with the recorded matchups those heroes appear in.
+ */
+function partialCounters(names, counterDb, combos) {
+  const has = (heroes) => names.every((name) => heroes.includes(name));
+  const targets = new Map();
+  for (const { target, counters } of counterDb.getAllCounterMatchups()) {
+    if (has(target) && counters.length) targets.set(counterDb.comboKey(target), target);
+  }
+  // Rules also cover lineups with no recorded matchup, so add the best ranked ones.
+  for (const { heroes } of combos.rankedCombos) {
+    if (targets.size >= 4) break;
+    if (Array.isArray(heroes) && heroes.length === 3 && has(heroes))
+      targets.set(counterDb.comboKey(heroes), heroes);
+  }
+  return [...targets.values()]
+    .map((target) => ({
+      target,
+      counters: counterDb.getCountersForCombo(target).slice(0, 3).map(mapCounter),
+    }))
+    .filter((row) => row.counters.length)
+    .slice(0, 4);
+}
+
 export async function getComboCountersAdapter(rawArguments, context = {}) {
   const args = requirePlainArguments(rawArguments);
   rejectUnknownArguments(args, ['targetHeroes', 'ownedOnly']);
   const targetHeroes = boundedStringArray(args.targetHeroes, 'targetHeroes', {
-    minimum: 3,
+    minimum: 1,
     maximum: 3,
     item: { maximum: 80 },
   });
   const ownedOnly = boolArgument(args.ownedOnly, false);
-  const [{ allHeroesData }, { getCountersForCombo }] = await Promise.all([
+  const [{ allHeroesData }, counterDb, combos] = await Promise.all([
     import('../heroes-data.js'),
     import('../counter-db.js'),
+    import('../combos-db.js'),
   ]);
+  const { getCountersForCombo, getAllCounterMatchups, comboKey } = counterDb;
   const resolveHero = createHeroResolver(allHeroesData);
   const canonicalTarget = targetHeroes.map(resolveHero);
-  if (canonicalTarget.some((name) => !name) || new Set(canonicalTarget).size !== 3) {
+  if (
+    canonicalTarget.some((name) => !name) ||
+    new Set(canonicalTarget).size !== canonicalTarget.length
+  ) {
     throw new AiToolInputError(
       'malformed_arguments',
-      'targetHeroes must resolve to three distinct canonical heroes.'
+      'targetHeroes must resolve to distinct canonical heroes.'
     );
   }
 
-  const exactCounters = getCountersForCombo(canonicalTarget);
-  let selectedState = null;
   let selectedHeroes = null;
   if (ownedOnly) {
     const validHeroNames = new Set(allHeroesData.map((hero) => hero.name));
-    selectedState = readSelectedHeroState({
+    const selectedState = readSelectedHeroState({
       storage: context.storage,
       runtimeState: context.runtimeState,
       validHeroNames,
@@ -439,30 +503,72 @@ export async function getComboCountersAdapter(rawArguments, context = {}) {
     });
     selectedHeroes = new Set(selectedState.heroes);
   }
-  const counters = exactCounters
-    .filter((counter) => !ownedOnly || counter.heroes.every((name) => selectedHeroes.has(name)))
-    .map((counter) => ({
-      ...orderedFormation(counter.heroes),
-      reason: counter.reason,
-      confidence: counter.confidence,
-    }));
+  const isBuildable = (counter) =>
+    !ownedOnly || counter.heroes.every((name) => selectedHeroes.has(name));
   const warnings = [];
-  if (!exactCounters.length) {
+
+  if (canonicalTarget.length < 3) {
+    const byLineup = partialCounters(canonicalTarget, counterDb, combos)
+      .map((row) => ({ ...row, counters: row.counters.filter(isBuildable) }))
+      .filter((row) => row.counters.length);
+    if (byLineup.length) {
+      warnings.push(
+        'Only part of the enemy lineup is known, so these are answers to known lineups that field it.'
+      );
+    } else warnings.push('No counter evidence is recorded for lineups with these heroes.');
+    return result(
+      {
+        targetHeroes: canonicalTarget,
+        exactMatchFound: false,
+        partialTarget: true,
+        counters: [],
+        counteredLineups: byLineup,
+        generalAlternativesIncluded: false,
+      },
+      'counter-db',
+      {
+        filters: { targetHeroes: canonicalTarget, ownedOnly },
+        completeness: byLineup.length ? 'partial' : 'unknown',
+        warnings,
+      }
+    );
+  }
+
+  const known = getCountersForCombo(canonicalTarget);
+  const targetKey = comboKey(canonicalTarget);
+  const recorded = getAllCounterMatchups().some(
+    (entry) => comboKey(entry.target) === targetKey && entry.counters.length
+  );
+  const counters = known.filter(isBuildable).map(mapCounter);
+  const beats = getAllCounterMatchups()
+    .filter((entry) => entry.counters.some((counter) => comboKey(counter.heroes) === targetKey))
+    .map((entry) => entry.target)
+    .slice(0, 5);
+  if (!known.length) {
     warnings.push('No exact three-hero counter evidence is recorded for this target.');
-  } else if (ownedOnly && !counters.length) {
-    warnings.push('Exact counter evidence exists, but none uses only the selected heroes.');
+  } else if (!recorded) {
+    warnings.push(
+      'No matchup is recorded for this exact target; these counters come from general rules.'
+    );
+  }
+  if (known.length && ownedOnly && !counters.length) {
+    warnings.push('Counter evidence exists, but none uses only the selected heroes.');
+  }
+  if (counters.some((counter) => counter.troops)) {
+    warnings.push('A counter with troops only counts when that hero leads that troop.');
   }
   return result(
     {
       target: orderedFormation(canonicalTarget),
-      exactMatchFound: exactCounters.length > 0,
+      exactMatchFound: recorded,
       counters,
-      generalAlternativesIncluded: false,
+      targetIsFavoredInto: beats,
+      generalAlternativesIncluded: !recorded && known.length > 0,
     },
     'counter-db',
     {
       filters: { targetHeroes: canonicalTarget, ownedOnly },
-      completeness: exactCounters.length ? 'complete' : 'unknown',
+      completeness: known.length ? 'complete' : 'unknown',
       warnings,
     }
   );

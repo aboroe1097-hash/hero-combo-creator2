@@ -1,10 +1,22 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.12";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.13";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "17.0.13",
+    "date": "2026-12-22",
+    "highlights": [
+      "Velo is now version 2.0, with a new voice, a new chat and a new drawing of the same dragon.",
+      "Velo judges lineups and ideas. Give three heroes and it says where they stand on the list, which skills cannot reach, which troop buffs miss, what the lineup lacks and what beats it.",
+      "Velo works through what-ifs: swap a hero, move a row, change a troop, or fight a lineup you name. A drawing under the answer shows the lineup before and after, with its position on the list.",
+      "One or two enemy heroes are enough to ask for a counter; you no longer need the whole lineup.",
+      "New knowledge: 36 dated notes on battle rules, status effects, Eden, medals and seasons from public guides, and skills for 21 heroes the site had none for. Medal budgets, Royal Tech, artifacts, class paths, bounties, throne titles and Eden tiles can be asked about too.",
+      "Every answer says what it rests on: recorded fights, site data, a general rule, or community guides with their month."
+    ]
+  },
   {
     "version": "17.0.12",
     "date": "2026-12-22",
@@ -90,14 +102,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "The main action buttons (Generate, Random, Smart, Download, the selection buttons, the dialog buttons, Save, Image, Clear and the hub's section buttons) spring back with a small bounce when you let go, on top of the press they already had.",
       "The soft light that follows your mouse over hub cards and the hero detail card, and the card's small tilt, now ease toward the pointer instead of snapping to it.",
       "The animation code loads after the page is ready, so it never slows the first screen."
-    ]
-  },
-  {
-    "version": "17.0.3",
-    "date": "2026-12-15",
-    "highlights": [
-      "Heroes & Combos and Research & Towers: tapping a sub-tab while the page is still loading now opens it. Before, that tap was ignored and the page stayed on the default sub-tab.",
-      "VTS Eden Hub: the same early tap is also kept when you tapped something else on the page first."
     ]
   }
 ].map((release) =>

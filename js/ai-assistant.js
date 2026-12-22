@@ -26,8 +26,16 @@ import {
   toVisibleWireHistory,
 } from './ai/session-history.js';
 import { AiTransportError, streamAssistantRequest } from './ai/sse-client.js';
-import { splitVeloFollowups } from './ai/followup-marker.js';
-import { createVeloMascot } from './velo-mascot.js';
+import { splitFollowups, streamingPreview } from './ai/followup-marker.js';
+import {
+  createEvidence,
+  createLineupCard,
+  deriveEvidence,
+  deriveLineupCard,
+  loadHeroPortraits,
+  textDirection,
+} from './ai/answer-view.js';
+import { createAssistantMark } from './assistant-mark.js';
 import {
   applyConfirmedGeneratorSelection,
   deriveContextualActions,
@@ -42,7 +50,6 @@ const FALLBACKS = Object.freeze({
   'ai.copied': 'Copied',
   'ai.copyAnswer': 'Copy answer',
   'ai.answerCopied': 'Answer copied',
-  'ai.usedAppData': 'Used App Data',
   'ai.generalMode': 'General advice only',
   'ai.personalMode': 'Using selected saved data',
   'ai.status.connecting': 'Connecting',
@@ -50,7 +57,8 @@ const FALLBACKS = Object.freeze({
   'ai.status.comparingHeroes': 'Comparing selected heroes',
   'ai.status.writing': 'Writing answer',
   'ai.status.generating': 'Generating answer',
-  'ai.status.veloThinking': 'Velo is warming up a tiny fire…',
+  'ai.status.checkingData': 'Checking the site data',
+  'ai.status.veloThinking': 'Velo is reading the map…',
   'ai.status.answerReady': 'Answer ready',
   'ai.status.stopped': 'Stopped',
   'ai.status.onlineRestored': 'Connection restored',
@@ -119,9 +127,16 @@ const STATUS_KEYS = Object.freeze({
   checking_combos: 'ai.status.checkingCombos',
   comparing_selected_heroes: 'ai.status.comparingHeroes',
   comparing_heroes: 'ai.status.comparingHeroes',
+  checking_data: 'ai.status.checkingData',
   writing_answer: 'ai.status.writing',
   writing: 'ai.status.writing',
 });
+
+const LOOKUP_STATUS_KEYS = new Set([
+  'ai.status.checkingCombos',
+  'ai.status.comparingHeroes',
+  'ai.status.checkingData',
+]);
 
 let activeController = null;
 let veloCopy = null;
@@ -277,12 +292,19 @@ function messageInputPayload(prompt) {
   };
 }
 
+function documentLanguage() {
+  return currentLanguage === 'kr' ? 'ko' : currentLanguage || 'en';
+}
+
 function toolStage(calls) {
   const names = (Array.isArray(calls) ? calls : []).map((call) => call?.name).join(' ');
   if (/combo|counter/.test(names)) return 'checking_ranked_combos';
   if (/hero/.test(names)) return 'comparing_selected_heroes';
-  return 'writing_answer';
+  return 'checking_data';
 }
+
+// The character count only matters once a message gets close to the limit.
+const COUNT_VISIBLE_FROM = Math.floor(AI_LIMITS.maxMessageCharacters * 0.85);
 
 class AiAssistantController {
   constructor(root) {
@@ -306,6 +328,7 @@ class AiAssistantController {
     this.tabVisible = document.body?.dataset?.activeTab === 'ai';
     this.userNearBottom = true;
     this.isComposing = false;
+    this.streamFrame = 0;
     this.timeoutHandles = new Set();
     this.wireEvents();
     this.refreshLocalizedChrome();
@@ -339,8 +362,6 @@ class AiAssistantController {
       quota: byId('aiQuotaLabel'),
       newChat: byId('aiNewChatBtn'),
       privacy: byId('aiPrivacyBtn'),
-      moreIdeas: byId('aiMoreIdeas'),
-      moreIdeasButton: byId('aiMoreIdeasBtn'),
       consentOverlay: byId('aiConsentOverlay'),
       consentDialog: byId('aiConsentDialog'),
       consentKicker: byId('aiConsentKicker'),
@@ -400,7 +421,6 @@ class AiAssistantController {
     elements.errorRetry?.addEventListener('click', () => this.retryLastTurn());
     elements.newChat?.addEventListener('click', () => this.requestNewChat());
     elements.privacy?.addEventListener('click', () => this.openConsent({ settings: true }));
-    elements.moreIdeasButton?.addEventListener('click', () => this.toggleMoreIdeas());
     elements.jump?.addEventListener('click', () => this.scrollToLatest(true));
     elements.conversation?.addEventListener(
       'scroll',
@@ -447,8 +467,22 @@ class AiAssistantController {
       this.sendMessage(prompt, { requiredCategories });
       return;
     }
+    const mode = event.target.closest('[data-ai-mode]');
+    if (mode) {
+      this.selectMode(mode.dataset.aiMode);
+      return;
+    }
     const nav = event.target.closest('[data-ai-nav]');
     if (nav) this.navigate(nav.dataset.aiNav);
+    const lineup = event.target.closest('[data-ai-lineup-side]');
+    if (lineup) {
+      const index = Number(lineup.closest('[data-message-index]')?.dataset.messageIndex);
+      const side = this.messages[index]?.lineupCard?.sides[Number(lineup.dataset.aiLineupSide)];
+      if (side) {
+        this.runMessageAction({ type: 'use-generator', heroes: side.rows.map((row) => row.hero) });
+      }
+      return;
+    }
     const action = event.target.closest('[data-ai-action-index]');
     if (action) {
       const messageIndex = Number(action.dataset.messageIndex);
@@ -463,6 +497,12 @@ class AiAssistantController {
       element.textContent = text;
       // A suggestion sends its own label, so keep the prompt in step with it.
       if (element.dataset.aiKey) element.dataset.aiPrompt = text;
+    });
+    this.root.querySelectorAll('[data-velo-i18n-aria]').forEach((element) => {
+      element.setAttribute(
+        'aria-label',
+        translate(element.dataset.veloI18nAria, element.getAttribute('aria-label') || '')
+      );
     });
   }
 
@@ -493,10 +533,14 @@ class AiAssistantController {
     });
   }
 
-  toggleMoreIdeas() {
-    const expanded = this.elements.moreIdeasButton.getAttribute('aria-expanded') === 'true';
-    this.elements.moreIdeasButton.setAttribute('aria-expanded', String(!expanded));
-    this.elements.moreIdeas.classList.toggle('hidden', expanded);
+  /** Ask, What if, Counter, Plan or Write: each shows its own starter questions. */
+  selectMode(mode) {
+    this.root.querySelectorAll('[data-ai-mode]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.aiMode === mode));
+    });
+    this.root.querySelectorAll('[data-ai-starters]').forEach((group) => {
+      group.classList.toggle('hidden', group.dataset.aiStarters !== mode);
+    });
   }
 
   resizeComposer() {
@@ -510,6 +554,7 @@ class AiAssistantController {
     const text = this.elements.composer?.value || '';
     const offline = globalThis.navigator?.onLine === false;
     this.elements.count.textContent = `${text.length}/${AI_LIMITS.maxMessageCharacters}`;
+    this.elements.count.classList.toggle('hidden', text.length < COUNT_VISIBLE_FROM);
     this.elements.send.disabled =
       this.busy || offline || !text.trim() || text.length > AI_LIMITS.maxMessageCharacters;
     this.elements.composer.disabled = false;
@@ -520,7 +565,7 @@ class AiAssistantController {
     this.elements.stop.classList.toggle('hidden', !this.busy);
     this.elements.send.classList.toggle('hidden', this.busy);
     this.root.setAttribute('aria-busy', String(this.busy));
-    this.root.dataset.veloState = this.busy ? 'thinking' : 'idle';
+    this.root.dataset.aiState = this.busy ? 'thinking' : 'idle';
     this.root.querySelectorAll('.ai-suggestion').forEach((button) => {
       button.disabled = this.busy || offline;
     });
@@ -548,7 +593,17 @@ class AiAssistantController {
     const { keyOrStage, variables } = this.currentStatus;
     const key = STATUS_KEYS[keyOrStage] || `ai.status.${keyOrStage}`;
     const fallback = FALLBACKS[key] || String(keyOrStage).replaceAll('_', ' ');
-    this.elements.status.textContent = translate(key, fallback, variables);
+    const text = translate(key, fallback, variables);
+    this.elements.status.textContent = text;
+    // The waiting bubble says the same thing, where the player is looking.
+    const typing = this.elements.transcript.querySelector('.ai-typing-label');
+    if (typing && this.busy) typing.textContent = this.thinkingLabel();
+  }
+
+  /** What the waiting answer says: the look-up under way, or that it is thinking. */
+  thinkingLabel() {
+    const key = STATUS_KEYS[this.currentStatus?.keyOrStage];
+    return translate(LOOKUP_STATUS_KEYS.has(key) ? key : 'ai.status.veloThinking');
   }
 
   clearStatus() {
@@ -694,6 +749,7 @@ class AiAssistantController {
     let completed = false;
     let sawText = false;
     let bufferedText = '';
+    let earlierText = '';
     let roundCalls = [];
     let doneStatus = '';
 
@@ -721,6 +777,7 @@ class AiAssistantController {
               if (typeof delta === 'string' && delta) {
                 sawText = true;
                 bufferedText += delta;
+                this.streamPreview(assistantIndex, bufferedText);
               }
             } else if (event === 'tool_calls') {
               roundCalls = Array.isArray(data?.calls) ? data.calls : [];
@@ -764,6 +821,10 @@ class AiAssistantController {
           ) {
             throw new AiTransportError('malformed_tool_request', 'Tool-call limit exceeded.');
           }
+          // Words said before a look-up are a preamble; the answer follows the look-up.
+          if (bufferedText.trim()) earlierText = bufferedText;
+          bufferedText = '';
+          this.streamPreview(assistantIndex, '');
           const registry = await import('./ai/tool-registry.js');
           const executedToolResults = await registry.executeAiToolCalls(roundCalls, {
             allowedToolGroups,
@@ -800,13 +861,19 @@ class AiAssistantController {
       }
 
       const message = this.messages[assistantIndex];
-      // Velo may end with a [[next: …]] line of its own follow-up questions;
+      // It may end with a [[next: …]] line of its own follow-up questions;
       // it never reaches the transcript, the copy button or the history.
-      const { text: answerText, followups: veloFollowups } = splitVeloFollowups(bufferedText);
+      const { text: answerText, followups: ownFollowups } = splitFollowups(
+        bufferedText.trim() ? bufferedText : earlierText
+      );
+      if (!answerText.trim()) throw new AiTransportError('interrupted', 'The answer was empty.');
       message.text = answerText;
       message.complete = true;
       message.pending = false;
       message.sources = deriveExecutedSources(this.activeToolResults, translate);
+      message.evidence = deriveEvidence(this.activeToolResults);
+      message.lineupCard = deriveLineupCard(this.activeToolResults);
+      if (message.lineupCard) message.portraits = await loadHeroPortraits();
       const candidateActions = [
         ...deriveSetupActions(this.activeToolResults, translate),
         ...deriveContextualActions(answerText, translate),
@@ -820,11 +887,13 @@ class AiAssistantController {
                 candidate.type === action.type &&
                 candidate.tab === action.tab &&
                 candidate.href === action.href
-            ) === index
+            ) === index &&
+            // Each lineup on the card has its own button, so none is loaded by surprise.
+            !(message.lineupCard && action.type === 'use-generator')
         )
         .slice(0, 3);
-      message.followups = veloFollowups.length
-        ? veloFollowups
+      message.followups = ownFollowups.length
+        ? ownFollowups
         : this.deriveFollowups(this.activeToolResults);
       this.persistVisibleHistory();
       this.renderMessageAt(assistantIndex);
@@ -836,7 +905,9 @@ class AiAssistantController {
           : error?.code || 'provider_outage';
       const message = this.messages[assistantIndex];
       if (message) {
-        message.text = '';
+        // The player has already read these words, so stopping must not take them away.
+        const keepsText = code === 'interrupted' || code === 'timeout';
+        message.text = keepsText ? splitFollowups(streamingPreview(bufferedText)).text : '';
         message.complete = false;
         message.pending = false;
       }
@@ -845,6 +916,7 @@ class AiAssistantController {
       this.showError(code, error?.retryAfter);
       this.setStatus(code === 'interrupted' ? 'stopped' : code === 'offline' ? 'offline' : '');
     } finally {
+      this.cancelStreamFrame();
       this.clearTimeoutHandle(wholeTurnTimer);
       this.clearAllTimeouts();
       this.busy = false;
@@ -852,8 +924,34 @@ class AiAssistantController {
       this.activeStopCode = '';
       this.activeToolResults = [];
       this.updateComposerState();
-      this.elements.composer.focus({ preventScroll: true });
+      this.focusComposer();
     }
+  }
+
+  /** Show the answer as it is written, at most once per frame. */
+  streamPreview(index, text) {
+    const message = this.messages[index];
+    if (!message?.pending) return;
+    message.preview = streamingPreview(text);
+    if (this.streamFrame) return;
+    this.streamFrame = requestAnimationFrame(() => {
+      this.streamFrame = 0;
+      if (!this.messages[index]?.pending) return;
+      const body = this.elements.transcript.querySelector(
+        `[data-message-index="${index}"] .ai-message-body--streaming`
+      );
+      if (!body || !message.preview) {
+        this.renderMessageAt(index);
+        return;
+      }
+      body.innerHTML = renderSafeMarkdown(message.preview);
+      if (this.userNearBottom) this.scrollToLatest();
+    });
+  }
+
+  cancelStreamFrame() {
+    if (this.streamFrame) cancelAnimationFrame(this.streamFrame);
+    this.streamFrame = 0;
   }
 
   armTimeout(delay, code) {
@@ -924,31 +1022,26 @@ class AiAssistantController {
     const item = document.createElement('li');
     item.className = `ai-message ai-message--${message.role}`;
     item.dataset.messageIndex = String(index);
-    item.dir = 'auto';
 
     const label = document.createElement('span');
-    label.className = 'ai-message-label';
+    label.className = message.role === 'user' ? 'ai-message-label sr-only' : 'ai-message-label';
     label.textContent =
       message.role === 'user' ? translate('ai.you', 'You') : translate('ai.assistantLabel', 'Velo');
-    if (message.role === 'assistant') label.prepend(createVeloMascot('message'));
+    if (message.role === 'assistant') label.prepend(createAssistantMark('message'));
     const pending = message.role === 'assistant' && message.pending === true;
     const body = document.createElement('div');
     body.className = 'ai-message-body';
-    if (pending) {
+    const markdown = pending ? message.preview : message.text;
+    if (markdown) body.dir = textDirection(markdown);
+    if (pending && !markdown) {
       body.classList.add('ai-message-body--pending');
-      body.setAttribute(
-        'aria-label',
-        translate('ai.status.veloThinking', FALLBACKS['ai.status.veloThinking'])
-      );
       const typingLabel = document.createElement('span');
       typingLabel.className = 'ai-typing-label';
-      typingLabel.textContent = translate(
-        'ai.status.veloThinking',
-        FALLBACKS['ai.status.veloThinking']
-      );
-      body.append(createVeloMascot('typing'), typingLabel);
+      typingLabel.textContent = this.thinkingLabel();
+      body.append(typingLabel);
     } else if (message.role === 'assistant') {
-      body.innerHTML = renderSafeMarkdown(message.text, {
+      if (pending) body.classList.add('ai-message-body--streaming');
+      body.innerHTML = renderSafeMarkdown(markdown, {
         copyLabel: translate('ai.copy', FALLBACKS['ai.copy']),
         copiedLabel: translate('ai.copied', FALLBACKS['ai.copied']),
       });
@@ -958,7 +1051,14 @@ class AiAssistantController {
     }
     if (message.role === 'assistant' && !pending && !message.text) item.hidden = true;
     item.append(label, body);
-    if (message.sources?.length) item.append(this.createSources(message.sources));
+    if (message.lineupCard && !pending) {
+      item.append(createLineupCard(message.lineupCard, translate, message.portraits));
+    }
+    if (message.evidence?.length) {
+      item.append(
+        createEvidence(message.evidence, message.sources || [], translate, documentLanguage())
+      );
+    }
     if (message.actions?.length) item.append(this.createActions(message.actions, index));
     if (message.followups?.length) item.append(this.createFollowups(message.followups));
     if (message.role === 'assistant' && !pending && message.text) {
@@ -996,24 +1096,6 @@ class AiAssistantController {
     if (this.userNearBottom) this.scrollToLatest();
   }
 
-  createSources(sources) {
-    const section = document.createElement('div');
-    section.className = 'ai-sources';
-    const label = document.createElement('span');
-    label.className = 'ai-sources-label';
-    label.textContent = translate('ai.usedAppData', FALLBACKS['ai.usedAppData']);
-    section.append(label);
-    sources.forEach((source) => {
-      const chip = document.createElement('span');
-      chip.className = 'ai-source-chip';
-      chip.textContent = source.evidenceId
-        ? `${source.label} · ${source.evidenceId}`
-        : source.label;
-      section.append(chip);
-    });
-    return section;
-  }
-
   createActions(actions, messageIndex) {
     const group = document.createElement('div');
     group.className = 'ai-message-actions';
@@ -1037,6 +1119,7 @@ class AiAssistantController {
       button.type = 'button';
       button.className = 'ai-followup';
       button.textContent = followup;
+      button.dir = textDirection(followup);
       button.dataset.aiPrompt = followup;
       group.append(button);
     });
@@ -1065,17 +1148,29 @@ class AiAssistantController {
     return Array.from(new Set(followups)).slice(0, 3);
   }
 
+  /** The end of the chat, or the point where the last question reaches the top. */
+  latestScrollTop() {
+    const conversation = this.elements.conversation;
+    const end = conversation.scrollHeight - conversation.clientHeight;
+    const question = [...this.elements.transcript.querySelectorAll('.ai-message--user')].at(-1);
+    if (!question) return end;
+    const offset = question.getBoundingClientRect().top - conversation.getBoundingClientRect().top;
+    return Math.max(0, Math.min(end, conversation.scrollTop + offset - 8));
+  }
+
+  /**
+   * Follows a new answer only until its question reaches the top, so a finished answer
+   * is read from its first line. `force` (Jump to latest) goes to the very end.
+   */
   scrollToLatest(force = false) {
-    if (!this.tabVisible && !force) return;
+    if (!this.messages.length || (!this.tabVisible && !force)) return;
     const conversation = this.elements.conversation;
     const reduceMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    conversation.scrollTo?.({
-      top: conversation.scrollHeight,
-      behavior: force && !reduceMotion ? 'smooth' : 'auto',
-    });
-    if (!conversation.scrollTo) conversation.scrollTop = conversation.scrollHeight;
-    this.userNearBottom = true;
-    this.elements.jump.classList.add('hidden');
+    const top = force ? conversation.scrollHeight : this.latestScrollTop();
+    conversation.scrollTo?.({ top, behavior: force && !reduceMotion ? 'smooth' : 'auto' });
+    if (!conversation.scrollTo) conversation.scrollTop = top;
+    this.userNearBottom = force || isNearBottom(conversation);
+    this.elements.jump.classList.toggle('hidden', this.userNearBottom);
   }
 
   showError(code, retryAfter = null) {
@@ -1112,7 +1207,10 @@ class AiAssistantController {
 
   updateQuotaFromHeaders(headers) {
     if (!headers?.get) return;
-    const remaining = Number(headers.get('X-AI-Quota-Remaining'));
+    // A missing header is not a zero.
+    const remainingHeader = headers.get('X-AI-Quota-Remaining');
+    if (!remainingHeader) return;
+    const remaining = Number(remainingHeader);
     const reset = headers.get('X-AI-Quota-Reset');
     if (Number.isFinite(remaining)) this.updateQuota({ remaining, reset });
   }
@@ -1163,6 +1261,16 @@ class AiAssistantController {
           this.grants.has(category) ||
           (preselectPreferred && category === preferredCategory));
       option.classList.toggle('ai-consent-option--unavailable', !available);
+      let reason = option.querySelector('.ai-consent-missing');
+      if (available) reason?.remove();
+      else {
+        if (!reason) {
+          reason = document.createElement('small');
+          reason.className = 'ai-consent-missing';
+          option.querySelector('span').append(reason);
+        }
+        reason.textContent = translate('ai.consent.notSetUp', 'Not set up on this device');
+      }
     });
     this.elements.consentSetup.classList.toggle(
       'hidden',
@@ -1256,7 +1364,7 @@ class AiAssistantController {
     this.syncConsentUi();
     this.elements.mode.textContent = translate('ai.generalMode', FALLBACKS['ai.generalMode']);
     this.closeConfirm({ restoreFocus: false });
-    this.elements.composer.focus({ preventScroll: true });
+    this.focusComposer();
   }
 
   async runMessageAction(action) {
@@ -1351,7 +1459,9 @@ class AiAssistantController {
     });
   }
 
+  /** Only with a mouse or trackpad: on a phone, focus would raise the keyboard over the chat. */
   focusComposer() {
+    if (globalThis.matchMedia?.('(pointer: coarse)').matches) return;
     this.elements.composer?.focus({ preventScroll: true });
   }
 }

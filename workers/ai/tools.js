@@ -50,7 +50,7 @@ export const TOOL_DECLARATIONS = Object.freeze([
     type: 'function',
     name: 'get_vts_guide_context',
     description:
-      'Search curated public VTS guide knowledge for reusable strategy, terminology, and policy context. Results distinguish the gameplay phase from a later target season, are dated, and may require current leadership confirmation. Do not use this tool for private chat history, current war orders, raw ballots, or personal records.',
+      'Search the game knowledge base: VTS guides plus dated public community guides on battle rules, status effects, troop counters, growth order, spending, artifacts, dragons, gear, events, Battlefield of Honor and Eden. Use it for any "how does X work", "what should I do" or terminology question. origin says vts_guide or community, with the source and date. Not for private chats, current war orders, ballots or personal records.',
     parameters: {
       type: 'object',
       properties: {
@@ -99,14 +99,14 @@ export const TOOL_DECLARATIONS = Object.freeze([
     type: 'function',
     name: 'get_combo_counters',
     description:
-      'Read exact three-hero counter evidence. If there is no exact record, report that before offering general alternatives.',
+      'Read what beats an enemy lineup. Pass all three enemy heroes, or just the one or two the user knows. evidence says recorded_test, listed_without_note, soft_counter or general_rule, and troops names the troop a general hero must lead for the counter to hold. If nothing is recorded, say so before offering alternatives.',
     parameters: {
       type: 'object',
       properties: {
-        targetHeroes: stringArray('Exactly three heroes in Front/Middle/Back order.', 3),
+        targetHeroes: stringArray('One to three enemy heroes, Front/Middle/Back if known.', 3),
         ownedOnly: { type: 'boolean' },
       },
-      required: ['targetHeroes', 'ownedOnly'],
+      required: ['targetHeroes'],
       additionalProperties: false,
     },
   },
@@ -425,6 +425,72 @@ export const TOOL_DECLARATIONS = Object.freeze([
       "Read the signed-in member's OWN Competition #13 registration, only with personal:my_competition consent: whether they registered, which power fields are filled, ROC level, chosen BoH and Epic active times, public-comparison consent, and their own baseline source and growth once the growth board is published. When signedIn is false, tell them to sign in (unlock VtsScore with their member PIN on that page) to see their registration. Never ask for the PIN and never discuss another member's private values.",
     parameters: { type: 'object', properties: {}, additionalProperties: false },
   },
+  {
+    type: 'function',
+    name: 'analyze_lineup',
+    description:
+      'Judge a three-hero lineup, a what-if change to it, or a fight against an enemy lineup, from the site\'s own data. Use it for "is this good", "what if I swap X for Y", "what if Cleopatra leads Archers", "what if I move X to the back" and "can I beat this". Pass the full changed lineup in changedHeroes (or only changedTroops for a troop switch). Returns list position, skills that cannot reach, troop buffs that miss, what the lineup lacks, recorded counters and what changed. It never predicts a winner.',
+    parameters: {
+      type: 'object',
+      properties: {
+        heroes: stringArray('The three heroes, Front, Middle, Back.', 3),
+        troops: stringArray('One per hero: Archers, Footmen, Cavalry or default.', 3),
+        changedHeroes: stringArray('The three heroes after the change.', 3),
+        changedTroops: stringArray('Troops after the change, one per hero.', 3),
+        enemyHeroes: stringArray('The enemy lineup, Front, Middle, Back.', 3),
+        enemyTroops: stringArray('Enemy troops, one per hero.', 3),
+        ownedOnly: { type: 'boolean' },
+      },
+      required: ['heroes'],
+      additionalProperties: false,
+    },
+  },
+  {
+    type: 'function',
+    name: 'plan_medal_budget',
+    description:
+      'Work out what a medal budget buys. target=specialization follows the recommended order for one troop (routeId=spender for owners of the paid heroes, f2p otherwise) and stops where the budget runs out; completed lists researches already done. target=royal_institute_sss is the Fearless Medal cost of opening SSS troops. dailyIncome turns the shortfall into days. Never do this arithmetic yourself.',
+    parameters: {
+      type: 'object',
+      properties: {
+        target: { type: 'string', enum: ['specialization', 'royal_institute_sss'] },
+        troop: { type: 'string', enum: ['archers', 'footmen', 'cavalry'] },
+        routeId: { type: 'string', enum: ['spender', 'f2p'] },
+        budget: { type: 'number', minimum: 0, maximum: 1_000_000_000 },
+        dailyIncome: { type: 'number', minimum: 0, maximum: 1_000_000_000 },
+        completed: stringArray('Research names already finished.', 32),
+      },
+      required: ['target', 'troop', 'budget'],
+      additionalProperties: false,
+    },
+  },
+  {
+    type: 'function',
+    name: 'get_game_data',
+    description:
+      'Read site data the other tools do not cover: season_heroes (query=season such as X8), royal_institute (Royal Tech books and node costs, query=node or buff), artifacts (totals and nodes, query=buff), class_development (query=class), royal_bounty (query=hero), throne_buffs (query=title or buff), eden_tiles (amount=loyalty gives the highest tile and the next step).',
+    parameters: {
+      type: 'object',
+      properties: {
+        topic: {
+          type: 'string',
+          enum: [
+            'season_heroes',
+            'royal_institute',
+            'artifacts',
+            'class_development',
+            'royal_bounty',
+            'throne_buffs',
+            'eden_tiles',
+          ],
+        },
+        query: { type: 'string', minLength: 1, maxLength: 80 },
+        amount: { type: 'integer', minimum: 0, maximum: 1_000_000 },
+      },
+      required: ['topic'],
+      additionalProperties: false,
+    },
+  },
 ]);
 
 export const TOOL_NAMES = Object.freeze(TOOL_DECLARATIONS.map(({ name }) => name));
@@ -447,7 +513,9 @@ export function validateToolPermission(name, args, allowedGroups) {
     if (args.useExplicitSkins && !groups.has('personal:explicit_skins')) return false;
   }
   if (
-    (name === 'get_combo_counters' || name === 'get_strife_recommendations') &&
+    (name === 'get_combo_counters' ||
+      name === 'get_strife_recommendations' ||
+      name === 'analyze_lineup') &&
     args.ownedOnly &&
     !groups.has('personal:selected_heroes')
   ) {
@@ -480,8 +548,124 @@ function strings(value, min, max) {
   );
 }
 
+const SCHEMA_BY_TOOL = new Map(TOOL_DECLARATIONS.map(({ name, parameters }) => [name, parameters]));
+
+/** Whether a value fits the small JSON Schema subset the declarations use. */
+function fitsSchema(value, schema) {
+  if (schema.type === 'object') {
+    if (!isRecord(value)) return false;
+    const properties = schema.properties || {};
+    return (
+      (schema.required || []).every((key) => value[key] !== undefined) &&
+      Object.entries(value).every(([key, entry]) =>
+        Object.hasOwn(properties, key) ? fitsSchema(entry, properties[key]) : false
+      )
+    );
+  }
+  if (schema.type === 'array') {
+    return (
+      Array.isArray(value) &&
+      value.length >= (schema.minItems ?? 0) &&
+      value.length <= (schema.maxItems ?? Infinity) &&
+      value.every((entry) => fitsSchema(entry, schema.items))
+    );
+  }
+  if (schema.type === 'string') {
+    return (
+      typeof value === 'string' &&
+      value.length >= (schema.minLength ?? 0) &&
+      value.length <= (schema.maxLength ?? Infinity) &&
+      (!schema.enum || schema.enum.includes(value))
+    );
+  }
+  if (schema.type === 'boolean') return typeof value === 'boolean';
+  if (schema.type === 'integer' || schema.type === 'number') {
+    return (
+      (schema.type === 'integer' ? Number.isInteger(value) : Number.isFinite(value)) &&
+      value >= (schema.minimum ?? -Infinity) &&
+      value <= (schema.maximum ?? Infinity)
+    );
+  }
+  return false;
+}
+
+function repairValue(value, schema) {
+  if (schema.type === 'object') {
+    if (!isRecord(value)) return value;
+    const properties = schema.properties || {};
+    const out = {};
+    for (const [key, entry] of Object.entries(value)) {
+      // A null or an unknown key is the model saying "nothing here".
+      if (entry === null || entry === '' || !Object.hasOwn(properties, key)) continue;
+      const repaired = repairValue(entry, properties[key]);
+      const optional = !(schema.required || []).includes(key);
+      if (optional && Array.isArray(repaired) && !repaired.length) continue;
+      out[key] = repaired;
+    }
+    for (const key of schema.required || []) {
+      if (out[key] === undefined && properties[key]?.type === 'boolean') out[key] = false;
+    }
+    return out;
+  }
+  if (schema.type === 'array') {
+    const list = Array.isArray(value) ? value : typeof value === 'string' ? [value] : null;
+    if (!list) return value;
+    return list
+      .filter((entry) => entry !== null && entry !== '')
+      .slice(0, schema.maxItems ?? list.length)
+      .map((entry) => repairValue(entry, schema.items));
+  }
+  if (schema.type === 'string') {
+    if (typeof value === 'number') return repairValue(String(value), schema);
+    if (typeof value !== 'string') return value;
+    const text = value.trim().slice(0, schema.maxLength ?? undefined);
+    if (!schema.enum || schema.enum.includes(text)) return text;
+    return schema.enum.find((entry) => entry.toLowerCase() === text.toLowerCase()) ?? text;
+  }
+  if (schema.type === 'boolean') {
+    if (value === 'true') return true;
+    if (value === 'false') return false;
+    return value;
+  }
+  if (schema.type === 'integer' || schema.type === 'number') {
+    const number =
+      typeof value === 'string' && value.trim() ? Number(value.replace(/[,\s]/gu, '')) : value;
+    if (!Number.isFinite(number)) return value;
+    const whole = schema.type === 'integer' ? Math.round(number) : number;
+    return Math.min(schema.maximum ?? whole, Math.max(schema.minimum ?? whole, whole));
+  }
+  return value;
+}
+
+/**
+ * Tidies near-miss arguments the model sends (a number as text, one name instead of a
+ * list, an extra key, a missing false) so a small slip does not cost the user the whole
+ * answer. It never adds content, and validateToolArguments still has the last word.
+ */
+export function repairToolArguments(name, args) {
+  const schema = SCHEMA_BY_TOOL.get(name);
+  return schema && isRecord(args) ? repairValue(args, schema) : args;
+}
+
+const SCHEMA_VALIDATED_TOOLS = new Set(['analyze_lineup', 'plan_medal_budget', 'get_game_data']);
+const LINEUP_LISTS = [
+  'heroes',
+  'troops',
+  'changedHeroes',
+  'changedTroops',
+  'enemyHeroes',
+  'enemyTroops',
+];
+
 export function validateToolArguments(name, args) {
   if (!isKnownToolName(name) || !isRecord(args)) return false;
+  if (SCHEMA_VALIDATED_TOOLS.has(name)) {
+    return (
+      fitsSchema(args, SCHEMA_BY_TOOL.get(name)) &&
+      (name !== 'analyze_lineup' ||
+        LINEUP_LISTS.every((key) => args[key] === undefined || args[key].length === 3))
+    );
+  }
   if (name === 'get_admin_context') {
     return (
       hasOnlyKeys(args, ['kind', 'names']) &&
@@ -546,8 +730,8 @@ export function validateToolArguments(name, args) {
   if (name === 'get_combo_counters') {
     return (
       hasOnlyKeys(args, ['targetHeroes', 'ownedOnly']) &&
-      strings(args.targetHeroes, 3, 3) &&
-      typeof args.ownedOnly === 'boolean'
+      strings(args.targetHeroes, 1, 3) &&
+      (args.ownedOnly === undefined || typeof args.ownedOnly === 'boolean')
     );
   }
   if (name === 'get_strife_recommendations') {

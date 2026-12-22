@@ -13,6 +13,7 @@ import { encodeSse, parseSseStream } from './sse.js';
 import {
   TOOL_DECLARATIONS,
   isKnownToolName,
+  repairToolArguments,
   validateToolArguments,
   validateToolPermission,
 } from './tools.js';
@@ -149,6 +150,7 @@ export function buildDeepseekRequest({
   allowedToolGroups,
   locale,
   activeTab,
+  round = 0,
   now = new Date(),
 }) {
   const systemInstruction = buildSystemInstruction({ locale, activeTab, allowedToolGroups, now });
@@ -168,6 +170,8 @@ export function buildDeepseekRequest({
   };
   if (tools.length > 0) {
     request.tools = tools;
+    // The last interaction of a turn has nowhere to send tool results, so it must answer.
+    if (round >= LIMITS.upstreamInteractions - 1) request.tool_choice = 'none';
   }
   return request;
 }
@@ -410,8 +414,9 @@ function normalizedUsage(raw = {}) {
 }
 
 export class ProviderStreamAssembler {
-  constructor({ allowedToolGroups, priorFingerprints = [] }) {
+  constructor({ allowedToolGroups, priorFingerprints = [], remainingCalls = Infinity }) {
     this.allowedToolGroups = allowedToolGroups;
+    this.remainingCalls = remainingCalls;
     this.priorFingerprints = [...priorFingerprints];
     this.fingerprintSet = new Set(priorFingerprints);
     this.steps = [];
@@ -427,6 +432,7 @@ export class ProviderStreamAssembler {
     this.currentText = '';
     this.currentReasoning = '';
     this.accumulatedTools = new Map();
+    this.skippedCalls = 0;
     this.finishReason = null;
   }
 
@@ -587,6 +593,7 @@ export class ProviderStreamAssembler {
           );
         }
 
+        args = repairToolArguments(tool.name, args);
         if (
           !validateToolArguments(tool.name, args) ||
           !validateToolPermission(tool.name, args, this.allowedToolGroups)
@@ -598,13 +605,12 @@ export class ProviderStreamAssembler {
           );
         }
 
+        // A repeated or surplus request adds nothing, so skip it and keep the rest of
+        // the round instead of losing the whole answer.
         const fingerprint = stableStringify({ name: tool.name, arguments: args });
-        if (this.fingerprintSet.has(fingerprint)) {
-          throw new AiRequestError(
-            400,
-            SAFE_ERROR_CODES.malformedTool,
-            'The provider repeated an identical tool request.'
-          );
+        if (this.fingerprintSet.has(fingerprint) || this.calls.length >= this.remainingCalls) {
+          this.skippedCalls += 1;
+          continue;
         }
         this.fingerprintSet.add(fingerprint);
         this.priorFingerprints.push(fingerprint);
@@ -625,7 +631,14 @@ export class ProviderStreamAssembler {
       this.finishReason === null ||
       this.finishReason === 'tool_calls'
     ) {
-      if (this.finishReason === 'tool_calls' && this.calls.length === 0) {
+      if (this.calls.length === 0 && this.skippedCalls > 0 && !this.currentText.trim()) {
+        throw new AiRequestError(
+          400,
+          SAFE_ERROR_CODES.malformedTool,
+          'The provider repeated an identical tool request.'
+        );
+      }
+      if (this.finishReason === 'tool_calls' && this.calls.length === 0 && !this.skippedCalls) {
         throw new AiRequestError(
           400,
           SAFE_ERROR_CODES.malformedTool,
@@ -713,7 +726,11 @@ export function createNormalizedInteractionStream({
   requestBytes,
 }) {
   const model = configuredModel(env);
-  const assembler = new ProviderStreamAssembler({ allowedToolGroups, priorFingerprints });
+  const assembler = new ProviderStreamAssembler({
+    allowedToolGroups,
+    priorFingerprints,
+    remainingCalls: Math.max(0, LIMITS.toolCalls - priorTotalCalls),
+  });
   const started = Date.now();
   const effectiveModel = upstream.model || model;
 
@@ -890,11 +907,19 @@ export async function prepareDeepseekUpstream({
   allowedToolGroups,
   locale,
   activeTab = null,
+  round = 0,
   requestSignal,
 }) {
   const model = pickModel(env, providerInput, activeTab);
   const fallbackModel = optionalFastModel(env) === model ? configuredModel(env) : null;
-  const body = buildDeepseekRequest({ model, providerInput, allowedToolGroups, locale, activeTab });
+  const body = buildDeepseekRequest({
+    model,
+    providerInput,
+    allowedToolGroups,
+    locale,
+    activeTab,
+    round,
+  });
   const upstream = await fetchDeepseekInteraction({
     env,
     body: { ...body, fallbackModel },

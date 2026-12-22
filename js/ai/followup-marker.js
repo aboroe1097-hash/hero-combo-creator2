@@ -1,6 +1,6 @@
-// Velo's own follow-up suggestions.
+// The assistant's own follow-up suggestions.
 //
-// The system prompt (workers/ai/prompt.js, NEXT QUESTIONS) lets Velo end an
+// The system prompt (workers/ai/prompt.js, NEXT QUESTIONS) lets it end an
 // answer with one line such as
 //
 //   [[next: Compare it with Theodora | Build it Free-only | Which troop type?]]
@@ -24,11 +24,11 @@ function cleanFollowup(value) {
 }
 
 /**
- * Split a finished answer into the text to show and Velo's suggested follow-up
+ * Split a finished answer into the text to show and the suggested follow-up
  * questions. An answer without the marker comes back unchanged with no
  * follow-ups; a marker cut off by a length limit is still removed.
  */
-export function splitVeloFollowups(text) {
+export function splitFollowups(text) {
   const source = typeof text === 'string' ? text : '';
   const match = source.match(MARKER_PATTERN);
   if (!match) return { text: source, followups: [] };
@@ -41,4 +41,14 @@ export function splitVeloFollowups(text) {
     if (followups.length === MAX_FOLLOWUPS) break;
   }
   return { text: source.slice(0, match.index).trimEnd(), followups };
+}
+
+/**
+ * The part of a half-written answer that is safe to show while it streams: the
+ * follow-up line is held back from its first bracket on.
+ */
+export function streamingPreview(text) {
+  return String(text || '')
+    .replace(/\n?[ \t]*\[(?:\[[^\]]*(?:\][ \]]*)?)?$/u, '')
+    .trimEnd();
 }

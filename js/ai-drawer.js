@@ -1,7 +1,7 @@
 import '../css/ai-drawer.css';
 import { loadTranslationsForLanguage, translations } from './translations.js';
 import { currentLanguage } from './state.js';
-import { mountVeloMascots } from './velo-mascot.js';
+import { mountAssistantMarks } from './assistant-mark.js';
 
 await loadTranslationsForLanguage(currentLanguage);
 
@@ -9,7 +9,7 @@ document.body.insertAdjacentHTML(
   'beforeend',
   `<div id="aiDrawerBackdrop" class="ai-drawer-backdrop" hidden></div>
   <aside id="aiDrawer" class="ai-drawer" role="dialog" aria-modal="false" aria-labelledby="aiDrawerTitle" hidden>
-    <h2 id="aiDrawerTitle" class="sr-only" data-i18n="ai.title">Talk with Velo</h2>
+    <h2 id="aiDrawerTitle" class="sr-only" data-i18n="ai.title">Ask Velo</h2>
     <button id="aiDrawerClose" class="ai-drawer__close" type="button" data-i18n-aria="ai.close" aria-label="Close">×</button>
     <div id="aiDrawerContent" class="ai-drawer__content" aria-live="polite">
       <div class="tab-loading" aria-busy="true"><div class="spinner"></div><span data-i18n="ai.loading">Velo is getting ready…</span></div>
@@ -89,7 +89,7 @@ async function loadAssistant() {
     const response = await fetch('tabs/ai-assistant.html');
     if (!response.ok) throw new Error(`AI template failed to load (${response.status}).`);
     content.innerHTML = await response.text();
-    mountVeloMascots(content);
+    mountAssistantMarks(content);
     localize(content);
     assistantModule = await import('./ai-assistant.js');
     assistantModule.initAiAssistant(content.querySelector('#aiAssistantRoot'));
@@ -109,10 +109,6 @@ function setOpen(open) {
   document.body.classList.toggle('ai-drawer-open', open);
   syncDrawerMode();
   assistantModule?.notifyAiTabVisibility?.(open);
-  if (open) {
-    drawer.dataset.veloGreeting = 'true';
-    globalThis.setTimeout(() => delete drawer.dataset.veloGreeting, 850);
-  }
 }
 
 export async function openAiDrawer() {

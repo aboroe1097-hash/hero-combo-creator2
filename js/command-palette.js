@@ -143,7 +143,7 @@ const DESTS = [
     key: 'tabAi',
     name: 'velo',
     kind: 'drawer',
-    fallback: 'Talk with Velo',
+    fallback: 'Ask Velo',
     kw: 'velo assistant ai chat help ask question strategy advice',
   },
 ];

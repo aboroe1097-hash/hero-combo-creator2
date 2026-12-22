@@ -1,4 +1,5 @@
 import { VTS_GUIDE_KNOWLEDGE, VTS_GUIDE_KNOWLEDGE_VERSION } from './vts-guide-knowledge.js';
+import { COMMUNITY_KNOWLEDGE, COMMUNITY_KNOWLEDGE_VERSION } from './community-knowledge.js';
 import {
   boundedInteger,
   boundedString,
@@ -20,12 +21,37 @@ const QUERY_ALIASES = Object.freeze({
   f2p: ['free'],
   p2w: ['paid'],
   roc: ['reign', 'chaos'],
+  dok: ['duel', 'kings'],
+  newbie: ['beginner'],
+  heal: ['healing'],
+  heals: ['healing'],
+  healing: ['heal'],
+  infantry: ['footmen'],
+  farms: ['farm'],
+  artifact: ['artifacts'],
+  runes: ['rune'],
+  poisoned: ['poison'],
+  silenced: ['silence'],
 });
+
+// Question words match almost every entry, so they would drown out the real topic.
+const STOP_WORDS = new Set(
+  'a about an and any are as at be best but by can do does for from get give has have how i if in into is it me my of on or our should so some tell than that the their them then there they this to up us use want was we what when where which who why will with would you your'.split(
+    ' '
+  )
+);
+
+// VTS guides come first when both match equally well: they are what the alliance
+// itself wrote. Everything else is ordered by relevance, then by date.
+const KNOWLEDGE = Object.freeze([
+  ...VTS_GUIDE_KNOWLEDGE.map((entry) => ({ entry, origin: 'vts_guide' })),
+  ...COMMUNITY_KNOWLEDGE.map((entry) => ({ entry, origin: 'community' })),
+]);
 
 function queryTokens(value) {
   const base = normalizeLookupToken(value)
     .split(' ')
-    .filter((token) => token.length > 1);
+    .filter((token) => token.length > 1 && !STOP_WORDS.has(token));
   const expanded = base.flatMap((token) => QUERY_ALIASES[token] || []);
   return [...new Set([...base, ...expanded])];
 }
@@ -68,9 +94,34 @@ function relevance(entry, normalizedQuery, tokens) {
   return score;
 }
 
-function publicEntry(entry) {
+// Seasons run S0 to S4, then X1 onward. As one number line, S0 is 0 and X1 is 5.
+function seasonNumber(label) {
+  const [, letter, digits] = /^(S|X)(\d+)$/u.exec(label) || [];
+  if (!letter) return null;
+  return letter === 'S' ? Number(digits) : Number(digits) + 4;
+}
+
+/** Whether an entry applies to a season: "All", "X seasons", "SX+", "S3+" or "X28-X30". */
+function matchesSeason(entry, season) {
+  if (entry.season === 'All' || entrySeasonLabels(entry).has(season)) return true;
+  const wanted = seasonNumber(season);
+  if (wanted === null) return false;
+  if (entry.season === 'X seasons' || entry.season === 'SX+') return wanted >= 5;
+  const [, from, to] = /^([SX]\d+)(?:\+|-([SX]\d+))$/u.exec(entry.season) || [];
+  if (!from) return false;
+  return wanted >= seasonNumber(from) && (!to || wanted <= seasonNumber(to));
+}
+
+function publicEntry({ entry, origin }) {
   return {
     id: entry.id,
+    origin,
+    ...(origin === 'community'
+      ? {
+          sources: [...entry.sources],
+          ...(entry.sourceNote ? { sourceNote: entry.sourceNote } : {}),
+        }
+      : {}),
     topic: entry.topic,
     title: entry.title,
     season: entry.season,
@@ -84,6 +135,16 @@ function publicEntry(entry) {
   };
 }
 
+// One tool result is capped at 8 KB; drop the least relevant entries before that.
+const MAX_ENTRY_BYTES = 6500;
+function withinSize(selected) {
+  let used = 0;
+  return selected.filter((entry, index) => {
+    used += new TextEncoder().encode(JSON.stringify(entry)).length;
+    return index === 0 || used <= MAX_ENTRY_BYTES;
+  });
+}
+
 export function getVtsGuideContextAdapter(rawArguments) {
   const args = requirePlainArguments(rawArguments);
   rejectUnknownArguments(args, ['query', 'season', 'limit']);
@@ -93,25 +154,32 @@ export function getVtsGuideContextAdapter(rawArguments) {
   const season =
     args.season === undefined
       ? null
-      : boundedString(args.season, 'season', { maximum: 20 }).toUpperCase();
+      : boundedString(args.season, 'season', { maximum: 20 }).toUpperCase().replace(/^SX/u, 'X');
   const limit =
     args.limit === undefined ? 3 : boundedInteger(args.limit, 'limit', { minimum: 1, maximum: 5 });
 
-  const ranked = VTS_GUIDE_KNOWLEDGE.map((entry, index) => ({
+  const ranked = KNOWLEDGE.map(({ entry, origin }, index) => ({
     entry,
+    origin,
     index,
     score: relevance(entry, normalizedQuery, tokens),
   }))
-    .filter(({ entry, score }) => score > 0 && (!season || entrySeasonLabels(entry).has(season)))
+    .filter(({ entry, score }) => score > 0 && (!season || matchesSeason(entry, season)))
     .sort(
       (left, right) =>
         right.score - left.score ||
+        (left.origin === right.origin ? 0 : left.origin === 'vts_guide' ? -1 : 1) ||
         right.entry.sourceDate.localeCompare(left.entry.sourceDate) ||
         left.index - right.index
     );
-  const selected = ranked.slice(0, limit).map(({ entry }) => publicEntry(entry));
+  const selected = withinSize(ranked.slice(0, limit).map(publicEntry));
   const warnings = [
     'Guide entries are curated public extracts, not live orders.',
+    ...(selected.some((entry) => entry.origin === 'community')
+      ? [
+          'Entries with origin community come from public guides VTS has not tested. Name the source and date.',
+        ]
+      : []),
     ...(selected.some((entry) => entry.requiresCurrentConfirmation)
       ? [
           'Confirm dated strategy or policy against the latest in-game mail or leadership announcement.',
@@ -124,9 +192,11 @@ export function getVtsGuideContextAdapter(rawArguments) {
       query,
       season,
       knowledgeVersion: VTS_GUIDE_KNOWLEDGE_VERSION,
+      communityKnowledgeVersion: COMMUNITY_KNOWLEDGE_VERSION,
       entries: selected,
       noMatch: selected.length === 0,
-      availableTopics: VTS_GUIDE_KNOWLEDGE.map((entry) => entry.topic),
+      // Only worth its size when nothing matched and another search is needed.
+      ...(selected.length ? {} : { availableTopics: KNOWLEDGE.map(({ entry }) => entry.topic) }),
     },
     meta: {
       sourceId: 'vts-curated-guide-knowledge',

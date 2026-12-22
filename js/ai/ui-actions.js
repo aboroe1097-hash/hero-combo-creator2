@@ -17,6 +17,13 @@ export const SOURCE_LABEL_KEYS = Object.freeze({
   'my-competition': 'ai.source.myCompetition',
   'building-upgrades': 'ai.source.buildings',
   'eden-operations': 'ai.source.edenOperations',
+  'lineup-analysis': 'ai.source.lineupCheck',
+  'royal-institute-data': 'ai.source.royalTech',
+  'artifact-db': 'ai.source.artifacts',
+  'class-development': 'ai.source.classes',
+  'royal-bounty': 'ai.source.bounty',
+  'throne-buffs': 'ai.source.throne',
+  'eden-strategy': 'ai.source.edenTiles',
 });
 
 // Every tool's source label, used when a result's sourceId has no entry above.
@@ -48,6 +55,9 @@ export const TOOL_SOURCE_LABEL_KEYS = Object.freeze({
   get_building_costs: 'ai.source.buildings',
   get_eden_operations: 'ai.source.edenOperations',
   get_my_competition: 'ai.source.myCompetition',
+  analyze_lineup: 'ai.source.lineupCheck',
+  plan_medal_budget: 'ai.source.specialization',
+  get_game_data: 'ai.source.gameData',
 });
 
 const SOURCE_LABEL_FALLBACKS = Object.freeze({
@@ -65,6 +75,14 @@ const SOURCE_LABEL_FALLBACKS = Object.freeze({
   'ai.source.myCompetition': 'My Competition #13',
   'ai.source.buildings': 'Buildings planner',
   'ai.source.edenOperations': 'Eden Operations Lab',
+  'ai.source.lineupCheck': 'Lineup check',
+  'ai.source.royalTech': 'Royal Tech',
+  'ai.source.artifacts': 'Artifacts',
+  'ai.source.classes': 'Class development',
+  'ai.source.bounty': 'Royal Bounty',
+  'ai.source.throne': 'Throne buffs',
+  'ai.source.edenTiles': 'Eden tiles',
+  'ai.source.gameData': 'Site data',
 });
 
 // Real routes for the answer buttons. Index-page targets are hub sub-tabs.
@@ -167,6 +185,11 @@ function findLineup(value, depth = 0) {
 
 export function extractProposedLineup(results) {
   for (const result of Array.isArray(results) ? results : []) {
+    if (result?.ok && String(result.name || result.meta?.tool || '') === 'analyze_lineup') {
+      const { positions } = result.data?.changedLineup || result.data?.lineup || {};
+      const lineup = findLineup(Object.values(positions || {}));
+      if (lineup) return lineup;
+    }
     if (!result?.ok || !/combo/i.test(String(result.name || result.meta?.tool || ''))) continue;
     const lineup = findLineup(result.data);
     if (lineup) return lineup;

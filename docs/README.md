@@ -30,7 +30,7 @@ Current guides describe the repository baseline reviewed on 2026-09-05. Historic
 | Changelog | [CHANGELOG.md](../CHANGELOG.md) |
 | CLAUDE.md — repository working notes | [CLAUDE.md](../CLAUDE.md) |
 | Contributing | [CONTRIBUTING.md](../CONTRIBUTING.md) |
-| RoC VTS Toolkit - VTS 1097 (v17.0.12) | [README.md](../README.md) |
+| RoC VTS Toolkit - VTS 1097 (v17.0.13) | [README.md](../README.md) |
 | Security Policy | [SECURITY.md](../SECURITY.md) |
 | Architecture and data ownership | [docs/architecture.md](architecture.md) |
 | DM Planner & Enhancement — i18n Key Spec | [docs/dm-i18n-key-spec.md](dm-i18n-key-spec.md) |
@@ -66,6 +66,7 @@ Current guides describe the repository baseline reviewed on 2026-09-05. Historic
 |---|---|
 | VTS 1097 R5 communications guide | [docs/r5-communications-guide.md](r5-communications-guide.md) |
 | VTS 1097 R5 message log | [docs/r5-message-log.md](r5-message-log.md) |
+| What Velo knows, and how to keep it current | [docs/ASSISTANT_KNOWLEDGE.md](ASSISTANT_KNOWLEDGE.md) |
 | Velo knowledge ingestion | [docs/velo-knowledge-ingestion.md](velo-knowledge-ingestion.md) |
 
 ## Historical plans and handoffs

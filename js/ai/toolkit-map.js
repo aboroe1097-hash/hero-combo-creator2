@@ -429,10 +429,10 @@ const entries = [
   },
   {
     id: 'velo',
-    name: 'Talk with Velo',
+    name: 'Ask Velo',
     kind: 'drawer',
     summary:
-      "This assistant (build Velo 1.1), opened from the floating launcher or the command palette. Velo gives answer-first, read-only help from app data and curated VTS guide knowledge in all twelve Velo languages, understands quick casual messages, writes alliance posts such as rally calls, recruitment posts and event reminders, knows today's date, shows a Competition #13 deadline line when a phase closes within 48 hours, and ends answers with suggested next questions and buttons that open the right tool. With the My Competition #13 permission it can read a signed-in member's own registration.",
+      "This assistant (build Velo 2.0), opened from the floating launcher or the command palette. Velo answers game questions, judges an idea or a lineup, works through what-ifs (swap a hero, move a row, change a troop, fight a known enemy), plans medal budgets and writes alliance posts. Answers are read-only, come from this site's data, recorded fights and dated community guides, and show which of those they rest on. Velo works in all 13 site languages, knows today's date, shows a Competition #13 deadline line when a phase closes within 48 hours, and offers next questions and buttons that open the right tool. With the My Competition #13 permission it can read a signed-in member's own registration.",
     answers: ['What can Velo do?', 'What Velo version is this?'],
     keywords: [
       'velo',
