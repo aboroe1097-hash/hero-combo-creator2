@@ -48,12 +48,6 @@ jobs:
           node scripts/eden-phone-audit/capture.mjs http://127.0.0.1:4201 /tmp/shots/after
           [ -d /tmp/dist-before ] && node scripts/eden-phone-audit/capture.mjs http://127.0.0.1:4202 /tmp/shots/before
           true
-      - name: Screenshot baselines
-        run: |
-          git checkout -q -f . || true
-          npx playwright test tests/app-smoke.spec.js tests/app-visual.spec.js --grep "visual regression" --reporter=line --trace off --update-snapshots > /tmp/shots/baselines.log 2>&1 || true
-          mkdir -p /tmp/shots/baselines
-          git status --porcelain tests | awk '{print $2}' | while read -r f; do cp "$f" /tmp/shots/baselines/; echo "$f" >> /tmp/shots/baselines/list.txt; done
       - name: Publish
         if: always()
         run: |

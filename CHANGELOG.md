@@ -2,6 +2,13 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 17.0.12 - 2026-12-22
+
+- Eden Hub, Operations Lab: the page has its design back. Its stylesheet was never part of the published site, so everyone saw plain text and grey buttons. It now ships with the page itself.
+- Eden Hub, Eden Loyalty: numbers are no longer cut off, labels no longer break in the middle of a word or touch their boxes, and the pictures are full size, with each production source right under its own picture. The layout follows the room it has, so it fits a phone, a tablet, a computer and a phone browser with "Desktop site" turned on.
+- Eden Loyalty: every preset button is visible without scrolling, and the live summary boxes lose their empty space. The h, m and s beside the time boxes now follow the chosen language.
+- Phones: the bottom bar shows both lines of "Heroes & Combos Hub" and "Research & Towers Hub" in full.
+
 ## 17.0.11 - 2026-12-20
 
 - New Eden signup page (eden-signup.html) for players outside the Competition #13 signup: merging alliances, other states and VTS members who skipped the competition give their game name, state, alliance and the game-time hours they are active in Eden. Total power and a note are optional. Players who signed up for Competition #13 are told they don't need it. It works on a phone in about a minute, shows each hour in the player's own time as well, and a player can come back on the same phone to change their entry.

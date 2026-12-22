@@ -1,10 +1,20 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.11";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.12";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "17.0.12",
+    "date": "2026-12-22",
+    "highlights": [
+      "Eden Hub, Operations Lab: the page has its design back. Its stylesheet was never part of the published site, so everyone saw plain text and grey buttons. It now ships with the page itself.",
+      "Eden Hub, Eden Loyalty: numbers are no longer cut off, labels no longer break in the middle of a word or touch their boxes, and the pictures are full size, with each production source right under its own picture. The layout follows the room it has, so it fits a phone, a tablet, …",
+      "Eden Loyalty: every preset button is visible without scrolling, and the live summary boxes lose their empty space. The h, m and s beside the time boxes now follow the chosen language.",
+      "Phones: the bottom bar shows both lines of \"Heroes & Combos Hub\" and \"Research & Towers Hub\" in full."
+    ]
+  },
   {
     "version": "17.0.11",
     "date": "2026-12-20",
@@ -88,18 +98,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
     "highlights": [
       "Heroes & Combos and Research & Towers: tapping a sub-tab while the page is still loading now opens it. Before, that tap was ignored and the page stayed on the default sub-tab.",
       "VTS Eden Hub: the same early tap is also kept when you tapped something else on the page first."
-    ]
-  },
-  {
-    "version": "17.0.2",
-    "date": "2026-12-14",
-    "highlights": [
-      "Combo Generator: generated combos show up again in the Modern look. The cards were there but stayed invisible, because Modern switched off the animation that fades them in.",
-      "Modern is the default look everywhere, including in browsers that block site storage. If you picked Classic yourself, you keep it.",
-      "New visitors get a small pointer at the Appearance button saying the look, color and spacing can be changed there. It shows once, in all 13 languages.",
-      "VTS Admin, Modern look: the Analysis Terminal is replaced by buttons for the tools used most: Upload Structures, Banners List, Pathers and Suggest Points. The activity log is still there, under Website health. Classic is unchanged.",
-      "VTS Admin: the activity log's sync status reads \"Live sync on\" instead of \"adminTerminalStatusLive\", and log entries read as words instead of code names.",
-      "Light theme: every page was checked in both looks for text you couldn't read. Fixed Class Development (dark text on dark cards), combo counters, the Royal Bounty header, accent-colored links, numbers and buttons, the Hero Atlas season and troop tags, and smaller labels in Materi…"
     ]
   }
 ].map((release) =>

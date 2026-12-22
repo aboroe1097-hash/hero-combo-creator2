@@ -188,7 +188,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 1751 since 17.0.2: the light-theme text fixes measure 1747.2 KiB.
   // 1766 since 17.0.7: the phone layout pass measures 1762.3 KiB.
   // 1770 since 17.0.11: the Eden signup page and admin card styles measure 1766.6 KiB.
-  assert.match(sizeCheck, /totalCssBytes: 1770 \* 1024/);
+  // 1795 since 17.0.12: the Operations Lab stylesheet ships at last; 1790.8 KiB.
+  assert.match(sizeCheck, /totalCssBytes: 1795 \* 1024/);
   // 33480 since 16.6.20: PDFs embed pinned fonts and measure the same everywhere.
   // 33990 since 16.7.10: the Panelo look and Appearance panel measure 33,982.0 KiB.
   // 34152 since 16.7.11: the Eden Season Strategy release measures 34,147.9 KiB.
@@ -200,7 +201,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 34410 since 17.0.6: the counter rules measure 34,405.8 KiB in CI.
   // 34426 since 17.0.7: the phone layout pass adds about 16 KiB.
   // 34468 since 17.0.11: the Eden signup page measures 34464.5 KiB.
-  assert.match(sizeCheck, /totalDeployBytes: 34468 \* 1024/);
+  // 34496 since 17.0.12: the Operations Lab stylesheet adds about 28 KiB.
+  assert.match(sizeCheck, /totalDeployBytes: 34496 \* 1024/);
   // 736 since the 2027 signup revival: sharing js/all-star-boh-model.js between
   // the member route, the admin dashboard and the AI public-data adapter emits
   // two chunks no single route owned before (measured 733 files, three spare).
@@ -218,7 +220,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 17.0.4 adds the lazy interface-polish chunk (911).
   // 17.0.7 adds the phone-only stylesheet (912).
   // 17.0.11 adds the Eden signup page's five files (917).
-  assert.match(sizeCheck, /deployFileCount: 917/);
+  // 17.0.12 publishes the Operations Lab stylesheet (918).
+  assert.match(sizeCheck, /deployFileCount: 918/);
   // 16.7.12: the six standalone pages load the Panelo layer and its page rules.
   assert.match(sizeCheck, /'profile\.html': \{ desktop: 68 \* 1024, mobile: 68 \* 1024 \}/);
   assert.match(sizeCheck, /'arcade\.html': \{ desktop: 491 \* 1024, mobile: 587 \* 1024 \}/);

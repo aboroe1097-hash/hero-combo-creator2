@@ -466,6 +466,7 @@
 .loyalty-eden-link-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
   padding: 0.5rem 1rem;
   border: 1px solid var(--border-hover);
@@ -535,7 +536,7 @@
 
 .loyalty-inputs {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--panel-gap);
   min-width: 0;
 }
@@ -574,6 +575,7 @@
 }
 .loyalty-camp-fields {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
 }
 .loyalty-camp-media,
@@ -613,6 +615,7 @@
   align-items: center;
   min-height: var(--tap-min);
   padding: 0.3rem 0.35rem 0.3rem 0.6rem;
+  text-align: start;
 }
 
 .loyalty-level-label,
@@ -695,6 +698,12 @@
 }
 .loyalty-feature-body--roomy {
   grid-template-columns: minmax(0, 1fr);
+}
+/* Beside its picture there is no room for label and box on one line. */
+@container loyalty (max-width: 60rem) {
+  .loyalty-feature-body--wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .loyalty-field {
   min-width: 0;
@@ -829,6 +838,19 @@
   transform: translateY(-1px);
 }
 
+/* Two columns pair the two short panels and the two tall ones, so neither
+   column ends in a large empty area. */
+@container loyalty (min-width: 38rem) {
+  .loyalty-inputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .loyalty-panel--production {
+    order: 1;
+  }
+  .loyalty-panel--processing {
+    order: 2;
+  }
+}
 @container loyalty (max-width: 72rem) {
   .loyalty-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -1783,7 +1805,6 @@
     font-size: 0.78rem !important;
   }
   .loyalty-inputs {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 0.5rem !important;
   }
   .loyalty-inputs > .loyalty-panel {
@@ -2019,7 +2040,6 @@
   .loyalty-sticky-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
-  .loyalty-inputs,
   .loyalty-result-summary,
   .loyalty-results-cards {
     grid-template-columns: 1fr !important;

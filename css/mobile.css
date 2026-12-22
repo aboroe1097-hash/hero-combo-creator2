@@ -3686,8 +3686,6 @@ body[data-active-tab='loyalty'] .bug-report-fab {
 }
 
 .loyalty-inputs {
-  display: grid !important;
-  grid-template-columns: 1fr !important;
   gap: 14px !important;
 }
 
@@ -3922,10 +3920,6 @@ body[data-active-tab='loyalty'] .bug-report-fab {
 
   .loyalty-calc-btn {
     min-height: 36px !important;
-  }
-
-  .loyalty-inputs {
-    grid-template-columns: 1fr !important;
   }
 
   .loyalty-source-tile {
