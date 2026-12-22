@@ -885,14 +885,16 @@
   border-radius: inherit;
   background: var(--compare);
 }
-.loyalty-compare-sum,
-.loyalty-compare-share {
+/* The sum and its share sit on one line, or on two when a language is long. */
+.loyalty-compare-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.1rem 0.5rem;
   color: var(--text-muted);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-variant-numeric: tabular-nums;
-}
-.loyalty-compare-share {
-  text-align: end;
 }
 .loyalty-calc-btn {
   width: 100%;

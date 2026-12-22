@@ -481,8 +481,10 @@ function comparisonHtml(data, lang) {
                 <span class="loyalty-compare-name">${tr[labelKey] || fallback} <bdi class="loyalty-compare-sources">${sources}</bdi></span>
                 <strong class="loyalty-compare-verdict">${verdict} <bdi>${number(row.difference)}</bdi></strong>
                 <span class="loyalty-compare-bar" aria-hidden="true"><span style="width:${Math.min(100, row.share * 100).toFixed(1)}%"></span></span>
-                <span class="loyalty-compare-sum"><bdi>${number(row.hourly)} × 24 = ${number(row.daily)}</bdi></span>
-                <span class="loyalty-compare-share">${(tr.loyaltyProdShare || '{pct} of processing').replace('{pct}', share)}</span>
+                <span class="loyalty-compare-foot">
+                    <bdi>${number(row.hourly)} × 24 = ${number(row.daily)}</bdi>
+                    <span>${(tr.loyaltyProdShare || '{pct} of processing').replace('{pct}', share)}</span>
+                </span>
             </div>`;
     })
     .join('');
