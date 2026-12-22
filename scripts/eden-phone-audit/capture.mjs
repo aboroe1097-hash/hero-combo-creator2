@@ -15,6 +15,7 @@ const views = {
 const eden = (s) => `/#edenHub?subtab=${s}`;
 const jobs = [];
 for (const v of [360, 980]) for (const s of ['loyalty', 'operations']) jobs.push([v, s, eden(s), 'en', 'dark']);
+for (const l of ['ar', 'es']) jobs.push([360, 'loyalty', eden('loyalty'), l, 'dark']);
 function audit(panelSel) {
   const root = document.querySelector(panelSel) || document.body;
   const vw = window.innerWidth, r = { vw, docWidth: document.documentElement.scrollWidth, clippedInputs: [], brokenWords: [], outside: [], navClipped: [], css: 0 };
@@ -59,7 +60,7 @@ for (const [v, name, url, lang, theme] of jobs) {
     if (name === 'operations' && lang === 'en' && theme === 'dark') { report[`${key}-deep`] = [];
       const btns = p.locator('.eden-ops-tool-nav button'); const n = await btns.count();
       for (let i = 0; i < n; i += 1) { await btns.nth(i).click().catch(() => {}); await p.waitForTimeout(500); const r3 = await p.evaluate(audit, panel); report[`${key}-deep`].push({ tool: i, docWidth: r3.docWidth, clippedInputs: r3.clippedInputs, brokenWords: r3.brokenWords, outside: r3.outside });
-        if (false) await p.screenshot({ path: `${out}/${key}-tool${i}.jpg`, type: 'jpeg', quality: 60, fullPage: true }); } }
+        if (v === '360') await p.screenshot({ path: `${out}/${key}-tool${i}.jpg`, type: 'jpeg', quality: 60, fullPage: true }); } }
   } catch (e) { report[key] = { error: String(e).slice(0, 300) }; }
   await c.close();
 }
