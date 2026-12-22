@@ -5021,62 +5021,6 @@ body.admin-standalone-page .admin-footer .footer-divider {
 .loyalty-input:focus {
   border-color: var(--loyalty-card-accent, #38bdf8);
 }
-@media (min-width: 640px) {
-  .loyalty-media-row {
-    flex-direction: row;
-  }
-  .loyalty-media-row--compact {
-    gap: 1.5rem;
-  }
-  .loyalty-camp-media {
-    width: 33.3333%;
-    align-items: center;
-  }
-  .loyalty-camp-fields {
-    width: 66.6667%;
-    gap: 1rem;
-  }
-  .loyalty-panel-image--camp {
-    max-width: 100%;
-  }
-  .loyalty-source-media {
-    width: 41.6667%;
-  }
-  .loyalty-source-grid {
-    width: 58.3333%;
-    gap: 0.75rem;
-  }
-  .loyalty-source-tile {
-    padding: 0.75rem;
-  }
-  .loyalty-input--small {
-    width: 6rem;
-  }
-}
-@media (min-width: 769px) {
-  .loyalty-feature-card {
-    flex-direction: row;
-  }
-  .loyalty-feature-media {
-    border-bottom: 0;
-    border-right: 1px solid #334155;
-  }
-  .loyalty-feature-media--wide,
-  .loyalty-feature-body--wide {
-    width: 60%;
-  }
-  .loyalty-feature-media--narrow,
-  .loyalty-feature-body--narrow {
-    width: 40%;
-  }
-  .loyalty-feature-body,
-  .loyalty-field {
-    text-align: left;
-  }
-  .loyalty-time-row {
-    justify-content: flex-start;
-  }
-}
 .loyalty-preset-btn {
   padding: 5px 11px;
   border-radius: 99px;

@@ -1,7 +1,7 @@
 // Questions players actually ask, with the evidence an answer has to rest on.
 //
 // `calls` are the lookups a good answer needs, and `expect` what must come back from
-// them. `old` is the closest lookup the assistant had before 17.0.12, so the same
+// them. `old` is the closest lookup the assistant had before 17.0.13, so the same
 // question can be scored before and after:
 //   node scripts/assistant-eval.mjs                      evidence check, no AI, no cost
 //   node scripts/assistant-eval.mjs --baseline <folder>  the same against an older copy

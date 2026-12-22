@@ -2,7 +2,7 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
-## 17.0.12 - 2026-12-22
+## 17.0.13 - 2026-12-22
 
 - Velo is now version 2.0, with a new voice, a new chat and a new drawing of the same dragon.
 - Velo judges lineups and ideas. Give three heroes and it says where they stand on the list, which skills cannot reach, which troop buffs miss, what the lineup lacks and what beats it.
@@ -11,6 +11,13 @@ This is the release history, newest first. Entries describe their release-time b
 - New knowledge: 36 dated notes on battle rules, status effects, Eden, medals and seasons from public guides, and skills for 21 heroes the site had none for. Medal budgets, Royal Tech, artifacts, class paths, bounties, throne titles and Eden tiles can be asked about too.
 - Every answer says what it rests on: recorded fights, site data, a general rule, or community guides with their month.
 - The chat is rebuilt for phones: a one-line header, answers that use the full width and appear as they are written, and starter questions grouped into Ask, What if, Counter, Plan and Write. If you stop an answer, the part you already read stays.
+
+## 17.0.12 - 2026-12-22
+
+- Eden Hub, Operations Lab: the page has its design back. Its stylesheet was never part of the published site, so everyone saw plain text and grey buttons. It now ships with the page itself. On a phone the chosen planner tab stays in view.
+- Eden Hub, Eden Loyalty: numbers are no longer cut off, labels no longer break in the middle of a word or touch their boxes, and the pictures are full size, with each production source right under its own picture. The layout follows the room it has, so it fits a phone, a tablet, a computer and a phone browser with "Desktop site" turned on.
+- Eden Loyalty: every preset button is visible without scrolling, and the live summary boxes lose their empty space. The h, m and s beside the time boxes now follow the chosen language.
+- Phones: the bottom bar shows both lines of "Heroes & Combos Hub" and "Research & Towers Hub" in full.
 
 ## 17.0.11 - 2026-12-20
 

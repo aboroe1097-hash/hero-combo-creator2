@@ -1,3 +1,4 @@
+import '../css/eden-operations.css';
 import { BLUE_LOYALTY_SPECIALTY, BUILDING_DISCOUNTS, BUILDING_HONOR_YIELDS, BUILDING_UPGRADE_COSTS, EDEN_OPERATIONS_DATA_VERSION, EDEN_OPERATIONS_SOURCES, EDEN_OPERATION_PLAYBOOKS, EDEN_OPERATION_ROLES, EDEN_OPERATION_STAGES, EDEN_STRUCTURES, SPECIALTY_DATA_GAPS, SPECIALTY_PRESETS, SPECIALTY_TREE_SCHEMA, TILE_LEVELS } from './eden-operations-data.js';
 import {
   calculateBuildingUpgrade,
@@ -720,6 +721,15 @@ function render() {
     ${renderMoreTools()}
     ${renderSources()}
   </div>`;
+  // The planner tabs scroll sideways on a phone, and a redraw starts them at
+  // the left again: bring the chosen one back into the row.
+  const nav = mount.querySelector('.eden-ops-tool-nav');
+  const chosen = nav?.querySelector('.active');
+  if (chosen && nav.scrollWidth > nav.clientWidth) {
+    const navBox = nav.getBoundingClientRect();
+    const box = chosen.getBoundingClientRect();
+    nav.scrollLeft += box.left + box.width / 2 - (navBox.left + navBox.width / 2);
+  }
   if (refocus) mount.querySelector(refocus)?.focus({ preventScroll: true });
 }
 
