@@ -2,6 +2,16 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 17.0.12 - 2026-12-22
+
+- The assistant has a new name, look and voice: Rukh, a bird with a castle for a crown. Velo the dragon stays the hero of Velo's Rampart and the face of the loading screens.
+- Rukh judges lineups and ideas. Give three heroes and it says where they stand on the list, which skills cannot reach, which troop buffs miss, what the lineup lacks and what beats it.
+- Rukh works through what-ifs: swap a hero, move a row, change a troop, or fight a lineup you name. A drawing under the answer shows the lineup before and after, with its position on the list.
+- One or two enemy heroes are enough to ask for a counter; you no longer need the whole lineup.
+- New knowledge: 36 dated notes on battle rules, status effects, Eden, medals and seasons from public guides, and skills for 21 heroes the site had none for. Medal budgets, Royal Tech, artifacts, class paths, bounties, throne titles and Eden tiles can be asked about too.
+- Every answer says what it rests on: recorded fights, site data, a general rule, or community guides with their month.
+- The chat is rebuilt for phones: a one-line header, answers that use the full width and appear as they are written, and starter questions grouped into Ask, What if, Counter, Plan and Write. If you stop an answer, the part you already read stays.
+
 ## 17.0.11 - 2026-12-20
 
 - New Eden signup page (eden-signup.html) for players outside the Competition #13 signup: merging alliances, other states and VTS members who skipped the competition give their game name, state, alliance and the game-time hours they are active in Eden. Total power and a note are optional. Players who signed up for Competition #13 are told they don't need it. It works on a phone in about a minute, shows each hour in the player's own time as well, and a player can come back on the same phone to change their entry.

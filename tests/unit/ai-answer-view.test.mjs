@@ -85,7 +85,8 @@ test('the lineup card puts an enemy beside the player and skips other answers', 
 
 test('every hero on a card has a portrait to show', async () => {
   const portraits = await loadHeroPortraits();
-  for (const hero of [...CORE, ...CAVALRY]) assert.match(portraits.get(hero), /^(?:images\/heroes\/|https:)/);
+  for (const hero of [...CORE, ...CAVALRY])
+    assert.match(portraits.get(hero), /^(?:images\/heroes\/|https:)/);
 });
 
 test('the follow-up line never flashes on screen while an answer is written', () => {

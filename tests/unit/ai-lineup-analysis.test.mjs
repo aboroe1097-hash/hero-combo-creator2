@@ -185,7 +185,10 @@ test('site data the assistant could not reach before now has a reader', async ()
   assert.equal((await read('royal_institute')).books.length, 2);
   assert.ok((await read('artifacts', { query: 'crit' })).matches.length);
   assert.equal((await read('class_development', { query: 'raider' })).classes.length, 1);
-  assert.match((await read('royal_bounty', { query: 'sakura' })).heroes[0].effect, /50% additional damage/u);
+  assert.match(
+    (await read('royal_bounty', { query: 'sakura' })).heroes[0].effect,
+    /50% additional damage/u
+  );
   assert.equal((await read('throne_buffs', { query: 'queen' })).titles.length, 1);
   assert.deepEqual((await read('eden_tiles', { amount: 3000 })).nextStep, {
     loyalty: 3700,

@@ -1,10 +1,22 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.11";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.12";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "17.0.12",
+    "date": "2026-12-22",
+    "highlights": [
+      "The assistant has a new name, look and voice: Rukh, a bird with a castle for a crown. Velo the dragon stays the hero of Velo's Rampart and the face of the loading screens.",
+      "Rukh judges lineups and ideas. Give three heroes and it says where they stand on the list, which skills cannot reach, which troop buffs miss, what the lineup lacks and what beats it.",
+      "Rukh works through what-ifs: swap a hero, move a row, change a troop, or fight a lineup you name. A drawing under the answer shows the lineup before and after, with its position on the list.",
+      "One or two enemy heroes are enough to ask for a counter; you no longer need the whole lineup.",
+      "New knowledge: 36 dated notes on battle rules, status effects, Eden, medals and seasons from public guides, and skills for 21 heroes the site had none for. Medal budgets, Royal Tech, artifacts, class paths, bounties, throne titles and Eden tiles can be asked about too.",
+      "Every answer says what it rests on: recorded fights, site data, a general rule, or community guides with their month."
+    ]
+  },
   {
     "version": "17.0.11",
     "date": "2026-12-20",
@@ -88,18 +100,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
     "highlights": [
       "Heroes & Combos and Research & Towers: tapping a sub-tab while the page is still loading now opens it. Before, that tap was ignored and the page stayed on the default sub-tab.",
       "VTS Eden Hub: the same early tap is also kept when you tapped something else on the page first."
-    ]
-  },
-  {
-    "version": "17.0.2",
-    "date": "2026-12-14",
-    "highlights": [
-      "Combo Generator: generated combos show up again in the Modern look. The cards were there but stayed invisible, because Modern switched off the animation that fades them in.",
-      "Modern is the default look everywhere, including in browsers that block site storage. If you picked Classic yourself, you keep it.",
-      "New visitors get a small pointer at the Appearance button saying the look, color and spacing can be changed there. It shows once, in all 13 languages.",
-      "VTS Admin, Modern look: the Analysis Terminal is replaced by buttons for the tools used most: Upload Structures, Banners List, Pathers and Suggest Points. The activity log is still there, under Website health. Classic is unchanged.",
-      "VTS Admin: the activity log's sync status reads \"Live sync on\" instead of \"adminTerminalStatusLive\", and log entries read as words instead of code names.",
-      "Light theme: every page was checked in both looks for text you couldn't read. Fixed Class Development (dark text on dark cards), combo counters, the Royal Bounty header, accent-colored links, numbers and buttons, the Hero Atlas season and troop tags, and smaller labels in Materi…"
     ]
   }
 ].map((release) =>
