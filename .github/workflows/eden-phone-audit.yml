@@ -35,7 +35,7 @@ jobs:
       - name: Build this branch and gh-pages
         run: |
           npx vite build > /tmp/after.log 2>&1 && node scripts/post-build.mjs && mv dist /tmp/dist-after
-          if [ ! -f NO_SUCH_FILE ]; then
+          if false; then
             git stash -u -q || true; git checkout -q origin/gh-pages
             npx vite build > /tmp/before.log 2>&1 && node scripts/post-build.mjs && mv dist /tmp/dist-before
             git checkout -q -f "$GITHUB_SHA"

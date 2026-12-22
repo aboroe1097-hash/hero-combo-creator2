@@ -14,8 +14,9 @@ const views = {
 };
 const eden = (s) => `/#edenHub?subtab=${s}`;
 const jobs = [];
-for (const v of [360, 980]) for (const s of ['loyalty', 'operations']) jobs.push([v, s, eden(s), 'en', 'dark']);
-for (const l of ['ar', 'es']) jobs.push([360, 'loyalty', eden('loyalty'), l, 'dark']);
+for (const v of [360, 700, 980, 1366]) jobs.push([v, 'loyalty', eden('loyalty'), 'en', 'dark']);
+for (const l of ['ar', 'es', 'ru']) jobs.push([360, 'loyalty', eden('loyalty'), l, 'dark']);
+jobs.push([360, 'loyalty', eden('loyalty'), 'en', 'light']);
 function audit(panelSel) {
   const root = document.querySelector(panelSel) || document.body;
   const vw = window.innerWidth, r = { vw, docWidth: document.documentElement.scrollWidth, clippedInputs: [], brokenWords: [], outside: [], navClipped: [], css: 0 };
@@ -42,7 +43,9 @@ const browser = await chromium.launch(); const report = {};
 for (const [v, name, url, lang, theme] of jobs) {
   const key = `${name}-${v}${lang === 'en' ? '' : `-${lang}`}${theme === 'dark' ? '' : '-light'}`;
   const c = await browser.newContext({ ...views[v], serviceWorkers: 'block' });
-  await c.addInitScript(([l, t]) => { localStorage.setItem('vts_ui_hint_seen', '1'); localStorage.setItem('vts_hero_lang', l); localStorage.setItem('vts_theme', t); localStorage.setItem('theme', t); }, [lang, theme]);
+  await c.addInitScript(([l, t]) => { localStorage.setItem('vts_ui_hint_seen', '1'); localStorage.setItem('vts_hero_lang', l); localStorage.setItem('vts_theme', t); localStorage.setItem('theme', t);
+    const v = { ac1Level: 20, ac2Level: 14, ac3Level: 10, ac4Level: 10, source1: 1830, source2: 40000, source3: 48110, source4: 4855, source5: 1560, source6: 1560, bonusPoints: 20, savedUnits: 1400000, totalUnitsPerPatch: 800000, processingHours: 8, processingMinutes: 0, processingSeconds: 0, numPatches: 2 };
+    for (const [k, x] of Object.entries(v)) localStorage.setItem(`vts_loyalty_${k}`, String(x)); }, [lang, theme]);
   const p = await c.newPage(); const missing = []; p.on('response', (x) => { if (x.status() >= 400 && x.url().startsWith(baseURL)) missing.push(new URL(x.url()).pathname); });
   try {
     await p.goto(baseURL + url, { waitUntil: 'load' }); await p.waitForTimeout(3500);
@@ -52,10 +55,10 @@ for (const [v, name, url, lang, theme] of jobs) {
     await p.evaluate(async () => { for (const i of document.querySelectorAll('img[loading=lazy]')) i.loading = 'eager'; for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } window.scrollTo(0, 0); }); await p.waitForTimeout(500);
     if (process.env.HIDE_NAV) await p.addStyleTag({ content: '' });
     await p.screenshot({ path: `${out}/${key}.jpg`, type: 'jpeg', quality: 82, fullPage: !name.startsWith('nav-') });
-    if (name === 'loyalty' && lang === 'en' && theme === 'dark') {
+    if (name === 'loyalty') {
       await p.locator('.loyalty-calc-btn').click(); await p.waitForTimeout(1200);
       const r2 = await p.evaluate(audit, panel); report[`${key}-results`] = r2;
-      await p.locator('#loyaltyResult').screenshot({ path: `${out}/${key}-results.jpg`, type: 'jpeg', quality: 60, clip: undefined }).catch(() => {});
+      await p.addStyleTag({ content: '.tool-nav-inner,.tool-nav,#tabNavScroll{visibility:hidden!important}' }); await p.locator('.loyalty-result-summary').screenshot({ path: `${out}/${key}-results.jpg`, type: 'jpeg', quality: 60, clip: undefined }).catch(() => {});
     }
     if (name === 'operations' && lang === 'en' && theme === 'dark') { report[`${key}-deep`] = [];
       const btns = p.locator('.eden-ops-tool-nav button'); const n = await btns.count();
