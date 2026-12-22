@@ -870,6 +870,11 @@ const pt = {
   resSurplus: 'Superávit',
   resDeficit: 'Déficit',
   resTotalDaily: 'Prod. Total:',
+  loyaltyProdWhole: 'Produção total',
+  loyaltyProdSupply: 'Só unidades de suprimento',
+  loyaltyProdShare: '{pct} do processamento',
+  loyaltyProdNote:
+    'As fontes 1, 2, 3 e 6 dão unidades de suprimento para melhorar os acampamentos. As fontes 4 e 5 dão materiais de construção para oficinas e fortalezas.',
   resTimeMax: 'Tempo até Lealdade Máx. (8000)',
   step: 'Passo',
   upgrade: 'Melhoria',

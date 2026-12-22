@@ -747,6 +747,11 @@ const tr = {
   resSurplus: 'Fazlalık',
   resDeficit: 'Açık',
   resTotalDaily: 'Toplam Üretim:',
+  loyaltyProdWhole: 'Toplam üretim',
+  loyaltyProdSupply: 'Yalnızca ikmal birimleri',
+  loyaltyProdShare: 'İşlemenin {pct} kadarı',
+  loyaltyProdNote:
+    '1, 2, 3 ve 6 numaralı kaynaklar kamp yükseltmeleri için ikmal birimi üretir. 4 ve 5 numaralı kaynaklar atölyeler ve kaleler için yapı malzemesi üretir.',
   resTimeMax: 'Maks Sadakat Süresi (8000)',
   step: 'Adım',
   upgrade: 'Yükseltme',

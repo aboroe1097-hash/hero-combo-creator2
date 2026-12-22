@@ -787,6 +787,11 @@ const de = {
   resSurplus: 'Überschuss',
   resDeficit: 'Defizit',
   resTotalDaily: 'Produktion Gesamt:',
+  loyaltyProdWhole: 'Gesamte Produktion',
+  loyaltyProdSupply: 'Nur Versorgungseinheiten',
+  loyaltyProdShare: '{pct} der Verarbeitung',
+  loyaltyProdNote:
+    'Die Quellen 1, 2, 3 und 6 liefern Versorgungseinheiten für Lager-Upgrades. Die Quellen 4 und 5 liefern Baumaterial für Werkstätten und Festungen.',
   resTimeMax: 'Zeit bis Max. Loyalität (8000)',
   step: 'Schritt',
   upgrade: 'Upgrade',

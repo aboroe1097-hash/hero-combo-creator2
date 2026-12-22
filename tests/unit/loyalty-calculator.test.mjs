@@ -4,8 +4,10 @@ import assert from 'node:assert/strict';
 import {
   buildUpgradeSequence,
   calculateAllianceCenterUpgradeMaterials,
+  calculateLoyaltyInputs,
   calculateLoyaltyTargetMaterials,
   calculatePoisonPercentage,
+  compareProduction,
   formatDuration,
   getExtractionSite,
   getLoyaltyRequirementForSite,
@@ -83,4 +85,56 @@ test('upgrade sequence spends saved units before processing time', () => {
   assert.equal(result.upgradeSequence[0].level, 20);
   assert.equal(result.upgradeSequence[0].hours, 0);
   assert.equal(result.upgradeSequence[0].newLoyalty, 8000);
+});
+
+// The owner's numbers of 2026-12-22: 91,500 supply units an hour against two
+// patches of 100,000 an hour. Sources 4 and 5 use the Balanced preset.
+const OWNER_SOURCES = {
+  source1: 1830,
+  source2: 40_000,
+  source3: 48_110,
+  source4: 4855,
+  source5: 1560,
+  source6: 1560,
+};
+
+test('whole production and supply units are each compared with the daily processing', () => {
+  const { whole, supply } = compareProduction(OWNER_SOURCES, 4_800_000);
+
+  assert.equal(supply.hourly, 91_500);
+  assert.equal(supply.daily, 2_196_000);
+  assert.equal(supply.isSurplus, false);
+  assert.equal(supply.difference, 2_604_000);
+
+  assert.equal(whole.hourly, 97_915);
+  assert.equal(whole.daily, 2_349_960);
+  assert.equal(whole.isSurplus, false);
+  assert.equal(whole.difference, 2_450_040);
+  assert.equal(Math.round(whole.share * 100), 49);
+});
+
+test('the two comparisons can disagree, and empty or missing numbers count as zero', () => {
+  const split = compareProduction({ ...OWNER_SOURCES, source4: 90_000 }, 4_000_000);
+  assert.equal(split.whole.isSurplus, true);
+  assert.equal(split.supply.isSurplus, false);
+
+  const even = compareProduction({ source1: 100 }, 2400);
+  assert.equal(even.supply.isSurplus, true);
+  assert.equal(even.supply.difference, 0);
+
+  const none = compareProduction({}, 0);
+  assert.equal(none.whole.daily, 0);
+  assert.equal(none.whole.share, 0);
+});
+
+test('upgrade times still follow the supply units alone', () => {
+  const data = calculateLoyaltyInputs({
+    campHourlyProduction: 91_500,
+    unitsPerPatch: 800_000,
+    processingTimeHours: 8,
+    numPatches: 2,
+  });
+  assert.equal(data.possibleProcessingDaily, 4_800_000);
+  assert.equal(data.safeHourlyRate, 91_500);
+  assert.equal(formatDuration(1_688_000 / data.safeHourlyRate), '18h 26m 53s');
 });

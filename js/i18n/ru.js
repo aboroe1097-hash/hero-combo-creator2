@@ -753,6 +753,11 @@ const ru = {
   resSurplus: 'Избыток',
   resDeficit: 'Дефицит',
   resTotalDaily: 'Итого в день:',
+  loyaltyProdWhole: 'Всё производство',
+  loyaltyProdSupply: 'Только единицы снабжения',
+  loyaltyProdShare: '{pct} от обработки',
+  loyaltyProdNote:
+    'Источники 1, 2, 3 и 6 дают единицы снабжения для улучшения лагерей. Источники 4 и 5 дают стройматериалы для мастерских и крепостей.',
   resTimeMax: 'Время до макс. лояльности',
   step: 'Шаг',
   upgrade: 'Улучшение',
