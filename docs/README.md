@@ -66,7 +66,7 @@ Current guides describe the repository baseline reviewed on 2026-09-05. Historic
 |---|---|
 | VTS 1097 R5 communications guide | [docs/r5-communications-guide.md](r5-communications-guide.md) |
 | VTS 1097 R5 message log | [docs/r5-message-log.md](r5-message-log.md) |
-| What Rukh knows, and how to keep it current | [docs/ASSISTANT_KNOWLEDGE.md](ASSISTANT_KNOWLEDGE.md) |
+| What Velo knows, and how to keep it current | [docs/ASSISTANT_KNOWLEDGE.md](ASSISTANT_KNOWLEDGE.md) |
 | Velo knowledge ingestion | [docs/velo-knowledge-ingestion.md](velo-knowledge-ingestion.md) |
 
 ## Historical plans and handoffs

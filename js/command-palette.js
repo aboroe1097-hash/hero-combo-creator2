@@ -143,7 +143,7 @@ const DESTS = [
     key: 'tabAi',
     name: 'velo',
     kind: 'drawer',
-    fallback: 'Ask Rukh',
+    fallback: 'Ask Velo',
     kw: 'velo assistant ai chat help ask question strategy advice',
   },
 ];
@@ -322,7 +322,7 @@ function go(dest) {
     import('./ai-drawer.js')
       .then((module) => module.openAiDrawer())
       .catch((error) => {
-        console.error('Rukh drawer failed to load', error);
+        console.error('Velo drawer failed to load', error);
       });
     return;
   } else {

@@ -1,6 +1,6 @@
-# What Rukh knows, and how to keep it current
+# What Velo knows, and how to keep it current
 
-Rukh is the site's assistant (called Velo until 17.0.12). It answers with an outside language model, DeepSeek. That model was not retrained for this site. What it knows about the game comes from three things that live in this repository and can be edited like any other file:
+Velo is the site's assistant. It answers with an outside language model, DeepSeek. That model was not retrained for this site. What it knows about the game comes from three things that live in this repository and can be edited like any other file:
 
 1. **Look-ups.** 28 read-only tools read the site's own data (heroes, ranked lineups, counters, research, towers, artifacts, Eden, competition) and hand the model the facts for one question.
 2. **Knowledge entries.** Short, dated notes about how the game works, searched by the guide look-up.
@@ -17,7 +17,7 @@ Rukh is the site's assistant (called Velo until 17.0.12). It answers with an out
 | Lineup, medal and site-data look-ups | `js/ai/tool-adapters-reasoning.js` |
 | Badges and the lineup drawing under an answer | `js/ai/answer-view.js` |
 | Name, version, character line | `js/ai/brand.js` |
-| The drawing | `js/assistant-mark.js`, same drawing in `assets/assistant/mark.svg` |
+| The drawing | `js/assistant-mark.js` |
 
 ## Which source wins
 
@@ -51,10 +51,6 @@ DEEPSEEK_API_KEY=... node scripts/assistant-eval.mjs --live --only whatif
 The first two check that the right facts reach the model. They do not check what the model writes. Only `--live` does that, and it spends API credit. On 2026-12-22 the free run gave 45 of 45, against 4 of 45 for release 17.0.11. **`--live` has not been run.**
 
 The site's Battle Simulator is not used for predictions: it named the recorded winner in 24 of 58 recorded fights.
-
-## Changing the name
-
-`node scripts/set-assistant-name.mjs Aquila` (or `Kestrel`) changes the name in the prompt, the page and all 13 languages. A new name first needs a line in `ASSISTANT_LORE`. Velo the dragon keeps his name in the Arcade game, on loading screens and on the maintenance page.
 
 ## Disagreements for the owner to settle
 

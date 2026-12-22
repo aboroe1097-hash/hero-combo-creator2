@@ -1,5 +1,5 @@
 // Curated map of every user-facing tool in the VTS 1097 toolkit, served to
-// Rukh through the read-only get_toolkit_map tool so it can explain the app
+// Velo through the read-only get_toolkit_map tool so it can explain the app
 // and route users to the right tab instead of guessing. Keep entries factual
 // and short. A hash is "<tab>" or "<tab>?subtab=<name>" and must be a tab or
 // legacy hash the shell (js/shell-v14.js) and app (js/app.js) resolve, with a
@@ -16,7 +16,7 @@ const entries = [
     hash: 'generator',
     summary:
       'Select owned heroes and generate ranked or non-overlapping Front/Middle/Back combos from the community dataset. The database also carries the X8 catch-up lineups: they only appear when the player owns the X8 heroes (and ticks X8 in the season strip), so they change nothing for anyone without them.',
-    answers: ['What combos can I build with my heroes?', 'How do I tell Rukh which heroes I own?'],
+    answers: ['What combos can I build with my heroes?', 'How do I tell Velo which heroes I own?'],
     keywords: [
       'combo',
       'generator',
@@ -429,11 +429,11 @@ const entries = [
   },
   {
     id: 'velo',
-    name: 'Ask Rukh',
+    name: 'Ask Velo',
     kind: 'drawer',
     summary:
-      "This assistant (build Rukh 2.0), opened from the floating launcher or the command palette. Rukh answers game questions, judges an idea or a lineup, works through what-ifs (swap a hero, move a row, change a troop, fight a known enemy), plans medal budgets and writes alliance posts. Answers are read-only, come from this site's data, recorded fights and dated community guides, and show which of those they rest on. Rukh works in all 13 site languages, knows today's date, shows a Competition #13 deadline line when a phase closes within 48 hours, and offers next questions and buttons that open the right tool. With the My Competition #13 permission it can read a signed-in member's own registration.",
-    answers: ['What can Rukh do?', 'What Rukh version is this?'],
+      "This assistant (build Velo 2.0), opened from the floating launcher or the command palette. Velo answers game questions, judges an idea or a lineup, works through what-ifs (swap a hero, move a row, change a troop, fight a known enemy), plans medal budgets and writes alliance posts. Answers are read-only, come from this site's data, recorded fights and dated community guides, and show which of those they rest on. Velo works in all 13 site languages, knows today's date, shows a Competition #13 deadline line when a phase closes within 48 hours, and offers next questions and buttons that open the right tool. With the My Competition #13 permission it can read a signed-in member's own registration.",
+    answers: ['What can Velo do?', 'What Velo version is this?'],
     keywords: [
       'velo',
       'assistant',

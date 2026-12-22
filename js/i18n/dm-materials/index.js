@@ -112,7 +112,7 @@ const CANONICAL_PACK = {
     campaignReview: 'Review crafting sets',
     inventoryTitle: 'Your DM piece inventory',
     inventoryHint:
-      'Enter how many completed gold pieces you currently own. Rukh can use this for account reviews.',
+      'Enter how many completed gold pieces you currently own. Velo can use this for account reviews.',
     inventoryOwned: 'Owned {piece}',
     guidanceEyebrow: 'Equipment field guide',
     guidanceTitle: 'Useful DM equipment tips',

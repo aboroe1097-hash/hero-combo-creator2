@@ -9,10 +9,10 @@ document.body.insertAdjacentHTML(
   'beforeend',
   `<div id="aiDrawerBackdrop" class="ai-drawer-backdrop" hidden></div>
   <aside id="aiDrawer" class="ai-drawer" role="dialog" aria-modal="false" aria-labelledby="aiDrawerTitle" hidden>
-    <h2 id="aiDrawerTitle" class="sr-only" data-i18n="ai.title">Ask Rukh</h2>
+    <h2 id="aiDrawerTitle" class="sr-only" data-i18n="ai.title">Ask Velo</h2>
     <button id="aiDrawerClose" class="ai-drawer__close" type="button" data-i18n-aria="ai.close" aria-label="Close">×</button>
     <div id="aiDrawerContent" class="ai-drawer__content" aria-live="polite">
-      <div class="tab-loading" aria-busy="true"><div class="spinner"></div><span data-i18n="ai.loading">Rukh is getting ready…</span></div>
+      <div class="tab-loading" aria-busy="true"><div class="spinner"></div><span data-i18n="ai.loading">Velo is getting ready…</span></div>
     </div>
   </aside>`
 );
@@ -65,7 +65,7 @@ function renderLoadError() {
   const message = document.createElement('p');
   message.className = 'ai-drawer-load-error';
   message.setAttribute('role', 'alert');
-  message.textContent = translate('ai.error.provider', 'Rukh could not load. Please try again.');
+  message.textContent = translate('ai.error.provider', 'Velo could not load. Please try again.');
   const retry = document.createElement('button');
   retry.type = 'button';
   retry.className = 'ai-drawer-retry';
@@ -120,7 +120,7 @@ export async function openAiDrawer() {
     module.notifyAiTabVisibility?.(true);
     module.focusAiComposer?.();
   } catch (error) {
-    console.error('Rukh assistant failed to load', error);
+    console.error('Velo assistant failed to load', error);
   }
 }
 

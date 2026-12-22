@@ -23,7 +23,7 @@ test('the assistant badge matches the name and version the prompt answers with',
     aiAssistantTemplate,
     new RegExp(`aria-label="${ASSISTANT_NAME} ${ASSISTANT_VERSION}">${ASSISTANT_VERSION}<`)
   );
-  assert.doesNotMatch(aiAssistantTemplate, /Beta 0\.4|Velo/);
+  assert.doesNotMatch(aiAssistantTemplate, /Beta 0\.4/);
   assert.match(assistantPrompt, /ASSISTANT_NAME/);
   assert.match(assistantPrompt, /ASSISTANT_VERSION/);
 });

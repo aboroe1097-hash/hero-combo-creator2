@@ -220,8 +220,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 17.0.4 adds the lazy interface-polish chunk (911).
   // 17.0.7 adds the phone-only stylesheet (912).
   // 17.0.11 adds the Eden signup page's five files (917).
-  // 17.0.12 adds the assistant's lazy chunks and its mark (932).
-  assert.match(sizeCheck, /deployFileCount: 932/);
+  // 17.0.12 adds the assistant's lazy chunks and answer view (931).
+  assert.match(sizeCheck, /deployFileCount: 931/);
   // 16.7.12: the six standalone pages load the Panelo layer and its page rules.
   assert.match(sizeCheck, /'profile\.html': \{ desktop: 68 \* 1024, mobile: 68 \* 1024 \}/);
   assert.match(sizeCheck, /'arcade\.html': \{ desktop: 491 \* 1024, mobile: 587 \* 1024 \}/);

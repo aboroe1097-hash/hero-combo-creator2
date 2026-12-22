@@ -556,9 +556,8 @@ const LIMITS = {
   // 17.0.7 adds the phone-only stylesheet css/mobile-v17.css: 912.
   // 17.0.11 adds the Eden signup page: eden-signup.html, its stylesheet, its
   // script, the shared model chunk and the lazy admin card chunk: 917.
-  // 17.0.12 adds the assistant's lazy chunks (look-ups, knowledge, answer view, mark)
-  // and assets/assistant/mark.svg: 932.
-  deployFileCount: 932,
+  // 17.0.12 adds the assistant's lazy chunks (look-ups, knowledge, answer view, mark): 931.
+  deployFileCount: 931,
   routeCssBytes: {
     'index.html': { desktop: 530 * 1024, mobile: 625 * 1024 },
     // The audited v14.2.15 profile route links 24,013 bytes of responsive

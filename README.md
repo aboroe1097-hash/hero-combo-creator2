@@ -88,7 +88,7 @@ Find your best hero combos, plan research and specialization, prepare for Eden, 
     <td valign="top">
       Every tool is designed for phones as well as desktop. Secondary tools live under <b>More</b>, and <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> opens the command palette on desktop.
       <br /><br />
-      Light and dark themes · 13 languages (English, Arabic, Spanish, Portuguese, French, German, Indonesian, Italian, Korean, Russian, Turkish, Chinese, and a partial Croatian translation) · <b>Rukh</b>, the built-in assistant
+      Light and dark themes · 13 languages (English, Arabic, Spanish, Portuguese, French, German, Indonesian, Italian, Korean, Russian, Turkish, Chinese, and a partial Croatian translation) · <b>Velo</b>, the built-in assistant
     </td>
   </tr>
 </table>

@@ -102,7 +102,7 @@ test('the eager launcher stylesheet is available during local Vite development',
 });
 
 test('the assistant consent settings preserve grants and remain responsive', () => {
-  assert.match(assistantTemplate, /aria-label="Rukh 2\.0">2\.0</);
+  assert.match(assistantTemplate, /aria-label="Velo 2\.0">2\.0</);
   assert.match(
     assistantTemplate,
     /id="aiConsentDialog"[\s\S]*aria-labelledby="aiConsentTitle"[\s\S]*aria-describedby="aiConsentDescription"/
@@ -139,8 +139,8 @@ test('the assistant consent settings preserve grants and remain responsive', () 
   assert.match(assistantCss, /padding-block-end: max\(0rem, env\(safe-area-inset-bottom\)\)/);
 });
 
-test('the assistant wears its own name and mark, and leaves the dragon to the Arcade', () => {
-  assert.match(launcherSource, /Ask Rukh/);
+test('the assistant is Velo, drawn as an inline mark instead of layered images', () => {
+  assert.match(launcherSource, /Ask Velo/);
   assert.match(launcherSource, /VTS Assistant/);
   assert.match(launcherSource, /translate\('ai\.kicker', 'VTS Assistant'\)/);
   assert.match(launcherSource, /\.ai-drawer-launcher__eyebrow/);
@@ -155,7 +155,7 @@ test('the assistant wears its own name and mark, and leaves the dragon to the Ar
   assert.doesNotMatch(markSource, /assets\/velo|<img/);
   assert.doesNotMatch(
     `${launcherSource}\n${drawerSource}\n${assistantSource}\n${assistantTemplate}`,
-    /velo-mascot|assets\/velo|\bVelo\b/
+    /velo-mascot|assets\/velo/
   );
   assert.doesNotMatch(localeSources, /VTS Assistant ·/);
   assert.doesNotMatch(
@@ -167,7 +167,7 @@ test('the assistant wears its own name and mark, and leaves the dragon to the Ar
     /gemini/i
   );
   assert.doesNotMatch(localeSources, /gemini/i);
-  assert.equal((localeSources.match(/'ai\.assistantLabel': 'Rukh'/g) || []).length, 11);
+  assert.equal((localeSources.match(/'ai\.assistantLabel': 'Velo'/g) || []).length, 11);
   assert.equal((localeSources.match(/'ai\.you':/g) || []).length, 11);
   assert.equal((localeSources.match(/'ai\.status\.veloThinking':/g) || []).length, 11);
   assert.equal((localeSources.match(/'ai\.launcherCollapse':/g) || []).length, 11);

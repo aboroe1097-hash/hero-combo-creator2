@@ -40,11 +40,11 @@ test('Gemini public API request omits Enterprise-only safety settings', () => {
 
   assert.equal('safety_settings' in request, false);
   const text = request.system_instruction;
-  // Identity comes from js/ai/brand.js, so a new name reaches the prompt by itself.
+  // Identity comes from js/ai/brand.js, so the prompt and the page agree.
   assert.ok(text.includes(`You are ${ASSISTANT_NAME}`));
   assert.ok(text.includes(`Your name is ${ASSISTANT_NAME}`));
   assert.ok(text.includes(`${ASSISTANT_NAME} ${ASSISTANT_VERSION}`));
-  assert.ok(text.includes(ASSISTANT_LORE[ASSISTANT_NAME]));
+  assert.ok(text.includes(ASSISTANT_LORE));
   assert.match(text, /strategist of the VTS 1097 community/);
   assert.match(text, /not a player or an account holder/);
   assert.doesNotMatch(text, /helmet|\$\{/);

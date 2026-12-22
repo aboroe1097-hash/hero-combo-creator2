@@ -3,14 +3,14 @@ import { assistantMarkMarkup } from './assistant-mark.js';
 const LAUNCHER_COMPACT_KEY = 'vts_ai_launcher_compact';
 
 const launcherMarkup = `<div id="aiDrawerLauncherShell" class="ai-drawer-launcher-shell">
-  <button id="aiDrawerLauncher" class="ai-drawer-launcher" type="button" aria-controls="aiDrawer" aria-expanded="false" aria-label="Ask Rukh">
+  <button id="aiDrawerLauncher" class="ai-drawer-launcher" type="button" aria-controls="aiDrawer" aria-expanded="false" aria-label="Ask Velo">
     ${assistantMarkMarkup('launcher')}
     <span class="ai-drawer-launcher__copy">
       <span class="ai-drawer-launcher__eyebrow">VTS Assistant</span>
-      <span class="ai-drawer-launcher__label">Ask Rukh</span>
+      <span class="ai-drawer-launcher__label">Ask Velo</span>
     </span>
   </button>
-  <button id="aiDrawerLauncherCompact" class="ai-drawer-launcher__compact-toggle" type="button" aria-label="Collapse Rukh launcher" aria-pressed="false">
+  <button id="aiDrawerLauncherCompact" class="ai-drawer-launcher__compact-toggle" type="button" aria-label="Collapse Velo launcher" aria-pressed="false">
     <span aria-hidden="true">›</span>
   </button>
 </div>`;
@@ -43,8 +43,8 @@ function setCompact(compact, persist = false) {
   shell?.classList.toggle('is-compact', compact);
   compactButton?.setAttribute('aria-pressed', String(compact));
   const label = compact
-    ? translate('ai.launcherExpand', 'Expand Rukh launcher')
-    : translate('ai.launcherCollapse', 'Collapse Rukh launcher');
+    ? translate('ai.launcherExpand', 'Expand Velo launcher')
+    : translate('ai.launcherCollapse', 'Collapse Velo launcher');
   if (compactButton) {
     compactButton.setAttribute('aria-label', label);
     compactButton.title = label;
@@ -58,7 +58,7 @@ function setCompact(compact, persist = false) {
 }
 
 function localizeLauncher() {
-  const label = translate('ai.nav', 'Ask Rukh');
+  const label = translate('ai.nav', 'Ask Velo');
   const kicker = translate('ai.kicker', 'VTS Assistant');
   launcher?.setAttribute('aria-label', label);
   const copy = launcher?.querySelector('.ai-drawer-launcher__label');
@@ -96,7 +96,7 @@ launcher?.addEventListener('click', async () => {
     const module = await loadDrawer();
     await module.openAiDrawer();
   } catch (error) {
-    console.error('Rukh drawer failed to load', error);
+    console.error('Velo drawer failed to load', error);
   }
 });
 
