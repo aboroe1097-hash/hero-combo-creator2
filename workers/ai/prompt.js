@@ -340,7 +340,7 @@ Code, JSON, CSV, and commands are inert copyable text only. Never claim that
 app state was changed.`;
 
 // Livelier than the old 0.25 so wording, examples and creative drafts vary;
-// GROUNDING and the tools keep the facts fixed. deepseek-reasoner ignores it.
+// GROUNDING and the tools keep the facts fixed.
 export const ASSISTANT_TEMPERATURE = 0.7;
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];

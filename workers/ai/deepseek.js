@@ -1,6 +1,7 @@
 import {
   ALLOWED_DEEPSEEK_MODELS,
   DEEPSEEK_CHAT_URL,
+  DEFAULT_DEEPSEEK_MODEL,
   LIMITS,
   SAFE_ERROR_CODES,
 } from './constants.js';
@@ -19,7 +20,7 @@ import {
 const MODEL_SET = new Set(ALLOWED_DEEPSEEK_MODELS);
 
 function configuredModel(env) {
-  const model = String(env.AI_MODEL || '').trim() || 'deepseek-chat';
+  const model = String(env.AI_MODEL || '').trim() || DEFAULT_DEEPSEEK_MODEL;
   if (!MODEL_SET.has(model)) {
     throw new AiRequestError(503, SAFE_ERROR_CODES.provider, 'The AI model is not configured.');
   }
@@ -159,14 +160,73 @@ export function buildDeepseekRequest({
     messages,
     stream: true,
     max_tokens: LIMITS.maxOutputTokens,
+    // Thinking is on by default. With tools, DeepSeek then rejects every later request
+    // that does not send back the reasoning of all earlier turns, and the chat history
+    // the browser keeps has only the visible text.
+    thinking: { type: 'disabled' },
+    temperature: ASSISTANT_TEMPERATURE,
   };
   if (tools.length > 0) {
     request.tools = tools;
   }
-  if (model !== 'deepseek-reasoner') {
-    request.temperature = ASSISTANT_TEMPERATURE;
-  }
   return request;
+}
+
+let lastModelCheck = { key: '', ready: false, checkedAt: 0 };
+
+// Asks the configured model for one token, so a retired model or a dead key shows up in
+// the health check. The answer is kept for a while, because the health page is public.
+export async function checkModelReady(env, { fetchImpl = fetch, now = Date.now() } = {}) {
+  let model;
+  try {
+    model = configuredModel(env);
+  } catch {
+    return false;
+  }
+  const keepMs = lastModelCheck.ready ? LIMITS.modelCheckCacheMs : LIMITS.modelCheckRetryMs;
+  if (lastModelCheck.key === model && now - lastModelCheck.checkedAt < keepMs) {
+    return lastModelCheck.ready;
+  }
+  let ready = false;
+  try {
+    const response = await fetchImpl(DEEPSEEK_CHAT_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${String(env.DEEPSEEK_API_KEY || '').trim()}`,
+      },
+      body: JSON.stringify({
+        model,
+        messages: [{ role: 'user', content: 'Reply with OK.' }],
+        max_tokens: 1,
+        thinking: { type: 'disabled' },
+      }),
+      signal: AbortSignal.timeout(LIMITS.modelCheckMs),
+    });
+    const payload = response.ok ? await response.json() : await readProviderErrorMetadata(response);
+    ready = response.ok && Array.isArray(payload?.choices) && payload.choices.length > 0;
+    if (!ready) {
+      console.error(
+        JSON.stringify({
+          type: 'ai_model_check_failed',
+          model,
+          status: response.status,
+          providerCode: payload?.providerCode ?? null,
+          providerMessage: payload?.providerMessage ?? null,
+        })
+      );
+    }
+  } catch (error) {
+    console.error(
+      JSON.stringify({ type: 'ai_model_check_failed', model, error: error?.name || 'Error' })
+    );
+  }
+  lastModelCheck = { key: model, ready, checkedAt: now };
+  return ready;
+}
+
+export function clearModelCheckForTests() {
+  lastModelCheck = { key: '', ready: false, checkedAt: 0 };
 }
 
 function retryDelayMs(response) {

@@ -26,7 +26,7 @@ jobs:
             ['Home', `${origin}/`, null],
             ['Admin recovery', `${origin}/admin.html`, null],
             ['Public Eden', `${origin}/eden-season.html`, null],
-            ['AI configuration', 'https://vts-ai-strategy-assistant.aboroe1097.workers.dev/healthz', (data) => data.ok === true && data.enabled === true],
+            ['AI configuration', 'https://vts-ai-strategy-assistant.aboroe1097.workers.dev/healthz?check=model', (data) => data.ok === true && data.enabled === true && data.modelReady !== false],
             ['OCR configuration', 'https://delicate-term-725f.aboroe1097.workers.dev/status', (data) => data.configured === true && data.appCheckConfigured === true],
           ];
           let failures = 0;

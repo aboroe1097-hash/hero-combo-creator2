@@ -296,7 +296,14 @@ export async function handleRequest(request, env) {
         return jsonResponse({ code: 'method_not_allowed', message: 'Only GET is supported.' }, 405);
       }
       const enabled = missingConfiguration(env).length === 0;
-      const response = jsonResponse({ ok: true, enabled }, 200);
+      const health = { ok: true, enabled };
+      // ?check=model also asks the provider for one token (cached and rate limited).
+      const checkModelReady = getProvider(env)?.checkModelReady;
+      if (enabled && checkModelReady && url.searchParams.get('check') === 'model') {
+        const { success } = await env.AI_ABUSE_LIMITER.limit({ key: 'health-model-check' });
+        if (success) health.modelReady = await checkModelReady(env);
+      }
+      const response = jsonResponse(health, 200);
       return request.method === 'HEAD'
         ? new Response(null, { status: response.status, headers: response.headers })
         : response;
