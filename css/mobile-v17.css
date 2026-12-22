@@ -256,13 +256,13 @@
     #app #tabNavScroll .tab-pill,
     #app .shell-more-button {
       justify-content: center !important;
-      gap: 4px !important;
-      height: 58px !important;
+      gap: 2px !important;
+      height: auto !important;
       min-height: 58px !important;
-      padding: 6px 2px 5px !important;
+      padding: 4px 2px 5px !important;
       font-size: 0.66rem !important;
       font-weight: 700 !important;
-      line-height: 1.12 !important;
+      line-height: 1.22 !important;
       letter-spacing: 0 !important;
       text-align: center !important;
     }
@@ -270,6 +270,7 @@
     #app #tabNavScroll .tab-pill > span,
     #app .shell-more-button > span {
       display: -webkit-box !important;
+      flex: 0 0 auto !important; /* a shrunk label lost the foot of its second line */
       max-width: 100% !important;
       overflow: hidden !important;
       -webkit-box-orient: vertical !important;

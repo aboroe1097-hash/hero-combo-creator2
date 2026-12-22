@@ -314,7 +314,9 @@ const LIMITS = {
   // Eden reward-card fix measure 1762.3 KiB; retain ~4 KiB.
   // 17.0.11: the Eden signup page stylesheet and the admin Eden signups card
   // rules measure 1766.6 KiB. Retain ~3.4 KiB.
-  totalCssBytes: 1770 * 1024,
+  // 17.0.12: css/eden-operations.css is built and published for the first time
+  // (Operations Lab was unstyled without it): 1790.8 KiB. Retain ~4 KiB.
+  totalCssBytes: 1795 * 1024,
   // The 16.0.0 token-authority commit retires 39 per-rule light overrides and
   // consolidates the dashboard/Eden token blocks; total CSS measures 1429.6
   // KiB locally. Admin and Eden routes each shed roughly 0.3-0.5 kB while the
@@ -442,7 +444,8 @@ const LIMITS = {
   // 17.0.11: the Eden signup page (HTML, stylesheet, page script, model and
   // the lazy admin card chunk) measures 34464.5 KiB in CI on top of 17.0.10.
   // Retain ~3.5 KiB.
-  totalDeployBytes: 34468 * 1024,
+  // 17.0.12: the Operations Lab stylesheet now ships (about 28 KiB).
+  totalDeployBytes: 34496 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.
@@ -551,7 +554,8 @@ const LIMITS = {
   // 17.0.7 adds the phone-only stylesheet css/mobile-v17.css: 912.
   // 17.0.11 adds the Eden signup page: eden-signup.html, its stylesheet, its
   // script, the shared model chunk and the lazy admin card chunk: 917.
-  deployFileCount: 917,
+  // 17.0.12 publishes the Operations Lab stylesheet: 918.
+  deployFileCount: 918,
   routeCssBytes: {
     'index.html': { desktop: 530 * 1024, mobile: 625 * 1024 },
     // The audited v14.2.15 profile route links 24,013 bytes of responsive

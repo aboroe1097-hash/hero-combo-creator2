@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -17,9 +17,20 @@ test('Eden Operations is a lazy, deep-linkable Eden Hub subtab', () => {
   assert.match(hub, /'operations'/);
   assert.match(hub, /async function loadOperations/);
   assert.match(hub, /import\('\.\/eden-operations\.js'\)/);
-  assert.match(hub, /eden-operations\.css/);
+  // Imported by its module, so the published build ships it with the page.
+  assert.match(app, /^import '\.\.\/css\/eden-operations\.css';/m);
   assert.match(app, /params\.set\('subtab', 'operations'\)/);
   assert.match(app, /params\.set\('tool', toolId\)/);
+});
+
+test('no script links a source stylesheet by path, because the build does not publish css/', () => {
+  const jsDir = new URL('../../js/', import.meta.url);
+  const offenders = readdirSync(jsDir, { recursive: true })
+    .filter((name) => name.endsWith('.js'))
+    .filter((name) =>
+      /\.href\s*=\s*['"`](?:\.?\/)?css\//.test(readFileSync(new URL(name, jsDir), 'utf8'))
+    );
+  assert.deepEqual(offenders, []);
 });
 
 test('the operations workspace exposes every requested planner and download path', () => {

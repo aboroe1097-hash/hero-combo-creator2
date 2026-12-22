@@ -985,6 +985,8 @@
 }
 
 .eden-ops-progress {
+  flex: 0 0 auto;
+  white-space: nowrap;
   padding: 0.12rem 0.5rem;
   border-radius: 2rem;
   background: color-mix(in srgb, var(--ops-accent) 12%, transparent);
@@ -1346,6 +1348,11 @@ a.eden-ops-more-card:hover {
 
   .eden-ops-honor-chart {
     gap: 0.18rem;
+  }
+
+  /* Fifteen level labels do not fit side by side: name every second bar. */
+  .eden-ops-honor-chart div:nth-last-child(even) span {
+    visibility: hidden;
   }
 
   .eden-ops-objective {
