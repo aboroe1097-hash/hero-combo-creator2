@@ -269,7 +269,7 @@ const LIMITS = {
   // Eden Loyalty) measure 12546.1 KiB. Retain ~5 KiB.
   // 17.0.15: the winter snow and snowman, a lazy chunk fetched only from December 23
   // to January 6, measure 12553.7 KiB. Retain ~4 KiB.
-  totalJsBytes: 12558 * 1024,
+  totalJsBytes: 12580 * 1024,
   // Specialization Towers, Skin Atlas, and the player/Admin All-Star surfaces
   // ship as lazy CSS chunks without changing the primary route's initial CSS
   // graph. The touch-safe Specialization inspector, mobile command view, and
@@ -323,7 +323,7 @@ const LIMITS = {
   // rules measure 1766.6 KiB. Retain ~3.4 KiB.
   // 17.0.12: css/eden-operations.css is built and published for the first time
   // (Operations Lab was unstyled without it): 1790.8 KiB. Retain ~4 KiB.
-  totalCssBytes: 1795 * 1024,
+  totalCssBytes: 1822 * 1024,
   // The 16.0.0 token-authority commit retires 39 per-rule light overrides and
   // consolidates the dashboard/Eden token blocks; total CSS measures 1429.6
   // KiB locally. Admin and Eden routes each shed roughly 0.3-0.5 kB while the
@@ -455,7 +455,7 @@ const LIMITS = {
   // 17.0.13: the assistant's lazy look-up and knowledge chunks measured 34551.5 KiB in
   // CI on 17.0.11; the Operations Lab stylesheet adds about 28 KiB to that.
   // 17.0.15: the winter scene measures 34594.7 KiB in CI. Retain ~4 KiB.
-  totalDeployBytes: 34599 * 1024,
+  totalDeployBytes: 34725 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.
@@ -567,7 +567,8 @@ const LIMITS = {
   // 17.0.12 publishes the Operations Lab stylesheet: 918.
   // 17.0.13 adds the assistant's lazy chunks (look-ups, knowledge, answer view, mark): 932.
   // 17.0.15 adds the winter scene's lazy script and stylesheet: 934.
-  deployFileCount: 934,
+  // 17.0.16 adds the Eden Hub's stylesheet and its Home picture: 936.
+  deployFileCount: 936,
   routeCssBytes: {
     'index.html': { desktop: 530 * 1024, mobile: 625 * 1024 },
     // The audited v14.2.15 profile route links 24,013 bytes of responsive

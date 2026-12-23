@@ -98,6 +98,7 @@ test.describe('visual regression', () => {
     await page.locator('#tabEdenMap').click();
     await expect(page.locator('#edenMapSection')).toBeVisible();
     await expect(page.locator('#edenMapRoot')).toBeVisible({ timeout: 15000 });
+    await page.locator('[data-eden-group="map"]').click();
     await page.locator('[data-eden-subtab="map"]').click();
     await expectCanvasPainted(page, '#edenMapCanvas');
     await page.locator('#edenMapCanvas').scrollIntoViewIfNeeded();

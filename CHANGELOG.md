@@ -2,6 +2,15 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 17.0.16 - 2026-12-24
+
+- The Eden Hub has a new bar. Ten sub-tabs in one sliding row become five places that always fit the screen: Home, Season, Plan, Map and Guides, each with its own tools under it. On a phone the tool row stays in reach while you scroll, and the five places come back when you scroll up.
+- New Eden Home: the season being played, how far you are in your Playbook, and every Eden tool with a line on what it is for. The hub opens here. Every older link into the hub still opens its own page.
+- Eden Loyalty is now the Loyalty Calculator, with the live result, the inputs and the upgrade steps in one plain layout. The steps name each camp the way the form does, both poison numbers say what they are, and on a phone there is a second Calculate button after the last input.
+- Operations Lab is split in two: a Checklist, and the Planners. The checklist can no longer be left folded away.
+- Royal Bounty fits a phone: its right side was cut off, and nothing is cut off now. The badge on Commission Level 6 says "Aiding Skill" instead of showing a piece of code.
+- All of it is translated into every language of the site.
+
 ## 17.0.15 - 2026-12-23
 
 - Winter on the Heroes & Combos page: snow gathers along the tab bar and a small snowman with a crown, a scarf and a shield is built in the empty strip above it, over about half a minute. It covers no button or text, moves nothing on the page and takes no taps. It runs until January 6, 2027 and then disappears by itself, without a new release.

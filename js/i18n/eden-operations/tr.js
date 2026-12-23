@@ -1,9 +1,9 @@
 // tr copy for the Eden Operations Lab, loaded on demand. Keys mirror en.js.
 export default Object.freeze({
   eyebrow: 'EDEN OPERASYON LABORATUVARI',
-  title: 'Sadece bir sonraki tıklamayı değil, sezonu planla',
+  title: 'Operasyon Laboratuvarı',
   intro:
-    'Uzmanlık rotaları, Onur seviyeleri, eğitim modları, inşaat malzemeleri, Koalisyon Kampları ve hedef görevlendirmesi için tek bir kayıtlı çalışma alanı.',
+    'Uzmanlık, Onur, bina ve kuşatmaları tek bir kayıtlı alanda planla.',
   advisory: 'Topluluk kaynağı · dengeye bağlı değerleri oyunda doğrula',
   share: 'Plan bağlantısını kopyala',
   export: 'JSON dışa aktar',
@@ -111,6 +111,11 @@ export default Object.freeze({
   how1: 'Bir görev veya planlayıcı seç.',
   how2: 'Girdiler bu cihazda saklanır.',
   how3: 'Bağlantı paylaş veya CSV/PNG indir.',
+  viewLabel: 'Operasyon Laboratuvarı görünümü',
+  viewChecklist: 'Kontrol listesi',
+  viewPlanners: 'Planlayıcılar',
+  moreActions: 'Daha fazla',
+  opsShown: '{total} operasyondan {shown} tanesi',
   boardTitle: 'Bir operasyon seç',
   searchLabel: 'Operasyonlarda ara',
   filterStage: 'Sezon aşaması',

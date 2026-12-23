@@ -1,8 +1,9 @@
 // zh copy for the Eden Operations Lab, loaded on demand. Keys mirror en.js.
 export default Object.freeze({
   eyebrow: '伊甸作战实验室',
-  title: '规划整个赛季，而不只是下一次点击',
-  intro: '一个可保存的工作区，涵盖专精路线、荣誉等级、训练模式、建筑材料、联盟营地和目标人员分配。',
+  title: '作战实验室',
+  intro:
+    '在一个可保存的工作区里规划专精、荣誉、建筑与攻城。',
   advisory: '社区参考 · 与平衡相关的数值请在游戏内核实',
   share: '复制计划链接',
   export: '导出 JSON',
@@ -108,6 +109,11 @@ export default Object.freeze({
   how1: '选择任务或规划器。',
   how2: '输入会保存在本设备。',
   how3: '分享链接或导出 CSV/PNG。',
+  viewLabel: '作战实验室视图',
+  viewChecklist: '清单',
+  viewPlanners: '规划工具',
+  moreActions: '更多',
+  opsShown: '{total} 项行动中的 {shown} 项',
   boardTitle: '选择一项行动',
   searchLabel: '搜索行动',
   filterStage: '赛季阶段',

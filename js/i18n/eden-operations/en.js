@@ -2,9 +2,9 @@
 // this folder must carry exactly these keys; a unit test enforces the parity.
 export default Object.freeze({
   eyebrow: 'EDEN OPERATIONS LAB',
-  title: 'Plan the season, not just the next click',
+  title: 'Operations Lab',
   intro:
-    'One saved workspace for specialty routes, Honor levels, training modes, building materials, Coalition Camps, and objective staffing.',
+    'Plan your specialty, Honor, buildings and sieges in one saved workspace.',
   advisory: 'Community reference · verify balance-sensitive values in game',
   share: 'Copy plan link',
   export: 'Export JSON',
@@ -112,6 +112,11 @@ export default Object.freeze({
   how1: 'Pick a job or a planner tab.',
   how2: 'Inputs save on this device.',
   how3: 'Share a link or export CSV/PNG.',
+  viewLabel: 'Operations Lab view',
+  viewChecklist: 'Checklist',
+  viewPlanners: 'Planners',
+  moreActions: 'More',
+  opsShown: '{shown} of {total} operations',
   boardTitle: 'Pick an operation',
   searchLabel: 'Search operations',
   filterStage: 'Season stage',

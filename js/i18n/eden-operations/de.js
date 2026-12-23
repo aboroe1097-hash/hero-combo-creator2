@@ -1,9 +1,9 @@
 // de copy for the Eden Operations Lab, loaded on demand. Keys mirror en.js.
 export default Object.freeze({
   eyebrow: 'EDEN-OPERATIONSLABOR',
-  title: 'Plane die Saison, nicht nur den nächsten Klick',
+  title: 'Operationslabor',
   intro:
-    'Ein gespeicherter Arbeitsbereich für Spezialisierungsrouten, Ehrestufen, Trainingsmodi, Baumaterialien, Koalitionslager und Zielbesetzung.',
+    'Plane Spezialisierung, Ehre, Gebäude und Belagerungen in einem gespeicherten Bereich.',
   advisory: 'Community-Referenz · balance-sensible Werte im Spiel prüfen',
   share: 'Planlink kopieren',
   export: 'JSON exportieren',
@@ -112,6 +112,11 @@ export default Object.freeze({
   how1: 'Aufgabe oder Planer-Tab wählen.',
   how2: 'Eingaben bleiben auf diesem Gerät.',
   how3: 'Link teilen oder CSV/PNG exportieren.',
+  viewLabel: 'Ansicht des Operationslabors',
+  viewChecklist: 'Checkliste',
+  viewPlanners: 'Planer',
+  moreActions: 'Mehr',
+  opsShown: '{shown} von {total} Operationen',
   boardTitle: 'Wähle eine Operation',
   searchLabel: 'Operationen durchsuchen',
   filterStage: 'Saisonphase',

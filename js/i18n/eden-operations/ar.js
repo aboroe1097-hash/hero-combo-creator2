@@ -1,8 +1,9 @@
 // ar copy for the Eden Operations Lab, loaded on demand. Keys mirror en.js.
 export default Object.freeze({
   eyebrow: 'مختبر عمليات EDEN',
-  title: 'خطط للموسم، وليس للنقرة التالية فقط',
-  intro: 'مساحة محفوظة لمسارات التخصص ومستويات الشرف والتدريب والمباني والمعسكرات والحصار.',
+  title: 'مختبر العمليات',
+  intro:
+    'خطّط للتخصص والشرف والمباني والحصار في مساحة واحدة محفوظة.',
   advisory: 'مرجع مجتمعي · تحقق من القيم الحساسة داخل اللعبة',
   share: 'نسخ رابط الخطة',
   export: 'تصدير JSON',
@@ -108,6 +109,11 @@ export default Object.freeze({
   how1: 'اختر مهمة أو مخططاً.',
   how2: 'تُحفَظ المدخلات على هذا الجهاز.',
   how3: 'شارك رابطاً أو صدّر CSV/PNG.',
+  viewLabel: 'عرض مختبر العمليات',
+  viewChecklist: 'قائمة المهام',
+  viewPlanners: 'أدوات التخطيط',
+  moreActions: 'المزيد',
+  opsShown: '{shown} من {total} عمليات',
   boardTitle: 'اختر عملية',
   searchLabel: 'ابحث في العمليات',
   filterStage: 'مرحلة الموسم',

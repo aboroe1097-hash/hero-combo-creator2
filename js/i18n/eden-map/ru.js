@@ -94,14 +94,14 @@ export default {
     guideSteps: 'Шаги раздела',
     allSectors: 'Вся карта',
     genericSector: 'Сектор {code}',
-    subTabMap: 'Карта Эдема',
-    subTabLoyalty: 'Верность Эдема',
+    subTabMap: 'Планировщик карты',
+    subTabLoyalty: 'Лояльность',
     subTabOperations: 'Лаборатория операций',
     subTabPlaybook: 'Гайд по Eden',
     subTabBounty: 'Королевская награда Eden X2',
     subTabSeason: 'Текущий сезон · {currentSeason}',
     subTabPrevious: 'Прошлые сезоны · {previousSeason}',
-    subTabPathing: 'Маршруты Эдема',
+    subTabPathing: 'Планировщик маршрутов',
     subTabPathingDesc:
       'Планируйте маршруты между воротами из A в B с горными точками и экспортируйте PNG.',
     pathingIntro:

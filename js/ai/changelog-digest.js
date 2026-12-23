@@ -1,10 +1,22 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.15";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.16";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "17.0.16",
+    "date": "2026-12-24",
+    "highlights": [
+      "The Eden Hub has a new bar. Ten sub-tabs in one sliding row become five places that always fit the screen: Home, Season, Plan, Map and Guides, each with its own tools under it. On a phone the tool row stays in reach while you scroll, and the five places come back when you scroll…",
+      "New Eden Home: the season being played, how far you are in your Playbook, and every Eden tool with a line on what it is for. The hub opens here. Every older link into the hub still opens its own page.",
+      "Eden Loyalty is now the Loyalty Calculator, with the live result, the inputs and the upgrade steps in one plain layout. The steps name each camp the way the form does, both poison numbers say what they are, and on a phone there is a second Calculate button after the last input.",
+      "Operations Lab is split in two: a Checklist, and the Planners. The checklist can no longer be left folded away.",
+      "Royal Bounty fits a phone: its right side was cut off, and nothing is cut off now. The badge on Commission Level 6 says \"Aiding Skill\" instead of showing a piece of code.",
+      "All of it is translated into every language of the site."
+    ]
+  },
   {
     "version": "17.0.15",
     "date": "2026-12-23",
@@ -88,15 +100,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "Hub sections (Heroes & Combos, Research & Towers): the section buttons size to their names, so Research & Towers needs two rows instead of three.",
       "Bottom bar: labels are one size and fit on two lines at 360px; the dots sit on their icons.",
       "More tools: every tool is the same tile, with readable labels and its NEW, BETA or HUB tag."
-    ]
-  },
-  {
-    "version": "17.0.6",
-    "date": "2026-12-17",
-    "highlights": [
-      "Combo Generator, skin mode: Rozen Blade with its skin, plus Ramses II and Beowulf, now ranks above Warden + Ramses II + Beowulf. Only the Rozen Blade skin is needed. Without that skin, Warden + Ramses II + Beowulf stays on top as before.",
-      "Counters: three general rules are added. Cyrus lineups counter Alexander lineups, Alexander lineups counter King Arthur lineups, and Beowulf lineups counter Caesar and Cyrus lineups. Any combo with Alexander, King Arthur, Caesar or Cyrus now lists the two best-ranked lineups for…",
-      "The shipped combo ranking (js/combos-db.js) now matches the ranking published live from VTS Admin on 21 November, plus the Rozen Blade change above."
     ]
   }
 ].map((release) =>

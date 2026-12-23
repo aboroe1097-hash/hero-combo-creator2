@@ -1,0 +1,251 @@
+/* One shape for every page of the Eden Hub: bar, headers, cards, fields, buttons. */
+.eden-map-root {
+  --eh-line: var(--pn-border, var(--ff-border));
+  --eh-card: var(--pn-card, var(--ff-surface));
+  --eh-well: var(--pn-bg-2, var(--ff-surface-subtle));
+  --eh-ink: var(--pn-fg, var(--ff-text));
+  --eh-ink-2: var(--pn-fg-muted, var(--ff-text-dim));
+  --eh-accent: var(--pn-accent, var(--ff-action));
+  --eh-accent-ink: var(--pn-accent-ink, var(--ff-action));
+  --eh-soft: var(--pn-accent-soft, var(--ff-surface-selected));
+  --eh-field: color-mix(in srgb, var(--eh-ink-2) 62%, var(--eh-well));
+  --eh-r: 16px;
+  --eh-r-in: 12px;
+}
+.eden-map-root :is(.eh-nav, #edenHomeRoot) *, .eh-nav { box-sizing: border-box; min-width: 0; }
+.eden-map-root { padding-top: 0 !important; }
+/* Phone: the group row scrolls away and the tool row stays in reach. */
+.eh-nav { position: sticky; top: -62px; z-index: 30; display: grid; gap: 2px; margin: 0 0 14px; padding: 0; background: var(--pn-bg, var(--ff-bg)); }
+.eh-nav.is-up { top: 0; }
+.eh-nav { transition: top 0.18s ease-out; }
+@media (prefers-reduced-motion: reduce) { .eh-nav { transition: none; } }
+.eh-groups { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 4px; border: 1px solid var(--eh-line); border-radius: var(--eh-r); background: var(--eh-card); }
+.eh-group { display: grid; justify-items: center; gap: 3px; min-height: 50px; padding: 6px 2px 5px; border: 0; border-radius: var(--eh-r-in); background: none; color: var(--eh-ink-2); font: 600 12px/1.2 var(--ff-font-ui); cursor: pointer; }
+.eh-nav svg, .eh-row > svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.eh-group.active { background: var(--eh-soft); color: var(--eh-accent-ink); font-weight: 700; }
+.eh-tools { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; border-bottom: 1px solid var(--eh-line); }
+.eh-tools[hidden] { display: none; }
+.eh-tool { min-height: 44px; padding: 8px 4px; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; background: none; color: var(--eh-ink-2); font: 600 14px/1.2 var(--ff-font-ui); cursor: pointer; }
+.eh-tool.active { border-color: var(--eh-accent-ink); color: var(--eh-ink); font-weight: 700; }
+.eh-nav button:focus-visible, #edenHomeRoot :is(button, a):focus-visible { outline: 3px solid var(--eh-accent); outline-offset: 2px; }
+
+@media (max-width: 379px) { .eh-group { font-size: 11px; letter-spacing: -0.01em; padding-inline: 0; } }
+
+/* Home */
+#edenHomeRoot { display: grid; gap: 14px; font-family: var(--ff-font-ui); color: var(--eh-ink); }
+#edenHomeRoot :is(h2, h3, p) { margin: 0; }
+.eh-season { position: relative; overflow: hidden; display: grid; align-content: end; justify-items: start; min-height: 264px; padding: 16px; box-shadow: inset 0 0 0 1px var(--eh-line); border-radius: 20px; color: #fff; background: #0b1710 url('../images/eden-hub/season-map.webp') 43% 44% / 265% auto no-repeat; isolation: isolate; }
+.eh-season::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(6 14 10 / 0.96) 20%, rgb(6 14 10 / 0.84) 56%, rgb(6 14 10 / 0.1) 88%); }
+.eh-season p { font-size: 14px; font-weight: 600; color: #c9f2d4; }
+.eh-season h2 { font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+.eh-season span { display: block; margin-top: 4px; font-size: 14px; color: #e3ebe6; }
+.eh-season-go { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.eh-primary, .eh-quiet { min-height: 46px; padding: 10px 18px; border-radius: var(--eh-r-in); border: 0; font: 700 15px/1.2 var(--ff-font-ui); cursor: pointer; }
+.eh-primary { background: var(--eh-accent); color: var(--pn-accent-fg, var(--ff-on-accent)); }
+.eh-quiet { background: rgb(255 255 255 / 0.14); color: #fff; }
+.eh-next, .eh-row { display: flex; align-items: center; gap: 14px; width: 100%; text-align: start; color: var(--eh-ink); text-decoration: none; cursor: pointer; font-family: var(--ff-font-ui); }
+.eh-next { padding: 12px 16px 12px 12px; border: 1px solid var(--eh-line); border-radius: var(--eh-r); background: var(--eh-card); }
+.eh-next i { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; font-style: normal; background: radial-gradient(var(--eh-card) 57%, transparent 59%), conic-gradient(var(--eh-accent) calc(var(--p, 0) * 1%), var(--eh-line) 0); }
+.eh-next b { font-size: 12px; }
+.eh-next span, .eh-row span { flex: 1; }
+.eh-next small, .eh-row small { display: block; font-size: 13px; line-height: 1.35; color: var(--eh-ink-2); }
+.eh-next strong { display: block; font-size: 16px; }
+.eh-next em, .eh-row em { flex: none; width: 9px; height: 9px; margin-inline-end: 4px; border: solid var(--eh-ink-2); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+[dir='rtl'] :is(.eh-next, .eh-row) em { transform: rotate(-135deg); }
+.eh-jobs { display: grid; gap: 14px; }
+.eh-jobs section { padding: 14px 0 0; border: 1px solid var(--eh-line); border-radius: var(--eh-r); background: var(--eh-card); overflow: hidden; }
+.eh-jobs h3 { padding: 0 16px 6px; font-size: 16px; font-weight: 800; }
+.eh-row { min-height: 60px; padding: 10px 16px; border: 0; background: none; }
+.eh-row + .eh-row { border-top: 1px solid var(--eh-line); }
+.eh-row > svg { flex: none; width: 24px; height: 24px; color: var(--eh-accent-ink); }
+.eh-row strong { display: block; font-size: 15px; font-weight: 700; }
+.eh-row:hover, .eh-next:hover { background: var(--pn-hover, var(--ff-surface-hover)); }
+a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); background: var(--eh-card); }
+
+@media (min-width: 760px) {
+  .eh-nav { top: 0; padding: 6px 0 8px; display: flex; align-items: center; gap: 20px; border-bottom: 1px solid var(--eh-line); margin-bottom: 20px; }
+  .eh-groups { flex: none; grid-template-columns: repeat(5, auto); }
+  .eh-group { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; font-size: 14px; }
+  .eh-tools { display: flex; border: 0; align-self: stretch; margin-bottom: -8px; }
+  .eh-tool { padding: 8px 16px; margin: 0; }
+  #edenHomeRoot { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .eh-season { grid-column: span 2; min-height: 300px; padding: 28px; background-size: cover; background-position: 70% 40%; }
+  .eh-season h2 { font-size: 46px; }
+  .eh-season::before { background: linear-gradient(90deg, rgb(6 14 10 / 0.92) 25%, rgb(6 14 10 / 0.1) 75%); }
+  .eh-next { flex-direction: column; justify-content: center; text-align: center; gap: 16px; }
+  .eh-next i { width: 116px; height: 116px; }
+  .eh-next b { font-size: 24px; }
+  .eh-next span { flex: none; }
+  .eh-next strong { font-size: 20px; }
+  .eh-next { position: relative; }
+  .eh-next em { position: absolute; inset: 24px 20px auto auto; }
+  [dir='rtl'] .eh-next em { inset: 24px auto auto 20px; }
+  .eh-jobs { grid-column: 1 / -1; grid-template-columns: subgrid; gap: 16px; }
+  /* The third column stays free under the guides: Velo's button rests there. */
+  a.eh-signup { grid-column: span 2; }
+  #edenHomeRoot { padding-bottom: 24px; }
+}
+
+/* Tool pages. In the panelo layer so it beats the older per-page !important rules. */
+@layer panelo {
+  .eden-map-root :is(.loyalty-header, .eden-ops-hero, .bounty-hero, .thunder-hero, .eden-map-header, .eden-pathing-head) { border: 0 !important; background: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 0 16px !important; border-radius: 0 !important; text-align: start !important; overflow: visible !important; }
+  .eden-map-root :is(.loyalty-header, .eden-ops-hero, .bounty-hero, .eden-map-header)::before, .eden-map-root :is(.eden-ops-hero, .bounty-hero)::after { display: none !important; }
+  .eden-map-root :is(.loyalty-title, .eden-ops-hero h2, .bounty-hero-title, .eden-page-title) { font: 800 24px/1.2 var(--ff-font-ui) !important; letter-spacing: -0.02em !important; text-transform: none !important; color: var(--eh-ink) !important; margin: 0 !important; background: none !important; -webkit-text-fill-color: currentColor !important; text-align: start !important; }
+  .eden-map-root :is(.loyalty-desc, .eden-ops-hero p:not(.eden-ops-kicker), .bounty-hero-tagline, .eden-page-desc) { font-size: 15px !important; line-height: 1.5 !important; color: var(--eh-ink-2) !important; margin: 4px 0 0 !important; max-width: 60ch !important; text-align: start !important; }
+  .eden-map-root :is(.loyalty-eden-link-btn, .bounty-hero-kicker, .eden-ops-hero .eden-ops-kicker, .bounty-hero-cta) { display: none !important; }
+
+  /* Cards */
+  .eden-map-root :is(.loyalty-inputs > .loyalty-panel, .loyalty-sticky, .loyalty-result-card, .loyalty-step-card, .eden-ops-workspace, .eden-ops-board, .eden-ops-brief, .eden-ops-sources, .eden-ops-more, .bounty-section) { border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r) !important; background: var(--eh-card) !important; box-shadow: none !important; padding: 16px !important; }
+  .eden-map-root :is(.loyalty-panel-title, .loyalty-sticky-title, .eden-ops-section-head h3, .eden-ops-board > summary h3, .bounty-section-title) { font: 800 17px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink) !important; border: 0 !important; padding: 0 !important; margin: 0 0 12px !important; }
+  .eden-map-root :is(.loyalty-stat-label, .loyalty-level-label, .loyalty-field-label, .loyalty-source-label, .loyalty-presets-label, .bounty-stat-label) { font: 600 13px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink-2) !important; }
+
+  /* Fields */
+  .eden-map-root :is(.loyalty-input, .eden-ops-workspace input:not([type='checkbox'], [type='range']), .eden-ops-workspace select) { min-height: 46px !important; border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r-in) !important; background: var(--eh-well) !important; font: 700 16px/1 var(--ff-font-ui) !important; color: var(--eh-ink) !important; }
+  .eden-map-root :is(.loyalty-input, .eden-ops-workspace input:not([type='checkbox'], [type='range']), .eden-ops-workspace select, .eden-ops-search) { border-color: var(--eh-field) !important; }
+  .eden-map-root :is(.loyalty-level-row, .loyalty-source-tile, .loyalty-feature-card, .loyalty-stat) { border: 0 !important; background: none !important; padding: 0 !important; border-radius: 0 !important; }
+
+  /* Loyalty */
+  .loyalty-root .loyalty-layout { gap: 14px !important; }
+  .loyalty-root .loyalty-inputs { gap: 14px !important; }
+  .loyalty-root .loyalty-presets { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; padding: 0 !important; border: 0 !important; background: none !important; margin: 0 0 14px !important; }
+  .loyalty-root .loyalty-presets-label { width: 100% !important; }
+  .loyalty-root .loyalty-presets button.loyalty-preset-btn.loyalty-preset-btn { min-height: 44px !important; padding: 8px 14px !important; border: 1px solid var(--eh-line) !important; border-radius: 999px !important; background: var(--eh-card) !important; font: 600 14px/1.2 var(--ff-font-ui) !important; color: var(--eh-ink) !important; flex: 0 1 auto !important; width: auto !important; }
+  .loyalty-root .loyalty-sticky-title { display: none !important; }
+  .loyalty-root .loyalty-sticky-stats { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 16px !important; margin: 0 0 16px !important; }
+  .loyalty-root .loyalty-stat-value { font: 800 28px/1.15 var(--ff-font-ui) !important; letter-spacing: -0.02em !important; color: var(--eh-ink) !important; }
+  .loyalty-root .loyalty-stat:nth-child(2) .loyalty-stat-value { font-size: 20px !important; line-height: 1.6 !important; }
+  .loyalty-root .loyalty-stat-sub { font: 700 14px/1 var(--ff-font-ui) !important; color: var(--ff-warning) !important; }
+  .loyalty-root .loyalty-stat--compare { grid-column: 1 / -1 !important; border-top: 1px solid var(--eh-line) !important; padding-top: 14px !important; }
+  .loyalty-root .loyalty-compare-bar { height: 10px !important; }
+  .loyalty-root :is(.loyalty-compare-sources, .loyalty-compare-foot) { font-size: 13px !important; }
+  .eden-map-root :is(.loyalty-calc-btn, .eden-ops-primary) { min-height: 50px !important; border: 0 !important; border-radius: var(--eh-r-in) !important; background: var(--eh-accent) !important; color: var(--pn-accent-fg, var(--ff-on-accent)) !important; font: 700 16px/1.2 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; box-shadow: none !important; }
+  .loyalty-root .loyalty-calc-btn--end { width: 100% !important; margin-top: 14px !important; }
+  .loyalty-root .loyalty-sticky-stats { align-items: end !important; }
+  .loyalty-root .loyalty-panel-image { border-radius: var(--eh-r-in) !important; }
+  .loyalty-root .loyalty-panel--camps .loyalty-camp-media { display: none !important; }
+  .loyalty-root .loyalty-panel--camps .loyalty-media-row { display: block !important; }
+  .loyalty-root .loyalty-camp-fields { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .loyalty-root .loyalty-level-row { display: grid !important; grid-template-columns: 1fr !important; gap: 6px !important; }
+  .loyalty-root .loyalty-level-row .loyalty-input { width: 100% !important; text-align: center !important; }
+  .loyalty-root .loyalty-source-tile { text-align: center !important; }
+  .loyalty-root .loyalty-stack { gap: 18px !important; }
+  .loyalty-root .loyalty-feature-media { background: none !important; border: 0 !important; padding: 0 !important; justify-content: flex-start !important; }
+  .loyalty-root .loyalty-feature-body { padding: 10px 0 0 !important; }
+  .loyalty-root .loyalty-feature-card--amber .loyalty-feature-body { padding: 0 0 0 12px !important; }
+
+  @container loyalty (min-width: 38rem) {
+    .loyalty-root :is(.loyalty-panel--camps, .loyalty-panel--modifiers) { grid-column: 1 / -1 !important; }
+    .loyalty-root .loyalty-panel--camps { order: 0 !important; }
+    .loyalty-root .loyalty-panel--modifiers { order: 3 !important; }
+    .loyalty-root .loyalty-panel--modifiers .loyalty-stack { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 24px !important; align-items: center !important; }
+  }
+
+  /* Loyalty results */
+  .loyalty-root .loyalty-result-summary { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 14px !important; }
+  .loyalty-root .loyalty-result-card--compare { display: none !important; }
+  .loyalty-root :is(.loyalty-result-label, .loyalty-step-card-grid dt) { font: 600 13px/1.35 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink-2) !important; margin: 0 0 2px !important; }
+  .loyalty-root .loyalty-result-value { font: 800 18px/1.3 var(--ff-font-ui) !important; color: var(--eh-ink) !important; }
+  .loyalty-root .loyalty-result-hint { font-size: 13px !important; }
+  .loyalty-root .loyalty-step-card { padding: 14px 16px !important; }
+  .loyalty-root .loyalty-step-card-head { margin: 0 0 10px !important; padding: 0 !important; border: 0 !important; font-size: 17px !important; }
+  .loyalty-root .loyalty-step-card-grid { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 10px 8px !important; }
+  .loyalty-root .loyalty-step-card-grid div { grid-column: span 2 !important; }
+  .loyalty-root .loyalty-step-card-grid div:is(:nth-child(3), :nth-child(4)) { grid-column: span 3 !important; order: 2 !important; }
+  .loyalty-root .loyalty-step-card-grid dd { white-space: nowrap !important; font: 700 14px/1.4 var(--ff-font-ui) !important; color: var(--eh-ink) !important; margin: 0 !important; }
+
+  /* Playbook, pathing, map and PDFs */
+  .eden-map-root .thunder-playbook { padding: 0 !important; background: none !important; max-width: none !important; }
+  .eden-map-root .thunder-hero .thunder-kicker { display: none !important; }
+  .eden-map-root .thunder-hero h2, .eden-map-root .eden-path-head h2 { font: 800 24px/1.2 var(--ff-font-ui) !important; letter-spacing: -0.02em !important; color: var(--eh-ink) !important; margin: 0 !important; }
+  .eden-map-root :is(.thunder-progress, .thunder-focus, .thunder-credit) { border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r) !important; background: var(--eh-card) !important; box-shadow: none !important; }
+  .eden-map-root .eden-pathing-root { padding: 0 !important; background: none !important; --path-panel: var(--eh-card) !important; --path-panel-2: var(--eh-well) !important; --path-line: var(--eh-line) !important; --path-text: var(--eh-ink) !important; --path-muted: var(--eh-ink-2) !important; }
+
+  /* Royal Bounty: the hub's own colours, and grid children may shrink. */
+  .eden-map-root .bounty-guide-root { --bounty-gold: var(--eh-ink) !important; --bounty-hairline: var(--eh-line) !important; --bounty-gold-soft: var(--eh-soft) !important; --bounty-parchment: var(--eh-card) !important; --bounty-red: var(--eh-accent) !important; --bounty-red-soft: var(--eh-soft) !important; --bounty-muted: var(--eh-ink-2) !important; }
+  .eden-map-root .bounty-main { grid-template-columns: minmax(0, 1fr) !important; gap: 14px !important; }
+  .eden-map-root .bounty-main * { min-width: 0; }
+  .eden-map-root .bounty-section-title { font-size: 19px !important; }
+  .eden-map-root .bounty-section-head { border: 0 !important; padding: 0 !important; }
+  .eden-map-root .bounty-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .eden-map-root .bounty-stat-card { border: 0 !important; background: var(--eh-well) !important; padding: 14px !important; text-align: start !important; border-radius: var(--eh-r-in) !important; }
+  .eden-map-root .bounty-stat-card::before { display: none !important; }
+  .eden-map-root .bounty-stat-value { font-size: 30px !important; }
+  .eden-map-root :is(.bounty-loop-step, .bounty-panel, .bounty-level-track, [class*='bounty-rule']:not(ol, ul, section)) { border-color: var(--eh-line) !important; }
+  .eden-map-root :is(.bounty-loop-step, .bounty-panel, .bounty-level-track) { background: var(--eh-well) !important; }
+  .eden-map-root .bounty-panel-title { font: 700 15px/1.35 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; text-align: start !important; color: var(--eh-ink) !important; }
+  .eden-map-root .bounty-level-track { flex-wrap: wrap !important; overflow: visible !important; }
+  .eden-map-root .bounty-hero-inner { max-width: none !important; margin: 0 !important; }
+  .eden-map-root .bounty-nav-track { flex-wrap: wrap !important; overflow: visible !important; gap: 6px !important; padding: 0 !important; }
+  #edenMapRoot .bounty-nav-link { min-height: 44px !important; box-sizing: border-box !important; padding: 11px 9px !important; border: 1px solid var(--eh-line) !important; border-radius: 999px !important; background: var(--eh-card) !important; color: var(--eh-ink) !important; font: 600 13.5px/1.5 var(--ff-font-ui) !important; }
+  .eden-map-root .bounty-nav-link.active { background: var(--eh-soft) !important; border-color: var(--eh-accent) !important; color: var(--eh-accent-ink) !important; }
+  .eden-map-root .bounty-nav, .eden-map-root .bounty-nav > * { padding-inline: 0 !important; margin-inline: 0 !important; }
+  .eden-map-root .bounty-nav { position: static !important; background: none !important; border: 0 !important; }
+
+  .eden-map-root .bounty-level-track { padding-top: 34px !important; }
+  .eden-map-root .bounty-level-burst { top: -21px !important; background: var(--eh-accent) !important; color: var(--pn-accent-fg, var(--ff-on-accent)) !important; font-size: 10px !important; }
+  .eden-map-root .bounty-setup-figures { align-items: start !important; }
+
+  /* Operations Lab: planners first, the checklist after them, one surface. */
+  .eden-map-root .eden-operations-root { background: none !important; padding: 0 !important; --ops-panel: var(--eh-card) !important; --ops-panel-2: var(--eh-well) !important; --ops-line: var(--eh-line) !important; --ops-text: var(--eh-ink) !important; --ops-muted: var(--eh-ink-2) !important; --ops-accent: var(--eh-accent) !important; }
+  .eden-map-root .eden-ops-shell { display: flex !important; flex-direction: column !important; gap: 14px !important; width: 100% !important; }
+  .eden-map-root .eden-ops-shell > * { margin: 0 !important; }
+  .eden-map-root .eden-ops-hero { display: block !important; }
+  .eden-map-root .eden-ops-hero :is(.eden-ops-flow, ol) { display: none !important; }
+  .eden-map-root .eden-ops-shell[data-view='checklist'] > :is(.eden-ops-tool-nav, .eden-ops-brief, .eden-ops-workspace, .eden-ops-more, .eden-ops-sources) { display: none !important; }
+  .eden-map-root .eden-ops-shell[data-view='planners'] > .eden-ops-board { display: none !important; }
+  .eden-map-root .eden-ops-board > summary { display: none !important; }
+  .eden-map-root .eden-ops-hero > div > span { font-size: 13px !important; color: var(--eh-ink-2) !important; display: block !important; margin-top: 6px !important; }
+  .eden-map-root .eden-ops-roles > p { font: 800 17px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink) !important; margin: 0 0 12px !important; }
+  .eden-map-root .eden-ops-roles > div { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  .eden-map-root .eden-ops-roles button { background: var(--eh-well) !important; border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r-in) !important; padding: 10px 12px !important; box-shadow: none !important; }
+  .eden-map-root .eden-ops-roles button[aria-pressed='true'] { background: var(--eh-soft) !important; border-color: var(--eh-accent) !important; }
+  .eden-map-root .eden-ops-roles button > span { display: none !important; }
+  .eden-map-root .eden-ops-next { background: var(--eh-well) !important; border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r-in) !important; padding: 14px !important; }
+  .eden-map-root .eden-ops-next-copy > small { color: var(--eh-ink-2) !important; font: 600 13px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; }
+  .eden-map-root .eden-ops-search { border-radius: var(--eh-r-in) !important; background: var(--eh-well) !important; border: 1px solid var(--eh-line) !important; }
+  :root[data-ui-style] #edenMapRoot .eden-ops-search input[type='search'], #edenMapRoot .eden-ops-search input[type='search'] { border: 0 !important; background: none !important; box-shadow: none !important; }
+  .eden-map-root .eden-ops-op .eden-ops-primary, .eden-map-root .eden-ops-op button[data-ops-tool] { background: none !important; border: 1px solid var(--eh-accent) !important; color: var(--eh-accent-ink) !important; min-height: 44px !important; font-size: 15px !important; }
+  .eden-map-root .eden-ops-shell { color-scheme: dark; }
+  [data-theme='light'] .eden-map-root .eden-ops-shell { color-scheme: light; }
+  .eden-map-root .eden-ops-shell input[type='checkbox'] { width: 22px !important; height: 22px !important; accent-color: var(--eh-accent) !important; flex: none !important; }
+  .eden-map-root .eden-ops-steps label { align-items: center !important; min-height: 40px !important; padding: 2px 0 !important; gap: 10px !important; font-size: 14px !important; }
+  .eden-map-root .eden-ops-steps input[type='checkbox'] { appearance: none !important; margin: 0 !important; border: 2px solid var(--eh-field) !important; border-radius: 6px !important; background: transparent !important; }
+  .eden-map-root .eden-ops-steps input[type='checkbox']:checked { border-color: var(--eh-accent) !important; background: var(--eh-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23071019' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10.5l3.5 3.5L15 7'/%3E%3C/svg%3E") center / 100% no-repeat !important; }
+  .eden-map-root :is(.eden-ops-op-icon, .eden-ops-next-copy strong > span) { display: none !important; }
+  .eden-map-root .eden-ops-count { font: 600 13px/1.4 var(--ff-font-ui) !important; }
+  .eden-map-root .eden-ops-kicker { display: none !important; }
+  .eden-map-root .eden-ops-stage { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
+  .eden-map-root .eden-ops-op { background: var(--eh-well) !important; border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r-in) !important; }
+  .eden-map-root .eden-ops-tool-nav { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; overflow: visible !important; padding: 0 !important; border: 0 !important; background: none !important; }
+  .eden-map-root .eden-ops-tool-nav button { flex: 1 1 auto !important; width: auto !important; min-width: 0 !important; min-height: 44px !important; flex-direction: row !important; padding: 8px 12px !important; border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r-in) !important; background: var(--eh-card) !important; font: 600 14px/1.2 var(--ff-font-ui) !important; color: var(--eh-ink) !important; box-shadow: none !important; justify-content: center !important; }
+  .eden-map-root .eden-ops-tool-nav button > span { display: none !important; }
+  .eden-map-root .eden-ops-tool-nav button.active { background: var(--eh-soft) !important; border-color: var(--eh-accent) !important; color: var(--eh-accent-ink) !important; }
+  .eden-map-root .eden-ops-plan-actions { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; margin-top: 12px !important; justify-content: flex-start !important; }
+  .eden-map-root .eden-ops-plan-actions button { width: auto !important; min-height: 44px !important; padding: 8px 16px !important; border-radius: 999px !important; font: 600 14px/1.2 var(--ff-font-ui) !important; border: 1px solid var(--eh-line) !important; background: var(--eh-card) !important; }
+}
+@media (min-width: 760px) {
+  @layer panelo {
+    .eden-map-root .bounty-stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+    .eden-map-root .eden-ops-hero { display: flex !important; align-items: end !important; }
+  }
+}
+
+.eh-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid var(--eh-line); border-radius: var(--eh-r); background: var(--eh-card); max-width: 460px; width: 100%; box-sizing: border-box; }
+.eh-seg button { min-height: 44px; border: 0; border-radius: var(--eh-r-in); background: none; color: var(--eh-ink-2); font: 700 15px/1.2 var(--ff-font-ui); cursor: pointer; }
+.eh-seg button[aria-pressed='true'] { background: var(--eh-soft); color: var(--eh-accent-ink); }
+#edenMapRoot .eden-ops-plan-actions { position: relative; }
+#edenMapRoot .eh-more { position: static; }
+.eh-more summary { list-style: none; min-height: 44px; box-sizing: border-box; padding: 12px 16px; border: 1px solid var(--eh-line); border-radius: 999px; background: var(--eh-card); font: 600 14px/1.3 var(--ff-font-ui); cursor: pointer; }
+.eh-more summary::-webkit-details-marker { display: none; }
+.eh-more > div { position: absolute; z-index: 20; inset-inline: 0 auto; top: calc(100% + 6px); display: grid; gap: 6px; width: 180px; padding: 8px; border: 1px solid var(--eh-line); border-radius: var(--eh-r-in); background: var(--eh-card); box-shadow: 0 12px 30px rgb(0 0 0 / 0.4); }
+@media (min-width: 760px) { @layer panelo { .eden-map-root .eden-ops-roles > div { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } } }
+
+.eh-note { margin: 0; font-size: 13px; color: var(--eh-ink-2); }
+@media (min-width: 760px) { .eh-more > div { inset-inline: auto 0; } }
+.eh-find { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--eh-ink-2); stroke-width: 2; stroke-linecap: round; }
+[data-theme='light'] .eden-map-root { --eh-accent-ink: color-mix(in srgb, var(--pn-accent) 48%, #0f172a); }
+@media (min-width: 760px) { @layer panelo {
+  .eden-map-root .eden-ops-hero > div:first-child { flex: 1 !important; }
+  .eden-map-root .eden-ops-plan-actions { flex: none !important; }
+} }
+@media (min-width: 760px) { .loyalty-root .loyalty-calc-btn--end { display: none !important; } }

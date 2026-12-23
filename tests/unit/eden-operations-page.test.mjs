@@ -150,8 +150,10 @@ test('the staffing counters are shared through Firestore, not this device', () =
   assert.match(counters, /countsReadOnly/);
   assert.match(counters, /is-readonly/);
 
-  // The device still owns the checklist and the board preference.
-  assert.match(app, /readBoardOpen\(\)/);
+  // The device still owns the checklist, which is a page of its own now: it can
+  // no longer be left folded away and look empty.
+  assert.match(app, /<section class="eden-ops-board"/);
+  assert.doesNotMatch(app, /BOARD_OPEN_KEY/);
   assert.match(app, /writeEdenOperationsState\(state\)/);
   assert.match(model, /EDEN_OPERATIONS_STORAGE_KEY/);
 

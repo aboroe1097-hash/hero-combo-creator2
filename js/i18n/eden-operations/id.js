@@ -1,9 +1,9 @@
 // id copy for the Eden Operations Lab, loaded on demand. Keys mirror en.js.
 export default Object.freeze({
   eyebrow: 'LAB OPERASI EDEN',
-  title: 'Rencanakan musim, bukan hanya klik berikutnya',
+  title: 'Lab Operasi',
   intro:
-    'Satu ruang kerja tersimpan untuk rute spesialisasi, level Kehormatan, mode latihan, bahan bangunan, Kamp Koalisi, dan penempatan pasukan ke target.',
+    'Rencanakan spesialisasi, Kehormatan, bangunan, dan pengepungan di satu ruang tersimpan.',
   advisory:
     'Referensi komunitas · periksa di dalam game nilai yang sensitif terhadap penyeimbangan',
   share: 'Salin tautan rencana',
@@ -113,6 +113,11 @@ export default Object.freeze({
   how1: 'Pilih tugas atau perencana.',
   how2: 'Isian tersimpan di perangkat ini.',
   how3: 'Bagikan tautan atau ekspor CSV/PNG.',
+  viewLabel: 'Tampilan Lab Operasi',
+  viewChecklist: 'Daftar tugas',
+  viewPlanners: 'Perencana',
+  moreActions: 'Lainnya',
+  opsShown: '{shown} dari {total} operasi',
   boardTitle: 'Pilih operasi',
   searchLabel: 'Cari operasi',
   filterStage: 'Tahap musim',

@@ -222,14 +222,14 @@ test('season sub-tabs name their season from the workspace registry', async () =
   assert.match(applier, /edenMapText\(element\.dataset\.edenI18n, seasonVars, locale\)/);
 });
 
-test('the Eden hub lands on the season being played', () => {
-  // The season is the landing tab when one is published, and the wait for that
-  // answer is bounded so an unreachable Firestore leaves the hub on the
-  // Playbook (the first sub-tab) rather than blank.
+test('the Eden hub lands on Home, with the season one word away', () => {
+  // HUB_LANDING is the only line to change. Set to 'season', the board replaces
+  // Home once it is published, and the wait for that answer is bounded so an
+  // unreachable Firestore leaves the hub on Home rather than blank.
   const hub = readFileSync(new URL('../../js/eden-hub.js', import.meta.url), 'utf8');
-  assert.match(hub, /openIntent\('playbook'\);/);
-  assert.match(hub, /if \(!available \|\| userPickedSubtab\) return;/);
-  assert.match(hub, /openIntent\('season'\);/);
+  assert.match(hub, /^const HUB_LANDING = 'home';$/m);
+  assert.match(hub, /openIntent\('home'\);/);
+  assert.match(hub, /if \(available && !userPickedSubtab\) openIntent\('season'\);/);
   // The upgrade must yield to a visitor's own choice. Waiting for the check
   // before the first paint let the hub pull a panel away from someone who had
   // already clicked, which the browser tests caught as an element stranded in a

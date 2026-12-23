@@ -184,6 +184,13 @@ export function nextPlaybookPhase(ticks, weeks = WEEKS) {
   return weeks.find((week) => week.taskKeys.some((key) => ticks[key] !== true)) || null;
 }
 
+/** What the hub's Home says about this player's saved ticks. */
+export function readPlaybookSummary(language) {
+  const ticks = readTicks();
+  const next = nextPlaybookPhase(ticks);
+  return { ...playbookProgress(ticks), phase: next ? copyFor(language)(next.labelKey) : '' };
+}
+
 export function initEdenPlaybook(panel) {
   const root = panel.querySelector('[data-thunder-playbook]');
   if (!root) return;
