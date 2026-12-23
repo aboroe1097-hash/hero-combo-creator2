@@ -31,7 +31,8 @@ test('snow never piles higher than the room it is given', () => {
     [360, 18],
     [1400, 22],
   ]) {
-    const path = snowBankPath(width, () => depth, 0.4);
+    const { fill: path, crest } = snowBankPath(width, () => depth, 0.4);
+    assert.ok(path.startsWith(crest));
     assert.match(path, /^M[-\d. LQ]+Z$/);
     const numbers = path.match(/-?\d+(\.\d+)?/g).map(Number);
     const xs = numbers.filter((_, index) => index % 2 === 0);

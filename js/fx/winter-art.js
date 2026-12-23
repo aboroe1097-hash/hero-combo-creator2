@@ -25,26 +25,36 @@ function softLine(points) {
   return `${path}L${point(...points.at(-1))}`;
 }
 
+// The ends need close points, or the round corner turns into a straight cut.
+const END_POINTS = [0, 0.5, 2, 5, 9, 14];
+
+function samplePoints(width) {
+  const step = Math.max(6, Math.min(12, width / 40));
+  const count = Math.max(4, Math.round((width - 40) / step));
+  const middle = Array.from({ length: count + 1 }, (_, i) => 20 + ((width - 40) * i) / count);
+  return [...END_POINTS, ...middle, ...END_POINTS.map((x) => width - x).reverse()];
+}
+
 /**
- * Outline of a snow bank `width` wide. y = 0 is the edge the snow lies on and
- * snow piles towards negative y. `depthAt(x)` is the most snow there is room for.
- * It rounds off over the bar's corners and hangs up to 4px over its edge;
- * `hang` = 0 keeps the underside flat, for the drift behind.
+ * A snow bank `width` wide. y = 0 is the edge the snow lies on and snow piles
+ * towards negative y. `depthAt(x)` is the most snow there is room for. It
+ * rounds off over the bar's corners and hangs up to 4px over its edge; `hang`
+ * = 0 keeps the underside flat, for the drift behind. Returns the closed
+ * outline (`fill`) and its upper edge alone (`crest`).
  */
 export function snowBankPath(width, depthAt, phase = 0, hang = 1) {
-  const step = Math.max(6, Math.min(12, width / 40));
-  const count = Math.max(6, Math.round(width / step));
   const top = [];
   const under = [];
-  for (let index = 0; index <= count; index += 1) {
-    const x = (width * index) / count;
+  for (const x of samplePoints(width)) {
     const near = Math.min(1, Math.min(x, width - x) / 20);
     const taper = Math.sqrt(near * (2 - near));
-    top.push([x, 5.5 * (1 - taper) - depthAt(x) * drift(x, phase) * taper]);
+    const drop = 5.5 * (1 - taper);
     const sag = 1.9 + 1.2 * Math.sin(x / 19 + phase * 3) + 0.9 * Math.sin(x / 47 + phase);
-    under.unshift([x, sag * hang + 5.5 * (1 - taper)]);
+    top.push([x, drop - depthAt(x) * drift(x, phase) * taper]);
+    under.unshift([x, drop + sag * hang * taper]);
   }
-  return `M${point(...top[0])}${softLine(top)}L${point(...under[0])}${softLine(under)}Z`;
+  const crest = `M${point(...top[0])}${softLine(top)}`;
+  return { crest, fill: `${crest}L${point(...under[0])}${softLine(under)}Z` };
 }
 
 /** The snowman's own box, in SVG units. His feet are at y = 76, inside the snow. */
@@ -58,8 +68,11 @@ export const SNOWMAN_MARKUP =
   part(
     'body',
     '<ellipse class="ws-snow" cx="35" cy="59" rx="20" ry="18"/>' +
-      '<path class="ws-shade" d="M50.5 47.6c7.3 8.3 6.2 22.4-5.5 27.3-6.7 2.9-15.4 2.6-21-.6 9.5 1.2 18.5-1.3 23-7.9 4-5.9 4.9-12.3 3.5-18.8z"/>' +
-      '<circle class="ws-coal" cx="36.5" cy="54" r="1.7"/><circle class="ws-coal" cx="37" cy="62" r="1.7"/>'
+      '<path class="ws-shade" d="M50.5 47.6c7.3 8.3 6.2 22.4-5.5 27.3-6.7 2.9-15.4 2.6-21-.6 9.5 1.2 18.5-1.3 23-7.9 4-5.9 4.9-12.3 3.5-18.8z"/>'
+  ) +
+  part(
+    'buttons',
+    '<circle class="ws-coal" cx="36.5" cy="54" r="1.7"/><circle class="ws-coal" cx="37" cy="62" r="1.7"/>'
   ) +
   part(
     'twig',
