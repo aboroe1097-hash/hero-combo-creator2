@@ -102,10 +102,17 @@ function createSvg(className) {
 
 function createBank(name) {
   const svg = createSvg(`winter-bank winter-bank--${name}`);
-  const path = document.createElementNS(SVG, 'path');
-  svg.append(path);
+  const fill = document.createElementNS(SVG, 'path');
+  const crest = document.createElementNS(SVG, 'path');
+  crest.setAttribute('class', 'winter-bank__crest');
+  svg.append(fill, crest);
   svg.setAttribute('height', '10');
-  return { svg, path };
+  const draw = (width, outline) => {
+    svg.setAttribute('width', String(width));
+    fill.setAttribute('d', outline.fill);
+    crest.setAttribute('d', outline.crest);
+  };
+  return { svg, draw };
 }
 
 function fillSky(sky, room) {
@@ -125,7 +132,7 @@ function fillSky(sky, room) {
     const spread = (index * 0.618 + 0.13) % 1;
     const time = 5 + ((index * 1.7) % 4);
     flake.style.cssText =
-      `--x:${(spread * 96 + 1).toFixed(1)}%;--size:${2 + (index % 3) * 0.8}px;` +
+      `--x:${(spread * 96 + 1).toFixed(1)}%;--size:${2 + (index % 2)}px;` +
       `--time:${time.toFixed(1)}s;--late:${(-time * ((index * 0.37) % 1)).toFixed(1)}s;` +
       `--sway:${((index % 5) - 2) * 5}px`;
     sky.append(flake);
@@ -156,7 +163,8 @@ export function mountWinterScene(endsAt) {
   man.innerHTML = SNOWMAN_MARKUP;
   const sky = document.createElement('div');
   sky.className = 'winter-sky';
-  scene.append(back.svg, man, front.svg, sky);
+  // The flakes fall behind him and sink into the bank.
+  scene.append(sky, back.svg, man, front.svg);
 
   let progress = readProgress();
   let liveSince = 0;
@@ -180,12 +188,11 @@ export function mountWinterScene(endsAt) {
       const away = spot ? Math.abs(x - middle) / (spot.width * 0.95) : 1;
       return away < 1 ? 0.28 + 0.72 * away * away : 1;
     };
-    for (const bank of [back, front]) bank.svg.setAttribute('width', String(room.width));
-    front.path.setAttribute(
-      'd',
+    front.draw(
+      room.width,
       snowBankPath(room.width, (x) => snow(x) * dip(x), 0.4)
     );
-    back.path.setAttribute('d', snowBankPath(room.width, depthLimit(room, DRIFT_DEPTH), 2.1, 0));
+    back.draw(room.width, snowBankPath(room.width, depthLimit(room, DRIFT_DEPTH), 2.1, 0));
     man.toggleAttribute('hidden', !spot);
     if (spot) {
       man.setAttribute('width', spot.width.toFixed(1));
@@ -205,7 +212,10 @@ export function mountWinterScene(endsAt) {
   // Off screen the scene is parked as a finished drawing; coming back restarts
   // the CSS from the second it had reached.
   function sync() {
-    const live = onScreen && policy.snapshot().allowed;
+    const { allowed } = policy.snapshot();
+    const live = onScreen && allowed;
+    // Until it is known to be on screen the finished drawing must not flash by.
+    scene.classList.toggle('is-waiting', allowed && !onScreen);
     if (live === Boolean(liveSince)) return;
     if (live) {
       scene.style.setProperty('--ws-from', progress.toFixed(1));
@@ -226,7 +236,7 @@ export function mountWinterScene(endsAt) {
       if (onScreen) redraw();
       sync();
     },
-    { rootMargin: '40px 0px' }
+    { rootMargin: '80px 0px' }
   );
 
   let endTimer = 0;
@@ -252,6 +262,7 @@ export function mountWinterScene(endsAt) {
     if (Date.now() >= endsAt) dispose();
   }
 
+  sync();
   section.prepend(scene);
   draw();
   resize.observe(bar);

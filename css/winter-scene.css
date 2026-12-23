@@ -47,12 +47,25 @@
   transform-origin: 0 0;
 }
 
+.winter-scene.is-waiting {
+  visibility: hidden;
+}
+
 .winter-bank--back path {
   fill: var(--ws-back);
 }
 
 .winter-bank--front path {
   fill: var(--ws-snow);
+}
+
+/* Only the top edge is outlined, or the bank reads as a paper strip. */
+.winter-scene .winter-bank__crest {
+  fill: none;
+  stroke: none;
+}
+
+.winter-scene .winter-bank--front .winter-bank__crest {
   stroke: var(--ws-line);
 }
 
@@ -140,7 +153,7 @@
  * --at is when a part arrives, in seconds. A negative delay skips what has
  * already been seen. The banks and flakes move on the compositor. */
 .winter-scene.is-live .winter-bank {
-  animation: ws-gather 26s linear both;
+  animation: ws-gather 26s ease-out both;
   animation-delay: calc(var(--ws-from) * -1s);
 }
 
@@ -160,42 +173,44 @@
 }
 
 .winter-scene.is-live .winter-part--body {
-  --at: 5;
+  --at: 2.5;
   animation-name: ws-roll;
   animation-duration: 3s;
   animation-timing-function: ease-out;
 }
 
 .winter-part--head {
-  --at: 9;
+  --at: 6;
 }
 
+.winter-part--buttons,
 .winter-part--face {
-  --at: 10.5;
+  --at: 7.5;
 }
 
 .winter-part--twig {
-  --at: 12;
+  --at: 9;
 }
 
 .winter-part--scarf {
-  --at: 13.5;
+  --at: 10.5;
 }
 
 .winter-part--shield {
-  --at: 15;
+  --at: 12;
 }
 
 .winter-part--crown {
-  --at: 17;
+  --at: 14;
 }
 
+.winter-scene.is-live .winter-part--buttons,
 .winter-scene.is-live .winter-part--face,
 .winter-scene.is-live .winter-part--scarf {
   animation-name: ws-pop;
 }
 
-/* The twig arm grows out of his side, then waves now and again. */
+/* The twig arm grows out of his side, then waves a few times. */
 .winter-part--twig {
   transform-origin: 100% 100%;
 }
@@ -203,10 +218,10 @@
 .winter-scene.is-live .winter-part--twig {
   animation:
     ws-pop 0.7s cubic-bezier(0.3, 1.35, 0.5, 1) both,
-    ws-wave 9s ease-in-out infinite;
+    ws-wave 9s ease-in-out 4;
   animation-delay:
     calc((var(--at) - var(--ws-from)) * 1s),
-    calc((18.5 - var(--ws-from)) * 1s);
+    calc((15.5 - var(--ws-from)) * 1s);
 }
 
 .winter-scene.is-live .winter-sky i {
@@ -268,7 +283,7 @@
 @keyframes ws-fall {
   from {
     opacity: 0;
-    transform: translate3d(0, -4px, 0);
+    transform: translate3d(0, 0, 0);
   }
   18%,
   80% {

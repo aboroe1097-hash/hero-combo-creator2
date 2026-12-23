@@ -68,6 +68,27 @@ test('the snowman is built while the page is watched, and taps go through', asyn
   await expect(page.locator('.winter-scene')).toHaveCount(1);
 });
 
+test('the finished snowman never flashes before he is built', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.flashes = 0;
+    window.framesSeen = 0;
+    const look = () => {
+      const scene = document.querySelector('.winter-scene');
+      if (scene) {
+        window.framesSeen += 1;
+        const shown = getComputedStyle(scene).visibility === 'visible';
+        if (shown && !scene.classList.contains('is-live')) window.flashes += 1;
+      }
+      requestAnimationFrame(look);
+    };
+    requestAnimationFrame(look);
+  });
+  await openOn(page, '2026-12-30T12:00:00');
+  await expect(page.locator('.winter-scene')).toHaveClass(/is-live/, { timeout: 20000 });
+  expect(await page.evaluate(() => window.framesSeen)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.flashes)).toBe(0);
+});
+
 test('no snow and no download once January 6 has passed', async ({ page }) => {
   const asked = [];
   page.on('request', (request) => {
