@@ -22,7 +22,6 @@ const SNOW_DEPTH = 18;
 const DRIFT_DEPTH = 22;
 const MAN_HEIGHT = 60;
 const MAN_MIN_HEIGHT = 34;
-const MAN_MIN_ROOM = 72;
 
 function readProgress() {
   try {
@@ -79,9 +78,11 @@ export function depthLimit(room, depth) {
 
 /** Where the snowman stands, or null when the strip is too small for him. */
 export function placeSnowman(room) {
-  const height = Math.min(MAN_HEIGHT, room.rise - 1);
   const free = room.end - room.start;
-  if (height < MAN_MIN_HEIGHT || free < MAN_MIN_ROOM) return null;
+  // On a narrow phone the switch leaves little room, so he shrinks to fit it.
+  const widest = ((free - 4) * SNOWMAN_BOX.height) / SNOWMAN_BOX.width;
+  const height = Math.min(MAN_HEIGHT, room.rise - 1, widest);
+  if (height < MAN_MIN_HEIGHT) return null;
   const scale = height / SNOWMAN_BOX.height;
   const width = SNOWMAN_BOX.width * scale;
   const spare = free - width;
