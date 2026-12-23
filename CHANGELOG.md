@@ -2,6 +2,11 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 17.0.15 - 2026-12-23
+
+- Winter on the Heroes & Combos page: snow gathers along the tab bar and a small snowman with a crown, a scarf and a shield is built in the empty strip above it, over about half a minute. It covers no button or text, moves nothing on the page and takes no taps. It runs until January 6, 2027 and then disappears by itself, without a new release.
+- Players who ask their device for reduced motion or data saving see the finished snowman standing still. On a very narrow phone only the snow shows.
+
 ## 17.0.14 - 2026-12-22
 
 - Eden Loyalty: Production vs Processing now shows two comparisons, in the live summary and in the results. "Whole production" counts all six sources and "Supply units only" counts sources 1, 2, 3 and 6. Each has its own sum, its share of the daily processing as a bar, and its own surplus or deficit.
