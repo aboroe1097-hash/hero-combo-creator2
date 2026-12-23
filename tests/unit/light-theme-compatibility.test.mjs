@@ -177,7 +177,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 12546 since 17.0.13: the assistant's lazy look-ups and knowledge measure 12541.2 KiB.
   // 12454 since 17.0.11: the Eden-only signup page and its admin card measure 12449.8 KiB.
   // 12551 since 17.0.14: the two production comparisons on Eden Loyalty measure 12546.1 KiB.
-  assert.match(sizeCheck, /totalJsBytes: 12551 \* 1024/);
+  // 12558 since 17.0.15: the lazy winter scene measures 12553.7 KiB.
+  assert.match(sizeCheck, /totalJsBytes: 12558 \* 1024/);
   // 427 since 16.5.0 Phase 0: removing the unconsumed .u-* utilities from
   // atmosphere.css and four dead compatibility tokens from _tokens.css measured
   // 431,155 -> 428,135 bytes, so the ceiling drops by the verified reclaim.
@@ -205,7 +206,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 34585 since 17.0.13: the assistant's lazy chunks, on top of the Operations Lab stylesheet.
   // 34468 since 17.0.11: the Eden signup page measures 34464.5 KiB.
   // 34496 since 17.0.12: the Operations Lab stylesheet adds about 28 KiB.
-  assert.match(sizeCheck, /totalDeployBytes: 34585 \* 1024/);
+  // 34599 since 17.0.15: the winter scene measures 34594.7 KiB.
+  assert.match(sizeCheck, /totalDeployBytes: 34599 \* 1024/);
   // 736 since the 2027 signup revival: sharing js/all-star-boh-model.js between
   // the member route, the admin dashboard and the AI public-data adapter emits
   // two chunks no single route owned before (measured 733 files, three spare).
@@ -225,7 +227,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 17.0.11 adds the Eden signup page's five files (917).
   // 17.0.12 publishes the Operations Lab stylesheet (918).
   // 17.0.13 adds the assistant's lazy chunks and answer view (932).
-  assert.match(sizeCheck, /deployFileCount: 932/);
+  // 934 since 17.0.15: the winter scene's lazy script and stylesheet.
+  assert.match(sizeCheck, /deployFileCount: 934/);
   // 16.7.12: the six standalone pages load the Panelo layer and its page rules.
   assert.match(sizeCheck, /'profile\.html': \{ desktop: 68 \* 1024, mobile: 68 \* 1024 \}/);
   assert.match(sizeCheck, /'arcade\.html': \{ desktop: 491 \* 1024, mobile: 587 \* 1024 \}/);

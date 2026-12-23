@@ -1,0 +1,302 @@
+/* Winter scene (js/fx/winter-scene.js): snow gathering on the Heroes & Combos
+ * tab bar, with a snowman who is built as it falls. Loaded only on the dates in
+ * js/fx/winter-season.js. It takes no space in the layout and no taps.
+ *
+ * Without .is-live everything is drawn finished and still; that is what players
+ * who asked for reduced motion see. --ws-from is how many seconds of building
+ * have already been seen, so the scene picks up where it was. */
+
+.winter-scene {
+  --ws-snow: #f1f6fb;
+  --ws-shade: #c4d5e6;
+  --ws-back: #a9bfd6;
+  --ws-line: transparent;
+  --ws-twig: #a98058;
+  --ws-flake: #e6f0fa;
+  position: relative;
+  z-index: 2;
+  height: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none;
+  user-select: none;
+}
+
+[data-theme='light'] .winter-scene {
+  --ws-snow: #ffffff;
+  --ws-shade: #cddceb;
+  --ws-back: #bfd2e5;
+  --ws-line: #8fabc7;
+  --ws-twig: #7a5636;
+  --ws-flake: #8fabc7;
+}
+
+.winter-scene svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  overflow: visible;
+}
+
+.winter-scene [hidden] {
+  display: none;
+}
+
+.winter-bank {
+  transform-origin: 0 0;
+}
+
+.winter-scene.is-waiting {
+  visibility: hidden;
+}
+
+.winter-bank--back path {
+  fill: var(--ws-back);
+}
+
+.winter-bank--front path {
+  fill: var(--ws-snow);
+}
+
+/* Only the top edge is outlined, or the bank reads as a paper strip. */
+.winter-scene .winter-bank__crest {
+  fill: none;
+  stroke: none;
+}
+
+.winter-scene .winter-bank--front .winter-bank__crest {
+  stroke: var(--ws-line);
+}
+
+.winter-sky {
+  position: absolute;
+  bottom: 0;
+  overflow: hidden;
+}
+
+.winter-sky i {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--ws-flake);
+  opacity: 0;
+}
+
+.winter-man .ws-snow {
+  fill: var(--ws-snow);
+  stroke: var(--ws-line);
+  stroke-width: 1.4;
+}
+
+.winter-man .ws-shade {
+  fill: var(--ws-shade);
+}
+
+.winter-man .ws-coal {
+  fill: #1c2a3a;
+}
+
+.winter-man .ws-smile,
+.winter-man .ws-twig {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.winter-man .ws-smile {
+  stroke: #1c2a3a;
+  stroke-width: 1.5;
+}
+
+.winter-man .ws-twig {
+  stroke: var(--ws-twig);
+  stroke-width: 2.4;
+}
+
+.winter-man .ws-carrot {
+  fill: #f0862e;
+}
+
+.winter-man .ws-scarf {
+  fill: #2f9fe6;
+}
+
+.winter-man .ws-scarf-dark {
+  fill: #1f7fbe;
+}
+
+.winter-man .ws-scarf-stripe {
+  fill: #f3bf5c;
+}
+
+.winter-man .ws-gold {
+  fill: #f3bf5c;
+}
+
+.winter-man .ws-gold-dark {
+  fill: #cf8f2e;
+}
+
+.winter-man .ws-crest {
+  fill: #2c528c;
+}
+
+.winter-man .ws-gem {
+  fill: #d8483f;
+}
+
+/* ---------- Building up ----------
+ * --at is when a part arrives, in seconds. A negative delay skips what has
+ * already been seen. The banks and flakes move on the compositor. */
+.winter-scene.is-live .winter-bank {
+  animation: ws-gather 26s ease-out both;
+  animation-delay: calc(var(--ws-from) * -1s);
+}
+
+.winter-scene.is-live .winter-bank--back {
+  --ws-start: 0;
+  animation-duration: 30s;
+}
+
+.winter-part {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.winter-scene.is-live .winter-part {
+  animation: ws-drop 0.7s cubic-bezier(0.3, 1.35, 0.5, 1) both;
+  animation-delay: calc((var(--at) - var(--ws-from)) * 1s);
+}
+
+.winter-scene.is-live .winter-part--body {
+  --at: 2.5;
+  animation-name: ws-roll;
+  animation-duration: 3s;
+  animation-timing-function: ease-out;
+}
+
+.winter-part--head {
+  --at: 6;
+}
+
+.winter-part--buttons,
+.winter-part--face {
+  --at: 7.5;
+}
+
+.winter-part--twig {
+  --at: 9;
+}
+
+.winter-part--scarf {
+  --at: 10.5;
+}
+
+.winter-part--shield {
+  --at: 12;
+}
+
+.winter-part--crown {
+  --at: 14;
+}
+
+.winter-scene.is-live .winter-part--buttons,
+.winter-scene.is-live .winter-part--face,
+.winter-scene.is-live .winter-part--scarf {
+  animation-name: ws-pop;
+}
+
+/* The twig arm grows out of his side, then waves a few times. */
+.winter-part--twig {
+  transform-origin: 100% 100%;
+}
+
+.winter-scene.is-live .winter-part--twig {
+  animation:
+    ws-pop 0.7s cubic-bezier(0.3, 1.35, 0.5, 1) both,
+    ws-wave 9s ease-in-out 4;
+  animation-delay:
+    calc((var(--at) - var(--ws-from)) * 1s),
+    calc((15.5 - var(--ws-from)) * 1s);
+}
+
+.winter-scene.is-live .winter-sky i {
+  animation: ws-fall var(--time) linear var(--late) infinite;
+}
+
+@keyframes ws-gather {
+  from {
+    transform: scaleY(var(--ws-start, 0.1));
+  }
+}
+
+@keyframes ws-roll {
+  from {
+    opacity: 0;
+    transform: translateX(-14px) scale(0.12);
+  }
+  15% {
+    opacity: 1;
+  }
+}
+
+@keyframes ws-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes ws-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes ws-wave {
+  0%,
+  14%,
+  100% {
+    transform: rotate(0);
+  }
+  3%,
+  9% {
+    transform: rotate(16deg);
+  }
+  6%,
+  12% {
+    transform: rotate(-9deg);
+  }
+}
+
+@keyframes ws-fall {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  18%,
+  80% {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(var(--sway), var(--fall), 0);
+  }
+}
+
+@media print {
+  .winter-scene {
+    display: none;
+  }
+}

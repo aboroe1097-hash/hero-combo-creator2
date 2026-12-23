@@ -267,7 +267,9 @@ const LIMITS = {
   // measure 12541.2 KiB in CI. Retain ~5 KiB.
   // 17.0.14: the two production comparisons and their 12-locale copy (lazy, with
   // Eden Loyalty) measure 12546.1 KiB. Retain ~5 KiB.
-  totalJsBytes: 12551 * 1024,
+  // 17.0.15: the winter snow and snowman, a lazy chunk fetched only from December 23
+  // to January 6, measure 12553.7 KiB. Retain ~4 KiB.
+  totalJsBytes: 12558 * 1024,
   // Specialization Towers, Skin Atlas, and the player/Admin All-Star surfaces
   // ship as lazy CSS chunks without changing the primary route's initial CSS
   // graph. The touch-safe Specialization inspector, mobile command view, and
@@ -452,7 +454,8 @@ const LIMITS = {
   // 17.0.12: the Operations Lab stylesheet now ships (about 28 KiB).
   // 17.0.13: the assistant's lazy look-up and knowledge chunks measured 34551.5 KiB in
   // CI on 17.0.11; the Operations Lab stylesheet adds about 28 KiB to that.
-  totalDeployBytes: 34585 * 1024,
+  // 17.0.15: the winter scene measures 34594.7 KiB in CI. Retain ~4 KiB.
+  totalDeployBytes: 34599 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.
@@ -563,7 +566,8 @@ const LIMITS = {
   // script, the shared model chunk and the lazy admin card chunk: 917.
   // 17.0.12 publishes the Operations Lab stylesheet: 918.
   // 17.0.13 adds the assistant's lazy chunks (look-ups, knowledge, answer view, mark): 932.
-  deployFileCount: 932,
+  // 17.0.15 adds the winter scene's lazy script and stylesheet: 934.
+  deployFileCount: 934,
   routeCssBytes: {
     'index.html': { desktop: 530 * 1024, mobile: 625 * 1024 },
     // The audited v14.2.15 profile route links 24,013 bytes of responsive

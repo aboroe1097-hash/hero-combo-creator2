@@ -1,10 +1,18 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.14";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.15";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "17.0.15",
+    "date": "2026-12-23",
+    "highlights": [
+      "Winter on the Heroes & Combos page: snow gathers along the tab bar and a small snowman with a crown, a scarf and a shield is built in the empty strip above it, over about half a minute. It covers no button or text, moves nothing on the page and takes no taps. It runs until Janua…",
+      "Players who ask their device for reduced motion or data saving see the finished snowman standing still."
+    ]
+  },
   {
     "version": "17.0.14",
     "date": "2026-12-22",
@@ -89,15 +97,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "Combo Generator, skin mode: Rozen Blade with its skin, plus Ramses II and Beowulf, now ranks above Warden + Ramses II + Beowulf. Only the Rozen Blade skin is needed. Without that skin, Warden + Ramses II + Beowulf stays on top as before.",
       "Counters: three general rules are added. Cyrus lineups counter Alexander lineups, Alexander lineups counter King Arthur lineups, and Beowulf lineups counter Caesar and Cyrus lineups. Any combo with Alexander, King Arthur, Caesar or Cyrus now lists the two best-ranked lineups for…",
       "The shipped combo ranking (js/combos-db.js) now matches the ranking published live from VTS Admin on 21 November, plus the Rozen Blade change above."
-    ]
-  },
-  {
-    "version": "17.0.5",
-    "date": "2026-12-16",
-    "highlights": [
-      "VTS Admin: the Appearance button is no longer hidden behind your account badge. It now sits beside the light/dark button, and the account badge has its own space.",
-      "Arcade and the Eden pages: the account badge of admins no longer covers the links below the language picker.",
-      "VTS Admin on phones and small tablets: the header fills the full width, without the empty gap or the stretched label."
     ]
   }
 ].map((release) =>
