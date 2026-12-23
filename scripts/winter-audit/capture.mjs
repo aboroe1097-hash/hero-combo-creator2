@@ -12,7 +12,8 @@ async function open({ width, height, scale = 2, theme = 'dark', lang = 'en', sty
     if (s) localStorage.setItem('vts_ui_style', s);
     if (p) sessionStorage.setItem('vts_winter_progress', String(p));
   }, [theme, lang, style, seen]);
-  await page.goto(`${base}/index.html#heroesCombos?subtab=${sub}`);
+  await page.goto(`${base}/index.html`);
+  if (sub !== 'generator') { await page.waitForSelector('.generator-card'); await page.click(`[data-hub-subtab="${sub}"]`); }
   return { context, page };
 }
 const shots = [
@@ -39,7 +40,7 @@ for (const [name, options] of shots) {
 }
 for (const [name, options, clipHeight] of [['clip-desktop', { width: 1280, height: 800, scale: 1.5 }, 420], ['clip-phone', { width: 390, height: 844 }, 420]]) {
   const { context, page } = await open(options);
-  await page.waitForSelector('.winter-scene.is-live', { timeout: 25000 });
+  await page.waitForSelector('.winter-scene.is-live', { state: 'attached', timeout: 25000 });
   fs.mkdirSync(`${out}/${name}`, { recursive: true });
   const start = Date.now(); let list = ''; let last = 0; let i = 0;
   while (Date.now() - start < 29000) {
