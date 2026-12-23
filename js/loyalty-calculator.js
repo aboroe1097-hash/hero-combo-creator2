@@ -610,6 +610,11 @@ function applyPreset(presetId) {
   }
 }
 
+// The form calls it "Camp III", so the results do too, not "AC3".
+function campName(building, tr) {
+  return tr[`camp${building.replace(/\D/g, '')}`] || building;
+}
+
 function renderResults(upgradeSequence, cumulativeTime, data, options = {}) {
   const resultContainer = document.getElementById('loyaltyResult');
   if (!resultContainer) return;
@@ -640,7 +645,7 @@ function renderResults(upgradeSequence, cumulativeTime, data, options = {}) {
       (up, idx) => `
         <tr class="loyalty-table-row">
             <td class="loyalty-td-step">${formatNumber(idx + 1, lang)}</td>
-            <td><span class="loyalty-td-building">${up.building}</span> <span class="loyalty-td-muted">${tr.lvl || 'Lvl'} ${formatNumber(up.level, lang)}</span></td>
+            <td><span class="loyalty-td-building">${campName(up.building, tr)}</span> <span class="loyalty-td-muted">→ ${formatNumber(up.level, lang)}</span></td>
             <td class="loyalty-td-cost">${formatNumber(up.cost, lang)}</td>
             <td class="loyalty-td-time">${formatDuration(up.hours, lang)}</td>
             <td class="loyalty-td-cumul">${formatDuration(up.cumulativeTime, lang)}</td>
@@ -679,7 +684,7 @@ function renderResults(upgradeSequence, cumulativeTime, data, options = {}) {
                     <header class="loyalty-step-card-head">
                         <span class="loyalty-step-card-num">${formatNumber(idx + 1, lang)}</span>
                         <div>
-                            <strong>${up.building}</strong> ${tr.lvl || 'Lvl'} ${formatNumber(up.level, lang)}
+                            <strong>${campName(up.building, tr)}</strong> → ${formatNumber(up.level, lang)}
                             <span class="loyalty-step-card-site">${up.extractionSite}</span>
                         </div>
                     </header>
@@ -687,7 +692,7 @@ function renderResults(upgradeSequence, cumulativeTime, data, options = {}) {
                         <div><dt>${tr.cost || 'Cost'}</dt><dd class="loyalty-td-cost">${formatNumber(up.cost, lang)}</dd></div>
                         <div><dt>${tr.timeNeeded || 'Time'}</dt><dd>${formatDuration(up.hours, lang)}</dd></div>
                         <div><dt>${tr.loyaltyShift || 'Loyalty'}</dt><dd>${formatNumber(up.currentLoyalty, lang)} → <strong>${formatNumber(up.newLoyalty, lang)}</strong></dd></div>
-                        <div><dt>${tr.poisonPct || 'Poison'}</dt><dd>${formatNumber(up.poisonNext, lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% / ${formatNumber(up.poisonAfterNext, lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</dd></div>
+                        <div><dt>${tr.poisonPct || 'Poison'}</dt><dd>${tr.next || 'Next'}: ${formatNumber(up.poisonNext, lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%<br>${tr.after || 'After'}: ${formatNumber(up.poisonAfterNext, lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</dd></div>
                         <div class="loyalty-step-card-wide"><dt>${tr.cumulTime || 'Cumul.'}</dt><dd class="loyalty-td-cumul">${formatDuration(up.cumulativeTime, lang)}</dd></div>
                     </dl>
                 </article>`
@@ -769,6 +774,10 @@ export function initLoyaltyCalculator() {
   renderStickySummary();
   initLoyaltyCrossLinks();
 
+  // On a phone the summary and its button sit above the form; this one ends it.
+  document
+    .getElementById('calcLoyaltyEndBtn')
+    ?.addEventListener('click', () => runCalculation());
   document.getElementById('loyaltyPresets')?.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-preset]');
     if (!btn) return;

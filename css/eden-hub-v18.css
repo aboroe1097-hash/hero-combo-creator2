@@ -77,7 +77,9 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
   .eh-next b { font-size: 24px; }
   .eh-next span { flex: none; }
   .eh-next strong { font-size: 20px; }
-  .eh-next em { display: none; }
+  .eh-next { position: relative; }
+  .eh-next em { position: absolute; inset: 24px 20px auto auto; }
+  [dir='rtl'] .eh-next em { inset: 24px auto auto 20px; }
   .eh-jobs { grid-column: 1 / -1; grid-template-columns: subgrid; gap: 16px; }
   /* The third column stays free under the guides: Velo's button rests there. */
   a.eh-signup { grid-column: span 2; }
@@ -117,6 +119,8 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
   .loyalty-root .loyalty-compare-bar { height: 10px !important; }
   .loyalty-root :is(.loyalty-compare-sources, .loyalty-compare-foot) { font-size: 13px !important; }
   .eden-map-root :is(.loyalty-calc-btn, .eden-ops-primary) { min-height: 50px !important; border: 0 !important; border-radius: var(--eh-r-in) !important; background: var(--eh-accent) !important; color: var(--pn-accent-fg, var(--ff-on-accent)) !important; font: 700 16px/1.2 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; box-shadow: none !important; }
+  .loyalty-root .loyalty-calc-btn--end { width: 100% !important; margin-top: 14px !important; }
+  .loyalty-root .loyalty-sticky-stats { align-items: end !important; }
   .loyalty-root .loyalty-panel-image { border-radius: var(--eh-r-in) !important; }
   .loyalty-root .loyalty-panel--camps .loyalty-camp-media { display: none !important; }
   .loyalty-root .loyalty-panel--camps .loyalty-media-row { display: block !important; }
@@ -140,14 +144,14 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
   .loyalty-root .loyalty-result-summary { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 14px !important; }
   .loyalty-root .loyalty-result-card--compare { display: none !important; }
   .loyalty-root :is(.loyalty-result-label, .loyalty-step-card-grid dt) { font: 600 13px/1.35 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink-2) !important; margin: 0 0 2px !important; }
-  .loyalty-root .loyalty-result-value { font: 800 19px/1.25 var(--ff-font-ui) !important; color: var(--eh-ink) !important; }
+  .loyalty-root .loyalty-result-value { font: 800 18px/1.3 var(--ff-font-ui) !important; color: var(--eh-ink) !important; }
   .loyalty-root .loyalty-result-hint { font-size: 13px !important; }
   .loyalty-root .loyalty-step-card { padding: 14px 16px !important; }
   .loyalty-root .loyalty-step-card-head { margin: 0 0 10px !important; padding: 0 !important; border: 0 !important; font-size: 17px !important; }
   .loyalty-root .loyalty-step-card-grid { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 10px 8px !important; }
   .loyalty-root .loyalty-step-card-grid div { grid-column: span 2 !important; }
   .loyalty-root .loyalty-step-card-grid div:is(:nth-child(3), :nth-child(4)) { grid-column: span 3 !important; order: 2 !important; }
-  .loyalty-root .loyalty-step-card-grid dd { font: 700 15px/1.35 var(--ff-font-ui) !important; color: var(--eh-ink) !important; margin: 0 !important; }
+  .loyalty-root .loyalty-step-card-grid dd { white-space: nowrap !important; font: 700 14px/1.4 var(--ff-font-ui) !important; color: var(--eh-ink) !important; margin: 0 !important; }
 
   /* Playbook, pathing, map and PDFs */
   .eden-map-root .thunder-playbook { padding: 0 !important; background: none !important; max-width: none !important; }
@@ -177,6 +181,10 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
   .eden-map-root .bounty-nav, .eden-map-root .bounty-nav > * { padding-inline: 0 !important; margin-inline: 0 !important; }
   .eden-map-root .bounty-nav { position: static !important; background: none !important; border: 0 !important; }
 
+  .eden-map-root .bounty-level-track { padding-top: 34px !important; }
+  .eden-map-root .bounty-level-burst { top: -21px !important; background: var(--eh-accent) !important; color: var(--pn-accent-fg, var(--ff-on-accent)) !important; font-size: 10px !important; }
+  .eden-map-root .bounty-setup-figures { align-items: start !important; }
+
   /* Operations Lab: planners first, the checklist after them, one surface. */
   .eden-map-root .eden-operations-root { background: none !important; padding: 0 !important; --ops-panel: var(--eh-card) !important; --ops-panel-2: var(--eh-well) !important; --ops-line: var(--eh-line) !important; --ops-text: var(--eh-ink) !important; --ops-muted: var(--eh-ink-2) !important; --ops-accent: var(--eh-accent) !important; }
   .eden-map-root .eden-ops-shell { display: flex !important; flex-direction: column !important; gap: 14px !important; width: 100% !important; }
@@ -200,15 +208,16 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
   .eden-map-root .eden-ops-shell { color-scheme: dark; }
   [data-theme='light'] .eden-map-root .eden-ops-shell { color-scheme: light; }
   .eden-map-root .eden-ops-shell input[type='checkbox'] { width: 22px !important; height: 22px !important; accent-color: var(--eh-accent) !important; flex: none !important; }
+  .eden-map-root .eden-ops-steps label { align-items: center !important; min-height: 40px !important; padding: 2px 0 !important; gap: 10px !important; font-size: 14px !important; }
+  .eden-map-root .eden-ops-steps input[type='checkbox'] { appearance: none !important; margin: 0 !important; border: 2px solid var(--eh-field) !important; border-radius: 6px !important; background: transparent !important; }
+  .eden-map-root .eden-ops-steps input[type='checkbox']:checked { border-color: var(--eh-accent) !important; background: var(--eh-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23071019' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10.5l3.5 3.5L15 7'/%3E%3C/svg%3E") center / 100% no-repeat !important; }
   .eden-map-root :is(.eden-ops-op-icon, .eden-ops-next-copy strong > span) { display: none !important; }
   .eden-map-root .eden-ops-count { font: 600 13px/1.4 var(--ff-font-ui) !important; }
   .eden-map-root .eden-ops-kicker { display: none !important; }
   .eden-map-root .eden-ops-stage { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
   .eden-map-root .eden-ops-op { background: var(--eh-well) !important; border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r-in) !important; }
-  .eden-map-root .eden-ops-tool-nav { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 8px !important; overflow: visible !important; padding: 0 !important; border: 0 !important; background: none !important; }
-  .eden-map-root .eden-ops-tool-nav button { flex: 1 1 auto !important; min-height: 44px !important; flex-direction: row !important; padding: 8px 14px !important; border: 1px solid var(--eh-line) !important; border-radius: 999px !important; background: var(--eh-card) !important; font: 600 14px/1.2 var(--ff-font-ui) !important; color: var(--eh-ink) !important; box-shadow: none !important; justify-content: center !important; }
-  .eden-map-root .eden-ops-tool-nav button { grid-column: span 2 !important; padding: 6px 4px !important; border-radius: var(--eh-r-in) !important; }
-  .eden-map-root .eden-ops-tool-nav button:nth-child(-n + 2) { grid-column: span 3 !important; }
+  .eden-map-root .eden-ops-tool-nav { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; overflow: visible !important; padding: 0 !important; border: 0 !important; background: none !important; }
+  .eden-map-root .eden-ops-tool-nav button { flex: 1 1 auto !important; width: auto !important; min-width: 0 !important; min-height: 44px !important; flex-direction: row !important; padding: 8px 12px !important; border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r-in) !important; background: var(--eh-card) !important; font: 600 14px/1.2 var(--ff-font-ui) !important; color: var(--eh-ink) !important; box-shadow: none !important; justify-content: center !important; }
   .eden-map-root .eden-ops-tool-nav button > span { display: none !important; }
   .eden-map-root .eden-ops-tool-nav button.active { background: var(--eh-soft) !important; border-color: var(--eh-accent) !important; color: var(--eh-accent-ink) !important; }
   .eden-map-root .eden-ops-plan-actions { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; margin-top: 12px !important; justify-content: flex-start !important; }
@@ -238,6 +247,5 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
 @media (min-width: 760px) { @layer panelo {
   .eden-map-root .eden-ops-hero > div:first-child { flex: 1 !important; }
   .eden-map-root .eden-ops-plan-actions { flex: none !important; }
-  .eden-map-root .eden-ops-tool-nav { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
-  .eden-map-root .eden-ops-tool-nav button.eden-ops-x, .eden-map-root .eden-ops-tool-nav button:nth-child(n) { grid-column: auto !important; }
 } }
+@media (min-width: 760px) { .loyalty-root .loyalty-calc-btn--end { display: none !important; } }

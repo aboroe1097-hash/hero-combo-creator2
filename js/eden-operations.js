@@ -541,7 +541,7 @@ function playbookWords(entry) {
 }
 
 function opProgressLabel(progress) {
-  return `<span class="eden-ops-progress">✓ ${progress.done}/${progress.total}</span>`;
+  return `<span class="eden-ops-progress">${progress.done === progress.total ? '✓ ' : ''}${progress.done}/${progress.total}</span>`;
 }
 
 function renderPlaybook(entry) {

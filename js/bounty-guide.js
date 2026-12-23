@@ -199,7 +199,7 @@ function renderCommission() {
     return `
     <li class="bounty-level-node${payoff ? ' bounty-level-node--payoff' : ''}" title="${payoff ? 'Aiding Skill unlocked' : `Level ${entry.level}`}">
       <span class="bounty-level-dot" aria-hidden="true">${entry.level}</span>
-      ${payoff ? '<span class="bounty-level-burst" aria-hidden="true">${bt("Aiding Skill")}</span>' : ''}
+      ${payoff ? `<span class="bounty-level-burst" aria-hidden="true">${bt("Aiding Skill")}</span>` : ''}
     </li>`;
   }).join('');
   return `

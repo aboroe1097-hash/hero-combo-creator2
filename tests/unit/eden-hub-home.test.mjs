@@ -36,3 +36,8 @@ test('Home reads the Playbook progress from the Playbook itself', () => {
   assert.match(read('js/eden-playbook.js'), /export function readPlaybookSummary\(language\)/);
   assert.doesNotMatch(home, /localStorage/);
 });
+
+test('no page prints a template placeholder as text', () => {
+  // Royal Bounty once showed a raw ${bt(...)} because it sat in plain quotes.
+  assert.doesNotMatch(read('js/bounty-guide.js'), /'[^'`\n]*\$\{bt\([^'`\n]*'/);
+});

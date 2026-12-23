@@ -46,30 +46,30 @@ function row({ id, name, hint, href }) {
     : `<button type="button" class="eh-row" data-eden-open="${id}">${body}</button>`;
 }
 
-function seasonState({ current, upcoming, checked }, t, siteText) {
-  if (current) return { kicker: t('seasonUnderway'), title: current.label, line: t('boardLive') };
+function seasonState({ current, upcoming, checked }, copy, siteText) {
+  if (current) return { kicker: copy('seasonUnderway'), title: current.label, line: copy('boardLive') };
   if (upcoming) {
     return {
-      kicker: t(upcoming.state === 'active' ? 'seasonUnderway' : 'comingSoon'),
+      kicker: copy(upcoming.state === 'active' ? 'seasonUnderway' : 'comingSoon'),
       title: upcoming.label,
-      line: t('boardSoon'),
+      line: copy('boardSoon'),
     };
   }
   return checked
-    ? { kicker: t('comingSoon'), title: t('nextSeason'), line: t('boardSoon') }
-    : { kicker: '', title: t('season'), line: siteText('edenSeasonSoonChecking') };
+    ? { kicker: copy('comingSoon'), title: copy('nextSeason'), line: copy('boardSoon') }
+    : { kicker: '', title: copy('season'), line: siteText('edenSeasonSoonChecking') };
 }
 
 // The Playbook owns its ticks and its phases; ask it instead of copying either.
-async function fillPlaybook(host, language, t, siteText) {
+async function fillPlaybook(host, language, copy, siteText) {
   try {
     const { readPlaybookSummary } = await import('./eden-playbook.js');
     const { done, total, phase } = readPlaybookSummary(language);
     const card = host.querySelector('.eh-next');
     if (!card) return;
-    let next = t('playbookDone');
+    let next = copy('playbookDone');
     if (phase && done) next = siteText('edenPlaybookContinue', { phase });
-    else if (phase) next = t('playbookStart', { phase });
+    else if (phase) next = copy('playbookStart', { phase });
     card.querySelector('i').style.setProperty('--p', String((done / total) * 100));
     card.querySelector('b').textContent = `${done}/${total}`;
     card.querySelector('strong').textContent = next;
@@ -82,12 +82,12 @@ async function fillPlaybook(host, language, t, siteText) {
 export function renderEdenHome(panel, { language, siteText, ...season }) {
   const host = panel?.querySelector('#edenHomeRoot');
   if (!host) return;
-  const t = (key, values) => edenHubText(key, language, values);
-  const { kicker, title, line } = seasonState(season, t, siteText);
+  const copy = (key, values) => edenHubText(key, language, values);
+  const { kicker, title, line } = seasonState(season, copy, siteText);
   const tool = (id) => ({
     id,
-    name: id === 'pdfs' ? siteText('hubPdfsTab') : t(`${COPY[id]}Name`),
-    hint: t(`${COPY[id]}Hint`),
+    name: id === 'pdfs' ? siteText('hubPdfsTab') : copy(`${COPY[id]}Name`),
+    hint: copy(`${COPY[id]}Hint`),
   });
   host.innerHTML = `
     <section class="eh-season">
@@ -95,19 +95,19 @@ export function renderEdenHome(panel, { language, siteText, ...season }) {
       <h2>${escapeHtml(title)}</h2>
       <span>${escapeHtml(line)}</span>
       <div class="eh-season-go">
-        <button type="button" class="eh-primary" data-eden-open="season">${escapeHtml(t('seasonBoard'))}</button>
-        <button type="button" class="eh-quiet" data-eden-open="previous">${escapeHtml(t('pastSeasons'))}</button>
+        <button type="button" class="eh-primary" data-eden-open="season">${escapeHtml(copy('seasonBoard'))}</button>
+        <button type="button" class="eh-quiet" data-eden-open="previous">${escapeHtml(copy('pastSeasons'))}</button>
       </div>
     </section>
     <button type="button" class="eh-next" data-eden-open="playbook">
       <i><b></b></i>
-      <span><small>${escapeHtml(t('yourPlaybook'))}</small><strong>${escapeHtml(t('playbookName'))}</strong></span>
+      <span><small>${escapeHtml(copy('yourPlaybook'))}</small><strong>${escapeHtml(copy('playbookName'))}</strong></span>
       <em aria-hidden="true"></em>
     </button>
     <div class="eh-jobs">${JOBS.map(
       ({ title: job, tools }) =>
-        `<section><h3>${escapeHtml(t(job))}</h3>${tools.map((id) => row(tool(id))).join('')}</section>`
+        `<section><h3>${escapeHtml(copy(job))}</h3>${tools.map((id) => row(tool(id))).join('')}</section>`
     ).join('')}</div>
-    ${row({ id: 'signup', name: t('signupName'), hint: t('signupHint'), href: 'eden-signup.html' })}`;
-  void fillPlaybook(host, language, t, siteText);
+    ${row({ id: 'signup', name: copy('signupName'), hint: copy('signupHint'), href: 'eden-signup.html' })}`;
+  void fillPlaybook(host, language, copy, siteText);
 }
