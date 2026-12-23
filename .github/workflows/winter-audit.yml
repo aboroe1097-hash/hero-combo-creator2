@@ -45,7 +45,6 @@ jobs:
           sleep 2
           node scripts/winter-audit/capture.mjs http://127.0.0.1:4201 /tmp/shots 2>&1 | tee /tmp/shots/capture.log
           npx playwright test tests/p1-winter-scene.spec.js --reporter=line > /tmp/shots/spec.log 2>&1 || true
-          npm run test:unit > /tmp/unit.log 2>&1 || true; (grep -A25 "^not ok" /tmp/unit.log; tail -12 /tmp/unit.log) > /tmp/shots/unit.log
       - name: Publish
         if: always()
         run: |

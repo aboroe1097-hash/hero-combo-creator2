@@ -38,12 +38,20 @@ for (const [name, options] of shots) {
   console.log(name, ok, JSON.stringify(info));
   await context.close();
 }
+for (const [name, options, button] of [['menu-language-desktop', { width: 1280, height: 800, seen: 30 }, '#languageMenuButton'], ['menu-language-phone', { width: 390, height: 844, seen: 30 }, '#languageMenuButton'], ['menu-look-phone', { width: 390, height: 844, seen: 30 }, '.ui-appearance-trigger']]) {
+  const { context, page } = await open(options);
+  await page.waitForSelector('.winter-scene.is-live', { state: 'attached', timeout: 25000 });
+  await page.locator(button).first().click().catch((e) => console.log(name, e.message));
+  await page.waitForTimeout(900);
+  await page.screenshot({ path: `${out}/${name}.png` });
+  await context.close();
+}
 for (const [name, options, clipHeight] of [['clip-desktop', { width: 1280, height: 800, scale: 1.5 }, 420], ['clip-phone', { width: 390, height: 844 }, 420]]) {
   const { context, page } = await open(options);
   await page.waitForSelector('.winter-scene.is-live', { state: 'attached', timeout: 25000 });
   fs.mkdirSync(`${out}/${name}`, { recursive: true });
   const start = Date.now(); let list = ''; let last = 0; let i = 0;
-  while (Date.now() - start < 29000) {
+  while (Date.now() - start < 27000) {
     const t = Date.now() - start; const file = `${String(i).padStart(4, '0')}.jpg`;
     await page.screenshot({ path: `${out}/${name}/${file}`, type: 'jpeg', quality: 88, clip: { x: 0, y: 0, width: options.width, height: clipHeight } });
     if (i) list += `duration ${((t - last) / 1000).toFixed(3)}\n`;
