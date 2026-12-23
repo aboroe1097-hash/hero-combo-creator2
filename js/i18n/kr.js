@@ -671,6 +671,11 @@ const kr = {
   resSurplus: '잉여',
   resDeficit: '부족',
   resTotalDaily: '총 일일 생산량:',
+  loyaltyProdWhole: '전체 생산량',
+  loyaltyProdSupply: '보급 단위만',
+  loyaltyProdShare: '처리량의 {pct}',
+  loyaltyProdNote:
+    '출처 1, 2, 3, 6은 캠프 업그레이드용 보급 단위를 생산합니다. 출처 4와 5는 작업장과 요새용 건설 자재를 생산합니다.',
   resTimeMax: '최대 충성도(8000) 도달 시간',
   step: '단계',
   upgrade: '업그레이드',

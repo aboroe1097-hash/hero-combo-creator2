@@ -1296,6 +1296,11 @@ const it = {
   resSurplus: 'Eccedenza',
   resDeficit: 'Deficit',
   resTotalDaily: 'Produzione giornaliera totale:',
+  loyaltyProdWhole: 'Produzione totale',
+  loyaltyProdSupply: 'Solo unità di rifornimento',
+  loyaltyProdShare: '{pct} della lavorazione',
+  loyaltyProdNote:
+    'Le fonti 1, 2, 3 e 6 danno unità di rifornimento per potenziare i campi. Le fonti 4 e 5 danno materiali da costruzione per officine e fortezze.',
   resTimeMax: 'Tempo alla lealtà massima (8000)',
   step: 'Fase',
   upgrade: 'Potenziamento',

@@ -650,6 +650,12 @@
   margin-bottom: 0.3rem;
   color: var(--text-dim);
 }
+.loyalty-prod-note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
 .loyalty-divider {
   height: 1px;
   background: var(--border-subtle);
@@ -824,6 +830,72 @@
   color: var(--text-muted);
   font-size: 0.72rem;
 }
+/* Production vs Processing: whole production and supply units, one row each. */
+.loyalty-stat--compare {
+  grid-column: 1 / -1;
+}
+.loyalty-stat--compare .loyalty-compare-row {
+  grid-column: 1 / -1;
+}
+.loyalty-compare-row {
+  --compare: var(--status-danger, #fb7185);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.3rem 0.75rem;
+  align-items: baseline;
+  min-width: 0;
+  padding-top: 0.55rem;
+  color: var(--text-primary);
+}
+.loyalty-compare-row.is-surplus {
+  --compare: var(--status-success, #34d399);
+}
+.loyalty-compare-row + .loyalty-compare-row {
+  margin-top: 0.55rem;
+  border-top: 1px solid var(--border-subtle);
+}
+.loyalty-compare-name {
+  min-width: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.loyalty-compare-sources {
+  color: var(--text-dim);
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.loyalty-compare-verdict {
+  color: var(--compare);
+  font-size: 1rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+.loyalty-compare-bar {
+  grid-column: 1 / -1;
+  height: 0.4rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-dim) 28%, transparent);
+}
+.loyalty-compare-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--compare);
+}
+/* The sum and its share sit on one line, or on two when a language is long. */
+.loyalty-compare-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.1rem 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+}
 .loyalty-calc-btn {
   width: 100%;
   min-height: 46px;
@@ -866,8 +938,13 @@
   .loyalty-sticky {
     position: static;
   }
+}
+@container loyalty (min-width: 50rem) and (max-width: 72rem) {
   .loyalty-sticky-stats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2.4fr);
+  }
+  .loyalty-stat--compare {
+    grid-column: auto;
   }
 }
 @container loyalty (max-width: 42rem) {
@@ -882,9 +959,6 @@
   .loyalty-preset-btn {
     min-width: 0;
     white-space: normal;
-  }
-  .loyalty-sticky-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -901,7 +975,7 @@
   color: var(--status-danger);
 }
 .loyalty-result-summary {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr) minmax(0, 1fr);
   gap: var(--panel-gap);
   min-width: 0;
 }
@@ -1786,7 +1860,6 @@
     border-radius: 0.9rem !important;
   }
   .loyalty-sticky-stats {
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     gap: 0.3rem !important;
   }
   .loyalty-stat {
@@ -1830,7 +1903,7 @@
     font-size: 1rem !important;
   }
   .loyalty-result-summary {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: 0.5rem !important;
   }
   .loyalty-results-table-wrap {

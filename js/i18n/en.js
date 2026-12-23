@@ -1297,6 +1297,11 @@ const en = {
   resSurplus: 'Surplus',
   resDeficit: 'Deficit',
   resTotalDaily: 'Total Daily Prod:',
+  loyaltyProdWhole: 'Whole production',
+  loyaltyProdSupply: 'Supply units only',
+  loyaltyProdShare: '{pct} of processing',
+  loyaltyProdNote:
+    'Sources 1, 2, 3 and 6 make supply units for camp upgrades. Sources 4 and 5 make construction materials for workshops and fortresses.',
   resTimeMax: 'Time to Max Loyalty (8000)',
   step: 'Step',
   upgrade: 'Upgrade',

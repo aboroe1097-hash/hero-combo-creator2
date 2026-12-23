@@ -65,6 +65,40 @@ const INPUT_IDS = [
   'numPatches',
 ];
 
+// The Coalition Base Camps are upgraded with supply units, made from the output
+// of the plots and farms (sources 1 and 2), the quarry (3) and the distillery
+// (6). The mine and the logging site (4 and 5) give building materials instead.
+// The upgrade times have always used the supply sources alone.
+const SUPPLY_SOURCE_IDS = Object.freeze(['source1', 'source2', 'source3', 'source6']);
+const ALL_SOURCE_IDS = Object.freeze([
+  'source1',
+  'source2',
+  'source3',
+  'source4',
+  'source5',
+  'source6',
+]);
+
+/** One day of production from the given sources against what the patches can process. */
+export function compareWithProcessing(sources, ids, processingDaily) {
+  const hourly = ids.reduce((sum, id) => sum + (Number(sources?.[id]) || 0), 0);
+  const daily = hourly * 24;
+  return {
+    hourly,
+    daily,
+    isSurplus: daily >= processingDaily,
+    difference: Math.abs(daily - processingDaily),
+    share: processingDaily > 0 ? daily / processingDaily : 0,
+  };
+}
+
+export function compareProduction(sources, processingDaily) {
+  return {
+    whole: compareWithProcessing(sources, ALL_SOURCE_IDS, processingDaily),
+    supply: compareWithProcessing(sources, SUPPLY_SOURCE_IDS, processingDaily),
+  };
+}
+
 const LOYALTY_PRESETS = [
   {
     id: 'balanced',
@@ -403,10 +437,9 @@ function readInputs() {
   const ac4Level = parseInt(get('ac4Level')?.value, 10) || 0;
   const bonusPoints = parseInt(get('bonusPoints')?.value, 10) || 0;
   const savedUnits = parseInt(get('savedUnits')?.value, 10) || 0;
-  const source1 = parseFloat(get('source1')?.value) || 0;
-  const source2 = parseFloat(get('source2')?.value) || 0;
-  const source3 = parseFloat(get('source3')?.value) || 0;
-  const source6 = parseFloat(get('source6')?.value) || 0;
+  const sources = Object.fromEntries(
+    ALL_SOURCE_IDS.map((id) => [id, parseFloat(get(id)?.value) || 0])
+  );
   const p_hours = parseFloat(get('processingHours')?.value) || 0;
   const p_mins = parseFloat(get('processingMinutes')?.value) || 0;
   const p_secs = parseFloat(get('processingSeconds')?.value) || 0;
@@ -414,18 +447,47 @@ function readInputs() {
   const unitsPerPatch = parseFloat(get('totalUnitsPerPatch')?.value) || 0;
   const numPatches = parseInt(get('numPatches')?.value, 10) || 0;
 
-  return calculateLoyaltyInputs({
+  const data = calculateLoyaltyInputs({
     ac1Level,
     ac2Level,
     ac3Level,
     ac4Level,
     bonusPoints,
     savedUnits,
-    campHourlyProduction: source1 + source2 + source3 + source6,
+    campHourlyProduction: SUPPLY_SOURCE_IDS.reduce((sum, id) => sum + sources[id], 0),
     processingTimeHours: processingTime,
     unitsPerPatch,
     numPatches,
   });
+  return { ...data, comparison: compareProduction(sources, data.possibleProcessingDaily) };
+}
+
+// Two rows, whole production and supply units only, each with its own sum,
+// its share of the daily processing and its own surplus or deficit.
+function comparisonHtml(data, lang) {
+  const tr = t();
+  const number = (value) => formatNumber(Math.round(value), lang);
+  const rows = [
+    ['whole', 'loyaltyProdWhole', 'Whole production', 'S1–S6'],
+    ['supply', 'loyaltyProdSupply', 'Supply units only', 'S1, S2, S3, S6'],
+  ];
+  return rows
+    .map(([key, labelKey, fallback, sources]) => {
+      const row = data.comparison[key];
+      const verdict = row.isSurplus ? tr.resSurplus || 'Surplus' : tr.resDeficit || 'Deficit';
+      const share = formatNumber(row.share, lang, { style: 'percent', maximumFractionDigits: 0 });
+      return `
+            <div class="loyalty-compare-row ${row.isSurplus ? 'is-surplus' : 'is-deficit'}" data-compare="${key}">
+                <span class="loyalty-compare-name">${tr[labelKey] || fallback} <bdi class="loyalty-compare-sources">${sources}</bdi></span>
+                <strong class="loyalty-compare-verdict">${verdict} <bdi>${number(row.difference)}</bdi></strong>
+                <span class="loyalty-compare-bar" aria-hidden="true"><span style="width:${Math.min(100, row.share * 100).toFixed(1)}%"></span></span>
+                <span class="loyalty-compare-foot">
+                    <bdi>${number(row.hourly)} × 24 = ${number(row.daily)}</bdi>
+                    <span>${(tr.loyaltyProdShare || '{pct} of processing').replace('{pct}', share)}</span>
+                </span>
+            </div>`;
+    })
+    .join('');
 }
 
 export function buildUpgradeSequence(data) {
@@ -494,8 +556,6 @@ function renderStickySummary() {
   const tr = t();
   const lang = currentLanguage();
   const data = readInputs();
-  const balanceClass = data.isSurplus ? 'loyalty-stat-surplus' : 'loyalty-stat-deficit';
-  const balanceLabel = data.isSurplus ? tr.resSurplus || 'Surplus' : tr.resDeficit || 'Deficit';
 
   el.innerHTML = `
         <h3 class="loyalty-sticky-title" data-i18n="loyaltySummaryTitle">${tr.loyaltySummaryTitle || 'Live summary'}</h3>
@@ -506,16 +566,12 @@ function renderStickySummary() {
                 <span class="loyalty-stat-sub">${data.extractionSite}</span>
             </div>
             <div class="loyalty-stat">
-                <span class="loyalty-stat-label" data-i18n="resTotalDaily">${tr.resTotalDaily || 'Total Daily Prod:'}</span>
-                <span class="loyalty-stat-value">${formatNumber(Math.round(data.campDailyProduction), lang)}</span>
-            </div>
-            <div class="loyalty-stat">
                 <span class="loyalty-stat-label" data-i18n="resMaxProcessing">${tr.resMaxProcessing || 'Max Processing (Daily)'}</span>
                 <span class="loyalty-stat-value loyalty-stat-blue">${formatNumber(Math.round(data.possibleProcessingDaily), lang)}</span>
             </div>
-            <div class="loyalty-stat">
+            <div class="loyalty-stat loyalty-stat--compare">
                 <span class="loyalty-stat-label" data-i18n="resProdVsProc">${tr.resProdVsProc || 'Production vs Processing'}</span>
-                <span class="loyalty-stat-value ${balanceClass}">${balanceLabel} ${formatNumber(Math.round(data.balanceDiff), lang)}</span>
+                ${comparisonHtml(data, lang)}
             </div>
         </div>
         <button type="button" id="calcLoyaltyBtn" class="loyalty-calc-btn" data-i18n="calcUpgradesBtn">${tr.calcUpgradesBtn || 'CALCULATE UPGRADES'}</button>`;
@@ -560,7 +616,6 @@ function renderResults(upgradeSequence, cumulativeTime, data, options = {}) {
   const tr = t();
   const lang = currentLanguage();
   const dir = lang === 'ar' ? 'rtl' : 'ltr';
-  const isSurplus = data.isSurplus;
   const totalDuration = formatDuration(cumulativeTime, lang);
 
   const summaryHtml = `
@@ -570,12 +625,9 @@ function renderResults(upgradeSequence, cumulativeTime, data, options = {}) {
                 <p class="loyalty-result-value loyalty-result-blue">${formatNumber(Math.round(data.possibleProcessingDaily), lang)} <span>${tr.resUnits || 'units'}</span></p>
                 <p class="loyalty-result-hint">${formatNumber(Math.round(data.hourlyRatePerPatch), lang)} ${tr.resHrPerPatch || '/hr per patch'}</p>
             </div>
-            <div class="loyalty-result-card">
+            <div class="loyalty-result-card loyalty-result-card--compare">
                 <p class="loyalty-result-label">${tr.resProdVsProc || 'Production vs Processing'}</p>
-                <p class="loyalty-result-value ${isSurplus ? 'loyalty-result-green' : 'loyalty-result-red'}">
-                    ${isSurplus ? tr.resSurplus || 'Surplus' : tr.resDeficit || 'Deficit'} : ${formatNumber(Math.round(data.balanceDiff), lang)}
-                </p>
-                <p class="loyalty-result-hint">${tr.resTotalDaily || 'Total Daily Prod'} (S1, S2, S3, S6): ${formatNumber(Math.round(data.campDailyProduction), lang)}</p>
+                ${comparisonHtml(data, lang)}
             </div>
             <div class="loyalty-result-card loyalty-result-card-highlight">
                 <p class="loyalty-result-label">${tr.resTimeMax || 'Time to Max Loyalty (8000)'}</p>

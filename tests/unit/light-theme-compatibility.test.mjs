@@ -176,7 +176,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 12430 since 17.0.6: the hero-level counter rules and their strings measure 12426.2 KiB.
   // 12546 since 17.0.13: the assistant's lazy look-ups and knowledge measure 12541.2 KiB.
   // 12454 since 17.0.11: the Eden-only signup page and its admin card measure 12449.8 KiB.
-  assert.match(sizeCheck, /totalJsBytes: 12546 \* 1024/);
+  // 12551 since 17.0.14: the two production comparisons on Eden Loyalty measure 12546.1 KiB.
+  assert.match(sizeCheck, /totalJsBytes: 12551 \* 1024/);
   // 427 since 16.5.0 Phase 0: removing the unconsumed .u-* utilities from
   // atmosphere.css and four dead compatibility tokens from _tokens.css measured
   // 431,155 -> 428,135 bytes, so the ceiling drops by the verified reclaim.

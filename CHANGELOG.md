@@ -2,6 +2,11 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 17.0.14 - 2026-12-22
+
+- Eden Loyalty: Production vs Processing now shows two comparisons, in the live summary and in the results. "Whole production" counts all six sources and "Supply units only" counts sources 1, 2, 3 and 6. Each has its own sum, its share of the daily processing as a bar, and its own surplus or deficit.
+- Eden Loyalty: a note under the production sources says which ones make supply units for camp upgrades (1, 2, 3 and 6) and which make construction materials (4 and 5). Upgrade times are worked out as before, from supply units alone.
+
 ## 17.0.13 - 2026-12-22
 
 - Velo is now version 2.0, with a new voice, a new chat and a new drawing of the same dragon.

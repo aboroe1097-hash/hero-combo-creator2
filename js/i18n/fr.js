@@ -787,6 +787,11 @@ const fr = {
   resSurplus: 'Surplus',
   resDeficit: 'Déficit',
   resTotalDaily: 'Prod Totale:',
+  loyaltyProdWhole: 'Production totale',
+  loyaltyProdSupply: 'Unités de ravitaillement seules',
+  loyaltyProdShare: '{pct} du traitement',
+  loyaltyProdNote:
+    'Les sources 1, 2, 3 et 6 donnent des unités de ravitaillement pour améliorer les camps. Les sources 4 et 5 donnent des matériaux de construction pour les ateliers et les forteresses.',
   resTimeMax: "Temps jusqu'à Fidélité Max (8000)",
   step: 'Étape',
   upgrade: 'Amélioration',

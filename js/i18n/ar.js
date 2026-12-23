@@ -744,6 +744,11 @@ const ar = {
   resSurplus: 'فائض',
   resDeficit: 'عجز',
   resTotalDaily: 'إجمالي الإنتاج:',
+  loyaltyProdWhole: 'الإنتاج الكامل',
+  loyaltyProdSupply: 'وحدات الإمداد فقط',
+  loyaltyProdShare: '{pct} من المعالجة',
+  loyaltyProdNote:
+    'المصادر 1 و2 و3 و6 تنتج وحدات الإمداد لترقية المعسكرات. المصدران 4 و5 ينتجان مواد البناء للورش والحصون.',
   resTimeMax: 'الوقت للولاء الأقصى (8000)',
   step: 'خطوة',
   upgrade: 'ترقية',

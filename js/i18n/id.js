@@ -745,6 +745,11 @@ const id = {
   resSurplus: 'Surplus',
   resDeficit: 'Defisit',
   resTotalDaily: 'Total Produksi:',
+  loyaltyProdWhole: 'Seluruh produksi',
+  loyaltyProdSupply: 'Hanya unit pasokan',
+  loyaltyProdShare: '{pct} dari pemrosesan',
+  loyaltyProdNote:
+    'Sumber 1, 2, 3, dan 6 menghasilkan unit pasokan untuk peningkatan kamp. Sumber 4 dan 5 menghasilkan bahan bangunan untuk bengkel dan benteng.',
   resTimeMax: 'Waktu ke Loyalitas Maks (8000)',
   step: 'Langkah',
   upgrade: 'Peningkatan',
