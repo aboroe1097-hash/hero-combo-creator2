@@ -13,7 +13,6 @@
 import '../../css/winter-scene.css';
 import { createMotionPolicy } from './motion-policy.js';
 import { SNOWMAN_BOX, SNOWMAN_MARKUP, snowBankPath } from './winter-art.js';
-import { WINTER_END, isWinterSeason } from './winter-season.js';
 
 // How far the building has come is kept for the visit, so going back to the
 // page does not start the snowman again from nothing.
@@ -47,9 +46,11 @@ function saveProgress(seconds) {
  * `under` the little that is free below the switch.
  */
 export function measureRoom(bar, above, label) {
+  // Viewport positions: all of them are negative once the page has scrolled.
   const ceiling = above
     .filter((rect) => rect && rect.height > 0 && rect.bottom <= bar.top + 1)
-    .reduce((lowest, rect) => Math.max(lowest, rect.bottom), 0);
+    .reduce((lowest, rect) => Math.max(lowest, rect.bottom), -Infinity);
+  if (ceiling === -Infinity) return { width: bar.width, rise: 0, start: 0, end: bar.width, under: 0 };
   const rise = Math.max(0, bar.top - ceiling - 2);
   const room = { width: bar.width, rise, start: 0, end: bar.width, under: rise };
   if (!label || label.width === 0 || label.bottom > bar.top + 1 || label.bottom <= ceiling) {
@@ -131,12 +132,14 @@ function fillSky(sky, room) {
   }
 }
 
-/** Puts the scene on the page. Returns a function that takes it away again. */
-export function mountWinterScene(options = {}) {
-  const now = options.now || Date.now;
+/**
+ * Puts the scene on the page until `endsAt` (winter-season.js, passed in by
+ * app.js). Returns a function that takes it away again.
+ */
+export function mountWinterScene(endsAt) {
   const section = document.getElementById('heroesCombosSection');
   const bar = section?.querySelector('.vts-hub-subtabs');
-  if (!bar || section.querySelector('.winter-scene') || !isWinterSeason(now())) return () => {};
+  if (!bar || section.querySelector('.winter-scene') || Date.now() >= endsAt) return () => {};
 
   const label = document.getElementById('heroInfoToggleLabel');
   const above = ['.command-header', '.tool-nav-shell']
@@ -246,7 +249,7 @@ export function mountWinterScene(options = {}) {
   // A page left open past the last day clears itself: by the timer, or when the
   // player comes back to a tab whose timers were asleep.
   function checkSeason() {
-    if (!isWinterSeason(now())) dispose();
+    if (Date.now() >= endsAt) dispose();
   }
 
   section.prepend(scene);
@@ -257,6 +260,6 @@ export function mountWinterScene(options = {}) {
   policy.subscribe(sync);
   window.addEventListener('pagehide', park);
   document.addEventListener('visibilitychange', checkSeason);
-  endTimer = setTimeout(checkSeason, Math.min(2 ** 31 - 1, WINTER_END - now() + 1000));
+  endTimer = setTimeout(checkSeason, Math.min(2 ** 31 - 1, endsAt - Date.now() + 1000));
   return dispose;
 }

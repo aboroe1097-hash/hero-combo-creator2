@@ -40,9 +40,9 @@ export function snowBankPath(width, depthAt, phase = 0, hang = 1) {
     const x = (width * index) / count;
     const near = Math.min(1, Math.min(x, width - x) / 20);
     const taper = Math.sqrt(near * (2 - near));
-    top.push([x, 7 * (1 - taper) - depthAt(x) * drift(x, phase) * taper]);
+    top.push([x, 5.5 * (1 - taper) - depthAt(x) * drift(x, phase) * taper]);
     const sag = 1.9 + 1.2 * Math.sin(x / 19 + phase * 3) + 0.9 * Math.sin(x / 47 + phase);
-    under.unshift([x, sag * hang + 7 * (1 - taper)]);
+    under.unshift([x, sag * hang + 5.5 * (1 - taper)]);
   }
   return `M${point(...top[0])}${softLine(top)}L${point(...under[0])}${softLine(under)}Z`;
 }

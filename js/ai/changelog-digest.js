@@ -10,7 +10,7 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
     "date": "2026-12-23",
     "highlights": [
       "Winter on the Heroes & Combos page: snow gathers along the tab bar and a small snowman with a crown, a scarf and a shield is built in the empty strip above it, over about half a minute. It covers no button or text, moves nothing on the page and takes no taps. It runs until Janua…",
-      "Players who ask their device for reduced motion or data saving see the finished snowman standing still. On a very narrow phone only the snow shows."
+      "Players who ask their device for reduced motion or data saving see the finished snowman standing still."
     ]
   },
   {
