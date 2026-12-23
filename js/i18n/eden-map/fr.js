@@ -94,14 +94,14 @@ export default {
     guideSteps: 'Étapes de la section',
     allSectors: 'Carte complète',
     genericSector: 'Secteur {code}',
-    subTabMap: "Carte d'Eden",
-    subTabLoyalty: "Loyauté d'Eden",
+    subTabMap: 'Planificateur de carte',
+    subTabLoyalty: 'Loyauté',
     subTabOperations: 'Labo des opérations',
     subTabPlaybook: 'Guide Eden',
     subTabBounty: 'Prime Royale Eden X2',
     subTabSeason: 'Saison en cours · {currentSeason}',
     subTabPrevious: 'Saisons précédentes · {previousSeason}',
-    subTabPathing: 'Itinéraires Eden',
+    subTabPathing: 'Planificateur d’itinéraires',
     subTabPathingDesc:
       'Planifie des itinéraires de portes de A à B avec des points de passage en montagne et exporte un PNG.',
     pathingIntro:

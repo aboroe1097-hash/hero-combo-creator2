@@ -94,14 +94,14 @@ export default {
     guideSteps: 'Langkah di bagian',
     allSectors: 'Peta penuh',
     genericSector: 'Sektor {code}',
-    subTabMap: 'Peta Eden',
-    subTabLoyalty: 'Loyalitas Eden',
+    subTabMap: 'Perencana Peta',
+    subTabLoyalty: 'Loyalitas',
     subTabOperations: 'Lab Operasi',
     subTabPlaybook: 'Panduan Eden',
     subTabBounty: 'Hadiah Kerajaan Eden X2',
     subTabSeason: 'Musim saat ini · {currentSeason}',
     subTabPrevious: 'Musim sebelumnya · {previousSeason}',
-    subTabPathing: 'Jalur Eden',
+    subTabPathing: 'Perencana Rute',
     subTabPathingDesc:
       'Rencanakan rute gerbang A→B dengan titik jalan di pegunungan dan ekspor PNG.',
     pathingIntro:

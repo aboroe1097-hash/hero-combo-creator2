@@ -1122,8 +1122,11 @@ function wireUIActions({ preserveInitialHash = false } = {}) {
             // booted its own handler activates the clicked subtab, and any
             // intent stashed here would poison the next hashchange read.
             if (root.dataset.edenHubBooted === '1') return;
-            const button = event.target.closest('[data-eden-subtab]');
-            const subtab = button?.dataset?.edenSubtab;
+            const group = event.target.closest('[data-eden-group]')?.dataset.edenGroup;
+            const button =
+              event.target.closest('[data-eden-subtab]') ||
+              root.querySelector(`[data-eden-group-tools="${group}"] [data-eden-subtab]`);
+            const subtab = button?.dataset?.edenSubtab || (group && 'home');
             if (!subtab) return;
             // The template is interactive before the lazy controller arrives.
             // Keep that first click meaningful instead of dropping it.

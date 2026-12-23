@@ -2340,20 +2340,16 @@ test.describe('app smoke tabs', () => {
   test('lazy-loaded eden map, loyalty, and admin tabs render', async ({ page }) => {
     await openApp(page);
     await expectTab(page, '#tabEdenMap', '#edenMapSection', '#edenMapRoot');
-    // The Eden Playbook is the Eden Hub landing page while no season board is
-    // published (the smoke run has no Firestore, so nothing is published).
-    await expect(page.locator('[data-eden-subtab="playbook"]')).toHaveAttribute(
-      'aria-selected',
-      'true'
-    );
-    await expect(
-      page.locator('[data-eden-subtab-panel="playbook"] [data-playbook-progress]')
-    ).toBeVisible({
+    // The hub opens on its Home: the season card, the Playbook and every tool.
+    await expect(page.locator('[data-eden-group="home"]')).toHaveAttribute('aria-current', 'true');
+    await expect(page.locator('#edenHomeRoot [data-eden-open="loyalty"]')).toBeVisible({
       timeout: 15000,
     });
+    // The Playbook card starts at the first phase of a fresh checklist.
+    await expect(page.locator('#edenHomeRoot .eh-next b')).toHaveText(/^0\/\d+$/);
     // The season sub-tab is always openable; before a board is published it
     // explains that the season is coming instead of doing nothing.
-    await page.locator('[data-eden-subtab="season"]').click();
+    await page.locator('[data-eden-group="season"]').click();
     await expect(page.locator('[data-eden-subtab-panel="season"]')).toBeVisible();
     await expect(
       page
@@ -2389,11 +2385,13 @@ test.describe('app smoke tabs', () => {
     await expect(page.locator('.eden-struct-row', { hasText: '800:800' })).toBeVisible();
     await expectEdenTerrainPainted(page);
     // Eden Loyalty now lives inside the VTS Eden Hub as a sub-tab.
+    await page.locator('[data-eden-group="plan"]').click();
     await page.locator('[data-eden-subtab="loyalty"]').click();
     await expect(page.locator('[data-eden-subtab-panel="loyalty"] #loyaltyPresets')).toBeVisible({
       timeout: 15000,
     });
     // Royal Bounty guide renders inside the hub as its own sub-tab.
+    await page.locator('[data-eden-group="guides"]').click();
     await page.locator('[data-eden-subtab="bounty"]').click();
     await expect(page.locator('[data-eden-subtab-panel="bounty"] .bounty-guide-root')).toBeVisible({
       timeout: 15000,

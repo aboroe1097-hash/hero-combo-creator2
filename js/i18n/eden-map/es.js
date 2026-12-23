@@ -94,14 +94,14 @@ export default {
     guideSteps: 'Pasos de la sección',
     allSectors: 'Mapa completo',
     genericSector: 'Sector {code}',
-    subTabMap: 'Mapa de Edén',
-    subTabLoyalty: 'Lealtad de Edén',
+    subTabMap: 'Planificador de mapa',
+    subTabLoyalty: 'Lealtad',
     subTabOperations: 'Laboratorio de operaciones',
     subTabPlaybook: 'Guía de Eden',
     subTabBounty: 'Recompensa Real Eden X2',
     subTabSeason: 'Temporada actual · {currentSeason}',
     subTabPrevious: 'Temporadas anteriores · {previousSeason}',
-    subTabPathing: 'Rutas de Edén',
+    subTabPathing: 'Planificador de rutas',
     subTabPathingDesc:
       'Planifica rutas de puertas de A a B con puntos de paso en montañas y exporta un PNG.',
     pathingIntro:

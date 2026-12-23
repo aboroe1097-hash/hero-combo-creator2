@@ -1,9 +1,9 @@
 // kr copy for the Eden Operations Lab, loaded on demand. Keys mirror en.js.
 export default Object.freeze({
   eyebrow: '에덴 작전 연구소',
-  title: '다음 클릭이 아니라 시즌 전체를 계획하세요',
+  title: '작전 연구소',
   intro:
-    '전문화 경로, 명예 레벨, 훈련 모드, 건설 재료, 연합 캠프, 목표 인원 배치를 한곳에 저장하는 작업 공간입니다.',
+    '전문화, 명예, 건물, 공성을 저장되는 한곳에서 계획하세요.',
   advisory: '커뮤니티 자료 · 밸런스에 민감한 수치는 게임에서 확인하세요',
   share: '계획 링크 복사',
   export: 'JSON 내보내기',
@@ -110,6 +110,11 @@ export default Object.freeze({
   how1: '작업이나 계획 도구를 고르세요.',
   how2: '입력값은 이 기기에 저장됩니다.',
   how3: '링크를 공유하거나 CSV/PNG로 내보내세요.',
+  viewLabel: '작전 연구소 보기',
+  viewChecklist: '체크리스트',
+  viewPlanners: '플래너',
+  moreActions: '더보기',
+  opsShown: '작전 {total}개 중 {shown}개',
   boardTitle: '작전 선택',
   searchLabel: '작전 검색',
   filterStage: '시즌 단계',

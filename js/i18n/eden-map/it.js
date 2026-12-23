@@ -94,14 +94,14 @@ export default {
     guideSteps: 'Passaggi della sezione',
     allSectors: 'Mappa completa',
     genericSector: 'Settore {code}',
-    subTabMap: 'Mappa Eden',
-    subTabLoyalty: 'Lealtà Eden',
+    subTabMap: 'Pianificatore mappa',
+    subTabLoyalty: 'Lealtà',
     subTabOperations: 'Laboratorio operazioni',
     subTabPlaybook: 'Guida Eden',
     subTabBounty: 'Taglia Reale Eden X2',
     subTabSeason: 'Stagione attuale · {currentSeason}',
     subTabPrevious: 'Stagioni precedenti · {previousSeason}',
-    subTabPathing: 'Percorsi Eden',
+    subTabPathing: 'Pianificatore percorsi',
     subTabPathingDesc:
       'Pianifica percorsi tra porte da A a B con tappe in montagna ed esporta un PNG.',
     pathingIntro:

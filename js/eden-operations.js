@@ -64,11 +64,12 @@ const loadedCopy = new Map([['en', EN_COPY]]);
 let state = null;
 let mount = null;
 let booted = false;
+// The lab shows the checklist or the planners, never both under each other. A
+// link that names a planner, or a shared plan, opens on the planners.
+let opsView = 'checklist';
 // The board's filters are a per-visit view, not part of the saved plan.
 const boardFilter = { stage: 'all', role: 'all', query: '' };
 const openSteps = new Set();
-const BOARD_OPEN_KEY = 'vts_eden_operations_board_open';
-let boardOpen = true;
 // The viewer's role and the operation they are working through are per-viewer
 // conveniences, kept beside (not inside) the shareable plan.
 const ROLE_KEY = 'vts_eden_operations_role';
@@ -83,22 +84,6 @@ let pendingSharedDeltas = {};
 let canWriteSharedCounts = false;
 let sharedCountsSaveTimer = null;
 let sharedCountsSaveInFlight = false;
-
-function readBoardOpen() {
-  try {
-    return globalThis.localStorage?.getItem(BOARD_OPEN_KEY) !== '0';
-  } catch {
-    return true;
-  }
-}
-
-function writeBoardOpen(open) {
-  try {
-    globalThis.localStorage?.setItem(BOARD_OPEN_KEY, open ? '1' : '0');
-  } catch {
-    // Storage can be blocked; the board then simply opens by default.
-  }
-}
 
 function readPref(key) {
   try {
@@ -630,13 +615,11 @@ function renderBoardList() {
     const entries = matches.filter((entry) => entry.stage === stage);
     return `<section class="eden-ops-stage eden-ops-stage--${stage}"><header><span class="eden-ops-stage-num" aria-hidden="true">${index + 1}</span><div><h4>${text(`stage.${stage}`)}</h4><small>${text(`stageHint.${stage}`)}</small></div></header>${entries.length ? entries.map(renderPlaybook).join('') : `<p class="eden-ops-stage-empty">${text('emptyTitle')}</p>`}</section>`;
   }).join('');
-  return `<p class="eden-ops-count" role="status">${matches.length}/${EDEN_OPERATION_PLAYBOOKS.length}</p><div class="eden-ops-stages">${columns}</div>`;
+  return `<p class="eden-ops-count" role="status">${text('opsShown', { shown: matches.length, total: EDEN_OPERATION_PLAYBOOKS.length })}</p><div class="eden-ops-stages">${columns}</div>`;
 }
 
 function renderBoard() {
-  // A collapsible board: returning planners can fold it away and keep the
-  // calculators near the top; the choice is a per-viewer convenience.
-  return `<details class="eden-ops-board" data-ops-board${boardOpen ? ' open' : ''}><summary><h3>${text('boardTitle')}</h3><span class="eden-ops-chevron" aria-hidden="true"></span></summary>${renderRolePicker()}${renderUpNext()}<div class="eden-ops-board-head"><label class="eden-ops-search"><span aria-hidden="true">⌕</span><input type="search" data-ops-search value="${escapeHtml(boardFilter.query)}" placeholder="${escapeHtml(text('searchLabel'))}…" aria-label="${escapeHtml(text('searchLabel'))}" autocomplete="off"></label></div><div class="eden-ops-board-list">${renderBoardList()}</div></details>`;
+  return `<section class="eden-ops-board" aria-label="${escapeHtml(text('boardTitle'))}">${renderRolePicker()}${renderUpNext()}<div class="eden-ops-board-head"><label class="eden-ops-search"><svg class="eh-find" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" data-ops-search value="${escapeHtml(boardFilter.query)}" placeholder="${escapeHtml(text('searchLabel'))}…" aria-label="${escapeHtml(text('searchLabel'))}" autocomplete="off"></label></div><div class="eden-ops-board-list">${renderBoardList()}</div></section>`;
 }
 
 // The operation in progress sits right above its planner: what it is for, its
@@ -711,8 +694,9 @@ function render() {
     buildings: renderBuildings,
     siege: renderSiege,
   }[state.activeTool];
-  mount.innerHTML = `<div class="eden-ops-shell">
-    <header class="eden-ops-hero"><div><p class="eden-ops-kicker">${text('eyebrow')}</p><h2>${text('title')}</h2><p>${text('intro')}</p>${renderFlow()}<span>${text('advisory')}</span></div><div class="eden-ops-plan-actions"><button data-ops-action="share">${text('share')}</button><button data-ops-action="export">${text('export')}</button><button data-ops-action="import">${text('import')}</button><button data-ops-action="reset">${text('reset')}</button><input data-ops-import type="file" accept="application/json,.json" hidden></div></header>
+  mount.innerHTML = `<div class="eden-ops-shell" data-view="${opsView}">
+    <header class="eden-ops-hero"><div><p class="eden-ops-kicker">${text('eyebrow')}</p><h2>${text('title')}</h2><p>${text('intro')}</p>${renderFlow()}</div><div class="eden-ops-plan-actions"><button data-ops-action="share">${text('share')}</button><details class="eh-more"><summary>${text('moreActions')}</summary><div><button data-ops-action="export">${text('export')}</button><button data-ops-action="import">${text('import')}</button><button data-ops-action="reset">${text('reset')}</button></div></details><input data-ops-import type="file" accept="application/json,.json" hidden></div></header>
+    <div class="eh-seg" role="group" aria-label="${text('viewLabel')}"><button type="button" data-ops-view="checklist" aria-pressed="${opsView === 'checklist'}">${text('viewChecklist')}</button><button type="button" data-ops-view="planners" aria-pressed="${opsView === 'planners'}">${text('viewPlanners')}</button></div>
     ${renderBoard()}
     <nav class="eden-ops-tool-nav" role="tablist" aria-label="${text('toolNavLabel')}">${TOOL_META.map((tool) => `<button type="button" role="tab" aria-selected="${tool.id === state.activeTool}" class="${tool.id === state.activeTool ? 'active' : ''}" data-ops-tool="${tool.id}"><span aria-hidden="true">${tool.icon}</span>${text(tool.key)}</button>`).join('')}</nav>
     <div class="eden-ops-live sr-only" role="status" aria-live="polite"></div>
@@ -720,6 +704,7 @@ function render() {
     ${renderer()}
     ${renderMoreTools()}
     ${renderSources()}
+    <p class="eh-note">${text('advisory')}</p>
   </div>`;
   // The planner tabs scroll sideways on a phone, and a redraw starts them at
   // the left again: bring the chosen one back into the row.
@@ -906,8 +891,15 @@ async function copyShareLink() {
 
 function bindEvents() {
   mount.addEventListener('click', async (event) => {
+    const view = event.target.closest('[data-ops-view]');
+    if (view) {
+      opsView = view.dataset.opsView;
+      render();
+      return;
+    }
     const tool = event.target.closest('[data-ops-tool]');
     if (tool) {
+      opsView = 'planners';
       state.activeTool = tool.dataset.opsTool;
       writeEdenOperationsState(state);
       updateHashTool(state.activeTool);
@@ -1003,11 +995,6 @@ function bindEvents() {
   mount.addEventListener(
     'toggle',
     (event) => {
-      if (event.target.hasAttribute?.('data-ops-board')) {
-        boardOpen = event.target.open;
-        writeBoardOpen(boardOpen);
-        return;
-      }
       const id = event.target.dataset?.opsSteps;
       if (!id) return;
       if (event.target.open) openSteps.add(id);
@@ -1082,7 +1069,8 @@ export function initEdenOperations(root = document.getElementById('edenOperation
   mount = root;
   root.dataset.edenOperationsBooted = '1';
   state = readShareState();
-  boardOpen = readBoardOpen();
+  const opening = new URLSearchParams(window.location.hash.split('?')[1] || '');
+  if (opening.has('tool') || opening.has('plan')) opsView = 'planners';
   const storedRole = readPref(ROLE_KEY);
   if (EDEN_OPERATION_ROLES.includes(storedRole)) boardFilter.role = storedRole;
   const storedOp = readPref(ACTIVE_OP_KEY);
@@ -1106,8 +1094,10 @@ export function initEdenOperations(root = document.getElementById('edenOperation
   window.addEventListener('hashchange', () => {
     const params = new URLSearchParams(window.location.hash.split('?')[1] || '');
     const tool = params.get('tool');
-    if (params.get('subtab') !== 'operations' || tool === state.activeTool) return;
+    if (params.get('subtab') !== 'operations') return;
     if (!TOOL_META.some((entry) => entry.id === tool)) return;
+    if (tool === state.activeTool && opsView === 'planners') return;
+    opsView = 'planners';
     state.activeTool = tool;
     writeEdenOperationsState(state);
     render();

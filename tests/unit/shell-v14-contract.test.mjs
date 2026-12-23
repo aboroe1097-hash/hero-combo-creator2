@@ -279,9 +279,8 @@ test('main destinations use Hub badges while status badges stay on their subtool
   for (const id of ['tabHeroesCombos', 'tabResearchTowers', 'tabEdenMap']) {
     assert.match(index, new RegExp(`id="${id}"[\\s\\S]*?<span class="tab-badge[^>]*>HUB<`));
   }
-  assert.match(edenHubTemplate, /data-eden-subtab="map"[\s\S]*?data-subtool-badge="SOON"/);
-  assert.match(edenHubTemplate, /data-eden-subtab="playbook"[\s\S]*?data-subtool-badge="NEW"/);
-  assert.match(edenHubTemplate, /data-eden-subtab="bounty"[\s\S]*?data-subtool-badge="NEW"/);
+  // The Eden Hub's bar is names only.
+  assert.doesNotMatch(edenHubTemplate, /data-subtool-badge/);
   assert.match(index, /data-hub-subtab="towers"[\s\S]*?data-subtool-badge="BETA"/);
   assert.match(index, /data-hub-subtab="artifact"[\s\S]*?data-subtool-badge="NEW"/);
   assert.doesNotMatch(shellJs, /shell-more-building-note|To be completed before next season/);

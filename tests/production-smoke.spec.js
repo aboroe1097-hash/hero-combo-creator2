@@ -320,9 +320,9 @@ test('verified Pages artifact loads standalone pages, lazy chunks, and its servi
   // Operations Lab once linked a stylesheet that only the dev server had, so
   // the published page rendered bare. Its card layout proves the sheet shipped.
   await page.goto('/#edenHub?subtab=operations', { waitUntil: 'domcontentloaded' });
-  const operationsHero = page.locator('#edenOperationsRoot .eden-ops-hero');
-  await expect(operationsHero).toBeVisible({ timeout: 30000 });
-  await expect(operationsHero).not.toHaveCSS('border-top-left-radius', '0px');
+  const operationsBoard = page.locator('#edenOperationsRoot .eden-ops-board');
+  await expect(operationsBoard).toBeVisible({ timeout: 30000 });
+  await expect(operationsBoard).not.toHaveCSS('border-top-left-radius', '0px');
 
   await page.goto('/admin.html', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#dashAccountSignInBtn')).toBeVisible({ timeout: 30000 });

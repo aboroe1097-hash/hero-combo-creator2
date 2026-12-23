@@ -1,9 +1,9 @@
 // fr copy for the Eden Operations Lab, loaded on demand. Keys mirror en.js.
 export default Object.freeze({
   eyebrow: 'LABO DES OPÉRATIONS EDEN',
-  title: 'Planifiez la saison, pas seulement le prochain clic',
+  title: 'Labo des opérations',
   intro:
-    'Un espace de travail enregistré pour les routes de spécialité, les niveaux d’Honneur, les modes d’entraînement, les matériaux de construction, les Camps de coalition et l’affectation des objectifs.',
+    'Planifie spécialité, Honneur, bâtiments et sièges dans un seul espace enregistré.',
   advisory: 'Référence communautaire · vérifiez en jeu les valeurs sensibles à l’équilibrage',
   share: 'Copier le lien du plan',
   export: 'Exporter en JSON',
@@ -112,6 +112,11 @@ export default Object.freeze({
   how1: 'Choisis une tâche ou un planificateur.',
   how2: 'Les valeurs restent sur cet appareil.',
   how3: 'Partage un lien ou exporte CSV/PNG.',
+  viewLabel: 'Vue du labo des opérations',
+  viewChecklist: 'Liste de tâches',
+  viewPlanners: 'Planificateurs',
+  moreActions: 'Plus',
+  opsShown: '{shown} opérations sur {total}',
   boardTitle: 'Choisis une opération',
   searchLabel: 'Rechercher des opérations',
   filterStage: 'Phase de saison',

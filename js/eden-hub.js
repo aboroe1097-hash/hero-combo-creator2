@@ -6,8 +6,8 @@
 //   - map:      the existing Eden map planner
 //   - loyalty:  the Eden Loyalty calculator, fetched from tabs/loyalty.html
 //   - operations: specialty, Honor, building, tiling, and siege planners
-//   - playbook: the day-by-day Eden Playbook (first in the bar; the landing
-//               page while no season board is published)
+//   - home:     the first screen: season, Playbook progress, every tool
+//   - playbook: the day-by-day Eden Playbook
 //   - season:   the current Eden season board once an admin publishes its
 //               projection; until then a "season underway / coming soon" card
 //   - previous: previous-season rankings (eden-x1.html) in a lazy iframe
@@ -17,6 +17,9 @@
 // which stashes the intended sub-tab in document.body.dataset.edenHubSubtab.
 
 import '../css/eden-season-soon.css';
+import '../css/eden-hub-v18.css';
+import { renderEdenHome } from './eden-hub-home.js';
+import { edenHubText } from './i18n/eden-hub-copy.js';
 import { translations } from './translations.js';
 import { currentLanguage } from './state.js';
 import {
@@ -46,7 +49,11 @@ let seasonDiscoveryPromise = null;
 // the Playbook instead. Long enough for a normal round trip, short enough that
 // a dead backend is not a blank hub.
 const SEASON_LANDING_TIMEOUT_MS = 2500;
+// What the hub opens on when a link names no tool: 'home', or 'season' to go
+// straight to the season board once it is published (Home until then).
+const HUB_LANDING = 'home';
 const EDEN_HUB_SUBTABS = [
+  'home',
   'playbook',
   'map',
   'pathing',
@@ -57,6 +64,17 @@ const EDEN_HUB_SUBTABS = [
   'previous',
   'pdfs',
 ];
+
+// The groups in the bar beside Home. A group opens the tool last used in it.
+const EDEN_HUB_GROUPS = {
+  season: ['season', 'previous'],
+  plan: ['loyalty', 'operations'],
+  map: ['map', 'pathing'],
+  guides: ['playbook', 'bounty', 'pdfs'],
+};
+const lastToolByGroup = {};
+const groupOf = (name) =>
+  Object.keys(EDEN_HUB_GROUPS).find((group) => EDEN_HUB_GROUPS[group].includes(name)) || 'home';
 
 let booted = false;
 let loyaltyLoaded = false;
@@ -116,8 +134,19 @@ function localizeFragment(root) {
   });
 }
 
+// The bar and Home have their own small copy file, so they never wait for the
+// map's language pack.
+function localizeHubBar(root) {
+  root.querySelectorAll('[data-eden-hub-copy]').forEach((element) => {
+    element.textContent = edenHubText(element.dataset.edenHubCopy, currentLanguage);
+  });
+  root.querySelectorAll('[data-eden-hub-aria]').forEach((element) => {
+    element.setAttribute('aria-label', edenHubText(element.dataset.edenHubAria, currentLanguage));
+  });
+}
+
 function refreshMapViewport() {
-  // The canvas may have initialized behind the default Royal Bounty panel.
+  // The canvas may have initialized while another tool was open.
   // Wait for the browser to apply the newly visible Map panel before sizing it.
   requestAnimationFrame(() => {
     // Use the same module identity as the planner boot. A different query
@@ -130,33 +159,23 @@ function refreshMapViewport() {
   });
 }
 
-function revealSubtabButton(button) {
-  const bar = button.closest('.vts-eden-subtab-bar');
-  if (!bar || bar.scrollWidth <= bar.clientWidth) return;
-  const left = button.offsetLeft - (bar.clientWidth - button.offsetWidth) / 2;
-  bar.scrollTo({ left: Math.max(0, left), behavior: 'auto' });
-}
-
-// A season opens as a full-screen pane. When someone asks for it (a click or
-// a shared link), bring the pane to the top of the screen so the season fills
-// it instead of starting below the hub header.
-function bringPanelIntoView(panel) {
-  if (!panel?.scrollIntoView) return;
-  requestAnimationFrame(() => {
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
-    const top = panel.getBoundingClientRect().top + window.scrollY - 8;
-    window.scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' });
-  });
-}
-
 function activateSubTab(root, name) {
+  const group = groupOf(name);
+  if (group !== 'home') lastToolByGroup[group] = name;
+  root.dataset.edenTool = name;
+  root.querySelectorAll('[data-eden-group]').forEach((button) => {
+    const on = button.dataset.edenGroup === group;
+    button.classList.toggle('active', on);
+    if (on) button.setAttribute('aria-current', 'true');
+    else button.removeAttribute('aria-current');
+  });
+  root.querySelectorAll('[data-eden-group-tools]').forEach((row) => {
+    row.hidden = row.dataset.edenGroupTools !== group;
+  });
   root.querySelectorAll('[data-eden-subtab]').forEach((button) => {
     const active = button.dataset.edenSubtab === name;
     button.classList.toggle('active', active);
     button.setAttribute('aria-selected', String(active));
-    // On a phone the bar scrolls sideways; keep the open tab in view instead
-    // of leaving it off-screen to the right.
-    if (active) revealSubtabButton(button);
   });
   root.querySelectorAll('[data-eden-subtab-panel]').forEach((panel) => {
     const active = panel.dataset.edenSubtabPanel === name;
@@ -359,35 +378,20 @@ function loadSeason(panel, options = {}) {
 }
 
 function updateSeasonButtons(root) {
-  const t = catalogFor(currentLanguage);
   const current = root.querySelector('[data-eden-subtab="season"]');
   const previous = root.querySelector('[data-eden-subtab="previous"]');
-  const seasonPrefix = String(
-    t.edenHubCurrentSeason || t.subTabSeason || 'Current Season'
-  ).split(' · ')[0];
-  const previousPrefix = String(t.subTabPrevious || 'Previous Seasons').split(' · ')[0];
   if (current) {
     // Always reachable: before a board is published it opens the
     // "season underway / coming soon" card instead of doing nothing.
     current.hidden = false;
-    const label = currentPublicSeason?.label || upcomingSeason?.label || '';
-    current.textContent = label ? `${seasonPrefix} · ${label}` : seasonPrefix;
-    current.removeAttribute('data-eden-i18n');
-    if (currentPublicSeason) {
-      current.removeAttribute('data-subtool-badge');
-      current.removeAttribute('data-i18n-badge');
-    } else {
-      current.setAttribute('data-subtool-badge', t.badgeSoon || 'SOON');
-      current.setAttribute('data-i18n-badge', 'badgeSoon');
-    }
+    current.textContent =
+      currentPublicSeason?.label ||
+      upcomingSeason?.label ||
+      edenHubText('seasonBoard', currentLanguage);
   }
   if (previous) {
     previous.hidden = publicArchives.length === 0;
-    previous.textContent =
-      publicArchives.length === 1
-        ? `${previousPrefix} · ${publicArchives[0].label}`
-        : previousPrefix;
-    previous.removeAttribute('data-eden-i18n');
+    previous.textContent = edenHubText('pastSeasons', currentLanguage);
   }
 }
 
@@ -560,7 +564,7 @@ function subTabClickedThisSession() {
 }
 
 function rememberSubTabClick(name) {
-  const hash = `#edenHub?subtab=${name}`;
+  const hash = name === 'home' ? '#edenHub' : `#edenHub?subtab=${name}`;
   try {
     window.history.replaceState(
       { ...(window.history.state || {}), [SUBTAB_CLICK_STATE_KEY]: name },
@@ -589,13 +593,43 @@ export function bootEdenHub() {
   // shell-side pre-boot click catcher checks this marker so it never stashes
   // a stale intent after the hub has already consumed the boot intent.
   root.dataset.edenHubBooted = '1';
+  const homePanel = root.querySelector('[data-eden-subtab-panel="home"]');
+  // Home shows the season and the Playbook ticks, so it is drawn again each
+  // time it opens and when the season check answers.
+  function refreshHome() {
+    if (!homePanel || homePanel.hidden) return;
+    renderEdenHome(homePanel, {
+      language: currentLanguage,
+      siteText: seasonCopy,
+      current: currentPublicSeason,
+      upcoming: upcomingSeason,
+      checked: seasonDiscoveryDone,
+    });
+  }
+
+  // Phone: scrolling up brings the group row back above the tool row.
+  let lastY = window.scrollY;
+  window.addEventListener(
+    'scroll',
+    () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) < 6) return;
+      root.querySelector('.eh-nav')?.classList.toggle('is-up', y < lastY);
+      lastY = y;
+    },
+    { passive: true }
+  );
+  localizeHubBar(root);
   window.addEventListener('vts:language-change', () => {
+    localizeHubBar(root);
     updateSeasonButtons(root);
+    refreshHome();
     const seasonPanel = root.querySelector('[data-eden-subtab-panel="season"]');
     if (seasonPanel?.querySelector('[data-eden-season-soon]')) renderSeasonSoon(seasonPanel);
   });
 
   function loadPanelFor(name, panel, options = {}) {
+    if (name === 'home') refreshHome();
     if (name === 'loyalty') loadLoyalty(root, panel);
     if (name === 'pathing') loadPathing(panel);
     if (name === 'operations') loadOperations(panel);
@@ -614,24 +648,22 @@ export function bootEdenHub() {
     activateSubTab(root, name);
     const panel = root.querySelector(`[data-eden-subtab-panel="${name}"]`);
     if (panel) loadPanelFor(name, panel, { vote });
-    if (panel && options.scroll && (name === 'season' || name === 'previous')) {
-      bringPanelIntoView(panel);
+    // A tool opened from deep in another page starts at its own top, with the
+    // bar above it.
+    if (panel && options.scroll) {
+      const start = root.getBoundingClientRect().top + window.scrollY;
+      if (window.scrollY > start) window.scrollTo({ top: Math.max(0, start), behavior: 'auto' });
     }
     return true;
   }
 
-  // The season being played is the Eden Hub landing page once its board is
-  // published; until then the hub opens on the Playbook, the first sub-tab.
-  // An explicit sub-tab intent still wins outright.
-  //
-  // With no intent we open the Playbook immediately and upgrade to the season
-  // once the publication check confirms a board. The wait is bounded, and the
-  // upgrade is abandoned the moment anyone picks a sub-tab themselves, so the
-  // hub never yanks a panel away from someone who already clicked.
+  // Without a named tool the hub opens on HUB_LANDING. Home is drawn at once and
+  // again when the publication check answers. With 'season' the board replaces it
+  // after a bounded wait, unless someone picked a tool themselves first.
   const requested = readSubtabIntent();
   clearUnknownSubtabHash();
   // A sub-tab this session clicked is not a request for it: the click only
-  // owned the URL. The hub's default stays the current season, so a visit that
+  // owned the URL. The hub's default stays its landing page, so a visit that
   // follows a click still lands there — while a shared link, which carries no
   // history state, still opens exactly the sub-tab it names.
   const clicked = subTabClickedThisSession();
@@ -649,30 +681,29 @@ export function bootEdenHub() {
     void revealPublishedSeason(root);
   }
   if (useCurrentSeasonDefault) {
-    openIntent('playbook');
-    void Promise.race([
-      revealPublishedSeason(root),
-      new Promise((resolve) => setTimeout(() => resolve(false), SEASON_LANDING_TIMEOUT_MS)),
-    ]).then((available) => {
-      if (!available || userPickedSubtab) return;
-      openIntent('season');
-    });
+    openIntent('home');
+    void revealPublishedSeason(root).then(refreshHome);
+    if (HUB_LANDING === 'season') {
+      void Promise.race([
+        revealPublishedSeason(root),
+        new Promise((resolve) => setTimeout(() => resolve(false), SEASON_LANDING_TIMEOUT_MS)),
+      ]).then((available) => {
+        if (available && !userPickedSubtab) openIntent('season');
+      });
+    }
   }
 
   root.addEventListener('click', (event) => {
-    // Links on the "season underway" card switch sub-tabs in place.
-    const soonLink = event.target.closest('[data-eden-soon-open]');
-    if (soonLink) {
-      event.preventDefault();
-      userPickedSubtab = true;
-      rememberSubTabClick(soonLink.dataset.edenSoonOpen);
-      openIntent(soonLink.dataset.edenSoonOpen, { scroll: true });
-      return;
-    }
-    const button = event.target.closest('[data-eden-subtab]');
-    if (!button) return;
+    // Home's rows and the links on the "season underway" card switch tools in place.
+    const link = event.target.closest('[data-eden-open], [data-eden-soon-open]');
+    const group = event.target.closest('[data-eden-group]')?.dataset.edenGroup;
+    let name = event.target.closest('[data-eden-subtab]')?.dataset.edenSubtab;
+    if (link) name = link.dataset.edenOpen || link.dataset.edenSoonOpen;
+    else if (group === 'home') name = 'home';
+    else if (group) name = lastToolByGroup[group] || EDEN_HUB_GROUPS[group][0];
+    if (!name) return;
+    event.preventDefault();
     userPickedSubtab = true;
-    const name = button.dataset.edenSubtab;
     rememberSubTabClick(name);
     openIntent(name, { scroll: true });
   });
@@ -690,8 +721,8 @@ export function bootEdenHub() {
       }
       clearUnknownSubtabHash();
       const hash = window.location.hash.replace(/^#/, '').split('?')[0].toLowerCase();
-      // Both the canonical #edenHub and the original #edenMap land on the map.
-      if (hash === 'edenmap' || hash === 'edenhub') activateSubTab(root, 'map');
+      // Both the canonical #edenHub and the original #edenMap open the landing page.
+      if (hash === 'edenmap' || hash === 'edenhub') openIntent(HUB_LANDING, { scroll: true });
     }, 0);
   });
 

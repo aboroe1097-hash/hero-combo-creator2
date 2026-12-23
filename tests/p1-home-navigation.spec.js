@@ -201,6 +201,7 @@ test('skip link follows active, lazy, hash, and Back navigation while preserving
   // Eden Loyalty lives inside the VTS Eden Hub as a sub-tab.
   await page.locator('#tabEdenMap').click();
   await expect(page.locator('#edenMapSection')).toBeVisible();
+  await page.locator('[data-eden-group="plan"]').click();
   await page.locator('[data-eden-subtab="loyalty"]').click();
   await expect(page.locator('[data-eden-subtab-panel="loyalty"] .loyalty-root')).toBeVisible({
     timeout: 20000,
@@ -235,6 +236,7 @@ test('playbook Week 1 loyalty tool link switches the hub to the loyalty subtab',
 
   await page.locator('#tabEdenMap').click();
   await expect(page.locator('#edenMapSection')).toBeVisible();
+  await page.locator('[data-eden-group="guides"]').click();
   await page.locator('[data-eden-subtab="playbook"]').click();
   await expect(page.locator('[data-playbook-flow="timeline"]')).toBeVisible({ timeout: 20000 });
   await page.locator('[data-week="week-1"]').click();
@@ -311,4 +313,34 @@ test('rendered Home tab scroll paths use auto under reduced motion', async ({ pa
   await expect
     .poll(() => page.evaluate(() => window.__p1HomeScrollCalls.tabs.at(-1)?.behavior))
     .toBe('auto');
+});
+
+test('Eden Home opens every tool in place and old links keep their page', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openHome(page, '/#edenHub');
+  await expect(page.locator('#edenHomeRoot')).toBeVisible({ timeout: 20000 });
+  await page.locator('#edenHomeRoot [data-eden-open="operations"]').click();
+  await expect(page.locator('[data-eden-subtab="operations"]')).toHaveAttribute(
+    'aria-selected',
+    'true'
+  );
+  await expect(page.locator('[data-eden-group="plan"]')).toHaveAttribute('aria-current', 'true');
+  await expect(page).toHaveURL(/#edenHub\?subtab=operations$/);
+
+  // Royal Bounty used to run past the right edge of a phone.
+  await page.goto('/?old-link#bounty');
+  const bounty = page.locator('[data-eden-subtab-panel="bounty"]');
+  await expect(bounty.locator('.bounty-hero-card').first()).toBeVisible({ timeout: 20000 });
+  const pastTheEdge = await bounty.evaluate(
+    (panel) =>
+      [...panel.querySelectorAll('*')].filter((element) => {
+        const box = element.getBoundingClientRect();
+        return box.width > 0 && box.right > window.innerWidth + 1;
+      }).length
+  );
+  expect(pastTheEdge).toBe(0);
+
+  await page.locator('[data-eden-group="home"]').click();
+  await expect(page.locator('#edenHomeRoot')).toBeVisible();
+  await expect(page).toHaveURL(/#edenHub$/);
 });

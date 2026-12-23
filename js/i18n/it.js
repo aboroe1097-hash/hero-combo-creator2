@@ -1249,7 +1249,7 @@ const it = {
     'Recupero X12: questa fascia riunisce gli eroi da X9 a X12 in un’unica stagione. La progressione predefinita passa direttamente da X8 a X12 senza X10.',
   seasonSelectAll: 'Tutti',
   seasonSelectAllHint: 'Seleziona tutte le stagioni',
-  loyaltyTitle: 'Calcolatore potenziamento lealtà',
+  loyaltyTitle: 'Calcolatore lealtà',
   loyaltyDesc:
     'Calcola tempi di lavorazione, percentuali di veleno e percorsi di potenziamento ottimali.',
   campLevelsTitle: 'Livelli dei campi base della coalizione',
@@ -1274,7 +1274,7 @@ const it = {
   timePerPatch: 'Tempo per lotto',
   activePatches: 'Lotti attivi',
   activePatchesDesc: 'Laboratori attualmente in funzione',
-  calcUpgradesBtn: 'CALCOLA POTENZIAMENTI',
+  calcUpgradesBtn: 'Calcola potenziamenti',
   loyaltySummaryTitle: 'Riepilogo in tempo reale',
   loyaltySummaryCurrent: 'Lealtà attuale',
   loyaltyPresetsLabel: 'Preimpostazioni',
@@ -1316,7 +1316,7 @@ const it = {
   errAcLevels: 'Inserisci livelli AC validi (0-20).',
   errProcTime: 'Il tempo di lavorazione deve essere > 0.',
   errProcRate: 'La velocità di lavorazione è zero. Controlla i valori dei lotti.',
-  edenMapTitle: 'VTS Eden Hub',
+  edenMapTitle: 'Pianificatore mappa',
   edenMapDesc:
     'Mappa Wonder X1 con le coordinate delle strutture di gioco. Sposta, ingrandisci, traccia percorsi e attiva o disattiva i livelli — passa il mouse su un comando della barra per i dettagli.',
   edenMapConstructionTitle: 'Mappa Eden — In costruzione',
