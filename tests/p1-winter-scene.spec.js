@@ -60,6 +60,20 @@ for (const view of [
   });
 }
 
+test('the snowman shrinks when the switch leaves little room', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openOn(page, '2026-12-30T12:00:00', { width: 320, height: 640 });
+  await expect(page.locator('.winter-man')).toBeVisible({ timeout: 20000 });
+  // Longer labels and wider fonts than English at 390px happen on real phones.
+  await page.locator('#heroInfoToggleLabel').evaluate((label) => {
+    label.style.setProperty('min-width', `${label.parentElement.clientWidth - 60}px`, 'important');
+  });
+  await expect.poll(async () => (await box(page, '.winter-man')).width).toBeLessThan(50);
+  const drawing = await box(page, '.winter-man');
+  expect(drawing.width).toBeGreaterThan(30);
+  expect(drawing.right).toBeLessThanOrEqual((await box(page, '#heroInfoToggleLabel')).left);
+});
+
 test('the snowman is built while the page is watched, and taps go through', async ({ page }) => {
   await openOn(page, '2026-12-30T12:00:00');
   await expect(page.locator('.winter-scene')).toHaveClass(/is-live/, { timeout: 20000 });
