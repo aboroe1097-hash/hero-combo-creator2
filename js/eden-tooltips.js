@@ -60,7 +60,7 @@ function applyTipToEl(el) {
 }
 
 export function syncEdenControlTipText() {
-  const deck = document.querySelector('.eden-control-deck');
+  const deck = document.querySelector('[data-eden-tip-scope]');
   if (!deck) return;
   deck.querySelectorAll('[data-i18n-title], [title], [data-eden-jump]').forEach(applyTipToEl);
   if (activeEl) {
@@ -115,7 +115,7 @@ function hideTip() {
 }
 
 function onPointerOver(e) {
-  const deck = document.querySelector('.eden-control-deck');
+  const deck = document.querySelector('[data-eden-tip-scope]');
   if (!deck?.contains(e.target)) return;
   const src = getTipSource(e.target);
   if (!src || src === activeEl) return;
@@ -124,7 +124,7 @@ function onPointerOver(e) {
 }
 
 function onPointerOut(e) {
-  const deck = document.querySelector('.eden-control-deck');
+  const deck = document.querySelector('[data-eden-tip-scope]');
   if (!deck || !activeEl) return;
   const related = e.relatedTarget;
   if (related && (activeEl.contains(related) || getTipSource(related) === activeEl)) return;
@@ -141,7 +141,7 @@ function onScrollOrResize() {
 }
 
 export function initEdenControlTips() {
-  const deck = document.querySelector('.eden-control-deck');
+  const deck = document.querySelector('[data-eden-tip-scope]');
   if (!deck || deck.dataset.tipsReady === '1') return;
   deck.dataset.tipsReady = '1';
 

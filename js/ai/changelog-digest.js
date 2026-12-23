@@ -1,10 +1,21 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.16";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.17";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "17.0.17",
+    "date": "2026-12-24",
+    "highlights": [
+      "The Map Planner opens on the map. Its eight rows of buttons became one row of tools above the map, zoom buttons on it, and four side panels: Structures, Layers, Mission and Plan. On a phone the map is on the first screen, and the panels sit under it. Every tool, layer and plan o…",
+      "The step-by-step map guide starts folded under the map and opens from the Guide button.",
+      "Route Planner puts the stops first, then the routes, then the saved plans.",
+      "Playbook shows each day's tasks beside its pictures on a computer, and the guide types and days fit the screen on a phone.",
+      "The season board scrolls as one page: the site header moves away as you read, and its section buttons stay above the bottom bar on a phone."
+    ]
+  },
   {
     "version": "17.0.16",
     "date": "2026-12-24",
@@ -88,18 +99,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "Screenshot uploads: player names as the game shows them in the Eden X8 guild groups now match the sign-up spelling. General Zodius (small capitals), RaKı (dotless i), Hunter killer (Thai letters), Estim4to, BlackDrag0n09 and Surtiiiiii each count as one player, even when the oth…",
       "Mini Loony, Anne Banner, Roha Banner, FALLEN 2.0 and NallikaRava always stay separate from the main accounts they share letters with.",
       "Тихий^^ and Тихий58 stay separate until the owner says they are one account."
-    ]
-  },
-  {
-    "version": "17.0.7",
-    "date": "2026-12-20",
-    "highlights": [
-      "Phones: a new layout pass across the app. Desktop is unchanged.",
-      "Combo Generator results: each card shows the rank and score on one line, the three heroes share the full card width so the third portrait is no longer cut off, and full names fit under the portraits. The scrollbar that ran under the names and the empty space under closed counter…",
-      "Header: about a third shorter. The logo, name and version share one line with the game clock at its end, and every button sits on one row below. The clock now also shows on the narrowest phones, and the language button shows the full language name.",
-      "Hub sections (Heroes & Combos, Research & Towers): the section buttons size to their names, so Research & Towers needs two rows instead of three.",
-      "Bottom bar: labels are one size and fit on two lines at 360px; the dots sit on their icons.",
-      "More tools: every tool is the same tile, with readable labels and its NEW, BETA or HUB tag."
     ]
   }
 ].map((release) =>

@@ -1,6 +1,7 @@
 // Eden Map UI — minimap, keyboard shortcuts, quick-jump, mobile sidebar
 import { OVERVIEW_STRUCTURE_TYPES, getQuickJumpSectors } from './eden-map-data.js';
 import { getSectorTileIds } from './eden-map-assets.js?v=20260708_101500';
+import { openEdenMapPanel, setupEdenMapPanels } from './eden-map-panels.js';
 import { edenMapText, getEdenSectorDisplayLabel } from './i18n/eden-map/index.js';
 
 const MAJOR_TYPES = OVERVIEW_STRUCTURE_TYPES;
@@ -11,6 +12,7 @@ export function initEdenMapUI(api) {
   if (minimap) setupMinimap(minimap, api);
   const syncQuickJump = setupQuickJump(api);
   setupKeyboard(api, () => getQuickJumpSectors(6));
+  setupEdenMapPanels();
   setupMobileSidebar(api);
   return { syncQuickJump };
 }
@@ -198,6 +200,8 @@ function setupMobileSidebar(api) {
   });
 
   api.onSelectionChange((hasSelection) => {
+    // Tapping something on the map shows its details, whichever panel was open.
+    if (hasSelection) openEdenMapPanel('structures');
     if (window.matchMedia('(max-width: 767px)').matches) {
       sidebar.classList.toggle('eden-sidebar-open', hasSelection);
     }

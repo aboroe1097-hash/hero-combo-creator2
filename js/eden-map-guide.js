@@ -1,6 +1,7 @@
 // Eden Map interactive guide — data-driven walkthrough (update EDEN_GUIDE_VERSION when features change)
 import { translations } from './translations.js';
 import { resolveRuntimeLocale } from './locale-format.js';
+import { openEdenMapPanel } from './eden-map-panels.js';
 
 export const EDEN_GUIDE_VERSION = '2.7.0';
 
@@ -364,12 +365,14 @@ export function initEdenMapGuide(api) {
       }
     },
     'focus-coords': () => {
+      openEdenMapPanel('structures');
       document
         .getElementById('edenMapSidebar')
         ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       document.getElementById('edenCoordSearch')?.focus();
     },
     'enable-team-plan': () => {
+      openEdenMapPanel('structures');
       const panel = document.getElementById('edenTeamPanel');
       if (panel) panel.open = true;
       const cb = document.getElementById('edenTeamPlanEnabled');
@@ -394,9 +397,11 @@ export function initEdenMapGuide(api) {
 
   function highlightSelector(sel) {
     clearHighlights();
-    if (!sel) return;
+    // The guide starts closed under the map: until it is opened it must not move the page.
+    if (!sel || !document.getElementById('edenHelpPanel')?.open) return;
     const el = document.querySelector(sel);
     if (el) {
+      openEdenMapPanel(el.closest('[data-eden-side-panel]')?.dataset.edenSidePanel);
       el.classList.add('eden-guide-highlight');
       el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
     }
@@ -597,11 +602,6 @@ export function initEdenMapGuide(api) {
   window.addEventListener('edenLanguageUpdate', () => render());
 
   render();
-
-  if (!progress.completed.length) {
-    const panel = document.getElementById('edenHelpPanel');
-    if (panel) panel.open = true;
-  }
 
   return {
     open: () => {

@@ -438,7 +438,7 @@ export function initEdenMapPlanner() {
     document.querySelectorAll('[data-eden-tool]').forEach((b) => {
       const on = b.dataset.edenTool === tool;
       b.classList.toggle('active', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     const pathTools = document.getElementById('edenPathTools');
     const drawTools = document.getElementById('edenDrawTools');
