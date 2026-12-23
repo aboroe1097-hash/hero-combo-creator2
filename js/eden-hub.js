@@ -162,7 +162,6 @@ function refreshMapViewport() {
 function activateSubTab(root, name) {
   const group = groupOf(name);
   if (group !== 'home') lastToolByGroup[group] = name;
-  root.dataset.edenTool = name;
   root.querySelectorAll('[data-eden-group]').forEach((button) => {
     const on = button.dataset.edenGroup === group;
     button.classList.toggle('active', on);
