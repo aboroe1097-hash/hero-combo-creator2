@@ -323,7 +323,9 @@ const LIMITS = {
   // rules measure 1766.6 KiB. Retain ~3.4 KiB.
   // 17.0.12: css/eden-operations.css is built and published for the first time
   // (Operations Lab was unstyled without it): 1790.8 KiB. Retain ~4 KiB.
-  totalCssBytes: 1822 * 1024,
+  // 17.0.17: the Map Planner, routes, Playbook and season styles of the hub, less the map's
+  // retired button rows. Retain ~4 KiB.
+  totalCssBytes: 1834 * 1024,
   // The 16.0.0 token-authority commit retires 39 per-rule light overrides and
   // consolidates the dashboard/Eden token blocks; total CSS measures 1429.6
   // KiB locally. Admin and Eden routes each shed roughly 0.3-0.5 kB while the
@@ -455,7 +457,8 @@ const LIMITS = {
   // 17.0.13: the assistant's lazy look-up and knowledge chunks measured 34551.5 KiB in
   // CI on 17.0.11; the Operations Lab stylesheet adds about 28 KiB to that.
   // 17.0.15: the winter scene measures 34594.7 KiB in CI. Retain ~4 KiB.
-  totalDeployBytes: 34725 * 1024,
+  // 17.0.17: the second part of the Eden Hub. Retain ~4 KiB.
+  totalDeployBytes: 34740 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.

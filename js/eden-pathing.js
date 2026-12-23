@@ -730,7 +730,7 @@ function renderSteps() {
     handleSummary.textContent =
       items.length >= 2
         ? `${routeName(route, plan().active)} · ${copy('pathingTotalTiles', { tiles: num(state.tiles) })} · ${copy('pathingPathers', { count: num(state.pathers), each: num(state.tilesPerPather) })}`
-        : routeName(route, plan().active);
+        : modeHint();
   }
 }
 
@@ -826,7 +826,7 @@ function renderShell() {
         </div>
         <div class="eden-path-actions">
           <button type="button" class="eden-path-btn" data-act="share">${escapeHtml(copy('pathingShare'))}</button>
-          <button type="button" class="eden-path-btn is-primary" data-act="export">${escapeHtml(copy('pathingExport'))}</button>
+          <button type="button" class="eden-path-btn" data-act="export">${escapeHtml(copy('pathingExport'))}</button>
         </div>
       </header>
       <div class="eden-path-share" data-path-share hidden>
@@ -1024,6 +1024,8 @@ function onChange(event) {
     mode = event.target.value;
     const hint = root.querySelector('[data-path-hint]');
     if (hint) hint.textContent = modeHint();
+    const summary = root.querySelector('[data-path-sheet-summary]');
+    if (summary && activeRoute().stops.length < 2) summary.textContent = modeHint();
     return;
   }
   if (event.target.name === 'edenPathColor') {

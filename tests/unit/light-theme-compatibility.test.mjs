@@ -194,7 +194,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 1770 since 17.0.11: the Eden signup page and admin card styles measure 1766.6 KiB.
   // 1795 since 17.0.12: the Operations Lab stylesheet ships at last; 1790.8 KiB.
   // 1822 since 17.0.16: the Eden Hub's one stylesheet measures 1817.2 KiB.
-  assert.match(sizeCheck, /totalCssBytes: 1822 \* 1024/);
+  // 1834 since 17.0.17: the second part of the Eden Hub, less the map's retired button rows.
+  assert.match(sizeCheck, /totalCssBytes: 1834 \* 1024/);
   // 33480 since 16.6.20: PDFs embed pinned fonts and measure the same everywhere.
   // 33990 since 16.7.10: the Panelo look and Appearance panel measure 33,982.0 KiB.
   // 34152 since 16.7.11: the Eden Season Strategy release measures 34,147.9 KiB.
@@ -210,7 +211,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 34496 since 17.0.12: the Operations Lab stylesheet adds about 28 KiB.
   // 34599 since 17.0.15: the winter scene measures 34594.7 KiB.
   // 34725 since 17.0.16: the Eden Hub revamp and its Home picture measure 34719.7 KiB.
-  assert.match(sizeCheck, /totalDeployBytes: 34725 \* 1024/);
+  // 34740 since 17.0.17: the second part of the Eden Hub.
+  assert.match(sizeCheck, /totalDeployBytes: 34740 \* 1024/);
   // 736 since the 2027 signup revival: sharing js/all-star-boh-model.js between
   // the member route, the admin dashboard and the AI public-data adapter emits
   // two chunks no single route owned before (measured 733 files, three spare).

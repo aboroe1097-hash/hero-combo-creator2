@@ -328,6 +328,13 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
   #edenMapRoot .eden-struct-row .eden-struct-info strong { color: var(--eh-ink) !important; font-size: 13px !important; }
   #edenMapRoot .eden-struct-row { min-height: 48px !important; border: 0 !important; border-bottom: 1px solid var(--eh-line) !important; border-radius: 0 !important; background: none !important; }
 
+  #edenMapRoot :is(.eden-hint, .eden-selected-meta, .eden-struct-info small, .eden-struct-info span) { font-size: 13px !important; font-style: normal !important; color: var(--eh-ink-2) !important; opacity: 1 !important; }
+  #edenMapRoot .eden-hint { padding: 0 !important; border: 0 !important; background: none !important; font-size: 14px !important; }
+  #edenMapRoot :is(.eden-struct-list, .eden-search-wrap input, .eden-selected-panel) { font-family: var(--ff-font-ui) !important; }
+  #edenMapRoot .eden-guild-label { display: grid !important; gap: 6px !important; margin: 12px 0 0 !important; font: 600 13px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink-2) !important; }
+  #edenMapRoot .eden-layer-scroll { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  #edenMapRoot .eden-layer-scroll > button { padding-inline: 4px !important; overflow-wrap: anywhere !important; }
+
   /* Guide */
   #edenMapRoot .eden-help-panel { margin: 14px 0 0 !important; padding: 0 16px !important; border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r) !important; background: var(--eh-card) !important; }
   #edenMapRoot .eden-help-panel[open] { padding-bottom: 16px !important; }
@@ -436,5 +443,16 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
 
 /* The sheet with a structure's details covers the page behind it. */
 @media (max-width: 767px) {
+  @layer panelo {
+    #edenMapRoot .eden-sidebar.eden-sidebar-open { max-height: 58dvh !important; overflow: hidden auto !important; padding: 16px !important; }
+    #edenMapRoot .eden-sidebar.eden-sidebar-open > :is(.eden-filter-row, .eden-sidebar-list-section, .eden-coord-search, .eden-team-panel, .eden-stats) { display: none !important; }
+    #edenMapRoot .eden-sidebar.eden-sidebar-open .eden-selected-panel { padding-inline-end: 52px !important; overflow: visible !important; }
+    #edenMapRoot .eden-sidebar.eden-sidebar-open .eden-sidebar-close { position: absolute !important; left: auto !important; right: 12px !important; }
+    [dir='rtl'] #edenMapRoot .eden-sidebar.eden-sidebar-open .eden-sidebar-close { left: 12px !important; right: auto !important; }
+    /* One row that slides, so the map stays on screen while a path is drawn. */
+    #edenMapRoot .eden-path-tools.eden-path-tools--visible { flex-wrap: nowrap !important; overflow-x: auto !important; scrollbar-width: none !important; }
+    #edenMapRoot .eden-path-tools > * { flex: none !important; }
+    #edenMapRoot .eden-path-tools > :is(select, input) { flex: none !important; width: 120px !important; }
+  }
   body:has(#edenMapSidebar.eden-sidebar-open) :is(.site-footer, #aiDrawerLauncherShell) { visibility: hidden; }
 }

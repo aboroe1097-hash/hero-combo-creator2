@@ -1067,20 +1067,9 @@ select {
 .eden-map-root:fullscreen #edenMapCanvas {
   min-height: 0 !important;
 }
-
-/* All toolbars — horizontal scroll, no wrap */
-.eden-control-deck {
-  gap: 5px !important;
-}
-.eden-deck-row,
 .eden-toolbar-primary,
 .eden-toolbar-tools,
-.eden-toolbar-modes,
-.eden-deck-nav,
-.eden-deck-tools,
-.eden-deck-meta,
 .eden-layer-bar,
-.eden-quick-jump,
 .eden-layer-scroll,
 .eden-quick-scroll {
   padding: 6px 8px !important;
@@ -1089,23 +1078,12 @@ select {
   overflow-x: auto !important;
   scrollbar-width: none;
 }
-.eden-deck-row::-webkit-scrollbar,
 .eden-toolbar-primary::-webkit-scrollbar,
 .eden-toolbar-tools::-webkit-scrollbar,
-.eden-toolbar-modes::-webkit-scrollbar,
-.eden-deck-nav::-webkit-scrollbar,
-.eden-deck-tools::-webkit-scrollbar,
-.eden-deck-meta::-webkit-scrollbar,
 .eden-layer-bar::-webkit-scrollbar,
-.eden-quick-jump::-webkit-scrollbar,
 .eden-layer-scroll::-webkit-scrollbar,
 .eden-quick-scroll::-webkit-scrollbar {
   display: none;
-}
-
-.eden-deck-label {
-  min-width: 34px !important;
-  font-size: 0.5rem !important;
 }
 .eden-toolbar-spacer {
   display: none !important;
@@ -1158,12 +1136,6 @@ select {
 }
 .eden-ref-opacity input[type='range'] {
   width: 60px !important;
-}
-
-/* Plans panel */
-.eden-plans-panel summary {
-  padding: 8px 10px !important;
-  font-size: 0.6rem !important;
 }
 .eden-plans-body {
   padding: 7px 9px 9px !important;
@@ -1282,10 +1254,6 @@ select {
   font-size: 0.58rem !important;
   padding: 6px 9px !important;
   min-height: 30px;
-}
-.eden-quick-divider {
-  height: 20px !important;
-  margin: 0 3px !important;
 }
 
 /* Filter / search */
@@ -2199,80 +2167,6 @@ button:not([disabled]):active,
   text-align: center;
 }
 
-.eden-deck-nav {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-  gap: 6px !important;
-  align-items: stretch !important;
-  overflow-x: visible !important;
-}
-
-.eden-deck-nav .eden-deck-label {
-  display: none !important;
-}
-
-.eden-deck-nav .eden-deck-cluster {
-  min-width: 0 !important;
-  width: auto !important;
-}
-
-.eden-deck-nav select,
-.eden-deck-nav .eden-dataset-select,
-.eden-deck-nav .eden-sector-select,
-.eden-deck-nav .eden-tool-btn {
-  width: 100% !important;
-  height: 36px !important;
-  min-width: 0 !important;
-  max-width: none !important;
-}
-
-.eden-deck-nav > .eden-deck-cluster:not(.eden-zoom-cluster):not(.eden-deck-cluster-end) {
-  grid-column: 1 / -1;
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 6px;
-  align-items: stretch;
-}
-
-.eden-deck-nav .eden-dataset-label {
-  display: block !important;
-  min-width: 0 !important;
-}
-
-.eden-deck-nav .eden-dataset-label > span {
-  display: none !important;
-}
-
-.eden-deck-nav .eden-zoom-cluster {
-  grid-column: 1;
-  display: grid !important;
-  grid-template-columns: 44px minmax(48px, 1fr) 44px;
-  justify-items: center;
-  width: 100% !important;
-}
-
-.eden-deck-nav .eden-deck-cluster-end {
-  grid-column: 2;
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-  margin-left: 0 !important;
-}
-
-.eden-deck-nav .eden-deck-cluster-end .eden-tool-btn {
-  padding-inline: 5px !important;
-}
-
-@media (min-width: 641px) and (max-width: 768px) {
-  .eden-deck-nav > .eden-deck-cluster:not(.eden-zoom-cluster):not(.eden-deck-cluster-end) {
-    grid-column: auto;
-  }
-
-  .eden-deck-nav .eden-deck-cluster-end {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 768px) {
   .eden-map-header {
     padding: 10px !important;
@@ -2287,49 +2181,6 @@ button:not([disabled]):active,
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-  }
-
-  .eden-control-deck {
-    gap: 6px !important;
-  }
-
-  .eden-deck-nav .eden-deck-cluster-end {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    scrollbar-width: none;
-  }
-
-  .eden-deck-nav .eden-deck-cluster-end::-webkit-scrollbar {
-    display: none;
-  }
-
-  .eden-deck-nav .eden-deck-cluster-end .eden-tool-btn {
-    flex: 0 0 auto !important;
-    width: auto !important;
-    min-width: 42px !important;
-  }
-
-  .eden-mission-panel {
-    display: flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    padding: 6px 8px !important;
-    overflow-x: auto !important;
-    scrollbar-width: none;
-  }
-
-  .eden-mission-panel::-webkit-scrollbar {
-    display: none;
-  }
-
-  .eden-mission-head {
-    flex: 0 0 auto !important;
-    min-width: 44px !important;
-  }
-
-  .eden-mission-title {
-    display: none !important;
   }
 
   .eden-mission-preview {
@@ -2381,21 +2232,6 @@ button:not([disabled]):active,
     flex: 0 0 auto !important;
   }
 
-  .eden-deck-meta {
-    align-items: center !important;
-    min-height: 46px !important;
-  }
-
-  .eden-deck-meta .eden-mode-label,
-  .eden-deck-meta .eden-game-clock,
-  .eden-deck-meta .eden-deck-cluster {
-    flex: 0 0 auto !important;
-  }
-
-  .eden-deck-meta .eden-march-label input[type='range'] {
-    width: 76px !important;
-  }
-
   .eden-layer-scroll,
   .eden-quick-scroll {
     flex-wrap: nowrap !important;
@@ -2428,15 +2264,6 @@ button:not([disabled]):active,
     height: 72px !important;
   }
 
-  .eden-deck-nav {
-    gap: 5px !important;
-  }
-
-  .eden-deck-nav .eden-zoom-cluster {
-    grid-template-columns: 34px minmax(42px, 1fr) 34px;
-  }
-
-  .eden-deck-nav .eden-tool-btn,
   .eden-mission-select,
   .eden-mission-input,
   .eden-mission-team-btn,
@@ -2637,12 +2464,9 @@ body.admin-standalone-page #ocrDashboardRoot .dash-container {
 .research-deck-row,
 .research-season-bar,
 .research-page-tabs,
-.eden-deck-row,
 .eden-toolbar-primary,
 .eden-toolbar-tools,
-.eden-toolbar-modes,
 .eden-layer-bar,
-.eden-quick-jump,
 .eden-layer-scroll,
 .eden-quick-scroll {
   scrollbar-width: thin !important;
@@ -2655,12 +2479,9 @@ body.admin-standalone-page #ocrDashboardRoot .dash-container {
 .research-deck-row::-webkit-scrollbar,
 .research-season-bar::-webkit-scrollbar,
 .research-page-tabs::-webkit-scrollbar,
-.eden-deck-row::-webkit-scrollbar,
 .eden-toolbar-primary::-webkit-scrollbar,
 .eden-toolbar-tools::-webkit-scrollbar,
-.eden-toolbar-modes::-webkit-scrollbar,
 .eden-layer-bar::-webkit-scrollbar,
-.eden-quick-jump::-webkit-scrollbar,
 .eden-layer-scroll::-webkit-scrollbar,
 .eden-quick-scroll::-webkit-scrollbar {
   display: block !important;
