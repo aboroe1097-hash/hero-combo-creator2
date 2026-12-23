@@ -30,7 +30,7 @@ import { formatLocaleNumber } from './locale-format.js';
 import { swapPanel } from './fx/view-swap.js';
 import { celebrate } from './fx/success-feedback.js';
 import { initHubMotion } from './fx/hub-motion.js';
-import { isWinterSeason } from './fx/winter-season.js';
+import { WINTER_END, isWinterSeason } from './fx/winter-season.js';
 
 // 17.0.4 interface polish (spring presses, gliding tab underline). It loads
 // when the browser is idle after boot; until then, or if it cannot load, the
@@ -48,7 +48,7 @@ function scheduleInterfacePolish() {
   // 17.0.15 winter snow and snowman, only on the dates in winter-season.js.
   const loadWinter = () =>
     import('./fx/winter-scene.js').then(
-      (module) => module.mountWinterScene(),
+      (module) => module.mountWinterScene(WINTER_END),
       () => {}
     );
   if (typeof window.requestIdleCallback === 'function') {

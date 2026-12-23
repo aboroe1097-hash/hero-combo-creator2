@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test.setTimeout(120000);
 
 const bar = '#heroesCombosSection .vts-hub-subtabs';
-const box = (page, selector) => page.locator(selector).evaluate((element) => {
+const box = (page, selector) => page.locator(selector).first().evaluate((element) => {
   const { left, top, right, bottom, width, height } = element.getBoundingClientRect();
   return { left, top, right, bottom, width, height };
 });
@@ -16,7 +16,7 @@ async function openOn(page, day, { width = 390, height = 844, lang = 'en' } = {}
     localStorage.setItem('vts_hero_lang', locale);
   }, lang);
   await page.setViewportSize({ width, height });
-  await page.goto('/index.html#heroesCombos?subtab=generator', { waitUntil: 'domcontentloaded' });
+  await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.generator-card').first()).toBeVisible({ timeout: 30000 });
 }
 
@@ -36,16 +36,14 @@ for (const view of [
     await expect(scene).not.toHaveClass(/is-live/);
 
     const man = page.locator('.winter-man');
-    if (view.width >= 390) {
-      await expect(man).toBeVisible();
-      const [drawing, label, header] = await Promise.all([
-        box(page, '.winter-man'),
-        box(page, '#heroInfoToggleLabel'),
-        box(page, '.command-header'),
-      ]);
-      expect(drawing.right <= label.left || drawing.left >= label.right).toBe(true);
-      expect(drawing.top).toBeGreaterThanOrEqual(header.bottom - 1);
-    }
+    await expect(man).toBeVisible();
+    const [drawing, label, header] = await Promise.all([
+      box(page, '.winter-man'),
+      box(page, '#heroInfoToggleLabel'),
+      box(page, '.command-header'),
+    ]);
+    expect(drawing.right <= label.left || drawing.left >= label.right).toBe(true);
+    expect(drawing.top).toBeGreaterThanOrEqual(header.bottom - 1);
     // Snow lies above the tab labels and below the switch.
     const front = await box(page, '.winter-bank--front path');
     const tab = await box(page, `${bar} .vts-hub-subtab`);

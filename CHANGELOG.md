@@ -5,7 +5,7 @@ This is the release history, newest first. Entries describe their release-time b
 ## 17.0.15 - 2026-12-23
 
 - Winter on the Heroes & Combos page: snow gathers along the tab bar and a small snowman with a crown, a scarf and a shield is built in the empty strip above it, over about half a minute. It covers no button or text, moves nothing on the page and takes no taps. It runs until January 6, 2027 and then disappears by itself, without a new release.
-- Players who ask their device for reduced motion or data saving see the finished snowman standing still. On a very narrow phone only the snow shows.
+- Players who ask their device for reduced motion or data saving see the finished snowman standing still.
 
 ## 17.0.14 - 2026-12-22
 
