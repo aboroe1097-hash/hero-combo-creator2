@@ -1,0 +1,596 @@
+
+> hero-combo-creator@17.0.15 build
+> npm run data:check && npm run build:eden && npm run codex:build && node scripts/build-changelog-digest.mjs && node scripts/update-build-metadata.mjs && vite build && node scripts/pdf/build.mjs && node scripts/post-build.mjs && node scripts/minify-built-css.mjs
+
+
+> hero-combo-creator@17.0.15 data:check
+> node scripts/check-tech-db.mjs && node scripts/specialization/build-sheet-evidence.mjs --check
+
+Tech database warning: 88 S0 multi-level nodes are missing quantitative buff values.
+Add buffStats metadata to js/tech-db.js for exact S0 node values, or run with --strict-buffs to fail this check.
+- Basic Combat.For the People: "Resources From Defeating Marauders" (5 levels)
+- Basic Combat.Novice Rebel Slayer: "Might vs Lvl 1-5 Marauders" (5 levels)
+- Basic Combat.Novice Empire Defender: "Resistance vs Lvl 1-5 Marauders" (5 levels)
+- Basic Combat.Hero Training: "Hero EXP From Marauders" (5 levels)
+- Basic Combat.Intermediate Rebel Slayer: "Might vs Lvl 6-10 Marauders" (5 levels)
+- Basic Combat.Intermediate Empire Defender: "Resistance vs Lvl 6-10 Marauders" (5 levels)
+- Basic Combat.Battlefield First Aid: "Reduce Wounded Ratio vs Marauders" (5 levels)
+- Basic Combat.Advance Rebel Slayer: "Might vs Lvl 11-15 Marauders" (5 levels)
+- Basic Combat.Advance Empire Defender: "Resistance vs Lvl 11-15 Marauders" (5 levels)
+- Accessory Production.Basic Refining: "Increase Production Speed" (10 levels)
+- Accessory Production.Basic Processing: "Increase Material Crafting Speed" (10 levels)
+- Accessory Production.Basic Refining: "Increase Production Speed" (20 levels)
+- ...and 76 more
+Tech database check passed: 31 tech trees, 16 exact-source layouts, 322 exact node-art mappings, and 73 declared node-art gaps.
+snapshot: 30 tabs, 120 sections, 2745 rows
+node-id resolution: 2205 mapped, 540 unmapped
+  unmapped rows (expected: per-troop passive skills and towers IX–X):
+    Archer Training IX s1: 14
+    Archer Training IX s2: 18
+    Archer Training IX s3: 25
+    Archer Training IX s4: 22
+    Cavalry Training IX s1: 14
+    Cavalry Training IX s2: 18
+    Cavalry Training IX s3: 25
+    Cavalry Training IX s4: 22
+    …and 16 more sections
+badge-cost drift: 0 of 32 researches
+module matches the snapshot
+
+> hero-combo-creator@17.0.15 build:eden
+> python scripts/eden/build-eden-datasets.py && python scripts/eden/check_dup_ids.py
+
+Wrote /__w/hero-combo-creator2/hero-combo-creator2/js/eden-datasets.payload.json (57036 b64 chars) — season5=622, wonders_x12=585, season3=522
+season5: OK (622 structures, all IDs unique)
+wonders_x12: OK (585 structures, all IDs unique)
+season3: OK (522 structures, all IDs unique)
+
+> hero-combo-creator@17.0.15 codex:build
+> node scripts/codex/build-codex-payload.mjs
+
+[build-codex-payload] wrote /__w/hero-combo-creator2/hero-combo-creator2/js/codex-payload.json (750365 raw / 37236 gzip bytes) - heroes-codex=77, hero-versions=1, name-aliases=26, class-cards=2, lofty-costs=0, lofty-specialty=3, research-costs=1036, building-costs=0, economy-honor-buildings=0, economy-gift-levels=0, economy-war-medals=2, duel-matrix=0, combo-snapshots=0 - quarantine 0
+build-changelog-digest: wrote 10 releases (latest 17.0.15).
+Updated build metadata 20261223_104816; service worker precaches 77 URLs.
+[36mvite v8.3.5 [32mbuilding client environment for production...[36m[39m
+[33m`output.codeSplitting.groups[0].name` is a function. Set `output.codeSplitting.groups[0].debugName` so the bundler timing report can identify this group.[39m
+transforming...
+<script src="js/maintenance-config.js?v=20261223_104816"> in "/index.html" can't be bundled without type="module" attribute
+<script src="js/theme-prepaint.js?v=20261223_104816"> in "/index.html" can't be bundled without type="module" attribute
+<script src="js/ui-appearance.js?v=20261223_104816"> in "/index.html" can't be bundled without type="module" attribute
+<script src="js/admin-auth-config.js?v=20261223_104816"> in "/index.html" can't be bundled without type="module" attribute
+<script src="js/loader-v14.js?v=20261223_104816"> in "/index.html" can't be bundled without type="module" attribute
+<script src="js/index-page-enhancements.js?v=20261223_104816"> in "/index.html" can't be bundled without type="module" attribute
+<script src="js/shell-v14.js?v=20261223_104816"> in "/index.html" can't be bundled without type="module" attribute
+<script src="js/theme-prepaint.js"> in "/profile.html" can't be bundled without type="module" attribute
+<script src="js/ui-appearance.js"> in "/profile.html" can't be bundled without type="module" attribute
+<script src="js/theme-prepaint.js"> in "/maintenance.html" can't be bundled without type="module" attribute
+<script src="js/i18n/standalone-copy.js"> in "/maintenance.html" can't be bundled without type="module" attribute
+<script src="js/maintenance-config.js?v=20261223_104816"> in "/admin.html" can't be bundled without type="module" attribute
+<script src="js/theme-prepaint.js?v=20261223_104816"> in "/admin.html" can't be bundled without type="module" attribute
+<script src="js/ui-appearance.js?v=20261223_104816"> in "/admin.html" can't be bundled without type="module" attribute
+<script src="js/panelo-admin-layout.js?v=20261223_104816"> in "/admin.html" can't be bundled without type="module" attribute
+<script src="js/admin-auth-config.js?v=20261223_104816"> in "/admin.html" can't be bundled without type="module" attribute
+<script src="js/loader-v14.js?v=20261223_104816"> in "/admin.html" can't be bundled without type="module" attribute
+<script src="js/standalone-language-v14.js?v=20261223_104816"> in "/admin.html" can't be bundled without type="module" attribute
+<script src="js/ui-appearance.js?v=20261223_104816"> in "/vtsscore.html" can't be bundled without type="module" attribute
+<script src="js/theme-prepaint.js?v=20261223_104816"> in "/vtsscore.html" can't be bundled without type="module" attribute
+<script src="js/ui-appearance.js?v=20261223_104816"> in "/eden-signup.html" can't be bundled without type="module" attribute
+<script src="js/theme-prepaint.js?v=20261223_104816"> in "/eden-signup.html" can't be bundled without type="module" attribute
+<script src="js/maintenance-config.js?v=20261223_104816"> in "/eden-x1.html" can't be bundled without type="module" attribute
+<script src="js/theme-prepaint.js?v=20261223_104816"> in "/eden-x1.html" can't be bundled without type="module" attribute
+<script src="js/ui-appearance.js?v=20261223_104816"> in "/eden-x1.html" can't be bundled without type="module" attribute
+<script src="js/loader-v14.js?v=20261223_104816"> in "/eden-x1.html" can't be bundled without type="module" attribute
+<script src="js/standalone-language-v14.js?v=20261223_104816"> in "/eden-x1.html" can't be bundled without type="module" attribute
+<script src="js/maintenance-config.js?v=20261223_104816"> in "/eden-x2.html" can't be bundled without type="module" attribute
+<script src="js/theme-prepaint.js?v=20261223_104816"> in "/eden-x2.html" can't be bundled without type="module" attribute
+<script src="js/ui-appearance.js?v=20261223_104816"> in "/eden-x2.html" can't be bundled without type="module" attribute
+<script src="js/loader-v14.js?v=20261223_104816"> in "/eden-x2.html" can't be bundled without type="module" attribute
+<script src="js/standalone-language-v14.js?v=20261223_104816"> in "/eden-x2.html" can't be bundled without type="module" attribute
+<script src="js/maintenance-config.js?v=20261223_104816"> in "/arcade.html" can't be bundled without type="module" attribute
+<script src="js/theme-prepaint.js?v=20261223_104816"> in "/arcade.html" can't be bundled without type="module" attribute
+<script src="js/ui-appearance.js?v=20261223_104816"> in "/arcade.html" can't be bundled without type="module" attribute
+<script src="js/loader-v14.js?v=20261223_104816"> in "/arcade.html" can't be bundled without type="module" attribute
+<script src="js/standalone-language-v14.js?v=20261223_104816"> in "/arcade.html" can't be bundled without type="module" attribute
+<script src="js/maintenance-config.js?v=20261223_104816"> in "/specialization-towers.html" can't be bundled without type="module" attribute
+<script src="js/theme-prepaint.js?v=20261223_104816"> in "/specialization-towers.html" can't be bundled without type="module" attribute
+<script src="js/ui-appearance.js?v=20261223_104816"> in "/specialization-towers.html" can't be bundled without type="module" attribute
+<script src="js/maintenance-config.js?v=20261223_104816"> in "/battle-simulator.html" can't be bundled without type="module" attribute
+<script src="js/theme-prepaint.js?v=20261223_104816"> in "/battle-simulator.html" can't be bundled without type="module" attribute
+<script src="js/ui-appearance.js?v=20261223_104816"> in "/battle-simulator.html" can't be bundled without type="module" attribute
+<script src="js/maintenance-config.js?v=20261223_104816"> in "/eden-siege.html" can't be bundled without type="module" attribute
+<script src="js/theme-prepaint.js?v=20261223_104816"> in "/eden-siege.html" can't be bundled without type="module" attribute
+<script src="js/ui-appearance.js?v=20261223_104816"> in "/eden-siege.html" can't be bundled without type="module" attribute
+<script src="js/maintenance-config.js?v=20261223_104816"> in "/downloads.html" can't be bundled without type="module" attribute
+<script src="js/theme-prepaint.js?v=20261223_104816"> in "/downloads.html" can't be bundled without type="module" attribute
+<script src="js/ui-appearance.js?v=20261223_104816"> in "/downloads.html" can't be bundled without type="module" attribute
+
+ai-launcher-critical.css?v=20261223_104816 doesn't exist at build time, it will remain unchanged to be resolved at runtime
+✓ 962 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/site-7u6e4L_z.webmanifest                             0.61 kB
+dist/assets/logo-40-rQOdEY_o.webp                                 0.73 kB
+dist/vtsscore/index.html                                          0.97 kB │ gzip:   0.52 kB
+dist/vote/index.html                                              1.46 kB │ gzip:   0.63 kB
+dist/eden/index.html                                              1.46 kB │ gzip:   0.62 kB
+dist/battle-simulator.html                                        2.52 kB │ gzip:   0.99 kB
+dist/specialization-towers.html                                   2.71 kB │ gzip:   1.06 kB
+dist/assets/logo-120-sWnkTsrv.webp                                4.32 kB
+dist/assets/velo-helmet-160-Dzg6mEkm.webp                         4.51 kB
+dist/downloads.html                                               5.63 kB │ gzip:   2.07 kB
+dist/assets/legion-master-DRS04EiG.webp                           6.06 kB
+dist/assets/barrister-DD4eMHxI.webp                               6.45 kB
+dist/assets/minister-of-construction-BuUI3bIV.webp                6.63 kB
+dist/assets/minister-of-science-oJTOzwHL.webp                     6.80 kB
+dist/assets/velo-body-160-DkQqj7jl.webp                           7.27 kB
+dist/assets/finance-minister-EENRLyTX.webp                        7.43 kB
+dist/assets/queen-DcaRV06U.webp                                   7.50 kB
+dist/assets/royal-guard-DMy-eHQQ.webp                             7.52 kB
+dist/assets/emperor-C7EhRWPs.webp                                 7.90 kB
+dist/assets/prime-minister-D2naeUWj.webp                          8.03 kB
+dist/eden-siege.html                                              8.18 kB │ gzip:   3.27 kB
+dist/maintenance.html                                             8.21 kB │ gzip:   2.81 kB
+dist/eden-signup.html                                            10.04 kB │ gzip:   2.63 kB
+dist/admin.html                                                  16.39 kB │ gzip:   5.10 kB
+dist/profile.html                                                20.77 kB │ gzip:   4.72 kB
+dist/assets/downloads-copy-locales-Bmn4P6wT.json                 24.30 kB │ gzip:   9.08 kB
+dist/arcade.html                                                 27.49 kB │ gzip:   7.84 kB
+dist/vtsscore.html                                               29.22 kB │ gzip:   5.95 kB
+dist/assets/building-upgrades-copy-locales-ByxHkzLe.json         42.76 kB │ gzip:  11.96 kB
+dist/assets/velo-helmet-C1cMKECj.webp                            45.39 kB
+dist/eden-x1.html                                                45.40 kB │ gzip:  11.04 kB
+dist/eden-x2.html                                                51.68 kB │ gzip:  12.45 kB
+dist/assets/apple-touch-icon-180-TiH9bkjL.png                    57.72 kB
+dist/assets/velo-body-DRroUnMv.webp                              62.40 kB
+dist/assets/advance-equipment-source-Ch2k0rIb.jpg                74.96 kB
+dist/index.html                                                  89.02 kB │ gzip:  16.47 kB
+dist/assets/copy-locales-Dm_5_wkl.json                          123.60 kB │ gzip:  36.36 kB
+dist/assets/logo-DcPpDRl1.png                                   131.88 kB
+dist/assets/battle-simulator-worker-BYj8yuMb.js                 514.22 kB
+dist/assets/admin-combos-BbWoMBNH.css                             0.04 kB │ gzip:   0.06 kB
+dist/assets/account-chip-D1BDT7-g.css                             1.30 kB │ gzip:   0.58 kB
+dist/assets/shell-account-chip-BKfvVhIk.css                       1.38 kB │ gzip:   0.35 kB
+dist/assets/ai-drawer-BCBbapbA.css                                1.45 kB │ gzip:   0.64 kB
+dist/assets/admin-complaints-BFu_Cn1P.css                         1.95 kB │ gzip:   0.65 kB
+dist/assets/siege-promo-DucBORfF.css                              2.07 kB │ gzip:   0.79 kB
+dist/assets/eden-hub-M4GwnA6G.css                                 2.70 kB │ gzip:   0.96 kB
+dist/assets/eden-signup-DaP4Vn_h.css                              2.78 kB │ gzip:   0.90 kB
+dist/assets/admin-roles-hW3kM6st.css                              3.12 kB │ gzip:   0.91 kB
+dist/assets/winter-scene-B1kgmLYQ.css                             3.47 kB │ gzip:   1.15 kB
+dist/assets/battle-simulator-field-data-DZZuEdLS.css              3.66 kB │ gzip:   0.85 kB
+dist/assets/standalone-language-v14-BuBFFk-m.css                  4.22 kB │ gzip:   1.31 kB
+dist/assets/dead-troops-pDjPkulY.css                              5.09 kB │ gzip:   1.27 kB
+dist/assets/standalone-footer-v14-DvAZckEj.css                    5.88 kB │ gzip:   1.71 kB
+dist/assets/class-development-CH6y9DQW.css                        6.07 kB │ gzip:   1.89 kB
+dist/assets/admin-throne-buffs-DEuD9RUU.css                       6.71 kB │ gzip:   1.40 kB
+dist/assets/admin-log-sync-EzemU9yT.css                           7.29 kB │ gzip:   1.59 kB
+dist/assets/player-season-D-qgpwhC.css                            7.42 kB │ gzip:   1.74 kB
+dist/assets/panel-CyrwigKQ.css                                    7.59 kB │ gzip:   2.03 kB
+dist/assets/eden-strategy-BS03xR0B.css                            7.72 kB │ gzip:   1.83 kB
+dist/assets/downloads-D_jy02do.css                                8.03 kB │ gzip:   2.19 kB
+dist/assets/competition-board-BDOY3tLD.css                        8.43 kB │ gzip:   1.95 kB
+dist/assets/competition-schedule-admin-CeTg-iVf.css               9.53 kB │ gzip:   1.90 kB
+dist/assets/tool-shell-CejxTw8i.css                               9.59 kB │ gzip:   2.36 kB
+dist/assets/app-strife-DSKz6uCf.css                               9.61 kB │ gzip:   2.17 kB
+dist/assets/eden-pathing-C7heL90k.css                             9.91 kB │ gzip:   2.73 kB
+dist/assets/_tokens-D3OgWbnp.css                                 10.18 kB │ gzip:   2.80 kB
+dist/assets/planners-entry-DKDpT6mJ.css                          10.65 kB │ gzip:   2.82 kB
+dist/assets/arcade-CUwCIi38.css                                  11.54 kB │ gzip:   2.65 kB
+dist/assets/panelo-pages-v16-Bj4FWdLb.css                        11.79 kB │ gzip:   1.77 kB
+dist/assets/admin-DJJo9faH.css                                   11.97 kB │ gzip:   2.15 kB
+dist/assets/vts-score-D2KbsYqf.css                               12.47 kB │ gzip:   3.26 kB
+dist/assets/eden-playbook-BAQYZG1k.css                           13.44 kB │ gzip:   3.15 kB
+dist/assets/battle-profile-towers-embedded-CLiYYOIo.css          13.53 kB │ gzip:   2.77 kB
+dist/assets/royal-institute-DJrYfIzY.css                         15.31 kB │ gzip:   3.96 kB
+dist/assets/bounty-guide-DSGoI_2t.css                            15.80 kB │ gzip:   3.30 kB
+dist/assets/building-upgrades-B3dxjP-a.css                       15.96 kB │ gzip:   3.75 kB
+dist/assets/youtube-v14-B-h7ree8.css                             19.48 kB │ gzip:   3.67 kB
+dist/assets/ai-assistant-DMXhlIkY.css                            19.98 kB │ gzip:   4.70 kB
+dist/assets/mobile-v17-ApgIASKU.css                              21.43 kB │ gzip:   4.26 kB
+dist/assets/eden-siege-7-32390O.css                              22.56 kB │ gzip:   4.90 kB
+dist/assets/combos-planner-C_iGdrDV.css                          23.26 kB │ gzip:   4.80 kB
+dist/assets/eden-operations-CgJKRWAD.css                         28.83 kB │ gzip:   5.45 kB
+dist/assets/app-artifact-EnN2gSeh.css                            29.27 kB │ gzip:   6.34 kB
+dist/assets/index-DFdotlOs.css                                   41.59 kB │ gzip:   7.59 kB
+dist/assets/secondary-tools-v14-Di_j53pY.css                     42.28 kB │ gzip:   7.89 kB
+dist/assets/panelo-v16-B--DOHm4.css                              43.33 kB │ gzip:   7.81 kB
+dist/assets/battle-simulator-CJ4tby8L.css                        48.41 kB │ gzip:   8.60 kB
+dist/assets/material-calculator-DGV1nbtJ.css                     52.58 kB │ gzip:   9.49 kB
+dist/assets/app-hero-atlas-Cym2N-cK.css                          52.94 kB │ gzip:   9.25 kB
+dist/assets/profile-D7Paks8f.css                                 59.32 kB │ gzip:   9.92 kB
+dist/assets/specialization-towers-FY9c8FAI.css                   71.13 kB │ gzip:  11.48 kB
+dist/assets/app-research-B-vmNjEi.css                            76.22 kB │ gzip:  11.71 kB
+dist/assets/ocr-dashboard-DwtLBzyu.css                           91.81 kB │ gzip:  15.68 kB
+dist/assets/mobile-CovR7iyQ.css                                 126.12 kB │ gzip:  21.64 kB
+dist/assets/eden-x1-Du4QBnyU.css                                136.72 kB │ gzip:  22.46 kB
+dist/assets/ocr-dashboard-admin-styles-Bz99ST_0.css             165.41 kB │ gzip:  25.91 kB
+dist/assets/ai-launcher-DqZShiHg.css                            437.31 kB │ gzip:  79.04 kB
+dist/assets/tech-db-C05c1_HN.js                                   0.06 kB │ gzip:   0.08 kB
+dist/assets/packs-CiMJYAwX.js                                     0.07 kB │ gzip:   0.08 kB
+dist/assets/heroes-info-DuXmDTZ1.js                               0.07 kB │ gzip:   0.08 kB
+dist/assets/game-CIZ1-IuL.js                                      0.07 kB │ gzip:   0.09 kB
+dist/assets/throne-buffs-data-E4ks1TzK.js                         0.07 kB │ gzip:   0.09 kB
+dist/assets/renderer-BXNlp_RT.js                                  0.08 kB │ gzip:   0.09 kB
+dist/assets/admin-backup-CXQl0IQA.js                              0.08 kB │ gzip:   0.09 kB
+dist/assets/fallback2d-BqWMM5nc.js                                0.08 kB │ gzip:   0.09 kB
+dist/assets/eden-datasets-loader-BKMVD6Ad.js                      0.09 kB │ gzip:   0.09 kB
+dist/assets/class-development-data-BrW8LUFJ.js                    0.09 kB │ gzip:   0.11 kB
+dist/assets/heroes-data-B0t2MeS4.js                               0.10 kB │ gzip:   0.11 kB
+dist/assets/loyalty-spa-BW-YLECe.js                               0.13 kB │ gzip:   0.10 kB
+dist/assets/eden-map-config-Bp8sahAj.js                           0.14 kB │ gzip:   0.14 kB
+dist/assets/vts-score-audit-CpEJupZW.js                           0.14 kB │ gzip:   0.12 kB
+dist/assets/material-planner-model-Dmk4nI0k.js                    0.14 kB │ gzip:   0.13 kB
+dist/assets/eden-x1-management-votes-8sIsT0bl.js                  0.15 kB │ gzip:   0.13 kB
+dist/assets/strife-db-lKceGQ3R.js                                 0.16 kB │ gzip:   0.13 kB
+dist/assets/building-upgrade-data-BV8lKHxJ.js                     0.16 kB │ gzip:   0.14 kB
+dist/assets/ocr-dashboard-CxiXaMgq.js                             0.18 kB │ gzip:   0.15 kB
+dist/assets/index.esm-DYxMysHS.js                                 0.19 kB │ gzip:   0.15 kB
+dist/assets/ui-bridge-mjVs3eBK.js                                 0.22 kB │ gzip:   0.16 kB
+dist/assets/p1-copy-Cpu-S762.js                                   0.23 kB │ gzip:   0.19 kB
+dist/assets/ocr-dashboard-E7SrX472.js                             0.25 kB │ gzip:   0.18 kB
+dist/assets/research-buffs-BjF9N8gx.js                            0.25 kB │ gzip:   0.18 kB
+dist/assets/eden-strategy-data-IjejBFYU.js                        0.26 kB │ gzip:   0.20 kB
+dist/assets/arcade-spa-naZHUTZt.js                                0.26 kB │ gzip:   0.21 kB
+dist/assets/translations-Cvv4eQsp.js                              0.27 kB │ gzip:   0.18 kB
+dist/assets/index.esm-BW0dP9oY.js                                 0.29 kB │ gzip:   0.21 kB
+dist/assets/export-branding-B5koSYrJ.js                           0.30 kB │ gzip:   0.22 kB
+dist/assets/firebase-sdk-B6mRAaFZ.js                              0.31 kB │ gzip:   0.17 kB
+dist/assets/combo-troops-rKxF2H9l.js                              0.35 kB │ gzip:   0.23 kB
+dist/assets/siege-daily-CQ3VwEWA.js                               0.35 kB │ gzip:   0.26 kB
+dist/assets/specialization-routes-C7-i24Ns.js                     0.35 kB │ gzip:   0.22 kB
+dist/assets/codex-provenance-BOMfkyZ-.js                          0.37 kB │ gzip:   0.23 kB
+dist/assets/index.esm-Dl0yYpAA.js                                 0.39 kB │ gzip:   0.25 kB
+dist/assets/artifact-db-BiSLJfvq.js                               0.40 kB │ gzip:   0.25 kB
+dist/assets/combos-db-BxMucak4.js                                 0.40 kB │ gzip:   0.25 kB
+dist/assets/vts-score-store-BpVW_qqT.js                           0.41 kB │ gzip:   0.25 kB
+dist/assets/skins-db-CHWWVLLq.js                                  0.44 kB │ gzip:   0.26 kB
+dist/assets/royal-institute-data-xc9dUKex.js                      0.44 kB │ gzip:   0.25 kB
+dist/assets/counter-db-Ck2PujuC.js                                0.46 kB │ gzip:   0.27 kB
+dist/assets/constants-CoplYI4e.js                                 0.46 kB │ gzip:   0.26 kB
+dist/assets/account-profile-service-CQcf2n87.js                   0.47 kB │ gzip:   0.26 kB
+dist/assets/hero-atlas-BdXKwaOP.js                                0.48 kB │ gzip:   0.26 kB
+dist/assets/loyalty-calculator-DI6pMaGU.js                        0.48 kB │ gzip:   0.28 kB
+dist/assets/fetch-locale-pack-DpVlK4oS.js                         0.51 kB │ gzip:   0.35 kB
+dist/assets/bounty-guide-data-zWPzYUpE.js                         0.56 kB │ gzip:   0.30 kB
+dist/assets/vts-score-settings-Dtu_Dudv.js                        0.56 kB │ gzip:   0.26 kB
+dist/assets/app-generator-BqkDkeWf.js                             0.57 kB │ gzip:   0.29 kB
+dist/assets/eden-datasets-loader-_Xz52Jsy.js                      0.61 kB │ gzip:   0.41 kB
+dist/assets/view-swap-D33CewZK.js                                 0.65 kB │ gzip:   0.37 kB
+dist/assets/eden-operations-data-D-SglPsD.js                      0.65 kB │ gzip:   0.35 kB
+dist/assets/codex-loader-B6WteVak.js                              0.66 kB │ gzip:   0.43 kB
+dist/assets/arcade-scores-DpMzfMuJ.js                             0.68 kB │ gzip:   0.38 kB
+dist/assets/index.esm-S1W9wdr0.js                                 0.68 kB │ gzip:   0.36 kB
+dist/assets/index.esm-HygBbkin.js                                 0.70 kB │ gzip:   0.38 kB
+dist/assets/modulepreload-polyfill-CWIbYaaI.js                    0.71 kB │ gzip:   0.40 kB
+dist/assets/document-D5snI8Vs.js                                  0.74 kB │ gzip:   0.38 kB
+dist/assets/firebase-DM6_deet.js                                  0.75 kB │ gzip:   0.39 kB
+dist/assets/specialization-towers-v2-data-0tf-7NDR.js             0.81 kB │ gzip:   0.35 kB
+dist/assets/locale-format-Bc6Ee38y.js                             0.87 kB │ gzip:   0.51 kB
+dist/assets/duty-record-title-Dk6P4B95.js                         0.88 kB │ gzip:   0.49 kB
+dist/assets/throne-buffs-cloud-BJPEW9QB.js                        0.92 kB │ gzip:   0.55 kB
+dist/assets/eden-pathing-model-B3dBOWiA.js                        0.93 kB │ gzip:   0.51 kB
+dist/assets/ocr-time-filter-Od7ZV2Rr.js                           0.95 kB │ gzip:   0.51 kB
+dist/assets/operations-config-C0mmRCNi.js                         0.98 kB │ gzip:   0.55 kB
+dist/assets/app-undo-DUOBQrg0.js                                  1.08 kB │ gzip:   0.57 kB
+dist/assets/firebase-sdk-B3XIU0VG.js                              1.28 kB │ gzip:   0.43 kB
+dist/assets/eden-operations-model-DwxeRHAZ.js                     1.30 kB │ gzip:   0.63 kB
+dist/assets/vts-public-players-CXXSnVfC.js                        1.33 kB │ gzip:   0.66 kB
+dist/assets/firebase-eden-DhBue-R9.js                             1.34 kB │ gzip:   0.67 kB
+dist/assets/admin-backup-HbqdlKfk.js                              1.49 kB │ gzip:   0.74 kB
+dist/assets/preload-helper-B6XmO43D.js                            1.55 kB │ gzip:   0.82 kB
+dist/assets/combo-troops-pxUSq-TL.js                              1.59 kB │ gzip:   0.79 kB
+dist/assets/eden-reward-settings-Ckj6OGpB.js                      1.69 kB │ gzip:   0.77 kB
+dist/assets/firebase-config-BOtxmhvI.js                           1.69 kB │ gzip:   0.79 kB
+dist/assets/eden-contribution-mode-copy-D-JYDMkX.js               1.77 kB │ gzip:   0.63 kB
+dist/assets/eden-public-season-BZGS4eis.js                        1.79 kB │ gzip:   0.92 kB
+dist/assets/dead-troops-BCCSi7uj.js                               1.81 kB │ gzip:   0.83 kB
+dist/assets/index.esm-BDcKsCAD.js                                 1.86 kB │ gzip:   0.83 kB
+dist/assets/motion-policy-DjuTvDvD.js                             1.86 kB │ gzip:   0.88 kB
+dist/assets/eden-map-construction-CRGPC_gC.js                     1.90 kB │ gzip:   0.90 kB
+dist/assets/eden-current-season-redirect-xft4pBDd.js              1.95 kB │ gzip:   0.97 kB
+dist/assets/battle-simulator-R4-uNkNj.js                          2.04 kB │ gzip:   0.98 kB
+dist/assets/specialization-towers-FbFwRFmK.js                     2.05 kB │ gzip:   0.93 kB
+dist/assets/codex-ui-iHSFFHh6.js                                  2.10 kB │ gzip:   0.51 kB
+dist/assets/deadline-reminder-Cgyq1fXf.js                         2.33 kB │ gzip:   1.13 kB
+dist/assets/throne-buffs-data-B4mSXXjH.js                         2.35 kB │ gzip:   0.65 kB
+dist/assets/pdf-writer-DYa0X_zW.js                                2.39 kB │ gzip:   1.27 kB
+dist/assets/hub-pdf-tab-D2COGFnn.js                               2.47 kB │ gzip:   1.33 kB
+dist/assets/eden-live-map-BV3R8id-.js                             2.50 kB │ gzip:   1.22 kB
+dist/assets/export-branding-CulzeY6B.js                           2.51 kB │ gzip:   1.20 kB
+dist/assets/contracts-Cra11uyF.js                                 2.55 kB │ gzip:   1.25 kB
+dist/assets/schema-C_N79K9i.js                                    2.61 kB │ gzip:   1.17 kB
+dist/assets/seo-BXK3ku5D.js                                       2.73 kB │ gzip:   1.22 kB
+dist/assets/index.esm-Bp3GfYBS.js                                 2.80 kB │ gzip:   1.14 kB
+dist/assets/utils-DUGN0IwP.js                                     2.83 kB │ gzip:   1.38 kB
+dist/assets/account-sync-adapters-DFTTgzZ8.js                     2.91 kB │ gzip:   1.02 kB
+dist/assets/youtube-v14-BkGhd8SO.js                               2.96 kB │ gzip:   1.39 kB
+dist/assets/eden-strategy-data-D_rOsa2D.js                        2.97 kB │ gzip:   0.97 kB
+dist/assets/build-Cyazxtv3.js                                     3.03 kB │ gzip:   1.22 kB
+dist/assets/game-time-4qn-LAqE.js                                 3.04 kB │ gzip:   1.41 kB
+dist/assets/assistant-mark-DEW449ci.js                            3.07 kB │ gzip:   1.39 kB
+dist/assets/account-chip-bootstrap-DfzioPvB.js                    3.14 kB │ gzip:   1.45 kB
+dist/assets/throne-buffs-model-CTXvdj0m.js                        3.21 kB │ gzip:   1.35 kB
+dist/assets/heroes-combos-hub-BM73xPt9.js                         3.36 kB │ gzip:   1.36 kB
+dist/assets/success-feedback-CQh_g2rp.js                          3.38 kB │ gzip:   1.60 kB
+dist/assets/vts-score-competition-B03EB_gH.js                     3.43 kB │ gzip:   1.54 kB
+dist/assets/operations-runtime-0KJEUHad.js                        3.48 kB │ gzip:   1.76 kB
+dist/assets/competition-schedule-xNM2JitN.js                      3.52 kB │ gzip:   1.51 kB
+dist/assets/eden-signup-model-CJnti26U.js                         3.55 kB │ gzip:   1.61 kB
+dist/assets/ai-launcher-BGUzsdox.js                               3.57 kB │ gzip:   1.56 kB
+dist/assets/state-C2nPi2vG.js                                     3.58 kB │ gzip:   1.54 kB
+dist/assets/class-Cl-oHrdq.js                                     3.67 kB │ gzip:   1.56 kB
+dist/assets/account-sync-YCPQbAFb.js                              3.87 kB │ gzip:   1.77 kB
+dist/assets/admin-roles-controller--mYV1sii.js                    4.01 kB │ gzip:   1.56 kB
+dist/assets/specialization-routes-BLS_Su5c.js                     4.02 kB │ gzip:   1.45 kB
+dist/assets/competition-status-DnrdpzN-.js                        4.30 kB │ gzip:   2.00 kB
+dist/assets/eden-map-terrain-CwbylXEA.js                          4.49 kB │ gzip:   2.01 kB
+dist/assets/arcade-BMCvoarZ.js                                    4.51 kB │ gzip:   1.66 kB
+dist/assets/ai-drawer-BpU02r6G.js                                 4.52 kB │ gzip:   1.99 kB
+dist/assets/combos-live-1wjwmUzU.js                               4.55 kB │ gzip:   2.05 kB
+dist/assets/eden-public-data-Bm9o2gwj.js                          4.66 kB │ gzip:   1.76 kB
+dist/assets/vts-score-store-amZEHxSn.js                           4.91 kB │ gzip:   2.08 kB
+dist/assets/output-copy-Do5zYmLi.js                               4.96 kB │ gzip:   1.33 kB
+dist/assets/class-development-data-67wD81pF.js                    4.96 kB │ gzip:   1.81 kB
+dist/assets/account-profile-service-CAOS_RPz.js                   5.19 kB │ gzip:   1.97 kB
+dist/assets/admin-operations-YZAdt5Zx.js                          5.40 kB │ gzip:   2.31 kB
+dist/assets/zh-vnas9Lgm.js                                        5.43 kB │ gzip:   2.79 kB
+dist/assets/pwa-register-g1jkilb6.js                              5.44 kB │ gzip:   2.20 kB
+dist/assets/vts-player-aliases-D_44EkCL.js                        5.60 kB │ gzip:   2.57 kB
+dist/assets/competition-admin-entry-CluqLh3h.js                   5.61 kB │ gzip:   2.46 kB
+dist/assets/id-3oPVeUis.js                                        5.66 kB │ gzip:   2.44 kB
+dist/assets/de-CyaAkgPH.js                                        5.91 kB │ gzip:   2.64 kB
+dist/assets/research-towers-hub-DwWyKX45.js                       5.96 kB │ gzip:   2.35 kB
+dist/assets/pt-CUmggfbe.js                                        6.04 kB │ gzip:   2.59 kB
+dist/assets/es-DmyVKhxG.js                                        6.04 kB │ gzip:   2.62 kB
+dist/assets/zh-CyqaCWkp.js                                        6.07 kB │ gzip:   3.02 kB
+dist/assets/kr-7H1sXrPB.js                                        6.14 kB │ gzip:   2.86 kB
+dist/assets/tr-BeW880zx.js                                        6.17 kB │ gzip:   2.72 kB
+dist/assets/conduct-adjustment-export-CLdpL5L9.js                 6.18 kB │ gzip:   2.87 kB
+dist/assets/it-Cw7FKR8Y.js                                        6.18 kB │ gzip:   2.64 kB
+dist/assets/fr-CXs-HChJ.js                                        6.25 kB │ gzip:   2.68 kB
+dist/assets/eden-signup-admin-BahQK4Av.js                         6.27 kB │ gzip:   2.64 kB
+dist/assets/combo-counters-nYA4_l_5.js                            6.52 kB │ gzip:   2.17 kB
+dist/assets/app-export-DQN3GdRc.js                                6.58 kB │ gzip:   2.85 kB
+dist/assets/id-egGHzJGG.js                                        6.75 kB │ gzip:   2.67 kB
+dist/assets/tr-DXSAHR5u.js                                        6.81 kB │ gzip:   2.86 kB
+dist/assets/battle-simulator-field-data-D_vmCVCa.js               6.82 kB │ gzip:   2.43 kB
+dist/assets/it-Bs_IGTjp.js                                        7.08 kB │ gzip:   2.81 kB
+dist/assets/de-KwvGF_z6.js                                        7.08 kB │ gzip:   2.96 kB
+dist/assets/admin-complaints-DYLdm0tr.js                          7.10 kB │ gzip:   2.51 kB
+dist/assets/research-buffs-Md8hT6mx.js                            7.11 kB │ gzip:   2.76 kB
+dist/assets/pt-DsbWE1oe.js                                        7.13 kB │ gzip:   2.87 kB
+dist/assets/es-DjcvoPIk.js                                        7.16 kB │ gzip:   2.90 kB
+dist/assets/winter-scene-DzbfU2oa.js                              7.28 kB │ gzip:   3.43 kB
+dist/assets/eden-pathing-model-B6ZS6RRd.js                        7.29 kB │ gzip:   3.25 kB
+dist/assets/kr-DFdsdeKO.js                                        7.40 kB │ gzip:   3.11 kB
+dist/assets/firebase-C47ZzfIB.js                                  7.48 kB │ gzip:   2.95 kB
+dist/assets/fr-BVekR1h9.js                                        7.48 kB │ gzip:   2.99 kB
+dist/assets/heroes-BMlnMDRQ.js                                    7.51 kB │ gzip:   3.05 kB
+dist/assets/ar--LbNPzH2.js                                        7.59 kB │ gzip:   2.97 kB
+dist/assets/admin-w4k5s1Zw.js                                     7.78 kB │ gzip:   3.09 kB
+dist/assets/bounty-guide-data-yXsBYSRF.js                         7.89 kB │ gzip:   2.91 kB
+dist/assets/research-CebxFCsM.js                                  7.94 kB │ gzip:   3.12 kB
+dist/assets/zh-CV371-Wo.js                                        7.96 kB │ gzip:   3.45 kB
+dist/assets/eden-playbook-lsFYSMNI.js                             8.10 kB │ gzip:   3.12 kB
+dist/assets/zh-C3ICGd8J.js                                        8.11 kB │ gzip:   3.94 kB
+dist/assets/eden-signup-BKwhW7pM.js                               8.16 kB │ gzip:   3.16 kB
+dist/assets/eden-CaPlbexU.js                                      8.44 kB │ gzip:   3.32 kB
+dist/assets/eden-workspaces-DZMEJssf.js                           8.53 kB │ gzip:   2.85 kB
+dist/assets/specialization-towers-v2-contributions-Ct0w3e2D.js    8.66 kB │ gzip:   2.93 kB
+dist/assets/id-ByzCQtHN.js                                        8.69 kB │ gzip:   3.58 kB
+dist/assets/i18n-dm-catalog-DILK9R2M.js                           8.74 kB │ gzip:   3.68 kB
+dist/assets/community-heroes-Tlpm7jKR.js                          8.77 kB │ gzip:   2.65 kB
+dist/assets/ru-PMGLQwFI.js                                        8.82 kB │ gzip:   3.30 kB
+dist/assets/zh-BQaeuxhh.js                                        8.86 kB │ gzip:   4.22 kB
+dist/assets/competition-growth-B4RDR38w.js                        8.94 kB │ gzip:   3.49 kB
+dist/assets/zh-DXTcisUb.js                                        9.00 kB │ gzip:   4.38 kB
+dist/assets/zh-B7ylIfyx.js                                        9.05 kB │ gzip:   4.15 kB
+dist/assets/arcade-scores-CR3d2Tjo.js                             9.05 kB │ gzip:   3.80 kB
+dist/assets/ar-RTjM85_U.js                                        9.10 kB │ gzip:   3.14 kB
+dist/assets/de-DFziy50b.js                                        9.12 kB │ gzip:   3.87 kB
+dist/assets/id-BOF7B3_w.js                                        9.23 kB │ gzip:   3.53 kB
+dist/assets/kr-_PL_ZlS1.js                                        9.25 kB │ gzip:   4.06 kB
+dist/assets/pt-jeu-gSOk.js                                        9.27 kB │ gzip:   3.77 kB
+dist/assets/tool-shell-DkjVOGUL.js                                9.27 kB │ gzip:   3.90 kB
+dist/assets/tr-yUtIn8YB.js                                        9.32 kB │ gzip:   3.96 kB
+dist/assets/eden-operations-model-DQjTpOMP.js                     9.33 kB │ gzip:   3.63 kB
+dist/assets/eden-map-ZzwqvUvr.js                                  9.35 kB │ gzip:   3.89 kB
+dist/assets/it-ButcS1da.js                                        9.38 kB │ gzip:   3.78 kB
+dist/assets/es-D6poGs8l.js                                        9.47 kB │ gzip:   3.81 kB
+dist/assets/id-C1REAjXX.js                                        9.62 kB │ gzip:   3.79 kB
+dist/assets/eden-x2-DaDpv_6o.js                                   9.67 kB │ gzip:   3.82 kB
+dist/assets/fr-DjWC1Ooo.js                                        9.71 kB │ gzip:   3.91 kB
+dist/assets/class-development-xzMXUDl5.js                         9.79 kB │ gzip:   3.96 kB
+dist/assets/id-Dee8FV7Y.js                                        9.86 kB │ gzip:   3.54 kB
+dist/assets/eden-seasons-Ct58myXY.js                              9.88 kB │ gzip:   3.64 kB
+dist/assets/id-Fc3jAAnq.js                                        9.93 kB │ gzip:   3.90 kB
+dist/assets/de-DcjI4bpH.js                                        9.93 kB │ gzip:   3.91 kB
+dist/assets/pt-BfWPbyUe.js                                        9.93 kB │ gzip:   3.76 kB
+dist/assets/tr-sKLzlsFv.js                                       10.00 kB │ gzip:   3.95 kB
+dist/assets/kr-bcIeiWjb.js                                       10.01 kB │ gzip:   4.16 kB
+dist/assets/tr-BMxcgLpV.js                                       10.05 kB │ gzip:   4.31 kB
+dist/assets/tr-BP8MSueC.js                                       10.08 kB │ gzip:   4.18 kB
+dist/assets/it-CBb_8nFX.js                                       10.15 kB │ gzip:   4.00 kB
+dist/assets/de-DvBVVt5F.js                                       10.15 kB │ gzip:   4.23 kB
+dist/assets/it-DGTMtl65.js                                       10.16 kB │ gzip:   3.78 kB
+dist/assets/kr-DciEt-UG.js                                       10.21 kB │ gzip:   4.44 kB
+dist/assets/es-BkDgXXF8.js                                       10.22 kB │ gzip:   4.04 kB
+dist/assets/eden-x1-management-votes-BfgLwNOn.js                 10.22 kB │ gzip:   3.97 kB
+dist/assets/pt-DjUYc7nB.js                                       10.22 kB │ gzip:   4.05 kB
+dist/assets/kr-BM_m-e-2.js                                       10.23 kB │ gzip:   3.64 kB
+dist/assets/de-D1SL1Y6R.js                                       10.26 kB │ gzip:   3.77 kB
+dist/assets/pt-lR2ppNVB.js                                       10.27 kB │ gzip:   3.57 kB
+dist/assets/kr-BDFznUsv.js                                       10.29 kB │ gzip:   4.43 kB
+dist/assets/tr-bOXWoMA7.js                                       10.30 kB │ gzip:   3.70 kB
+dist/assets/de-w1KlGgwA.js                                       10.43 kB │ gzip:   4.25 kB
+dist/assets/es-C3LF2mOy.js                                       10.43 kB │ gzip:   3.87 kB
+dist/assets/ru-23GVTSsj.js                                       10.45 kB │ gzip:   3.60 kB
+dist/assets/pt-CRQahxd6.js                                       10.49 kB │ gzip:   4.25 kB
+dist/assets/alliance-view-brief-export-1cOM43Q2.js               10.52 kB │ gzip:   4.13 kB
+dist/assets/it-D1wMYpjQ.js                                       10.57 kB │ gzip:   4.20 kB
+dist/assets/fr-Bfn1UP75.js                                       10.66 kB │ gzip:   3.98 kB
+dist/assets/es-BSiQJDCy.js                                       10.67 kB │ gzip:   4.24 kB
+dist/assets/es-CfuJmW-K.js                                       10.68 kB │ gzip:   3.61 kB
+dist/assets/fr-D72BZGox.js                                       10.71 kB │ gzip:   4.20 kB
+dist/assets/lineup-analysis-BMKQx6uM.js                          10.84 kB │ gzip:   4.51 kB
+dist/assets/fr-DhU9-s4k.js                                       10.96 kB │ gzip:   4.40 kB
+dist/assets/downloads-GtzKxxeP.js                                11.04 kB │ gzip:   4.56 kB
+dist/assets/material-planner-model-CXe1Xn9Q.js                   11.15 kB │ gzip:   3.72 kB
+dist/assets/it-BUEbydct.js                                       11.32 kB │ gzip:   3.84 kB
+dist/assets/vts-score-model-ULEebIyi.js                          11.33 kB │ gzip:   4.33 kB
+dist/assets/fr-_WVckTLP.js                                       11.59 kB │ gzip:   3.95 kB
+dist/assets/ar-BqHL5r14.js                                       11.81 kB │ gzip:   4.23 kB
+dist/assets/boh-signup-document-DJ1gyGfW.js                      11.81 kB │ gzip:   3.93 kB
+dist/assets/ar-BSQ7OXcR.js                                       11.85 kB │ gzip:   4.22 kB
+dist/assets/all-star-boh-access-BbKmQOb7.js                      11.98 kB │ gzip:   4.15 kB
+dist/assets/counter-db-EHZBRhl7.js                               12.05 kB │ gzip:   2.73 kB
+dist/assets/vts-score-audit-BZke13GP.js                          12.15 kB │ gzip:   5.03 kB
+dist/assets/specialization-towers-v2-store-1p8dBGWf.js           12.30 kB │ gzip:   4.17 kB
+dist/assets/all-star-boh-model-TNuMDSy2.js                       12.42 kB │ gzip:   4.61 kB
+dist/assets/heroes-data-B1bKob21.js                              12.45 kB │ gzip:   2.50 kB
+dist/assets/ar-DcZ7K8QM.js                                       12.52 kB │ gzip:   4.48 kB
+dist/assets/ar-C8N4zHGY.js                                       12.52 kB │ gzip:   4.52 kB
+dist/assets/skins-db-Cdy0J1q9.js                                 12.58 kB │ gzip:   3.74 kB
+dist/assets/specialization-towers-v2-BLd-YKvo.js                 12.62 kB │ gzip:   5.09 kB
+dist/assets/eden-map-assets-Bfwh9-t3.js                          12.83 kB │ gzip:   4.41 kB
+dist/assets/ru-D9-VeSng.js                                       13.03 kB │ gzip:   4.66 kB
+dist/assets/eden-operations-data-JbPMJiNi.js                     13.13 kB │ gzip:   4.74 kB
+dist/assets/canvas-doc-AeAHyiBY.js                               13.40 kB │ gzip:   5.28 kB
+dist/assets/ru-D73sKZ0i.js                                       13.47 kB │ gzip:   4.62 kB
+dist/assets/ar-B33oEwNf.js                                       13.48 kB │ gzip:   3.91 kB
+dist/assets/ru-NJ3s_xsL.js                                       14.09 kB │ gzip:   5.04 kB
+dist/assets/dashboard-cache-policy-D5Bv8IXL.js                   14.59 kB │ gzip:   5.12 kB
+dist/assets/ru-BruraTEA.js                                       14.87 kB │ gzip:   5.19 kB
+dist/assets/eden-hub-CvgjVwqp.js                                 15.32 kB │ gzip:   5.59 kB
+dist/assets/app-builder-Dyd9MUw1.js                              15.62 kB │ gzip:   5.76 kB
+dist/assets/building-upgrades-BNtDJM85.js                        16.11 kB │ gzip:   5.88 kB
+dist/assets/admin-throne-buffs-BuX0NXIR.js                       16.14 kB │ gzip:   5.08 kB
+dist/assets/admin-export-model-GgSE-NKx.js                       16.36 kB │ gzip:   5.35 kB
+dist/assets/ru-BOtBTRhS.js                                       16.45 kB │ gzip:   4.48 kB
+dist/assets/firebase-app-check-CUHrgtdf.js                       16.50 kB │ gzip:   5.62 kB
+dist/assets/eden-strategy-_CkHwKIj.js                            16.63 kB │ gzip:   6.08 kB
+dist/assets/interface-polish-DqTYjIX7.js                         16.74 kB │ gzip:   6.75 kB
+dist/assets/app-generator-ad8iDqh2.js                            16.90 kB │ gzip:   6.37 kB
+dist/assets/siege-promo-C2f2LckI.js                              17.04 kB │ gzip:   5.41 kB
+dist/assets/runtime-misc-Cvmdl6fA.js                             17.11 kB │ gzip:   5.07 kB
+dist/assets/app-strife-TCoTqCDX.js                               17.69 kB │ gzip:   6.05 kB
+dist/assets/building-upgrade-data-40UueX3N.js                    17.88 kB │ gzip:   3.93 kB
+dist/assets/contribution-weighting-ad5cauWF.js                   18.22 kB │ gzip:   6.46 kB
+dist/assets/hr-B2_G_XW8.js                                       18.24 kB │ gzip:   7.01 kB
+dist/assets/loyalty-calculator-CAx9sd9g.js                       18.29 kB │ gzip:   5.98 kB
+dist/assets/bounty-guide-vz0A0bWx.js                             18.42 kB │ gzip:   5.21 kB
+dist/assets/artifact-db-DoEKsuL6.js                              18.75 kB │ gzip:   4.44 kB
+dist/assets/firebase-analytics-BNFPO60u.js                       18.77 kB │ gzip:   6.52 kB
+dist/assets/royal-institute-data-B5vpvQzP.js                     19.38 kB │ gzip:   4.03 kB
+dist/assets/panel-CvZ-ACMk.js                                    19.81 kB │ gzip:   7.72 kB
+dist/assets/strife-db-CjD8FlWp.js                                20.12 kB │ gzip:   5.68 kB
+dist/assets/duty-list-export-onH56DW4.js                         20.94 kB │ gzip:   8.46 kB
+dist/assets/artifact-sword-data-cFckG3sv.js                      21.72 kB │ gzip:   4.40 kB
+dist/assets/combos-db-DmicSX13.js                                22.60 kB │ gzip:   3.90 kB
+dist/assets/battle-simulator-i18n-D3Xne3Yz.js                    22.86 kB │ gzip:   7.91 kB
+dist/assets/specialization-hero-plans-rLC6t2cW.js                24.84 kB │ gzip:   8.27 kB
+dist/assets/eden-pathing-5neZL2Rx.js                             28.85 kB │ gzip:  10.19 kB
+dist/assets/material-calculator-4SQ9Wnh_.js                      35.83 kB │ gzip:   9.64 kB
+dist/assets/royal-institute-CSGXSiww.js                          36.68 kB │ gzip:  14.08 kB
+dist/assets/eden-operations-DPkZBOCo.js                          46.03 kB │ gzip:  15.46 kB
+dist/assets/planners-entry-BjDKQV3Y.js                           46.12 kB │ gzip:  13.27 kB
+dist/assets/specialization-towers-v2-app-DTcSrtJ9.js             47.60 kB │ gzip:  12.97 kB
+dist/assets/standalone-copy-C--6tPOh.js                          47.90 kB │ gzip:  18.63 kB
+dist/assets/velo-copy-DsC2jQl6.js                                47.92 kB │ gzip:  15.25 kB
+dist/assets/eden-map-terrain-Bek7JOAe.js                         49.00 kB │ gzip:  13.66 kB
+dist/assets/hero-atlas-P3sArgXz.js                               52.13 kB │ gzip:  20.28 kB
+dist/assets/app-specialization-aPtnMyGN.js                       55.71 kB │ gzip:  18.64 kB
+dist/assets/state-HM0X1tl6.js                                    56.44 kB │ gzip:  18.45 kB
+dist/assets/packs-C9cghHgb.js                                    57.69 kB │ gzip:  20.94 kB
+dist/assets/heroes-info-Cb2PLh3Y.js                              59.41 kB │ gzip:  12.60 kB
+dist/assets/ai-assistant-Cv39tKfz.js                             59.96 kB │ gzip:  19.97 kB
+dist/assets/zh-D2F2PDOV.js                                       60.39 kB │ gzip:  15.60 kB
+dist/assets/competition-board-C5nYYKiM.js                        65.01 kB │ gzip:  17.69 kB
+dist/assets/ocr-adjustments-x5FIFVi5.js                          66.18 kB │ gzip:  23.71 kB
+dist/assets/app-hero-atlas-V3yV8Y1Y.js                           70.53 kB │ gzip:  19.13 kB
+dist/assets/index-DUWIfO5o.js                                    72.19 kB │ gzip:  23.96 kB
+dist/assets/id-JWxj3nr4.js                                       73.24 kB │ gzip:  16.70 kB
+dist/assets/tr-B4l3o8vk.js                                       73.61 kB │ gzip:  18.19 kB
+dist/assets/profile-8YXhAcLF.js                                  74.21 kB │ gzip:  23.96 kB
+dist/assets/kr-C6Qod16R.js                                       74.83 kB │ gzip:  18.02 kB
+dist/assets/zh-7cUBO2Pi.js                                       76.49 kB │ gzip:  11.96 kB
+dist/assets/pt-2um_Zjb8.js                                       77.27 kB │ gzip:  17.56 kB
+dist/assets/it-Be72sx6B.js                                       79.35 kB │ gzip:  16.71 kB
+dist/assets/admin-combos-Ukcysdez.js                             80.59 kB │ gzip:  28.32 kB
+dist/assets/de-C9UvKK0k.js                                       80.67 kB │ gzip:  18.89 kB
+dist/assets/app-artifact-DTtOWonF.js                             80.99 kB │ gzip:  27.25 kB
+dist/assets/fr-Dtil-I3U.js                                       82.05 kB │ gzip:  18.20 kB
+dist/assets/kr-C4CM1b9p.js                                       82.96 kB │ gzip:  12.12 kB
+dist/assets/es-BiL-Qs_u.js                                       83.64 kB │ gzip:  18.71 kB
+dist/assets/de-BKhg0Wsk.js                                       84.39 kB │ gzip:  12.78 kB
+dist/assets/admin-alliance-view-B8gaeCKS.js                      88.43 kB │ gzip:  25.74 kB
+dist/assets/tr-BEOlmseM.js                                       88.64 kB │ gzip:  12.98 kB
+dist/assets/id-DnIGywA_.js                                       89.23 kB │ gzip:  12.42 kB
+dist/assets/pt-CpW05rDJ.js                                       89.29 kB │ gzip:  13.18 kB
+dist/assets/fr-BQnU6ZIC.js                                       93.52 kB │ gzip:  13.38 kB
+dist/assets/ar-DGEntmg2.js                                      101.56 kB │ gzip:  20.54 kB
+dist/assets/specialization-towers-medal-evidence-BNyGCIrt.js    103.75 kB │ gzip:  12.83 kB
+dist/assets/eden-map-KhmorD0C.js                                105.86 kB │ gzip:  33.58 kB
+dist/assets/battle-simulator-profile-store-BRcQhXTd.js          107.15 kB │ gzip:  26.45 kB
+dist/assets/it-B2ZHQ1a5.js                                      108.27 kB │ gzip:  14.56 kB
+dist/assets/ru-nTMG7QKh.js                                      112.02 kB │ gzip:  14.40 kB
+dist/assets/app-research-DDDCJ27U.js                            115.85 kB │ gzip:  26.00 kB
+dist/assets/ru-JMuPHxod.js                                      118.98 kB │ gzip:  22.28 kB
+dist/assets/es-CnEqjXfj.js                                      119.04 kB │ gzip:  14.64 kB
+dist/assets/ar-bwsbuXKz.js                                      130.28 kB │ gzip:  14.85 kB
+dist/assets/eden-siege-engine-D8bAAcWr.js                       134.87 kB │ gzip:  47.73 kB
+dist/assets/index.esm-DWnhYxkQ.js                               154.97 kB │ gzip:  48.31 kB
+dist/assets/specialization-towers-data-DDnll4IJ.js              157.44 kB │ gzip:  14.49 kB
+dist/assets/battle-simulator-app-CsrRhk8J.js                    179.08 kB │ gzip:  51.65 kB
+dist/assets/battle-simulator-i18n-packs-DDj6cI5M.js             182.79 kB │ gzip:  50.84 kB
+dist/assets/translations-B-SKIAoZ.js                            184.58 kB │ gzip:  57.20 kB
+dist/assets/vtsscore-BiYIer8h.js                                186.31 kB │ gzip:  60.56 kB
+dist/assets/tool-registry-3AE0-uJ_.js                           186.70 kB │ gzip:  62.48 kB
+dist/assets/eden-x1-BsrY7q9E.js                                 205.09 kB │ gzip:  59.37 kB
+dist/assets/it-4GyQCUTS.js                                      208.71 kB │ gzip:  63.46 kB
+dist/assets/zh-h-Bf8925.js                                      222.96 kB │ gzip:  78.33 kB
+dist/assets/pt-DD-Tj_Av.js                                      230.92 kB │ gzip:  72.16 kB
+dist/assets/id-D9uKrLAt.js                                      235.34 kB │ gzip:  73.70 kB
+dist/assets/kr-qzT9tSTt.js                                      247.05 kB │ gzip:  77.88 kB
+dist/assets/es-dBpva0cz.js                                      249.73 kB │ gzip:  77.85 kB
+dist/assets/de-DCha3HHg.js                                      250.16 kB │ gzip:  79.66 kB
+dist/assets/tr-C_ET2lOb.js                                      251.89 kB │ gzip:  80.35 kB
+dist/assets/fr-Y_zfi5gJ.js                                      263.15 kB │ gzip:  81.38 kB
+dist/assets/ar-Q96qgRoF.js                                      294.01 kB │ gzip:  82.45 kB
+dist/assets/ru-OEcgxPw4.js                                      317.12 kB │ gzip:  86.47 kB
+dist/assets/admin-log-sync-DH43Y870.js                          319.38 kB │ gzip:  89.69 kB
+dist/assets/ocr-dashboard-D_JZ1DmR.js                           349.81 kB │ gzip: 102.16 kB
+dist/assets/tech-db-HtDHPPqN.js                                 362.18 kB │ gzip:  46.60 kB
+dist/assets/eden-siege-three-BU0oMerG.js                        584.89 kB │ gzip: 148.80 kB
+dist/assets/firebase-D8U9jUnJ.js                                715.25 kB │ gzip: 212.85 kB
+
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 2.83s[39m
+Building 14 PDF export(s) into dist/downloads
+
+  roc-artifacts.pdf                            68.1 KiB
+  roc-combos-and-counters.pdf                 292.1 KiB
+  roc-dragon-master-crafting.pdf              115.2 KiB
+  roc-dragon-master-enhancement.pdf            86.4 KiB
+  roc-eden-honor-building-costs.pdf            68.6 KiB
+  roc-eden-map-structures.pdf                 148.6 KiB
+  roc-eden-siege-structures.pdf                78.4 KiB
+  roc-eden-specialty-honor.pdf                 98.2 KiB
+  roc-eden-tile-levels.pdf                     57.8 KiB
+  roc-heroes-by-season.pdf                    280.8 KiB
+  roc-research-costs.pdf                      198.1 KiB
+  roc-skin-catalogue.pdf                      148.1 KiB
+  roc-specialisation-towers.pdf               115.3 KiB
+  roc-unit-specialisation-medals.pdf          233.5 KiB
+  TOTAL                                      1989.0 KiB
+  wrote dist/downloads/downloads.json
+
+14 PDF export(s) generated.
+Verified 664 same-origin href/src references across 29 emitted HTML files.
+Service worker precache manifest rebuilt from dist (463 URLs).
+Copied static assets into dist/. The verified Pages artifact is ready in dist/.
+Minified 58 built CSS file(s), saved 52.3 kB.

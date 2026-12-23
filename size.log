@@ -1,0 +1,29 @@
+
+> hero-combo-creator@17.0.15 size:check
+> node scripts/check-size.mjs
+
+Size check:
+- toolchain: vite 8.3.5, postcss 8.5.32, cssnano 9.9.0
+- index.html: 83.5 kB raw, 14.5 kB gzip, 1921 lines (informational)
+- entry JS: index-DUWIfO5o.js 70.5 kB
+- entry CSS: ai-launcher-DqZShiHg.css 421.8 kB
+- total JS: 12553.9 kB
+- total CSS: 1793.2 kB
+- top-level media: 829.0 kB
+- complete Pages artifact: 34595.0 kB, 934 files
+- deployed media: 18689.9 kB
+- largest deployed media: assets/eden-reference/faction-division-map.png 3681.2 kB
+- index.html initial CSS: 506.6 kB desktop, 612.4 kB mobile
+- profile.html initial CSS: 67.3 kB desktop, 67.3 kB mobile
+- admin.html initial CSS: 736.3 kB desktop, 829.0 kB mobile
+- eden-x1.html initial CSS: 697.8 kB desktop, 790.6 kB mobile
+- eden-x2.html initial CSS: 697.8 kB desktop, 790.6 kB mobile
+- eden-season.html initial CSS: 697.8 kB desktop, 790.6 kB mobile
+- arcade.html initial CSS: 489.3 kB desktop, 582.0 kB mobile
+- battle-simulator.html initial CSS: 109.1 kB desktop, 109.1 kB mobile
+- specialization-towers.html initial CSS: 128.9 kB desktop, 128.9 kB mobile
+- vtsscore.html initial CSS: 76.0 kB desktop, 76.0 kB mobile
+- downloads.html initial CSS: 70.4 kB desktop, 70.4 kB mobile
+- eden-siege.html initial CSS: 80.8 kB desktop, 173.6 kB mobile
+- eden-siege.html initial JS: 756.7 kB desktop, 756.7 kB mobile
+Size check passed.

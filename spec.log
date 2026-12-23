@@ -1,0 +1,13 @@
+
+Running 9 tests using 1 worker
+
+[1/9] tests/p1-winter-scene.spec.js:29:3 › winter snow stays clear of controls at 1440px en
+[2/9] tests/p1-winter-scene.spec.js:29:3 › winter snow stays clear of controls at 390px en
+[3/9] tests/p1-winter-scene.spec.js:29:3 › winter snow stays clear of controls at 390px ar
+[4/9] tests/p1-winter-scene.spec.js:29:3 › winter snow stays clear of controls at 320px en
+[5/9] tests/p1-winter-scene.spec.js:63:1 › the snowman shrinks when the switch leaves little room
+[6/9] tests/p1-winter-scene.spec.js:77:1 › the snowman is built while the page is watched, and taps go through
+[7/9] tests/p1-winter-scene.spec.js:85:1 › the finished snowman never flashes before he is built
+[8/9] tests/p1-winter-scene.spec.js:106:1 › no snow and no download once January 6 has passed
+[9/9] tests/p1-winter-scene.spec.js:117:1 › a page left open clears itself when the last day ends
+  9 passed (18.4s)
