@@ -610,20 +610,6 @@ function renderCastlePanel(host) {
   });
 
   card.querySelector('[data-pln="print"]').addEventListener('click', () => window.print());
-
-  mountBuildingUpgrades(card);
-}
-
-// The Castle 26–30 / all-buildings upgrade planner used to be a top-level tab of its
-// own, which cost the shell a pill and a full-height panel for a tool that belongs
-// beside the Castle planner. It loads on demand so the tab's own bundle stays lean.
-function mountBuildingUpgrades(card) {
-  const host = document.createElement('div');
-  host.className = 'building-upgrades-host';
-  card.appendChild(host);
-  import('./building-upgrades.js')
-    .then((module) => module.initBuildingUpgrades(host))
-    .catch(() => {});
 }
 
 function parseOpsLines(text) {
@@ -783,57 +769,23 @@ function renderStaminaPanel(host) {
   }
 }
 
-export async function initLane5Planners(host) {
-  if (!host || host.dataset.lane5Ready === '1') return;
-  host.dataset.lane5Ready = '1';
+const PLANNER_PAGES = {
+  research: renderResearchPanel,
+  presets: renderPresetsPanel,
+  castle: renderCastlePanel,
+  stamina: renderStaminaPanel,
+};
 
-  const shell = h('div', 'pln-shell');
-  shell.innerHTML = `
-    <header class="pln-head">
-      <span class="pln-eyebrow">${escapeHtml(t('tabResearchTowers'))}</span>
-      <h2>${escapeHtml(t('plannersHubTitle'))}</h2>
-      <p class="pln-lead">${escapeHtml(t('plannersHubDesc'))}</p>
-    </header>
-    <div class="pln-tabs pln-no-print" role="tablist">
-      <button type="button" class="pln-tab active" data-pln-tab="research" role="tab">${escapeHtml(t('plannersTabResearch'))}</button>
-      <button type="button" class="pln-tab" data-pln-tab="presets" role="tab">${escapeHtml(t('plannersTabPresets'))}</button>
-      <button type="button" class="pln-tab" data-pln-tab="castle" role="tab">${escapeHtml(t('plannersTabCastle'))}</button>
-      <button type="button" class="pln-tab" data-pln-tab="stamina" role="tab">${escapeHtml(t('plannersTabStamina'))}</button>
-    </div>`;
-  host.appendChild(shell);
-
-  const panels = {};
-  for (const name of ['research', 'presets', 'castle', 'stamina']) {
-    const panel = h('div', 'pln-panel');
-    panel.dataset.plnPanel = name;
-    if (name !== 'research') panel.hidden = true;
-    shell.appendChild(panel);
-    panels[name] = panel;
-  }
-
-  shell.querySelectorAll('[data-pln-tab]').forEach((tab) => {
-    tab.addEventListener('click', () => {
-      shell.querySelectorAll('[data-pln-tab]').forEach((other) => other.classList.remove('active'));
-      tab.classList.add('active');
-      for (const [name, panel] of Object.entries(panels)) {
-        panel.hidden = name !== tab.dataset.plnTab;
-      }
-    });
-  });
-
-  renderResearchPanel(panels.research);
-  renderPresetsPanel(panels.presets);
-  renderCastlePanel(panels.castle);
-  renderStaminaPanel(panels.stamina);
-
-  // Deep link: #researchTowers?subtab=research&planner=castle opens a planner
-  // tab directly (the More menu's Buildings entry uses it).
-  const openFromHash = () => {
-    const wanted = new URLSearchParams(location.hash.split('?')[1] || '').get('planner');
-    if (!wanted || !panels[wanted]) return;
-    shell.querySelector(`[data-pln-tab="${wanted}"]`)?.click();
-    requestAnimationFrame(() => shell.scrollIntoView({ block: 'start' }));
-  };
-  openFromHash();
-  window.addEventListener('hashchange', openFromHash);
+/** One planner on its own hub page. */
+export function mountPlannerPage(host, name) {
+  if (!host || !PLANNER_PAGES[name]) return;
+  const shell = h('div', 'pln-shell planner-page');
+  shell.id = `planner-${name}`;
+  host.replaceChildren(shell);
+  PLANNER_PAGES[name](shell);
+  // The title sits on the page, like every other tool; the card holds the form.
+  const card = shell.querySelector('.pln-card');
+  const head = h('header', 'rh-head');
+  head.append(...card.querySelectorAll(':scope > h3, :scope > .pln-lead'));
+  shell.prepend(head);
 }

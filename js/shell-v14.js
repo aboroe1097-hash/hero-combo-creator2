@@ -1,4 +1,4 @@
-// The Heroes & Combos and Research & Towers sub-tab buttons are static markup,
+// The Heroes & Combos sub-tabs and the Research & Towers places are static markup,
 // tappable before their lazy controllers load. Remember the last early tap (and
 // show it as selected) so the controller opens it when it boots; see
 // takeEarlySubtabTap() in js/hub-pdf-tab.js.
@@ -7,14 +7,14 @@
   document.addEventListener(
     'click',
     function (event) {
-      var button =
-        event.target && event.target.closest && event.target.closest('[data-hub-subtab]');
+      var buttons = '[data-hub-subtab], [data-hub-first]';
+      var button = event.target && event.target.closest && event.target.closest(buttons);
       var root = button && button.closest('#heroesCombosSection, #researchTowersSection');
       if (!root || root.dataset.hubBooted === '1') return;
-      taps[root.id] = button.dataset.hubSubtab;
-      root.querySelectorAll('[data-hub-subtab]').forEach(function (item) {
+      taps[root.id] = button.dataset.hubSubtab || button.dataset.hubFirst;
+      root.querySelectorAll(buttons).forEach(function (item) {
         item.classList.toggle('active', item === button);
-        item.setAttribute('aria-selected', String(item === button));
+        if (item.dataset.hubSubtab) item.setAttribute('aria-selected', String(item === button));
       });
     },
     true

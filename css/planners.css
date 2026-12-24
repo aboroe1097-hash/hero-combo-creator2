@@ -2,7 +2,7 @@
    Everything reads the shared tokens, so the light theme mostly follows for free;
    the few hand-picked colours below are overridden in the light block. */
 
-#plannersSection {
+.planner-page {
   --pln-gold: var(--gold, #f5c451);
   --pln-line: var(--border, rgba(159, 176, 204, 0.22));
   --pln-soft: var(--border-subtle, rgba(159, 176, 204, 0.14));
@@ -601,12 +601,12 @@
 
 /* Letter-spacing and small caps styling break Arabic joining. */
 [dir='rtl']
-  #plannersSection
+  .planner-page
   :is(.pln-eyebrow, .pln-subtitle, .pln-field, .pln-table th, .pln-stats td) {
   letter-spacing: 0;
 }
 
-[data-theme='light'] #plannersSection {
+[data-theme='light'] .planner-page {
   --pln-gold: #8a6300;
 }
 
@@ -635,28 +635,28 @@
     display: none !important;
   }
 
-  .tab-panel:has(#plannersSection) {
+  .tab-panel:has(.planner-page) {
     display: block !important;
   }
 
-  #plannersSection .pln-tabs,
-  #plannersSection .pln-no-print {
+  .planner-page .pln-tabs,
+  .planner-page .pln-no-print {
     display: none !important;
   }
 
-  #plannersSection .pln-panel[hidden] {
+  .planner-page .pln-panel[hidden] {
     display: none !important;
   }
 
-  #plannersSection .pln-shell,
-  #plannersSection .pln-card {
+  .planner-page .pln-shell,
+  .planner-page .pln-card {
     border-color: #94a3b8;
     background: #ffffff;
     box-shadow: none;
     color: #0f172a;
   }
 
-  #plannersSection .pln-table-wrap {
+  .planner-page .pln-table-wrap {
     max-height: none;
     overflow: visible;
   }

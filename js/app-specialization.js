@@ -840,7 +840,8 @@ function renderCommunity() {
           ? `<p class="spec-contrib-identity">${escapeHtml(sp('communitySignedInAs', { name: identity.label }))}</p>`
           : `<p class="spec-contrib-signin"><span>${escapeHtml(sp('communitySignInRequired'))}</span><a class="spec-contrib-signin-link" href="profile.html">${escapeHtml(sp('communitySignInCta'))}</a></p>`
       }
-      <span class="spec-contrib-count">${escapeHtml(sp('communityNodesWithData', { count: displayedContributionCount(data, evidence) }))}</span>
+      <details class="spec-contrib-fold">
+      <summary>${escapeHtml(sp('communityNodesWithData', { count: displayedContributionCount(data, evidence) }))}</summary>
       <div class="spec-contrib-nodes">
         ${columns
           .map((col) => {
@@ -909,6 +910,7 @@ function renderCommunity() {
           .join('')}
         ${renderUnmappedWorkbookEvidence(evidence.unmapped)}
       </div>
+      </details>
     </section>`;
 }
 

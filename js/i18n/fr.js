@@ -699,7 +699,7 @@ const fr = {
   countersHide: 'Masquer les contres',
   researchTitle: 'Calculateur de Recherche Tech',
   researchDesc:
-    'Suivez la progression tech et calculez WB et CM restants. Arbres S0 et militaires en disposition in-game ; branches de troupes en vues dédiées.',
+    'Indiquez votre niveau pour chaque technologie et voyez les insignes de guerre et médailles de courage qu’il vous reste à obtenir.',
   toggleHeroInfo: 'Afficher les Infos des Héros',
   filterBySeasonTitle: 'Filtrer par Saison',
   seasonLabel: 'Saison',
@@ -2016,6 +2016,14 @@ const fr = {
   hubPdfsTab: 'PDF',
   hubBuildingsTab: 'Bâtiments',
   hubRoyalTab: 'Institut royal',
+  hubTowersGroup: 'Tours',
+  hubResearchGroup: 'Recherche',
+  hubToolsGroup: 'Outils',
+  hubPlannerTab: 'Planificateur',
+  hubTechTreesTab: 'Arbres tech',
+  hubPathPlannerTab: 'Plan de chemin',
+  hubUpgradeCostsTab: 'Coûts',
+  hubCastlePlannerTab: 'Plan du château',
   hubClassRoadmapTab: 'Feuilles de route',
   youtubeChoosePlaylist: 'Choisissez une playlist',
   youtubeFeatured: 'Playlist à la une',
@@ -2266,7 +2274,7 @@ const fr = {
   ...{
     researchTitle: 'Planificateur de recherche',
     researchDesc:
-      'Suivez votre progression et calculez les insignes de guerre et médailles de courage restants. Les arbres S0 et militaires reprennent la disposition du jeu ; les branches de troupes s’ouvrent dans des vues dédiées.',
+      'Indiquez votre niveau pour chaque technologie et voyez les insignes de guerre et médailles de courage qu’il vous reste à obtenir.',
     researchSeasonLabel: 'Saisons',
     researchSeasonFilterAria: 'Filtrer par saison',
     researchQuickLabel: 'Accès rapide',

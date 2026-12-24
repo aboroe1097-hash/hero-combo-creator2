@@ -659,7 +659,7 @@ const tr = {
   countersHide: 'Karşı komboları gizle',
   researchTitle: 'Teknoloji Araştırma Hesaplayıcısı',
   researchDesc:
-    "Teknoloji ilerlemesini takip edin ve kalan WB ile CM'yi hesaplayın. S0 ve askeri ağaçlar oyun içi düzen kullanır; birlik dalları ayrı dal görünümünde açılır.",
+    'Her teknolojide seviyeni gir, daha ne kadar Savaş Rozeti ve Cesaret Madalyası gerektiğini gör.',
   toggleHeroInfo: 'Kahraman Bilgi Panellerini Göster',
   filterBySeasonTitle: 'Sezona Göre Filtrele',
   seasonLabel: 'Sezon',
@@ -1945,6 +1945,14 @@ const tr = {
   hubPdfsTab: "PDF'ler",
   hubBuildingsTab: 'Binalar',
   hubRoyalTab: 'Kraliyet Enstitüsü',
+  hubTowersGroup: 'Kuleler',
+  hubResearchGroup: 'Araştırma',
+  hubToolsGroup: 'Araçlar',
+  hubPlannerTab: 'Planlayıcı',
+  hubTechTreesTab: 'Teknoloji',
+  hubPathPlannerTab: 'Yol planı',
+  hubUpgradeCostsTab: 'Maliyetler',
+  hubCastlePlannerTab: 'Kale planı',
   hubClassRoadmapTab: 'Yol haritaları',
   youtubeChoosePlaylist: 'Bir çalma listesi seç',
   youtubeFeatured: 'Öne çıkan çalma listesi',
@@ -2473,7 +2481,7 @@ Object.assign(tr, {
 
   researchTitle: 'Teknoloji Araştırma Hesaplayıcısı',
   researchDesc:
-    'Akademi araştırma ilerlemeni takip et; kalan Savaş Rozeti (WB) ve Cesaret Madalyası (CM) miktarını hesapla. S0 ve askerî ağaçlar oyun düzenini kullanır, birlik kolları ayrı görünümlerde açılır.',
+    'Her teknolojide seviyeni gir, daha ne kadar Savaş Rozeti ve Cesaret Madalyası gerektiğini gör.',
   researchSeasonLabel: 'Sezonlar',
   researchQuickLabel: 'Hızlı seçim',
   researchSelectAll: 'Tümü',

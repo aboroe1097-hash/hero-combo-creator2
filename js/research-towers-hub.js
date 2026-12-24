@@ -1,42 +1,89 @@
 // js/research-towers-hub.js
-// Research & Towers Hub sub-tab controller for the integrated hub tab.
+// Controller of the Research & Towers Hub tab.
 //
-// The hub hosts three sub-tabs inside #researchTowersSection:
-//   - towers:   the Specialization Towers path planner (default landing)
-//   - research: the tech research tracker
-//   - royal:    the Royal Institute (Royal Tech books), kept apart from the
-//               regular research list (js/royal-institute.js, loaded on open)
-//   - artifact: the Artifact tracker
-//   - buildings: the Castle 26–30 / all-buildings upgrade planner
-//                (js/building-upgrades.js, also mounted in Planners ▸ Castle)
-//   - pdfs:     the PDF document builder (form loaded on first open)
+// Five places (Towers, Research, Artifacts, Castle, Tools) are static markup in
+// index.html; each holds one to three tools, and the rows of tools are added here
+// at boot. A place opens on the tool last used in it.
+//   - towers:    the Specialization Towers path planner (default landing)
+//   - presets, path, castle, stamina: the planners of js/planners-entry.js
+//   - research:  the tech research tracker
+//   - royal:     the Royal Institute (js/royal-institute.js)
+//   - artifact:  the Artifact tracker
+//   - buildings: the upgrade costs (js/building-upgrades.js)
+//   - pdfs:      the PDF document builder
+// Towers, research and artifact have their panels in index.html and boot through
+// app.js; every other tool gets an empty panel here and loads on first open.
 //
-// Royal Institute, Buildings and PDFs have no markup in index.html, which has no byte headroom:
-// their buttons and panels are added at boot (js/hub-pdf-tab.js).
-// Both were top-level tabs before. Their sections keep their original ids
-// (#specializationSection, #researchSection) so every existing deep link,
-// footer link and command-palette entry still resolves; app.js maps the old
-// tab names onto this hub and hands the intended sub-tab over through
-// document.body.dataset.researchTowersSubtab.
+// The sections keep their original ids (#specializationSection, #researchSection)
+// so every existing deep link, footer link and command-palette entry still
+// resolves; app.js maps the old tab names onto this hub and hands the intended
+// tool over through document.body.dataset.researchTowersSubtab.
 
+import '../css/research-hub-v18.css';
 import {
-  createHubTabButton,
   createHubTabPanel,
+  hubTabLabel,
   mountHubPdfPanel,
   takeEarlySubtabTap,
 } from './hub-pdf-tab.js';
 
 export const RESEARCH_TOWERS_SUBTABS = Object.freeze([
   'towers',
+  'presets',
   'research',
   'royal',
+  'path',
   'artifact',
   'buildings',
+  'castle',
+  'stamina',
   'pdfs',
 ]);
+
+// Five places that always fit one row; each holds one to three tools.
+export const RESEARCH_TOWERS_GROUPS = Object.freeze({
+  towers: ['towers', 'presets'],
+  research: ['research', 'royal', 'path'],
+  artifacts: ['artifact'],
+  castle: ['buildings', 'castle'],
+  tools: ['stamina', 'pdfs'],
+});
+const GROUP_LABELS = Object.freeze({
+  towers: ['hubTowersGroup', 'Towers'],
+  research: ['hubResearchGroup', 'Research'],
+  artifacts: ['tabArtifact', 'Artifacts'],
+  castle: ['plannersTabCastle', 'Castle'],
+  tools: ['hubToolsGroup', 'Tools'],
+});
+const TOOL_LABELS = Object.freeze({
+  towers: ['hubPlannerTab', 'Planner'],
+  presets: ['plannersTabPresets', 'Presets'],
+  research: ['hubTechTreesTab', 'Tech trees'],
+  royal: ['hubRoyalTab', 'Royal Institute'],
+  path: ['hubPathPlannerTab', 'Path planner'],
+  artifact: ['tabArtifact', 'Artifacts'],
+  buildings: ['hubUpgradeCostsTab', 'Upgrade costs'],
+  castle: ['hubCastlePlannerTab', 'Castle planner'],
+  stamina: ['plannersTabStamina', 'Stamina'],
+  pdfs: ['hubPdfsTab', 'PDFs'],
+});
+// The planners that used to sit under the tech trees, and the renderer each page uses.
+const PLANNER_OF = Object.freeze({
+  presets: 'presets',
+  path: 'research',
+  castle: 'castle',
+  stamina: 'stamina',
+});
+// Older links named a planner inside the Research page: ?subtab=research&planner=castle.
+const LINKED_PLANNER = Object.freeze({
+  research: 'path',
+  presets: 'presets',
+  castle: 'castle',
+  stamina: 'stamina',
+});
 export const RESEARCH_TOWERS_DEFAULT_SUBTAB = 'towers';
 
-// Which sub-tab an old tab name or hash lands on.
+// Which tool an old tab name or hash lands on.
 export const RESEARCH_TOWERS_TAB_ALIASES = Object.freeze({
   specialization: 'towers',
   towers: 'towers',
@@ -50,31 +97,12 @@ export const RESEARCH_TOWERS_TAB_ALIASES = Object.freeze({
   pdfs: 'pdfs',
 });
 
-const ADDED_SUBTABS = Object.freeze([
-  {
-    name: 'royal',
-    i18nKey: 'hubRoyalTab',
-    fallback: 'Royal Institute',
-    id: 'researchTowersTabRoyal',
-    panelId: 'researchTowersRoyalSection',
-    // Sits right after Research rather than at the end of the bar.
-    after: 'research',
-  },
-  {
-    name: 'buildings',
-    i18nKey: 'hubBuildingsTab',
-    fallback: 'Buildings',
-    id: 'researchTowersTabBuildings',
-    panelId: 'researchTowersBuildingsSection',
-  },
-  {
-    name: 'pdfs',
-    i18nKey: 'hubPdfsTab',
-    fallback: 'PDFs',
-    id: 'researchTowersTabPdfs',
-    panelId: 'researchTowersPdfsSection',
-  },
-]);
+// Panels index.html does not carry, with the ids other files and tests know.
+const PANEL_IDS = Object.freeze({
+  royal: 'researchTowersRoyalSection',
+  buildings: 'researchTowersBuildingsSection',
+  pdfs: 'researchTowersPdfsSection',
+});
 
 let buildingsMounted = false;
 let royalMounted = false;
@@ -100,7 +128,7 @@ function updateSubtabHash(subtab) {
     const next = new URLSearchParams();
     next.set('subtab', subtab);
     current.forEach((value, key) => {
-      if (key !== 'subtab') next.set(key, value);
+      if (key !== 'subtab' && key !== 'planner') next.set(key, value);
     });
     window.history.replaceState(window.history.state, '', `#researchTowers?${next}`);
   } catch {
@@ -108,50 +136,84 @@ function updateSubtabHash(subtab) {
   }
 }
 
-function addSubtabs(root) {
-  const bar = root.querySelector('.vts-hub-subtabs');
-  if (!bar) return;
-  for (const tab of ADDED_SUBTABS) {
-    if (bar.querySelector(`[data-hub-subtab="${tab.name}"]`)) continue;
-    const button = createHubTabButton({
-      ...tab,
-      attribute: 'hubSubtab',
-      className: 'vts-hub-subtab',
-      controls: tab.panelId,
-    });
-    const panel = createHubTabPanel({
-      id: tab.panelId,
-      attribute: 'hubSubtabPanel',
-      name: tab.name,
-      className: 'vts-hub-subtab-panel',
-      labelledBy: tab.id,
-    });
-    const afterButton = tab.after && bar.querySelector(`[data-hub-subtab="${tab.after}"]`);
-    const afterPanel = tab.after && root.querySelector(`[data-hub-subtab-panel="${tab.after}"]`);
-    if (afterButton) afterButton.after(button);
-    else bar.append(button);
-    if (afterPanel) afterPanel.after(panel);
-    else root.append(panel);
-  }
-  bar.classList.remove('vts-hub-subtabs--3', 'vts-hub-subtabs--5');
-  bar.classList.add('vts-hub-subtabs--6');
-  // Six-across layout (three-across on tablets, two-across on phones). It
-  // lives with the hub rather than in the shared stylesheet, whose per-route
-  // CSS budgets have no room.
-  if (!document.getElementById('vtsHubSubtabs6Style')) {
-    const style = document.createElement('style');
-    style.id = 'vtsHubSubtabs6Style';
-    style.textContent =
-      '.vts-hub-subtabs--6{grid-template-columns:repeat(6,minmax(0,1fr))}' +
-      '.vts-hub-subtabs--6 .vts-hub-subtab{padding-inline:6px}' +
-      '@media (max-width:1100px){.vts-hub-subtabs--6{grid-template-columns:repeat(3,minmax(0,1fr))}' +
-      '.vts-hub-subtabs--6 .vts-hub-subtab{white-space:normal}}' +
-      '@media (max-width:640px){.vts-hub-subtabs--6{grid-template-columns:repeat(2,minmax(0,1fr))}}';
-    document.head.append(style);
-  }
+function panelFor(root, name) {
+  return root.querySelector(`[data-hub-subtab-panel="${name}"]`);
 }
 
-// The Royal Institute loads into its own tab the first time it opens.
+// Labels stay in step with the language picker through data-i18n.
+function toolRow(id, tools) {
+  const row = document.createElement('div');
+  row.className = 'eh-tools';
+  row.setAttribute('role', 'tablist');
+  row.setAttribute('aria-label', hubTabLabel(...GROUP_LABELS[id]));
+  row.dataset.rhTools = id;
+  row.hidden = true;
+  for (const tool of tools) {
+    const [key, fallback] = TOOL_LABELS[tool];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'eh-tool';
+    button.id = `rhTab-${tool}`;
+    button.setAttribute('role', 'tab');
+    button.dataset.hubSubtab = tool;
+    button.dataset.i18n = key;
+    button.textContent = hubTabLabel(key, fallback);
+    row.append(button);
+  }
+  return row;
+}
+
+function addTools(root) {
+  const nav = root.querySelector('.eh-nav');
+  if (!nav) return;
+  nav.setAttribute('aria-label', hubTabLabel('tabResearchTowers', 'Research & Towers Hub'));
+  for (const [id, tools] of Object.entries(RESEARCH_TOWERS_GROUPS)) nav.append(toolRow(id, tools));
+  for (const name of RESEARCH_TOWERS_SUBTABS) {
+    let panel = panelFor(root, name);
+    if (!panel) {
+      panel = createHubTabPanel({
+        id: PANEL_IDS[name] || `rhPanel-${name}`,
+        attribute: 'hubSubtabPanel',
+        name,
+        className: 'vts-hub-subtab-panel',
+        labelledBy: `rhTab-${name}`,
+      });
+      root.append(panel);
+    }
+    root.querySelector(`#rhTab-${name}`).setAttribute('aria-controls', panel.id);
+  }
+  // On a phone the places come back when the page is scrolled up.
+  let lastY = window.scrollY;
+  window.addEventListener(
+    'scroll',
+    () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) < 6) return;
+      nav.classList.toggle('is-up', y < lastY);
+      lastY = y;
+    },
+    { passive: true }
+  );
+}
+
+const lastTool = {};
+function groupOf(name) {
+  return Object.keys(RESEARCH_TOWERS_GROUPS).find((id) =>
+    RESEARCH_TOWERS_GROUPS[id].includes(name)
+  );
+}
+
+function mountPlanner(panel, name) {
+  if (!panel || panel.dataset.plannerMounted) return;
+  panel.dataset.plannerMounted = '1';
+  import('./planners-entry.js')
+    .then((module) => module.mountPlannerPage(panel, PLANNER_OF[name]))
+    .catch((error) => {
+      delete panel.dataset.plannerMounted;
+      console.warn('[research-towers-hub] planner failed to load', error);
+    });
+}
+
 function mountRoyal(panel) {
   if (!panel || royalMounted) return;
   royalMounted = true;
@@ -163,8 +225,6 @@ function mountRoyal(panel) {
     });
 }
 
-// The Buildings planner is the same module Planners ▸ Castle mounts; it gets
-// its own host here and loads on first open.
 function mountBuildings(panel) {
   if (!panel || buildingsMounted) return;
   buildingsMounted = true;
@@ -193,6 +253,17 @@ function applySubtab(root, name) {
     panel.classList.toggle('active', active);
     panel.hidden = !active;
   });
+  const group = groupOf(name);
+  lastTool[group] = name;
+  root.querySelectorAll('[data-rh-group]').forEach((button) => {
+    const active = button.dataset.rhGroup === group;
+    button.classList.toggle('active', active);
+    if (active) button.setAttribute('aria-current', 'true');
+    else button.removeAttribute('aria-current');
+  });
+  root.querySelectorAll('[data-rh-tools]').forEach((row) => {
+    row.hidden = row.dataset.rhTools !== group || row.children.length < 2;
+  });
   activeSubtab = name;
 }
 
@@ -205,12 +276,10 @@ export function openResearchTowersSubtab(name, { notify = true } = {}) {
   const root = document.getElementById('researchTowersSection');
   if (!root) return '';
   applySubtab(root, subtab);
-  if (subtab === 'royal') mountRoyal(document.getElementById('researchTowersRoyalSection'));
-  if (subtab === 'buildings')
-    mountBuildings(document.getElementById('researchTowersBuildingsSection'));
-  if (subtab === 'pdfs') {
-    mountHubPdfPanel('research', document.getElementById('researchTowersPdfsSection'));
-  }
+  if (subtab === 'royal') mountRoyal(panelFor(root, subtab));
+  if (subtab === 'buildings') mountBuildings(panelFor(root, subtab));
+  if (PLANNER_OF[subtab]) mountPlanner(panelFor(root, subtab), subtab);
+  if (subtab === 'pdfs') mountHubPdfPanel('research', panelFor(root, subtab));
   if (notify) {
     try {
       window.dispatchEvent(new CustomEvent('vts:research-towers-subtab', { detail: { subtab } }));
@@ -229,9 +298,10 @@ export function readResearchTowersIntent() {
       delete document.body.dataset.researchTowersSubtab;
       return normalizeResearchTowersSubtab(intent);
     }
-    return normalizeResearchTowersSubtab(
-      new URLSearchParams(location.hash.split('?')[1] || '').get('subtab')
-    );
+    const params = new URLSearchParams(location.hash.split('?')[1] || '');
+    // Older links named a planner inside the Research page.
+    if (LINKED_PLANNER[params.get('planner')]) return LINKED_PLANNER[params.get('planner')];
+    return normalizeResearchTowersSubtab(params.get('subtab'));
   } catch {
     return '';
   }
@@ -242,16 +312,22 @@ export function bootResearchTowersHub() {
   const root = document.getElementById('researchTowersSection');
   if (!root) return;
   booted = true;
-  addSubtabs(root);
+  addTools(root);
 
   root.addEventListener('click', (event) => {
+    const groupButton = event.target.closest('[data-rh-group]');
+    if (groupButton) {
+      const id = groupButton.dataset.rhGroup;
+      updateSubtabHash(openResearchTowersSubtab(lastTool[id] || RESEARCH_TOWERS_GROUPS[id][0]));
+      return;
+    }
     const button = event.target.closest('[data-hub-subtab]');
     if (!button) return;
     const subtab = openResearchTowersSubtab(button.dataset.hubSubtab);
     updateSubtabHash(subtab);
   });
 
-  // Arrow-key navigation across the two tabs, per the tablist pattern.
+  // Arrow keys move along the open row, per the tablist pattern.
   root.addEventListener('keydown', (event) => {
     const button = event.target.closest('[data-hub-subtab]');
     if (!button) return;
@@ -259,11 +335,10 @@ export function bootResearchTowersHub() {
     const forward = event.key === 'ArrowRight' || event.key === 'ArrowDown';
     if (!back && !forward) return;
     event.preventDefault();
-    const index = RESEARCH_TOWERS_SUBTABS.indexOf(button.dataset.hubSubtab);
+    const row = RESEARCH_TOWERS_GROUPS[groupOf(button.dataset.hubSubtab)];
     const next =
-      (index + (forward ? 1 : -1) + RESEARCH_TOWERS_SUBTABS.length) %
-      RESEARCH_TOWERS_SUBTABS.length;
-    const target = RESEARCH_TOWERS_SUBTABS[next];
+      (row.indexOf(button.dataset.hubSubtab) + (forward ? 1 : -1) + row.length) % row.length;
+    const target = row[next];
     openResearchTowersSubtab(target);
     updateSubtabHash(target);
     root.querySelector(`[data-hub-subtab="${target}"]`)?.focus({ preventScroll: true });
@@ -274,7 +349,9 @@ export function bootResearchTowersHub() {
   window.addEventListener('hashchange', () => {
     const [base, query] = window.location.hash.replace(/^#/, '').split('?');
     if (String(base).toLowerCase() !== 'researchtowers') return;
-    const wanted = normalizeResearchTowersSubtab(new URLSearchParams(query || '').get('subtab'));
+    const params = new URLSearchParams(query || '');
+    const wanted =
+      LINKED_PLANNER[params.get('planner')] || normalizeResearchTowersSubtab(params.get('subtab'));
     if (wanted && wanted !== activeSubtab) openResearchTowersSubtab(wanted);
   });
 

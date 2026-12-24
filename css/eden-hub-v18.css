@@ -1,37 +1,11 @@
 /* One shape for every page of the Eden Hub: bar, headers, cards, fields, buttons. */
-.eden-map-root {
-  --eh-line: var(--pn-border, var(--ff-border));
-  --eh-card: var(--pn-card, var(--ff-surface));
-  --eh-well: var(--pn-bg-2, var(--ff-surface-subtle));
-  --eh-ink: var(--pn-fg, var(--ff-text));
-  --eh-ink-2: var(--pn-fg-muted, var(--ff-text-dim));
-  --eh-accent: var(--pn-accent, var(--ff-action));
-  --eh-accent-ink: var(--pn-accent-ink, var(--ff-action));
-  --eh-soft: var(--pn-accent-soft, var(--ff-surface-selected));
-  --eh-field: color-mix(in srgb, var(--eh-ink-2) 62%, var(--eh-well));
-  --eh-r: 16px;
-  --eh-r-in: 12px;
-}
+/* The bar and the --eh-* colours are in hub-nav-v18.css. */
 .eden-map-root :is(.eh-nav, #edenHomeRoot) *, .eh-nav { box-sizing: border-box; min-width: 0; }
 .eden-map-root { padding-top: 0 !important; }
-/* Phone: the group row scrolls away and the tool row stays in reach. */
-.eh-nav { position: sticky; top: -62px; z-index: 30; display: grid; gap: 2px; margin: 0 0 14px; padding: 0; background: var(--pn-bg, var(--ff-bg)); }
-.eh-nav.is-up { top: 0; }
-.eh-nav { transition: top 0.18s ease-out; }
-@media (prefers-reduced-motion: reduce) { .eh-nav { transition: none; } }
-.eh-groups { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 4px; border: 1px solid var(--eh-line); border-radius: var(--eh-r); background: var(--eh-card); }
-.eh-group { display: grid; justify-items: center; gap: 3px; min-height: 50px; padding: 6px 2px 5px; border: 0; border-radius: var(--eh-r-in); background: none; color: var(--eh-ink-2); font: 600 12px/1.2 var(--ff-font-ui); cursor: pointer; }
-.eh-nav svg, .eh-row > svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.eh-group.active { background: var(--eh-soft); color: var(--eh-accent-ink); font-weight: 700; }
-.eh-tools { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; border-bottom: 1px solid var(--eh-line); }
-.eh-tools[hidden] { display: none; }
-.eh-tool { min-height: 44px; padding: 8px 4px; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; background: none; color: var(--eh-ink-2); font: 600 14px/1.2 var(--ff-font-ui); cursor: pointer; }
-.eh-tool.active { border-color: var(--eh-accent-ink); color: var(--eh-ink); font-weight: 700; }
-.eh-nav button:focus-visible, #edenHomeRoot :is(button, a):focus-visible { outline: 3px solid var(--eh-accent); outline-offset: 2px; }
-
-@media (max-width: 379px) { .eh-group { font-size: 11px; letter-spacing: -0.01em; padding-inline: 0; } }
 
 /* Home */
+.eh-row > svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#edenHomeRoot :is(button, a):focus-visible { outline: 3px solid var(--eh-accent); outline-offset: 2px; }
 #edenHomeRoot { display: grid; gap: 14px; font-family: var(--ff-font-ui); color: var(--eh-ink); }
 #edenHomeRoot :is(h2, h3, p) { margin: 0; }
 .eh-season { position: relative; overflow: hidden; display: grid; align-content: end; justify-items: start; min-height: 264px; padding: 16px; box-shadow: inset 0 0 0 1px var(--eh-line); border-radius: 20px; color: #fff; background: #0b1710 url('../images/eden-hub/season-map.webp') 43% 44% / 265% auto no-repeat; isolation: isolate; }
@@ -63,11 +37,6 @@
 a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); background: var(--eh-card); }
 
 @media (min-width: 760px) {
-  .eh-nav { top: 0; padding: 6px 0 8px; display: flex; align-items: center; gap: 20px; border-bottom: 1px solid var(--eh-line); margin-bottom: 20px; }
-  .eh-groups { flex: none; grid-template-columns: repeat(5, auto); }
-  .eh-group { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; font-size: 14px; }
-  .eh-tools { display: flex; border: 0; align-self: stretch; margin-bottom: -8px; }
-  .eh-tool { padding: 8px 16px; margin: 0; }
   #edenHomeRoot { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .eh-season { grid-column: span 2; min-height: 300px; padding: 28px; background-size: cover; background-position: 70% 40%; }
   .eh-season h2 { font-size: 46px; }

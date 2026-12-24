@@ -699,7 +699,7 @@ const de = {
   countersHide: 'Konter ausblenden',
   researchTitle: 'Tech-Forschungsrechner',
   researchDesc:
-    'Tech-Fortschritt verfolgen und verbleibende WB und CM berechnen. S0- und Militärbäume nutzen In-Game-Layouts; Truppenzweige öffnen in dedizierten Zweigansichten.',
+    'Stelle bei jeder Technik deine Stufe ein und sieh, wie viele Kriegsabzeichen und Tapferkeitsmedaillen dir noch fehlen.',
   toggleHeroInfo: 'Helden-Info-Panels anzeigen',
   filterBySeasonTitle: 'Nach Saison filtern',
   seasonLabel: 'Saison',
@@ -2018,6 +2018,14 @@ const de = {
   hubPdfsTab: 'PDFs',
   hubBuildingsTab: 'Gebäude',
   hubRoyalTab: 'Königliches Institut',
+  hubTowersGroup: 'Türme',
+  hubResearchGroup: 'Forschung',
+  hubToolsGroup: 'Tools',
+  hubPlannerTab: 'Planer',
+  hubTechTreesTab: 'Techbäume',
+  hubPathPlannerTab: 'Pfadplaner',
+  hubUpgradeCostsTab: 'Ausbaukosten',
+  hubCastlePlannerTab: 'Burgplaner',
   hubClassRoadmapTab: 'Fahrpläne',
   youtubeChoosePlaylist: 'Wähle eine Playlist',
   youtubeFeatured: 'Empfohlene Playlist',
@@ -2378,7 +2386,7 @@ const de = {
   ...{
     researchTitle: 'Forschungsplaner',
     researchDesc:
-      'Verfolge deinen Forschungsfortschritt und berechne verbleibende Kriegsabzeichen und Tapferkeitsmedaillen. S0- und Militärbäume folgen dem Aufbau im Spiel; Truppenzweige öffnen sich in eigenen Ansichten.',
+      'Stelle bei jeder Technik deine Stufe ein und sieh, wie viele Kriegsabzeichen und Tapferkeitsmedaillen dir noch fehlen.',
     researchSeasonLabel: 'Saisons',
     researchSeasonFilterAria: 'Nach Saison filtern',
     researchQuickLabel: 'Schnellauswahl',

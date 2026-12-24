@@ -1416,9 +1416,8 @@ function wireUIActions({ preserveInitialHash = false } = {}) {
     document.body.classList.toggle('tab-specialization-active', subtab === 'towers');
     if (subtab === 'artifact') onTabActivated('artifact');
     else if (subtab === 'research') onTabActivated('research');
-    // Royal Institute, Buildings and PDFs are mounted by the hub controller itself.
-    else if (subtab === 'royal' || subtab === 'buildings' || subtab === 'pdfs') return;
-    else onTabActivated('specialization');
+    // Every other tool of the hub is mounted by its controller.
+    else if (subtab === 'towers') onTabActivated('specialization');
   }
 
   function applyResearchTowersIntent() {

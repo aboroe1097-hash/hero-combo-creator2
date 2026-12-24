@@ -470,7 +470,7 @@ function renderResearchCardBuffPreview(tech) {
               .map(
                 (buff) => `
                 <span class="research-card-buff-pill" title="${escapeHtml(buff.nodes.slice(0, 4).join(', '))}">
-                    <strong>${escapeHtml(buff.maxLabel)}</strong> ${escapeHtml(buff.label)}
+                    ${buffPillText(buff)}
                 </span>
             `
               )
@@ -620,6 +620,12 @@ function renderResearchBuffSummaryModal(tech, trigger = null) {
   document.addEventListener('keydown', researchBuffSummaryKeyHandler);
   document.body.appendChild(modal);
   modal.querySelector('.research-buff-summary-close')?.focus();
+}
+
+// The sheet writes "+15,000 …" as "+15" and ",000 …"; keep the number whole.
+function buffPillText(buff) {
+  const rest = String(buff.label).match(/^(,\d{3}(?:,\d{3})*)\s*(.*)$/);
+  return `<strong>${escapeHtml(buff.maxLabel + (rest ? rest[1] : ''))}</strong> ${escapeHtml(rest ? rest[2] : buff.label)}`;
 }
 
 function syncTechSeasonButtons() {
@@ -784,15 +790,6 @@ async function initResearchCalculator() {
 
   // The Royal Institute has its own sub-tab in the hub
   // (js/research-towers-hub.js), so the regular research list stays separate.
-
-  try {
-    const plannersHost = document.createElement('section');
-    plannersHost.id = 'plannersSection';
-    researchSection.appendChild(plannersHost);
-    import('./planners-entry.js')
-      .then((module) => module.initLane5Planners?.(plannersHost))
-      .catch(() => {});
-  } catch {}
 }
 
 async function refreshResearchLocale(locale = currentLanguage) {
@@ -921,7 +918,11 @@ function renderTechList() {
       header.querySelector('.research-season-max')?.addEventListener('click', (event) => {
         toggleResearchSeasonMax(event, tech.season);
       });
-      fragment.appendChild(header);
+      const block = document.createElement('section');
+      block.className = 'rh-season';
+      block.style.setProperty('--n', String(Math.min(seasonTreeCount, 4)));
+      block.appendChild(header);
+      fragment.appendChild(block);
 
       currentSeasonGroup = document.createElement('div');
       currentSeasonGroup.id = seasonGroupId;
@@ -930,7 +931,7 @@ function renderTechList() {
       currentSeasonGroup.setAttribute('role', 'group');
       currentSeasonGroup.setAttribute('aria-label', `${tech.season}: ${seasonTreeLabel}`);
       currentSeasonGroup.hidden = isCollapsed;
-      fragment.appendChild(currentSeasonGroup);
+      block.appendChild(currentSeasonGroup);
     }
 
     const sColor = TechseasonColors[tech.season] || '#3b82f6';
