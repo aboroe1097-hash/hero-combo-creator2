@@ -2,6 +2,14 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 17.0.17 - 2026-12-24
+
+- The Map Planner opens on the map. Its eight rows of buttons became one row of tools above the map, zoom buttons on it, and four side panels: Structures, Layers, Mission and Plan. On a phone the map is on the first screen, and the panels sit under it. Every tool, layer and plan option is still there.
+- The step-by-step map guide starts folded under the map and opens from the Guide button.
+- Route Planner puts the stops first, then the routes, then the saved plans.
+- Playbook shows each day's tasks beside its pictures on a computer, and the guide types and days fit the screen on a phone.
+- The season board scrolls as one page: the site header moves away as you read, and its section buttons stay above the bottom bar on a phone.
+
 ## 17.0.16 - 2026-12-24
 
 - The Eden Hub has a new bar. Ten sub-tabs in one sliding row become five places that always fit the screen: Home, Season, Plan, Map and Guides, each with its own tools under it. On a phone the tool row stays in reach while you scroll, and the five places come back when you scroll up.

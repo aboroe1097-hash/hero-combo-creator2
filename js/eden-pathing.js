@@ -730,7 +730,7 @@ function renderSteps() {
     handleSummary.textContent =
       items.length >= 2
         ? `${routeName(route, plan().active)} · ${copy('pathingTotalTiles', { tiles: num(state.tiles) })} · ${copy('pathingPathers', { count: num(state.pathers), each: num(state.tilesPerPather) })}`
-        : routeName(route, plan().active);
+        : modeHint();
   }
 }
 
@@ -766,35 +766,6 @@ function renderControls() {
     .join('');
 
   body.innerHTML = `
-    <section class="eden-path-block" aria-labelledby="edenPathPlanLabel">
-      <div class="eden-path-row">
-        <label class="eden-path-field">
-          <span id="edenPathPlanLabel">${escapeHtml(copy('pathingPlan'))}</span>
-          <select data-field="plan" data-focus="plan">${planOptions}</select>
-        </label>
-        <button type="button" class="eden-path-btn" data-act="new-plan" data-focus="new-plan" ${Object.keys(library.plans).length >= PATHING_MAX_PLANS ? 'disabled' : ''}>＋ ${escapeHtml(copy('pathingNewPlan'))}</button>
-      </div>
-      <div class="eden-path-row">
-        <label class="eden-path-field is-grow">
-          <span>${escapeHtml(copy('pathingPlanName'))}</span>
-          <input type="text" maxlength="48" data-field="plan-name" data-focus="plan-name" value="${escapeHtml(current.name)}" placeholder="${escapeHtml(planName(library.activeId))}">
-        </label>
-        <button type="button" class="eden-path-btn is-danger" data-act="delete-plan" data-focus="delete-plan">${escapeHtml(copy('pathingDeletePlan'))}</button>
-      </div>
-      ${storageOk ? '' : `<p class="eden-path-warn">${escapeHtml(copy('pathingStorageOff'))}</p>`}
-    </section>
-    <section class="eden-path-block" aria-labelledby="edenPathRoutesLabel">
-      <h3 id="edenPathRoutesLabel">${escapeHtml(copy('pathingRoutes'))}</h3>
-      <div class="eden-path-chips">${routeChips}<button type="button" class="eden-path-chip is-add" data-act="add-route" data-focus="add-route" ${current.routes.length >= PATHING_MAX_ROUTES ? 'disabled' : ''}>＋ ${escapeHtml(copy('pathingAddRoute'))}</button></div>
-      <div class="eden-path-row">
-        <label class="eden-path-field is-grow">
-          <span>${escapeHtml(copy('pathingRouteName'))}</span>
-          <input type="text" maxlength="48" data-field="route-name" data-focus="route-name" value="${escapeHtml(route.name)}" placeholder="${escapeHtml(routeName(route, current.active))}">
-        </label>
-        <button type="button" class="eden-path-btn is-danger" data-act="delete-route" data-focus="delete-route" ${current.routes.length <= 1 ? 'disabled' : ''}>${escapeHtml(copy('pathingDeleteRoute'))}</button>
-      </div>
-      <fieldset class="eden-path-colors"><legend>${escapeHtml(copy('pathingRouteColor'))}</legend>${swatches}</fieldset>
-    </section>
     <section class="eden-path-block" aria-labelledby="edenPathStopsLabel">
       <h3 id="edenPathStopsLabel">${escapeHtml(copy('pathingStops'))}</h3>
       <fieldset class="eden-path-modes"><legend>${escapeHtml(copy('pathingTapSets'))}</legend>${modes}</fieldset>
@@ -806,10 +777,39 @@ function renderControls() {
       <ul class="eden-path-results" data-path-results></ul>
       <div data-path-steps></div>
       <div class="eden-path-row">
-        <button type="button" class="eden-path-btn" data-act="suggest-gate" data-focus="suggest-gate">⛩ ${escapeHtml(copy('pathingSuggestGate'))}</button>
+        <button type="button" class="eden-path-btn" data-act="suggest-gate" data-focus="suggest-gate">${escapeHtml(copy('pathingSuggestGate'))}</button>
         <button type="button" class="eden-path-btn" data-act="clear" data-focus="clear" ${route.stops.length ? '' : 'disabled'}>${escapeHtml(copy('pathingClearStops'))}</button>
       </div>
       <p class="eden-path-muted" data-path-routing hidden>${escapeHtml(copy('pathingRouting'))}</p>
+    </section>
+    <section class="eden-path-block" aria-labelledby="edenPathRoutesLabel">
+      <h3 id="edenPathRoutesLabel">${escapeHtml(copy('pathingRoutes'))}</h3>
+      <div class="eden-path-chips">${routeChips}<button type="button" class="eden-path-chip is-add" data-act="add-route" data-focus="add-route" ${current.routes.length >= PATHING_MAX_ROUTES ? 'disabled' : ''}>+ ${escapeHtml(copy('pathingAddRoute'))}</button></div>
+      <div class="eden-path-row">
+        <label class="eden-path-field is-grow">
+          <span>${escapeHtml(copy('pathingRouteName'))}</span>
+          <input type="text" maxlength="48" data-field="route-name" data-focus="route-name" value="${escapeHtml(route.name)}" placeholder="${escapeHtml(routeName(route, current.active))}">
+        </label>
+        <button type="button" class="eden-path-btn is-danger" data-act="delete-route" data-focus="delete-route" ${current.routes.length <= 1 ? 'disabled' : ''}>${escapeHtml(copy('pathingDeleteRoute'))}</button>
+      </div>
+      <fieldset class="eden-path-colors"><legend>${escapeHtml(copy('pathingRouteColor'))}</legend>${swatches}</fieldset>
+    </section>
+    <section class="eden-path-block" aria-labelledby="edenPathPlanLabel">
+      <div class="eden-path-row">
+        <label class="eden-path-field">
+          <span id="edenPathPlanLabel">${escapeHtml(copy('pathingPlan'))}</span>
+          <select data-field="plan" data-focus="plan">${planOptions}</select>
+        </label>
+        <button type="button" class="eden-path-btn" data-act="new-plan" data-focus="new-plan" ${Object.keys(library.plans).length >= PATHING_MAX_PLANS ? 'disabled' : ''}>+ ${escapeHtml(copy('pathingNewPlan'))}</button>
+      </div>
+      <div class="eden-path-row">
+        <label class="eden-path-field is-grow">
+          <span>${escapeHtml(copy('pathingPlanName'))}</span>
+          <input type="text" maxlength="48" data-field="plan-name" data-focus="plan-name" value="${escapeHtml(current.name)}" placeholder="${escapeHtml(planName(library.activeId))}">
+        </label>
+        <button type="button" class="eden-path-btn is-danger" data-act="delete-plan" data-focus="delete-plan">${escapeHtml(copy('pathingDeletePlan'))}</button>
+      </div>
+      ${storageOk ? '' : `<p class="eden-path-warn">${escapeHtml(copy('pathingStorageOff'))}</p>`}
     </section>`;
   renderSearchResults();
   renderSteps();
@@ -825,8 +825,8 @@ function renderShell() {
           <p>${escapeHtml(copy('pathingIntro'))}</p>
         </div>
         <div class="eden-path-actions">
-          <button type="button" class="eden-path-btn" data-act="share">🔗 ${escapeHtml(copy('pathingShare'))}</button>
-          <button type="button" class="eden-path-btn is-primary" data-act="export">⬇ ${escapeHtml(copy('pathingExport'))}</button>
+          <button type="button" class="eden-path-btn" data-act="share">${escapeHtml(copy('pathingShare'))}</button>
+          <button type="button" class="eden-path-btn" data-act="export">${escapeHtml(copy('pathingExport'))}</button>
         </div>
       </header>
       <div class="eden-path-share" data-path-share hidden>
@@ -1024,6 +1024,8 @@ function onChange(event) {
     mode = event.target.value;
     const hint = root.querySelector('[data-path-hint]');
     if (hint) hint.textContent = modeHint();
+    const summary = root.querySelector('[data-path-sheet-summary]');
+    if (summary && activeRoute().stops.length < 2) summary.textContent = modeHint();
     return;
   }
   if (event.target.name === 'edenPathColor') {

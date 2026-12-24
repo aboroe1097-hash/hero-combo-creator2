@@ -6860,3 +6860,49 @@ html.is-embedded .ai-drawer-launcher-shell {
     width: auto;
   }
 }
+
+/* Inside the Eden Hub the season wears the hub's own surfaces: no second page
+   background, no outer frame, and headings that read left to right like the
+   tools around it. */
+@layer panelo {
+  html.is-embedded,
+  html.is-embedded body.eden-x1-page {
+    background: var(--ff-bg) !important;
+  }
+  html.is-embedded body.eden-x1-page {
+    padding-inline: 0 !important;
+  }
+  html.is-embedded body.eden-x1-page #adminPageRoot {
+    padding-inline: 0 !important;
+  }
+  html.is-embedded body.eden-x1-page #ocrDashboardRoot #ocrDashboardSection {
+    margin-inline: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  html.is-embedded body.eden-x1-page #ocrDashboardRoot .eden-x1-notice {
+    padding: 14px 16px !important;
+    border: 1px solid var(--ff-border) !important;
+    border-radius: 16px !important;
+    background: var(--ff-surface) !important;
+    text-align: start !important;
+  }
+  html.is-embedded body.eden-x1-page #ocrDashboardRoot .eden-x1-notice > * {
+    max-width: none !important;
+    margin-inline: 0 !important;
+    text-align: start !important;
+  }
+  html.is-embedded body.eden-x1-page #ocrDashboardRoot .eden-x1-notice strong {
+    color: var(--ff-text) !important;
+    font-size: 1.25rem !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    background: none !important;
+  }
+  html.is-embedded body.eden-x1-page #ocrDashboardRoot .eden-x1-flow-card {
+    align-content: start !important;
+  }
+}

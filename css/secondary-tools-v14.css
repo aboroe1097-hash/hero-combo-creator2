@@ -1060,52 +1060,12 @@
   background: var(--surface-selected);
   color: var(--brand-light);
 }
-
-.eden-control-deck {
-  grid-template-columns: minmax(0, 1.15fr) minmax(20rem, 0.85fr);
-  gap: 0.45rem;
-  min-width: 0;
-}
-.eden-control-deck > .eden-deck-nav,
-.eden-control-deck > .eden-mission-panel,
-.eden-control-deck > .eden-deck-tools {
-  grid-column: 1 / -1;
-}
-.eden-control-deck > .eden-deck-meta,
-.eden-control-deck > .eden-deck-layers {
-  grid-column: 1;
-}
-.eden-control-deck > .eden-plans-panel,
-.eden-control-deck > .eden-deck-jump {
-  grid-column: 2;
-}
-.eden-deck-row,
-.eden-plans-panel,
-.eden-mission-panel {
-  min-width: 0;
-  border-color: var(--border-subtle);
-  border-radius: var(--radius-control);
-  background: var(--surface-soft);
-}
-.eden-deck-row {
-  gap: 0.45rem;
-  padding: 0.4rem 0.5rem;
-}
-.eden-deck-label,
-.eden-layer-label,
-.eden-quick-label {
-  min-width: auto;
-  color: var(--text-dim);
-}
 .eden-deck-cluster,
 .eden-tool-segment,
 .eden-layer-scroll,
 .eden-quick-scroll,
 .eden-plans-body {
   min-width: 0;
-}
-.eden-deck-cluster-end {
-  margin-inline-start: auto;
 }
 
 .eden-tool-btn,
@@ -1154,54 +1114,11 @@
   border-color: var(--border-subtle);
   background: var(--control-bg);
 }
-
-.eden-mission-panel {
-  display: block;
-  padding: 0;
-  overflow: hidden;
-}
-.eden-mission-head {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.7rem;
-  min-height: var(--tap-min);
-  padding: 0.45rem 0.65rem;
-  list-style: none;
-  cursor: pointer;
-}
-.eden-mission-head::-webkit-details-marker {
-  display: none;
-}
-.eden-mission-head::before {
-  content: '';
-  flex: 0 0 auto;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-inline-end: 2px solid var(--brand-light);
-  border-bottom: 2px solid var(--brand-light);
-  transform: rotate(-45deg);
-  transition: transform var(--t-fast);
-}
-[dir='rtl'] .eden-mission-head::before {
-  transform: rotate(135deg);
-}
-.eden-mission-panel[open] .eden-mission-head::before {
-  transform: rotate(45deg);
-}
-.eden-mission-title {
-  margin-inline-end: auto;
-  color: var(--text-muted);
-}
 .eden-mission-preview {
   min-height: 2rem;
   border-color: color-mix(in srgb, var(--mission-color, var(--brand)) 55%, transparent);
   background: color-mix(in srgb, var(--mission-color, var(--brand)) 13%, transparent);
   color: var(--text-primary);
-}
-.eden-mission-panel:not([open]) > .eden-mission-grid {
-  display: none;
 }
 .eden-mission-grid {
   grid-template-columns: minmax(9rem, 1.05fr) minmax(8rem, 0.9fr) minmax(5.5rem, 0.55fr) minmax(
@@ -1250,21 +1167,10 @@
   background: linear-gradient(135deg, var(--brand-light), var(--accent-2));
   color: var(--text-on-accent);
 }
-
-.eden-plans-panel {
-  overflow: hidden;
-}
-.eden-plans-panel summary {
-  display: flex;
-  align-items: center;
-  min-height: var(--tap-min);
-  color: var(--text-muted);
-}
 .eden-plans-body {
   border-top-color: var(--border-subtle);
 }
-.eden-layer-bar,
-.eden-quick-jump {
+.eden-layer-bar {
   padding: 0.4rem 0.5rem;
 }
 .eden-layer-scroll,
@@ -1337,14 +1243,6 @@
   #edenMapSection :is(.eden-layer-btn, .eden-quick-btn) {
     min-width: 44px !important;
     min-height: 44px !important;
-  }
-
-  #edenMapSection .eden-deck-nav .eden-zoom-cluster {
-    grid-template-columns: 44px minmax(44px, 1fr) 44px !important;
-  }
-
-  #edenMapSection .eden-deck-nav .eden-tool-icon {
-    min-width: 44px !important;
   }
 
   [data-theme='light'] :is(.eden-mode-label, .eden-ref-opacity) {
@@ -1669,12 +1567,6 @@
   .strife-lane-grid {
     grid-template-columns: 1fr;
   }
-  .eden-control-deck {
-    grid-template-columns: 1fr;
-  }
-  .eden-control-deck > * {
-    grid-column: 1 !important;
-  }
   .eden-mission-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1943,20 +1835,9 @@
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
   }
-  .eden-control-deck {
-    display: grid !important;
-    grid-template-columns: 1fr !important;
-    gap: 0.35rem !important;
-  }
-  .eden-deck-row,
   .eden-toolbar-primary,
   .eden-toolbar-tools,
-  .eden-toolbar-modes,
-  .eden-deck-nav,
-  .eden-deck-tools,
-  .eden-deck-meta,
-  .eden-layer-bar,
-  .eden-quick-jump {
+  .eden-layer-bar {
     min-height: var(--tap-min);
     padding: 0.3rem 0.35rem !important;
     gap: 0.3rem !important;
@@ -1967,12 +1848,9 @@
     background: var(--surface-soft) !important;
     scrollbar-width: none;
   }
-  .eden-deck-row::-webkit-scrollbar,
   .eden-toolbar-primary::-webkit-scrollbar,
   .eden-toolbar-tools::-webkit-scrollbar,
-  .eden-toolbar-modes::-webkit-scrollbar,
-  .eden-layer-bar::-webkit-scrollbar,
-  .eden-quick-jump::-webkit-scrollbar {
+  .eden-layer-bar::-webkit-scrollbar {
     display: none;
   }
   .eden-deck-cluster,
@@ -1982,9 +1860,6 @@
     flex: 0 0 auto;
     flex-wrap: nowrap !important;
     overflow: visible !important;
-  }
-  .eden-deck-cluster-end {
-    margin-inline-start: 0;
   }
   .eden-tool-btn {
     flex: 0 0 auto;
@@ -1998,15 +1873,6 @@
     min-height: var(--tap-min) !important;
     padding: 0.45rem 0.6rem !important;
     font-size: 0.59rem !important;
-  }
-  .eden-mission-panel {
-    display: block !important;
-    padding: 0 !important;
-    border-radius: var(--radius-control) !important;
-  }
-  .eden-mission-head {
-    min-height: var(--tap-min) !important;
-    padding: 0.4rem 0.55rem !important;
   }
   .eden-mission-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -2139,11 +2005,6 @@
   .eden-page-desc,
   .eden-map-header > div:first-child p {
     -webkit-line-clamp: 1;
-  }
-  .eden-deck-label,
-  .eden-layer-label,
-  .eden-quick-label {
-    display: none;
   }
   .eden-mission-grid {
     grid-template-columns: 1fr !important;

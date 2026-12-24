@@ -215,6 +215,28 @@ async function loadPathing(panel) {
   }
 }
 
+// The season is a page of its own inside a frame. Reading it first tucks the site
+// header away, so there is one scroll at a time instead of two fighting each other.
+function dockFrameOnScroll(frame) {
+  let inner;
+  try {
+    inner = frame.contentWindow;
+    if (!inner?.document) return;
+  } catch {
+    return;
+  }
+  inner.addEventListener(
+    'scroll',
+    () => {
+      const nav = frame.closest('#edenMapRoot')?.querySelector('.eh-tools:not([hidden])');
+      const dock = nav ? nav.getBoundingClientRect().height + 2 : 0;
+      const away = frame.getBoundingClientRect().top - dock;
+      if (inner.scrollY > 8 && away > 4) window.scrollBy({ top: away, behavior: 'auto' });
+    },
+    { passive: true }
+  );
+}
+
 function loadFramedSeason(panel, src, title) {
   if (panel.dataset.edenHubLoaded === '1') {
     // Already open: a later "vote" request just moves the loaded page to its
@@ -234,6 +256,7 @@ function loadFramedSeason(panel, src, title) {
   frame.title = title;
   frame.src = src;
   frame.setAttribute('loading', 'lazy');
+  frame.addEventListener('load', () => dockFrameOnScroll(frame));
   panel.appendChild(frame);
   panel.dataset.edenHubLoaded = '1';
 }
@@ -254,6 +277,7 @@ function loadPrevious(panel) {
       option.textContent = entry.label;
       select.appendChild(option);
     }
+    select.className = 'eh-select';
     const frameHost = document.createElement('div');
     select.addEventListener('change', () => {
       frameHost.replaceChildren();

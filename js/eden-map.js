@@ -438,7 +438,7 @@ export function initEdenMapPlanner() {
     document.querySelectorAll('[data-eden-tool]').forEach((b) => {
       const on = b.dataset.edenTool === tool;
       b.classList.toggle('active', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     const pathTools = document.getElementById('edenPathTools');
     const drawTools = document.getElementById('edenDrawTools');
@@ -790,7 +790,14 @@ export function initEdenMapPlanner() {
       nextScale = clampScale(Math.min(ZOOM_OVERVIEW_MAX, nextScale * 0.95));
     }
 
-    const snapped = snapScale(nextScale);
+    let snapped = snapScale(nextScale);
+    if (!sectorFocus) {
+      // Snapping can drop to a much smaller preset; open on the largest one that still fits.
+      const room = Math.min(rect.width / wAt1, rect.height / hAt1) * 0.92;
+      ZOOM_PRESETS.forEach((preset) => {
+        if (preset <= ZOOM_OVERVIEW_MAX && preset <= room && preset > snapped) snapped = preset;
+      });
+    }
     const cx = (b.minX + b.maxX) / 2;
     const cy = (b.minY + b.maxY) / 2;
     return {

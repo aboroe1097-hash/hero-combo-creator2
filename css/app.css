@@ -58,7 +58,6 @@ body {
 .generated-combo-card,
 .tab-pill,
 .filter-pill,
-.eden-deck-row,
 .research-tech-card,
 .research-summary-card,
 .research-calculator,
@@ -7625,7 +7624,6 @@ body.admin-standalone-page .admin-footer .footer-divider {
   user-select: none;
   filter: grayscale(0.35) brightness(0.5);
 }
-.eden-map-root.eden-map-under-construction .eden-control-deck,
 .eden-map-root.eden-map-under-construction .eden-sidebar {
   display: none !important;
 }
@@ -7736,46 +7734,11 @@ body.admin-standalone-page .admin-footer .footer-divider {
 .eden-floating-tip.eden-floating-tip--below.visible {
   transform: translateX(-50%);
 }
-
-.eden-control-deck {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.eden-deck-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 10px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: rgba(15, 23, 42, 0.5);
-  border: 1px solid rgba(51, 65, 85, 0.45);
-}
-.eden-deck-label {
-  flex: 0 0 auto;
-  min-width: 42px;
-  font-size: 0.58rem;
-  font-weight: 900;
-  color: #475569;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
 .eden-deck-cluster {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
-}
-.eden-deck-cluster-end {
-  margin-left: auto;
-}
-.eden-zoom-cluster {
-  padding: 2px 4px;
-  border-radius: 10px;
-  background: rgba(30, 41, 59, 0.65);
-  border: 1px solid rgba(71, 85, 105, 0.55);
-  gap: 2px;
 }
 .eden-tool-segment {
   display: inline-flex;
@@ -7827,32 +7790,6 @@ body.admin-standalone-page .admin-footer .footer-divider {
   background: rgba(30, 41, 59, 0.45);
   border-color: rgba(99, 102, 241, 0.28);
   pointer-events: auto;
-}
-.eden-mission-panel {
-  display: grid;
-  grid-template-columns: minmax(86px, 0.18fr) minmax(0, 1fr);
-  gap: 10px;
-  align-items: stretch;
-  padding: 10px;
-  border-radius: 12px;
-  border: 1px solid rgba(34, 211, 238, 0.2);
-  background:
-    linear-gradient(135deg, rgba(34, 211, 238, 0.1), rgba(99, 102, 241, 0.06)),
-    rgba(15, 23, 42, 0.62);
-}
-.eden-mission-head {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 6px;
-  min-width: 0;
-}
-.eden-mission-title {
-  font-size: 0.62rem;
-  font-weight: 900;
-  color: #64748b;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
 }
 .eden-mission-preview {
   display: inline-flex;
@@ -7940,13 +7877,6 @@ body.admin-standalone-page .admin-footer .footer-divider {
   min-height: 36px;
   padding: 7px 10px;
 }
-[data-theme='light'] .eden-mission-panel {
-  border-color: rgba(14, 165, 233, 0.24);
-  background:
-    linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(79, 70, 229, 0.05)),
-    rgba(255, 255, 255, 0.9);
-}
-[data-theme='light'] .eden-mission-title,
 [data-theme='light'] .eden-mission-field > span {
   color: #64748b;
 }
@@ -7972,18 +7902,6 @@ body.admin-standalone-page .admin-footer .footer-divider {
 }
 
 @media (max-width: 768px) {
-  .eden-mission-panel {
-    grid-template-columns: 1fr;
-    gap: 7px;
-    padding: 8px;
-    border-radius: 10px;
-  }
-
-  .eden-mission-head {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
 
   .eden-mission-preview {
     min-height: 28px;
@@ -8038,42 +7956,6 @@ body.admin-standalone-page .admin-footer .footer-divider {
     padding: 7px 9px;
   }
 }
-
-.eden-plans-panel {
-  border-radius: 12px;
-  background: rgba(15, 23, 42, 0.4);
-  border: 1px solid rgba(51, 65, 85, 0.4);
-  overflow: hidden;
-}
-.eden-plans-panel summary {
-  cursor: pointer;
-  list-style: none;
-  padding: 10px 14px;
-  font-size: 0.68rem;
-  font-weight: 800;
-  color: #94a3b8;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  transition:
-    color var(--t-fast),
-    background var(--t-fast);
-}
-.eden-plans-panel summary::-webkit-details-marker {
-  display: none;
-}
-.eden-plans-panel summary::before {
-  content: '▸ ';
-  display: inline-block;
-  transition: transform 0.18s ease;
-  color: #6366f1;
-}
-.eden-plans-panel[open] summary::before {
-  transform: rotate(90deg);
-}
-.eden-plans-panel summary:hover {
-  color: #e2e8f0;
-  background: rgba(99, 102, 241, 0.06);
-}
 .eden-plans-body {
   display: flex;
   flex-wrap: wrap;
@@ -8105,14 +7987,6 @@ body.admin-standalone-page .admin-footer .footer-divider {
 .eden-quick-sector-btns {
   display: contents;
 }
-.eden-deck-layers {
-  align-items: center;
-  gap: 10px;
-}
-.eden-deck-jump {
-  align-items: center;
-  gap: 8px;
-}
 
 @media (min-width: 960px) {
   .eden-map-header {
@@ -8123,37 +7997,6 @@ body.admin-standalone-page .admin-footer .footer-divider {
     margin-bottom: 8px;
   }
 
-  .eden-control-deck {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
-    gap: 8px;
-    align-items: start;
-  }
-
-  .eden-control-deck > .eden-deck-nav,
-  .eden-control-deck > .eden-mission-panel,
-  .eden-control-deck > .eden-deck-tools {
-    grid-column: 1 / -1;
-  }
-
-  .eden-control-deck > .eden-deck-meta,
-  .eden-control-deck > .eden-deck-layers {
-    grid-column: 1;
-  }
-
-  .eden-control-deck > .eden-plans-panel,
-  .eden-control-deck > .eden-deck-jump {
-    grid-column: 2;
-  }
-
-  .eden-deck-row,
-  .eden-mission-panel {
-    padding: 8px 10px;
-  }
-
-  .eden-deck-meta,
-  .eden-deck-layers,
-  .eden-deck-jump,
   .eden-layer-scroll,
   .eden-quick-scroll {
     flex-wrap: nowrap;
@@ -8161,17 +8004,9 @@ body.admin-standalone-page .admin-footer .footer-divider {
     scrollbar-width: none;
   }
 
-  .eden-deck-meta::-webkit-scrollbar,
-  .eden-deck-layers::-webkit-scrollbar,
-  .eden-deck-jump::-webkit-scrollbar,
   .eden-layer-scroll::-webkit-scrollbar,
   .eden-quick-scroll::-webkit-scrollbar {
     display: none;
-  }
-
-  .eden-deck-layers,
-  .eden-deck-jump {
-    min-height: 40px;
   }
 }
 
@@ -8263,14 +8098,6 @@ body.admin-standalone-page .admin-footer .footer-divider {
   padding: 0;
   background: transparent;
   border: none;
-}
-.eden-layer-label {
-  font-size: 0.58rem;
-  font-weight: 900;
-  color: #475569;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  flex-shrink: 0;
 }
 .eden-layer-btn {
   min-height: 30px;
@@ -8827,20 +8654,6 @@ body.admin-standalone-page .admin-footer .footer-divider {
 [data-theme='light'] .eden-guide-nav-primary:hover {
   background: rgba(99, 102, 241, 0.18);
 }
-[data-theme='light'] .eden-plans-panel {
-  background: #f8fafc;
-  border: 1px solid rgba(203, 213, 225, 0.7);
-}
-[data-theme='light'] .eden-plans-panel summary {
-  color: #475569;
-}
-[data-theme='light'] .eden-plans-panel summary::before {
-  color: #4f46e5;
-}
-[data-theme='light'] .eden-plans-panel summary:hover {
-  color: #334155;
-  background: rgba(99, 102, 241, 0.06);
-}
 [data-theme='light'] .eden-plans-body {
   border-top: 1px solid rgba(203, 213, 225, 0.6);
 }
@@ -9292,24 +9105,6 @@ body.admin-standalone-page .admin-footer .footer-divider {
     0 0 0 1px rgba(99, 102, 241, 0.25),
     0 8px 32px rgba(49, 46, 129, 0.35);
 }
-
-.eden-quick-jump {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  padding: 0;
-  background: transparent;
-  border: none;
-}
-.eden-quick-label {
-  font-size: 0.58rem;
-  font-weight: 900;
-  color: #475569;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  flex-shrink: 0;
-}
 .eden-quick-btn {
   min-height: 30px;
   padding: 5px 11px;
@@ -9337,12 +9132,6 @@ body.admin-standalone-page .admin-footer .footer-divider {
   background: rgba(99, 102, 241, 0.22);
   border-color: #6366f1;
   color: #e0e7ff;
-}
-.eden-quick-divider {
-  width: 1px;
-  height: 18px;
-  background: rgba(71, 85, 105, 0.7);
-  margin: 0 6px;
 }
 .eden-faction-n:hover,
 .eden-faction-n.active {
@@ -9451,16 +9240,6 @@ body.admin-standalone-page .admin-footer .footer-divider {
 }
 .clock-inline-icon {
   flex-shrink: 0;
-}
-
-.eden-toolbar-modes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 12px;
-  align-items: center;
-  padding: 0;
-  background: transparent;
-  border: none;
 }
 .eden-mode-label {
   display: inline-flex;
@@ -10774,7 +10553,6 @@ body.hide-hero-info .info-btn {
 } /* default (dark) hides light icon */
 
 /* Eden map controls light adjustments */
-[data-theme='light'] .eden-deck-row,
 [data-theme='light'] .eden-toolbar-primary,
 [data-theme='light'] .eden-toolbar-tools,
 [data-theme='light'] .eden-layer-bar {
@@ -16912,7 +16690,6 @@ body.admin-standalone-page .command-actions,
 .research-summary-card,
 .research-calculator,
 .loyalty-sticky,
-.eden-control-deck,
 .eden-sidebar,
 .eden-canvas-wrap {
   border-radius: var(--radius-panel) !important;
@@ -17510,7 +17287,6 @@ body.admin-standalone-page .admin-footer .footer-section h4 {
 [data-theme='light'] .research-summary-card,
 [data-theme='light'] .research-calculator,
 [data-theme='light'] .loyalty-sticky,
-[data-theme='light'] .eden-control-deck,
 [data-theme='light'] .eden-sidebar,
 [data-theme='light'] .eden-canvas-wrap {
   background: var(--panel-fill) !important;
