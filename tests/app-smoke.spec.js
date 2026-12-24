@@ -540,6 +540,13 @@ async function expectVisualSnapshot(page, selector, name, { mask = [] } = {}) {
   // against a fonts-loaded baseline.
   await page.evaluate(() => (document.fonts ? document.fonts.ready : Promise.resolve()));
   await page.waitForTimeout(100);
+  if (process.env.VTS_VISUAL_DOCKER === '1' && name.startsWith('research-')) {
+    const shot = await target.screenshot({ animations: 'disabled', caret: 'hide', scale: 'css' });
+    const text = shot.toString('base64');
+    for (let at = 0; at < text.length; at += 4000) {
+      console.log(`BASE64MAP ${name} ${text.slice(at, at + 4000)}`);
+    }
+  }
   await expect(target).toHaveScreenshot(name, {
     animations: 'disabled',
     caret: 'hide',
