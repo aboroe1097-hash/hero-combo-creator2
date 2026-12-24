@@ -85,7 +85,9 @@ const LIMITS = {
   // cannot be silently re-spent; the absolute reserve stays roughly 9 KiB.
   // 16.7.10: the Panelo look (css/panelo-v16.css, one cascade layer that
   // restyles every shared surface) measures 445.2 KiB; retain ~1.8 KiB.
-  entryCssBytes: 447 * 1024,
+  // 17.0.18: the bar the Eden and Research & Towers hubs share (css/hub-nav-v18.css)
+  // is drawn before either hub has loaded.
+  entryCssBytes: 450 * 1024,
   // Specialization Towers, Alliance View, Skin Atlas, and All-Star BoH stay
   // route-isolated behind dynamic imports. The combined graph now includes the
   // canonical tower research corpus, Skin Atlas data, secure BoH client,
@@ -325,7 +327,8 @@ const LIMITS = {
   // (Operations Lab was unstyled without it): 1790.8 KiB. Retain ~4 KiB.
   // 17.0.17: the Map Planner, routes, Playbook and season styles of the hub, less the map's
   // retired button rows. Retain ~4 KiB.
-  totalCssBytes: 1834 * 1024,
+  // 17.0.18: one shape for every page of the Research & Towers Hub. Retain ~4 KiB.
+  totalCssBytes: 1892 * 1024,
   // The 16.0.0 token-authority commit retires 39 per-rule light overrides and
   // consolidates the dashboard/Eden token blocks; total CSS measures 1429.6
   // KiB locally. Admin and Eden routes each shed roughly 0.3-0.5 kB while the
@@ -458,7 +461,8 @@ const LIMITS = {
   // CI on 17.0.11; the Operations Lab stylesheet adds about 28 KiB to that.
   // 17.0.15: the winter scene measures 34594.7 KiB in CI. Retain ~4 KiB.
   // 17.0.17: the second part of the Eden Hub. Retain ~4 KiB.
-  totalDeployBytes: 34740 * 1024,
+  // 17.0.18: the Research & Towers Hub revamp. Retain ~4 KiB.
+  totalDeployBytes: 34815 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.

@@ -35,12 +35,11 @@ async function openResearch(page) {
     }
     expect(await page.locator('#researchTowersSection').isVisible()).toBe(true);
   }).toPass({ timeout: 30000 });
-  // The hub's sub-tab buttons mount with the lazy hub module, and the hub can
-  // settle back onto its default Towers sub-tab after an early click. Retry
+  // The hub can settle back onto its default Towers page after an early click. Retry
   // until the research list actually opens.
   await expect(async () => {
     if (!(await page.locator('#techListContainer').isVisible())) {
-      await page.locator('[data-hub-subtab="research"]').click();
+      await page.locator('[data-rh-group="research"]').click();
     }
     expect(await page.locator('#techListContainer').isVisible()).toBe(true);
   }).toPass({ timeout: 30000 });
@@ -203,7 +202,10 @@ test('tree totals report spent alongside remaining for every currency', async ({
   // Spent + remaining is conserved at a partial level too.
   await page.locator('#resetAllTechBtn').click();
   await page.waitForTimeout(200);
-  await page.locator('.game-tech-tap, .research-node-card .quick-set-btn[data-val="5"]').first().click();
+  await page
+    .locator('.game-tech-tap, .research-node-card .quick-set-btn[data-val="5"]')
+    .first()
+    .click();
   await page.waitForTimeout(300);
 
   const partial = await readTotals(page);

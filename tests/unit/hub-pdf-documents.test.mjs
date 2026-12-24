@@ -487,8 +487,8 @@ test('each hub exposes a PDFs sub-tab that loads lazily', () => {
   const tabHelper = read('js/hub-pdf-tab.js');
 
   assert.match(heroesHub, /mountHubPdfPanel\('heroes'/);
-  assert.match(researchHub, /mountHubPdfPanel\(\s*'research'/);
-  assert.match(researchHub, /'buildings',\s*'pdfs',\s*\]\)/);
+  assert.match(researchHub, /if \(subtab === 'pdfs'\) mountHubPdfPanel\('research'/);
+  assert.match(researchHub, /tools: \['stamina', 'pdfs'\]/);
   assert.match(researchHub, /import\('\.\/building-upgrades\.js'\)/);
   assert.match(classHub, /mountHubPdfPanel\('class'/);
   assert.match(edenHub, /if \(name === 'pdfs'\) mountHubPdfPanel\('eden', panel\)/);

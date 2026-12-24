@@ -184,7 +184,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // atmosphere.css and four dead compatibility tokens from _tokens.css measured
   // 431,155 -> 428,135 bytes, so the ceiling drops by the verified reclaim.
   // 447 since 16.7.10: the Panelo look's shared layer measures 445.2 KiB.
-  assert.match(sizeCheck, /entryCssBytes: 447 \* 1024/);
+  // 450 since 17.0.18: the bar the two hubs share.
+  assert.match(sizeCheck, /entryCssBytes: 450 \* 1024/);
   // 1641 since 16.7.11: the Panelo layer and Season Strategy styles measure 1637.4 KiB.
   // 1719 since 16.7.12: Panelo on six more pages, loaders and the Admin sidebar measure 1715.1 KiB.
   // 1731 since 17.0.0: the Royal Institute panel and artifact rail measure 1727.0 KiB.
@@ -195,7 +196,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 1795 since 17.0.12: the Operations Lab stylesheet ships at last; 1790.8 KiB.
   // 1822 since 17.0.16: the Eden Hub's one stylesheet measures 1817.2 KiB.
   // 1834 since 17.0.17: the second part of the Eden Hub, less the map's retired button rows.
-  assert.match(sizeCheck, /totalCssBytes: 1834 \* 1024/);
+  // 1892 since 17.0.18: the Research & Towers Hub's one stylesheet.
+  assert.match(sizeCheck, /totalCssBytes: 1892 \* 1024/);
   // 33480 since 16.6.20: PDFs embed pinned fonts and measure the same everywhere.
   // 33990 since 16.7.10: the Panelo look and Appearance panel measure 33,982.0 KiB.
   // 34152 since 16.7.11: the Eden Season Strategy release measures 34,147.9 KiB.
@@ -212,7 +214,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 34599 since 17.0.15: the winter scene measures 34594.7 KiB.
   // 34725 since 17.0.16: the Eden Hub revamp and its Home picture measure 34719.7 KiB.
   // 34740 since 17.0.17: the second part of the Eden Hub.
-  assert.match(sizeCheck, /totalDeployBytes: 34740 \* 1024/);
+  // 34815 since 17.0.18: the Research & Towers Hub revamp.
+  assert.match(sizeCheck, /totalDeployBytes: 34815 \* 1024/);
   // 736 since the 2027 signup revival: sharing js/all-star-boh-model.js between
   // the member route, the admin dashboard and the AI public-data adapter emits
   // two chunks no single route owned before (measured 733 files, three spare).

@@ -296,7 +296,7 @@ test('rendered Home tab scroll paths use auto under reduced motion', async ({ pa
     });
     researchTab.click();
   });
-  await page.locator('[data-hub-subtab="research"]').click();
+  await page.locator('[data-rh-group="research"]').click();
 
   await expect(page.locator('#researchSection')).toBeVisible();
   await expect

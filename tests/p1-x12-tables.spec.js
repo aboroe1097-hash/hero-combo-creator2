@@ -134,7 +134,7 @@ test('a Hero Tables click made before the Atlas has loaded is not lost', async (
 });
 
 test('research planner retains X12 level costs at the UI boundary', async ({ page }) => {
-  await open(page, 'research');
+  await open(page, 'researchTowers?subtab=path');
   const select = page.locator('[data-pln="family"]');
   const card = page.locator('.pln-card').filter({ has: select });
   await select.selectOption('tech:b57d6bf9');

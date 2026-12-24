@@ -16,6 +16,8 @@ test('workbook costs stay public without exposing community contribution control
   await expect(community).toHaveAttribute('data-contrib-signed-in', 'false');
   await expect(page.locator('.spec-contrib-signin')).toBeVisible();
 
+  // The node data starts folded; its troop's columns are inside.
+  await page.locator('.spec-contrib-fold > summary').click();
   await page.locator('.spec-contrib-column').first().locator('summary').click();
 
   // A node the workbook has already placed states its verified cost and offers no
