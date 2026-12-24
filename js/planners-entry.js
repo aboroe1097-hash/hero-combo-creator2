@@ -47,7 +47,11 @@ import {
 } from './codex-export.js';
 
 const RESEARCH_PROGRESS_KEY = 'vts_research_v1';
-const TOWERS_TROOPS = Object.freeze(['footman', 'archer', 'cavalry']);
+const TOWERS_TROOPS = Object.freeze({
+  footman: 'troopFootmen',
+  archer: 'troopArchers',
+  cavalry: 'troopCavalry',
+});
 const COST_LABELS = Object.freeze({
   resources: 'plannersCostResources',
   wisdom: 'plannersCostWisdom',
@@ -333,7 +337,9 @@ function renderPresetsPanel(host) {
     <div class="pln-grid">
       <label class="pln-field">${escapeHtml(t('presetEngineTree'))}<select data-pln="tree"></select></label>
       <label class="pln-field">${escapeHtml(t('presetEngineTroop'))}<select data-pln="troop">
-        ${TOWERS_TROOPS.map((troop) => `<option value="${troop}">${escapeHtml(troop)}</option>`).join('')}
+        ${Object.entries(TOWERS_TROOPS)
+          .map(([troop, key]) => `<option value="${troop}">${escapeHtml(t(key))}</option>`)
+          .join('')}
       </select></label>
       <label class="pln-field">${escapeHtml(t('presetEngineSaveName'))}<input data-pln="name" type="text" maxlength="80" /></label>
     </div>

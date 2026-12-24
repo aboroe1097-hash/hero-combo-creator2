@@ -456,3 +456,43 @@
   #app #researchSection .research-card-buff-pill { display: inline-block !important; }
   #app #researchSection .research-card-buff-pill strong { white-space: nowrap !important; }
 }
+
+/* ---------- Lists, totals and small slips ---------- */
+@layer panelo {
+  /* What a tree cost and what is left: two equal boxes. */
+  .research-calculator .research-total-group { align-items: stretch !important; }
+  .research-calculator .research-total-costs > * { justify-content: center !important; gap: 10px !important; min-height: 44px !important; padding: 8px 12px !important; }
+  .research-calculator.research-calculator .research-total-costs > * :is(*) { padding: 0 !important; font-size: 13px !important; }
+  .research-calculator.research-calculator .research-total-costs > * > :last-child { font: 700 15px/1.2 var(--ff-font-ui) !important; }
+  .research-calculator.research-calculator .research-total-costs .research-cost-icon { width: 16px !important; height: 16px !important; }
+
+  #app #researchTowersSection .building-search-control input { border: 0 !important; background: none !important; box-shadow: none !important; padding: 0 !important; min-height: 0 !important; }
+  #app #researchTowersSection .building-search-icon { flex: none; width: 18px; height: 18px; line-height: 0; }
+  #app #researchTowersSection .building-search-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+  #app #artifactSection .artifact-rail-slots { padding: 8px 4px !important; margin: 0 -4px !important; }
+  #app #artifactSection .artifact-node-badge, #app #artifactSection .artifact-node-badge * { color: #cfe4ff !important; }
+
+  #app #researchTowersRoyalSection .ri-map-node.is-selected .ri-map-disc { outline-offset: 1px !important; }
+  #app #researchTowersRoyalSection .ri-map-level { margin-top: 4px !important; }
+}
+:root[data-theme='light'] #researchTowersSection :is(.spec-ack-head h4, .spec-ack-plate--lead .spec-ack-plate-name) { color: #7a4f00; }
+#researchTowersSection .spec-ack a { color: var(--eh-accent-ink); }
+@media (max-width: 759px) { @layer panelo {
+  .research-calculator.research-calculator { height: 100dvh !important; max-height: none !important; padding-bottom: calc(8px + env(safe-area-inset-bottom)) !important; }
+  .research-calculator .research-total-groups { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; width: 100% !important; }
+  .research-calculator .research-game-section-nav { flex-wrap: wrap !important; overflow: visible !important; }
+  #app #artifactSection .artifact-rail-slots { margin-bottom: 4px !important; }
+  /* A row says its whole effect, with its level under it; a locked one has nothing to press. */
+  #app #artifactSection .artifact-row:not(.is-locked) { grid-template-columns: minmax(0, 1fr) !important; gap: 4px !important; padding-bottom: 8px !important; }
+  #app #artifactSection .artifact-row:not(.is-locked) .artifact-row-level { justify-self: end; }
+  #app #artifactSection .artifact-row-text small { white-space: normal !important; overflow: visible !important; }
+  #app #artifactSection .artifact-row-level button, #app #artifactSection .artifact-list button { min-width: 44px !important; min-height: 44px !important; }
+  #app #artifactSection .artifact-row.is-locked .artifact-row-level button { display: none !important; }
+  #app #artifactSection .artifact-row-level { gap: 2px !important; }
+  #app #artifactSection .artifact-row-level span { min-width: 44px !important; }
+} }
+@media (min-width: 760px) { @layer panelo {
+  /* The tree starts under the title, not in the middle of its column. */
+  .research-calculator .research-game-tree { margin-inline: 0 auto !important; }
+} }

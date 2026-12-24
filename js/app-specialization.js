@@ -756,7 +756,7 @@ function renderBadge(researchId) {
       </span>
       <button type="button" class="spec-badge" data-status="${status}" data-spec-research="${researchId}"${planTip ? ` aria-describedby="${reasonId}"` : ''} aria-label="${escapeHtml(researchName(research))} ${pct(progress.percent)}%">
         <span class="spec-badge-emblem" aria-hidden="true">${image ? plannerSprite(image) : badgeIcon(research.name)}</span>
-        <span class="spec-badge-name">${escapeHtml(researchName(research))}</span>
+        <span class="spec-badge-name">${escapeHtml(researchName(research).replace(/ ([IVX]+)$/, '\u00a0$1'))}</span>
         <span class="spec-badge-pct">${pct(progress.percent)}%</span>
       </button>
       <button type="button" class="spec-badge-max${progress.isComplete ? ' is-unmax' : ''}" data-spec-quick-set="${progress.isComplete ? 'reset' : 'complete'}" data-spec-research-id="${researchId}" aria-label="${escapeHtml(`${progress.isComplete ? sp('resetLearning') : sp('completeLearning')}: ${researchName(research)}`)}" title="${escapeHtml(progress.isComplete ? sp('resetLearning') : sp('completeLearning'))}">${escapeHtml(progress.isComplete ? sd('quickUnmax') : sp('quickMax'))}</button>
