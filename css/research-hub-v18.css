@@ -79,6 +79,8 @@
   #app #researchSection .research-season-bar { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 8px !important; }
   #app #researchSection .research-quick-segment { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
   #app #researchSection :is(.tech-season-btn, .research-quick-btn) { min-height: 44px !important; width: auto !important; min-width: 0 !important; padding: 8px !important; border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r-in) !important; background: none !important; color: var(--eh-ink-2) !important; font: 600 14px/1.2 var(--ff-font-ui) !important; box-shadow: none !important; }
+  /* The classic look cuts the corners off. */
+  #app #researchSection :is(.tech-season-btn, .research-quick-btn) { clip-path: none !important; }
   #app #researchSection :is(.tech-season-btn.active, .research-quick-btn.active) { border-color: var(--eh-accent-ink) !important; background: var(--eh-soft) !important; color: var(--eh-accent-ink) !important; font-weight: 700 !important; }
   #app #researchSection .research-search-wrap { width: 100% !important; max-width: none !important; margin: 0 !important; }
   #app #researchSection .research-search-input { width: 100% !important; padding-inline-start: 42px !important; }
@@ -105,9 +107,12 @@
   #app #researchSection .research-card-meta { display: flex !important; flex-wrap: wrap !important; gap: 4px 10px !important; align-items: baseline !important; margin-top: -8px !important; min-height: 0 !important; }
   #app #researchSection :is(.research-card-unlock, .research-card-resource) { font: 500 13px/1.4 var(--ff-font-ui) !important; color: var(--eh-ink-2) !important; border: 0 !important; background: none !important; padding: 0 !important; margin: 0 !important; }
   #app #researchSection .research-card-unlock span { display: none !important; }
+  /* No condition: the name of the medal is enough. */
+  #app #researchSection .research-card-unlock[hidden] { display: none !important; }
   #app #researchSection .research-card-buff-preview { display: flex !important; flex-wrap: wrap !important; gap: 6px !important; min-height: 0 !important; }
   #app #researchSection :is(.research-card-buff-pill, .research-card-buff-more) { font: 500 13px/1.3 var(--ff-font-ui) !important; padding: 5px 10px !important; border: 0 !important; border-radius: 8px !important; background: var(--eh-well) !important; color: var(--eh-ink-2) !important; }
   #app #researchSection .research-card-buff-pill strong { color: var(--eh-ink) !important; font-size: 13px !important; }
+  #app #researchSection .research-card-buff-preview--missing { align-self: start !important; justify-self: start !important; width: auto !important; padding: 5px 10px !important; border: 0 !important; border-radius: 8px !important; background: var(--eh-well) !important; color: var(--eh-ink-2) !important; font: 500 13px/1.3 var(--ff-font-ui) !important; }
   #app #researchSection .research-card-topline { justify-content: flex-start !important; margin-bottom: -6px !important; }
   #app #researchSection .research-card-progress { order: 4; height: 8px !important; border-radius: 4px !important; }
   #app #researchSection .research-card-progress-bar { background: var(--eh-accent) !important; }

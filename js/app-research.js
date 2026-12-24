@@ -962,7 +962,7 @@ function renderTechList() {
                 <h3 class="research-card-title">${escapeHtml(treeName)}</h3>
             </div>
             <div class="research-card-meta">
-                <p class="research-card-unlock"><span>${escapeHtml(appT('researchUnlock'))}</span>${escapeHtml(getResearchTreeUnlock(tech))}</p>
+                <p class="research-card-unlock"${/^none$/i.test(tech.unlockCondition) ? ' hidden' : ''}><span>${escapeHtml(appT('researchUnlock'))}</span>${escapeHtml(getResearchTreeUnlock(tech))}</p>
                 <p class="research-card-resource">${escapeHtml(resourceLabel)}</p>
             </div>
             ${renderResearchCardBuffPreview(tech)}
