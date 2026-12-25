@@ -24,8 +24,13 @@ async function openWithSlowHub(page, hash, controller) {
 const CASES = [
   ['', 'heroesCombosSection', 'manual', /heroes-combos-hub/],
   ['#heroesCombos?subtab=generator', 'heroesCombosSection', 'heroes', /heroes-combos-hub/],
-  ['#researchTowers', 'researchTowersSection', 'artifact', /research-towers-hub/],
-  ['#research', 'researchTowersSection', 'towers', /research-towers-hub/],
+];
+
+// The Research & Towers Hub shows five places; each opens on its first tool.
+const PLACE_CASES = [
+  ['#researchTowers', 'artifacts', 'artifact'],
+  ['#researchTowers', 'castle', 'buildings'],
+  ['#research', 'towers', 'towers'],
 ];
 
 for (const [hash, section, subtab, controller] of CASES) {
@@ -45,5 +50,25 @@ for (const [hash, section, subtab, controller] of CASES) {
     await expect(root.locator('[data-hub-subtab][aria-selected="true"]')).toHaveCount(1);
     await expect(page).toHaveURL(new RegExp(`subtab=${subtab}`));
     await expect(root.locator('[data-hub-subtab-panel]:visible').first()).toBeVisible();
+  });
+}
+
+for (const [hash, place, tool] of PLACE_CASES) {
+  test(`a ${place} tap before the Research & Towers Hub loads still opens it (${hash})`, async ({
+    page,
+  }) => {
+    const release = await openWithSlowHub(page, hash, /research-towers-hub/);
+    const root = page.locator('#researchTowersSection');
+    const button = root.locator(`[data-rh-group="${place}"]`);
+    await expect(root).not.toHaveAttribute('data-hub-booted', '1');
+    await button.click({ timeout: 60000 });
+    await expect(button).toHaveClass(/active/);
+    release();
+    await expect(root).toHaveAttribute('data-hub-booted', '1', { timeout: 60000 });
+    await page.waitForTimeout(1500);
+    await expect(button).toHaveAttribute('aria-current', 'true');
+    await expect(root.locator('[data-rh-group].active')).toHaveCount(1);
+    await expect(page).toHaveURL(new RegExp(`subtab=${tool}`));
+    await expect(root.locator(`[data-hub-subtab-panel="${tool}"]`)).toBeVisible();
   });
 }

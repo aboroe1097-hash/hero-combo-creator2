@@ -1,10 +1,22 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.17";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.18";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "17.0.18",
+    "date": "2026-12-24",
+    "highlights": [
+      "The Research & Towers Hub has a new bar. Its six sub-tabs, and the four planners that sat hidden under the tech trees, are now five places that always fit the screen: Towers, Research, Artifacts, Castle and Tools, each with its own tools under it. On a phone the tool row stays i…",
+      "Presets, Path planner, Castle planner and Stamina each have a page of their own. Older links to them, and to every other tool of the hub, still open the right page.",
+      "Every page of the hub has the same shape: one title size, even margins, one main button per card, and buttons tall enough to tap. The season buttons of the tech trees all fit a phone instead of being cut off.",
+      "Towers: the plan is shorter and names the next upgrade first. On a computer all eight towers sit side by side. The list of node costs starts folded.",
+      "Royal Institute, Artifacts and Upgrade costs use the full width on a computer, and show their numbers in one strip on a phone.",
+      "The new names are translated into every language of the site."
+    ]
+  },
   {
     "version": "17.0.17",
     "date": "2026-12-24",
@@ -90,15 +102,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "Screenshot uploads: the two WAEL accounts count as two players. \"‼WAEL‼\" is one account and \"‼WAEL ‼\" (with a space before the last marks) is the other; a read that drops that space counts for \"‼WAEL‼\".",
       "Q. Immortal is its own account again and no longer counts as blaze banner 2. \"Immortal\" in banner duty lists still means blaze banner 2.",
       "Тихий^^ and Тихий58 count as one player."
-    ]
-  },
-  {
-    "version": "17.0.8",
-    "date": "2026-12-20",
-    "highlights": [
-      "Screenshot uploads: player names as the game shows them in the Eden X8 guild groups now match the sign-up spelling. General Zodius (small capitals), RaKı (dotless i), Hunter killer (Thai letters), Estim4to, BlackDrag0n09 and Surtiiiiii each count as one player, even when the oth…",
-      "Mini Loony, Anne Banner, Roha Banner, FALLEN 2.0 and NallikaRava always stay separate from the main accounts they share letters with.",
-      "Тихий^^ and Тихий58 stay separate until the owner says they are one account."
     ]
   }
 ].map((release) =>

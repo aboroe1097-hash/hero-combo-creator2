@@ -1637,6 +1637,8 @@ test.describe('app smoke tabs', () => {
       '#specializationToolRoot .spec-tool'
     );
 
+    // The node data starts folded; its troop's columns are inside.
+    await page.locator('.spec-contrib-fold > summary').click();
     await page.locator('.spec-contrib-column').first().locator('summary').click();
     const node = page.locator('.spec-contrib-node').first();
     await expect(node.locator('.spec-contrib-node-identity')).toBeVisible();
@@ -1699,7 +1701,8 @@ test.describe('app smoke tabs', () => {
     const nodeBox = await node.boundingBox();
     expect(nodeBox?.width).toBeGreaterThanOrEqual(44);
     expect(nodeBox?.height).toBeGreaterThanOrEqual(44);
-    await expect(page.locator('.spec-detail-actions')).toHaveCSS('position', 'sticky');
+    // The actions end the page's flow, so the bottom menu never covers them.
+    await expect(page.locator('.spec-detail-actions')).toHaveCSS('position', 'static');
     await expect(page.locator('.spec-summary')).toBeHidden();
     const overflow = await page.locator('#specializationToolRoot').evaluate((element) => {
       const bounds = element.getBoundingClientRect();

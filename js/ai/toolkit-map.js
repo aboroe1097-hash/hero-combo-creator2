@@ -214,7 +214,7 @@ const entries = [
     kind: 'tab',
     hash: 'researchTowers?subtab=buildings',
     summary:
-      'Research & Towers ▸ Buildings (the same planner is mounted in Planners ▸ Castle and the More menu): Castle 26–30 per-level resource costs and the all-buildings 26–30 lookup with prerequisites and Orichalcum, transcribed from the community Google Sheet. Blank sheet cells stay unknown.',
+      'Research & Towers ▸ Castle ▸ Upgrade costs (also in the More menu): Castle 26–30 per-level resource costs and the all-buildings 26–30 lookup with prerequisites and Orichalcum, transcribed from the community Google Sheet. Blank sheet cells stay unknown.',
     answers: [
       'What does Castle 27 to 30 cost?',
       'What are the prerequisites and Orichalcum for a building?',

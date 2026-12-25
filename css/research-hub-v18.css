@@ -1,0 +1,503 @@
+/* One shape for every page of the Research & Towers Hub, the same one the Eden Hub uses.
+   The bar and the --eh-* colours are in hub-nav-v18.css.
+   The rules: cards sit straight on the page (never a card in a card in a card), 16px inside a card,
+   14px between cards on a phone and 16px on a desktop, one title size, one main button per card. */
+#researchTowersSection, .research-v14-workspace { --rh-gap: 14px; color: var(--eh-ink); font-family: var(--ff-font-ui); }
+#researchTowersSection { padding-inline: 8px; }
+@media (min-width: 760px) { #researchTowersSection { --rh-gap: 16px; padding-inline: 13px; } }
+
+@layer panelo {
+  /* The page itself: no frame of its own. */
+  #app #researchTowersSection > .vts-hub-subtab-panel { border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; padding: 0 0 8px !important; margin: 0 !important; overflow: visible !important; }
+  #app #researchSection::before, #app #researchSection::after { display: none !important; }
+
+  /* Titles */
+  #app #researchTowersSection :is(.spec-title, .research-title, .ri-head h3, .artifact-hero h1, .building-tool-header h2, .rh-head h3) { font: 800 24px/1.2 var(--ff-font-ui) !important; letter-spacing: -0.02em !important; text-transform: none !important; color: var(--eh-ink) !important; margin: 0 !important; padding: 0 !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
+  #app #researchTowersSection :is(.spec-subtitle, .research-desc, .ri-head p, .artifact-hero-copy > p:not(.artifact-kicker), .building-tool-header p, .rh-head p) { font-size: 15px !important; line-height: 1.5 !important; color: var(--eh-ink-2) !important; margin: 4px 0 0 !important; max-width: 60ch !important; display: block !important; -webkit-line-clamp: unset !important; }
+
+  /* Small labels read as words, not as capitals. */
+  #app #researchTowersSection :is(.spec-stat-label, .spec-path-decision-label, .spec-path-section-title, .research-deck-label, .research-summary-progress-labels, .research-summary-stat-label, .artifact-stat-label, .ri-stat > span, .building-resource-card small, .pln-field, .pln-subtitle) { font-size: 13px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink-2) !important; }
+
+  /* Cards */
+  #app #researchTowersSection :is(.spec-stat-row, .spec-hero-plan, .spec-community, .spec-ack, .research-summary-card, .research-control-deck, .research-tech-card, .ri-stage, .ri-section, .ri-summary, .ri-notes, .artifact-stats, .artifact-node-detail, .artifact-tier-actions, .artifact-bonuses, .artifact-board, .artifact-list-stage, .building-step-card, .building-row-card, .building-budget-banner, .pln-card) { border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r) !important; box-shadow: none !important; margin: 0 !important; }
+  #app #researchTowersSection :is(.spec-stat-row, .spec-hero-plan, .spec-community, .spec-ack, .research-summary-card, .research-control-deck, .research-tech-card, .ri-section, .ri-summary, .ri-notes, .artifact-stats, .artifact-node-detail, .artifact-tier-actions, .artifact-bonuses, .artifact-list-stage, .building-step-card, .building-row-card, .building-budget-banner, .pln-card) { background: var(--eh-card) !important; }
+  #app #researchTowersSection :is(.spec-hero-plan, .spec-community, .spec-ack, .research-summary-card, .research-control-deck, .research-tech-card, .ri-section, .artifact-node-detail, .artifact-bonuses, .building-step-card, .pln-card) { padding: 16px !important; }
+
+  /* Buttons: one main, the rest quiet. */
+  #app #researchTowersSection :is(.research-card-buffs, .research-card-max, .research-season-max, .research-season-collapse, .spec-easy-medals, .spec-hero-plan-jump, .ri-section-actions button, .ri-reset, .artifact-primary-actions button, .artifact-hero-path button, .pln-btn, .spec-btn, .spec-badge-max) { min-height: 44px !important; padding: 8px 14px !important; border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r-in) !important; background: none !important; color: var(--eh-ink) !important; font: 600 14px/1.2 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; box-shadow: none !important; }
+  #app#app #researchTowersSection :is(.research-card-cta, .pln-btn-primary, .artifact-max-button, .spec-btn--primary) { min-height: 44px !important; padding: 8px 16px !important; border: 0 !important; border-radius: var(--eh-r-in) !important; background: var(--eh-accent) !important; color: var(--pn-accent-fg, var(--ff-on-accent)) !important; font: 700 15px/1.2 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; box-shadow: none !important; }
+  #app #researchTowersSection .artifact-danger { color: var(--pn-danger, #ff7a85) !important; }
+
+  /* Two-way switches */
+  #app #researchTowersSection :is(.spec-path-modes, .artifact-view-switch, .building-mode-switch, .spec-troop-tabs) { display: grid !important; grid-auto-flow: column !important; grid-auto-columns: minmax(0, 1fr) !important; grid-template-columns: none !important; gap: 4px !important; padding: 4px !important; border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r) !important; background: var(--eh-card) !important; box-shadow: none !important; margin: 0 !important; width: auto !important; }
+  #app #researchTowersSection :is(.spec-path-mode, .artifact-view-switch button, .building-mode-switch button, .spec-troop-tab) { min-height: 44px !important; padding: 8px 10px !important; border: 0 !important; border-radius: var(--eh-r-in) !important; background: none !important; color: var(--eh-ink-2) !important; font: 600 14px/1.2 var(--ff-font-ui) !important; box-shadow: none !important; }
+  #app #researchTowersSection :is(.spec-path-mode[aria-checked='true'], .artifact-view-switch button[aria-pressed='true'], .building-mode-switch button.is-active, .spec-troop-tab.active) { background: var(--eh-soft) !important; color: var(--eh-accent-ink) !important; font-weight: 700 !important; }
+
+  /* Fields */
+  #app #researchTowersSection :is(.research-search-input, .artifact-search input, .building-search-control, .pln-field :is(input, select, textarea), .building-hero-card__control select) { min-height: 44px !important; border: 1px solid var(--eh-field) !important; border-radius: var(--eh-r-in) !important; background-color: var(--eh-well) !important; color: var(--eh-ink) !important; font: 500 15px/1.3 var(--ff-font-ui) !important; box-shadow: none !important; }
+
+  /* A strip of numbers: one card, cells divided by lines. */
+  #app #researchTowersSection .spec-stat-row { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 0 !important; overflow: hidden !important; padding: 0 !important; }
+  #app #researchTowersSection .spec-stat { border: 0 !important; border-radius: 0 !important; background: none !important; padding: 12px 16px !important; box-shadow: 0 0 0 0.5px var(--eh-line) !important; }
+  #app #researchTowersSection .spec-stat-value { font: 800 20px/1.25 var(--ff-font-ui) !important; color: var(--eh-ink) !important; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Towers ---------- */
+  #app #researchTowersSection .spec-summary { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; gap: var(--rh-gap) !important; padding: 0 !important; margin: 0 0 var(--rh-gap) !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+  #app #researchTowersSection .spec-summary > * { grid-column: 1 / -1; margin: 0 !important; }
+  #app #researchTowersSection .spec-summary > .spec-summary-head { grid-column: 1; }
+  #app #researchTowersSection .spec-summary > .spec-tool-controls { grid-column: 2; align-self: start; }
+  #app #researchTowersSection .spec-stat-row { order: 1; }
+  #app #researchTowersSection .spec-hero-plan { order: 2; display: grid !important; gap: 14px !important; }
+  #app #researchTowersSection .spec-hero-plan > * { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+  #app #researchTowersSection .spec-hero-plan .spec-path-modes { padding: 4px !important; border: 1px solid var(--eh-line) !important; background: var(--eh-well) !important; }
+  #app #researchTowersSection .spec-hero-plan-head { display: flex !important; justify-content: space-between !important; align-items: center !important; }
+  #app #researchTowersSection .spec-hero-plan-title { font: 800 17px/1.3 var(--ff-font-ui) !important; color: var(--eh-ink) !important; }
+  #app #researchTowersSection .spec-path-decision { background: none !important; }
+  /* Mode, tower and path are the buttons right below, so the summary keeps the one answer: what to fund next. */
+  #app #researchTowersSection .spec-path-decision-grid { display: block !important; padding: 0 !important; border: 0 !important; }
+  #app #researchTowersSection .spec-path-decision-cell { padding: 12px 14px !important; border: 0 !important; border-radius: var(--eh-r-in) !important; background: var(--eh-soft) !important; }
+  #app #researchTowersSection .spec-path-decision-cell:not(:last-child) { display: none !important; }
+  #app #researchTowersSection .spec-path-decision-value { font: 700 17px/1.3 var(--ff-font-ui) !important; color: var(--eh-ink) !important; }
+  #app #researchTowersSection :is(.spec-path-card, .spec-plan-troop-chip, .spec-path-hero) { min-height: 44px !important; border: 1px solid var(--eh-line) !important; background: none !important; color: var(--eh-ink) !important; box-shadow: none !important; font-family: var(--ff-font-ui) !important; }
+  #app #researchTowersSection .spec-path-card { border-radius: var(--eh-r-in) !important; padding: 10px 12px !important; }
+  #app #researchTowersSection :is(.spec-path-card.is-active, .spec-plan-troop-chip.active, .spec-path-hero.is-owned) { border-color: var(--eh-accent-ink) !important; background: var(--eh-soft) !important; }
+  #app #researchTowersSection .spec-path-card-state { font: 700 13px/1.2 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-accent-ink) !important; }
+  #app #researchTowersSection .spec-troop-tabs { position: relative; }
+  #app #researchTowersSection .spec-hint { margin: 10px 0 !important; font-size: 13px !important; color: var(--eh-ink-2) !important; }
+  #app #researchTowersSection .spec-banner { border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r) !important; background: var(--eh-card) !important; box-shadow: none !important; }
+  #app #researchTowersSection .spec-badge-max { min-height: 36px !important; min-width: 64px !important; padding: 6px 12px !important; font-size: 13px !important; color: var(--eh-ink-2) !important; }
+  #app #researchTowersSection .spec-badge-name { font: 600 13px/1.25 var(--ff-font-ui) !important; }
+  #app #researchTowersSection :is(.spec-community, .spec-ack) { margin-top: var(--rh-gap) !important; }
+
+  /* ---------- Tech trees ---------- */
+  #app #researchSection .research-header { padding: 0 !important; margin: 0 0 var(--rh-gap) !important; border: 0 !important; display: flex !important; justify-content: space-between !important; align-items: start !important; gap: 12px !important; }
+  #app #researchSection .research-tree-count { display: none !important; }
+  #app #researchSection .research-summary-slot { margin: 0 0 var(--rh-gap) !important; }
+  #app #researchSection .research-control-deck { display: grid !important; gap: 12px !important; margin: 0 0 20px !important; }
+  #app #researchSection .research-deck-row { display: grid !important; gap: 8px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+  #app #researchSection :is(.research-season-segment, .research-quick-segment, .research-season-bar) { border: 0 !important; padding: 0 !important; background: none !important; width: 100% !important; max-width: none !important; overflow: visible !important; box-shadow: none !important; }
+  #app #researchSection .research-season-bar { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 8px !important; }
+  #app #researchSection .research-quick-segment { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+  #app #researchSection :is(.tech-season-btn, .research-quick-btn) { min-height: 44px !important; width: auto !important; min-width: 0 !important; padding: 8px !important; border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r-in) !important; background: none !important; color: var(--eh-ink-2) !important; font: 600 14px/1.2 var(--ff-font-ui) !important; box-shadow: none !important; }
+  /* The classic look cuts the corners off. */
+  #app #researchSection :is(.tech-season-btn, .research-quick-btn) { clip-path: none !important; }
+  #app #researchSection :is(.tech-season-btn.active, .research-quick-btn.active) { border-color: var(--eh-accent-ink) !important; background: var(--eh-soft) !important; color: var(--eh-accent-ink) !important; font-weight: 700 !important; }
+  #app #researchSection .research-search-wrap { width: 100% !important; max-width: none !important; margin: 0 !important; }
+  #app #researchSection .research-search-input { width: 100% !important; padding-inline-start: 42px !important; }
+  #app #researchSection .research-summary-card { display: grid !important; gap: 14px !important; }
+  #app #researchSection .research-summary-pct { font: 800 20px/1 var(--ff-font-ui) !important; color: var(--eh-ink) !important; }
+  #app #researchSection .research-summary-stat { border: 0 !important; background: none !important; padding: 0 !important; box-shadow: none !important; }
+  #app #researchSection .research-summary-stat-value { font: 800 18px/1.3 var(--ff-font-ui) !important; color: var(--eh-ink) !important; }
+  #app #researchSection .research-summary-stats { gap: 16px !important; margin: 0 !important; }
+  #app #researchSection .research-grid { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 20px var(--rh-gap) !important; }
+  #app #researchSection .rh-season { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; min-width: 0; }
+  #app #researchSection .research-season-header { display: flex !important; align-items: center !important; gap: 10px !important; margin: 0 !important; min-height: 44px !important; }
+  #app #researchSection .research-season-chip { padding: 0 !important; border: 0 !important; background: none !important; color: var(--eh-ink) !important; font: 800 17px/1.2 var(--ff-font-ui) !important; }
+  #app #researchSection .research-season-line { flex: 1 !important; height: auto !important; background: none !important; font-size: 13px; color: var(--eh-ink-2); }
+  #app #researchSection .research-season-actions { display: flex !important; gap: 8px !important; }
+  #app #researchSection .research-season-card-group { display: grid !important; gap: var(--rh-gap) !important; }
+  #app #researchSection .research-season-card-group[hidden] { display: none !important; }
+  #app #researchSection .research-tech-card { display: grid !important; gap: 12px !important; align-content: start !important; min-height: 0 !important; overflow: hidden !important; }
+  #app #researchSection .research-tech-card::before, #app #researchSection .research-tech-card::after { display: none !important; }
+  #app #researchSection .research-tech-card > * { margin: 0 !important; }
+  #app #researchSection .research-card-topline { order: 3; }
+  #app #researchSection .research-card-season { display: none !important; }
+  #app #researchSection .research-card-pct { font: 600 13px/1.2 var(--ff-font-ui) !important; color: var(--eh-ink-2) !important; }
+  #app #researchSection .research-card-title { font: 800 18px/1.25 var(--ff-font-ui) !important; color: var(--eh-ink) !important; margin: 0 !important; min-height: 0 !important; }
+  #app #researchSection .research-card-meta { display: flex !important; flex-wrap: wrap !important; gap: 4px 10px !important; align-items: baseline !important; margin-top: -8px !important; min-height: 0 !important; }
+  #app #researchSection :is(.research-card-unlock, .research-card-resource) { font: 500 13px/1.4 var(--ff-font-ui) !important; color: var(--eh-ink-2) !important; border: 0 !important; background: none !important; padding: 0 !important; margin: 0 !important; }
+  #app #researchSection .research-card-unlock span { display: none !important; }
+  /* No condition: the name of the medal is enough. */
+  #app #researchSection .research-card-unlock[hidden] { display: none !important; }
+  #app #researchSection .research-card-buff-preview { display: flex !important; flex-wrap: wrap !important; gap: 6px !important; min-height: 0 !important; }
+  #app #researchSection :is(.research-card-buff-pill, .research-card-buff-more) { font: 500 13px/1.3 var(--ff-font-ui) !important; padding: 5px 10px !important; border: 0 !important; border-radius: 8px !important; background: var(--eh-well) !important; color: var(--eh-ink-2) !important; }
+  #app #researchSection .research-card-buff-pill strong { color: var(--eh-ink) !important; font-size: 13px !important; }
+  #app #researchSection .research-card-buff-preview--missing { align-self: start !important; justify-self: start !important; width: auto !important; padding: 5px 10px !important; border: 0 !important; border-radius: 8px !important; background: var(--eh-well) !important; color: var(--eh-ink-2) !important; font: 500 13px/1.3 var(--ff-font-ui) !important; }
+  #app #researchSection .research-card-topline { justify-content: flex-start !important; margin-bottom: -6px !important; }
+  #app #researchSection .research-card-progress { order: 4; height: 8px !important; border-radius: 4px !important; }
+  #app #researchSection .research-card-progress-bar { background: var(--eh-accent) !important; }
+  #app #researchSection .research-card-actions { order: 5; display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+  #app #researchSection .research-card-cta { order: -1; grid-column: 1 / -1; }
+
+  /* ---------- Royal Institute ---------- */
+  #app #researchTowersRoyalSection .ri-panel { border: 0 !important; padding: 0 !important; background: none !important; box-shadow: none !important; }
+  #app #researchTowersRoyalSection .ri-head { padding: 0 !important; margin: 0 0 var(--rh-gap) !important; }
+  #app #researchTowersRoyalSection .ri-head h3::before { display: none !important; }
+  #app #researchTowersRoyalSection .ri-body { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: var(--rh-gap) !important; }
+  #app #researchTowersRoyalSection .ri-body > * { margin: 0 !important; min-width: 0; }
+  #app #researchTowersRoyalSection .ri-summary { order: -1; display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 0 !important; padding: 0 !important; overflow: hidden; }
+  #app #researchTowersRoyalSection .ri-stat { border: 0 !important; border-radius: 0 !important; background: none !important; padding: 12px 16px !important; box-shadow: 0 0 0 0.5px var(--eh-line) !important; }
+  #app #researchTowersRoyalSection .ri-stat strong { font: 800 20px/1.25 var(--ff-font-ui) !important; }
+  #app #researchTowersRoyalSection .ri-stat-wide { grid-column: 1 / -1 !important; }
+  #app #researchTowersRoyalSection .ri-reset { grid-column: 1 / -1; margin: 10px 16px 14px !important; }
+  #app #researchTowersRoyalSection .ri-counter { display: none !important; }
+  #app #researchTowersRoyalSection .ri-stage { overflow: hidden !important; padding-top: 0 !important; }
+  #app #researchTowersRoyalSection :is(.ri-currency, .ri-source, .ri-tip) { font-size: 13px !important; color: var(--eh-ink-2) !important; }
+  #app #researchTowersRoyalSection .ri-map { max-width: none !important; border-radius: var(--eh-r-in) !important; }
+
+  /* ---------- Artifacts ---------- */
+  #app #artifactSection .artifact-workspace { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: var(--rh-gap) !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+  #app #artifactSection .artifact-workspace > * { margin: 0 !important; min-width: 0; }
+  #app #artifactSection .artifact-rail { padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; display: grid !important; gap: 10px !important; }
+  #app #artifactSection :is(.artifact-rail-banner, .artifact-hero-icon, .artifact-kicker) { display: none !important; }
+  #app #artifactSection .artifact-hero { display: grid !important; gap: 14px !important; padding: 0 !important; border: 0 !important; grid-template-columns: minmax(0, 1fr) !important; }
+  #app #artifactSection .artifact-stats { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 0 !important; padding: 0 !important; overflow: hidden; }
+  #app #artifactSection .artifact-stat { border: 0 !important; border-radius: 0 !important; background: none !important; padding: 12px 16px !important; box-shadow: 0 0 0 0.5px var(--eh-line) !important; }
+  #app #artifactSection .artifact-stat-value strong { font: 800 20px/1.25 var(--ff-font-ui) !important; color: var(--eh-ink) !important; }
+  #app #artifactSection .artifact-bonus { border: 0 !important; border-top: 1px solid var(--eh-line) !important; border-radius: 0 !important; background: none !important; }
+
+  /* ---------- Castle ---------- */
+  #app #researchTowersBuildingsSection .building-upgrades-tool { max-width: none !important; margin: 0 !important; padding: 0 !important; display: grid !important; gap: var(--rh-gap) !important; border: 0 !important; background: none !important; }
+  #app #researchTowersBuildingsSection .building-tool-header { padding: 0 !important; margin: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; min-height: 0 !important; }
+  #app #researchTowersBuildingsSection .building-tool-header::before, #app #researchTowersBuildingsSection .building-tool-header::after { display: none !important; }
+  #app #researchTowersBuildingsSection :is(.building-tool-mark, .building-eyebrow, .building-hero-card__art, .building-hero-card__copy) { display: none !important; }
+  #app #researchTowersBuildingsSection .building-planner-view { display: grid !important; gap: var(--rh-gap) !important; }
+  #app #researchTowersBuildingsSection .building-planner-view > * { margin: 0 !important; }
+  #app #researchTowersBuildingsSection .building-hero-card { display: block !important; padding: 16px !important; border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r) !important; background: var(--eh-card) !important; box-shadow: none !important; min-height: 0 !important; }
+  #app #researchTowersBuildingsSection .building-hero-card::before, #app #researchTowersBuildingsSection .building-hero-card::after { display: none !important; }
+  #app #researchTowersBuildingsSection .building-section-heading h3 { font: 800 17px/1.3 var(--ff-font-ui) !important; margin: 0 !important; }
+  #app #researchTowersBuildingsSection .building-resource-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 0 !important; }
+  #app #researchTowersBuildingsSection .building-resource-grid--totals { border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r) !important; overflow: hidden; background: var(--eh-card) !important; }
+  #app #researchTowersBuildingsSection .building-resource-card { border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; padding: 10px 14px !important; min-height: 0 !important; }
+  #app #researchTowersBuildingsSection .building-resource-grid--totals .building-resource-card { box-shadow: 0 0 0 0.5px var(--eh-line) !important; }
+  #app #researchTowersBuildingsSection .building-step-card { padding: 14px 0 0 !important; overflow: hidden; }
+  #app #researchTowersBuildingsSection .building-step-card header { padding: 0 16px !important; margin: 0 0 6px !important; }
+  #app #researchTowersBuildingsSection .building-step-card__level { font: 800 16px/1.3 var(--ff-font-ui) !important; color: var(--eh-ink) !important; }
+  #app #researchTowersBuildingsSection .building-step-card__caption { display: none !important; }
+  #app #researchTowersBuildingsSection .building-prerequisite { margin: 6px 0 0 !important; padding: 10px 16px !important; border: 0 !important; border-top: 1px solid var(--eh-line) !important; border-radius: 0 !important; background: none !important; }
+  #app #researchTowersBuildingsSection .building-step-list { display: grid !important; gap: var(--rh-gap) !important; }
+  #app #researchTowersBuildingsSection .building-row-list { display: grid !important; gap: 8px !important; }
+
+  /* ---------- Planners ---------- */
+  #app #researchTowersSection .planner-page { margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+  #app #researchTowersSection .planner-page::before { display: none !important; }
+  #app #researchTowersSection .pln-card { display: grid !important; gap: 14px !important; }
+  #app #researchTowersSection .pln-card > * { margin: 0 !important; }
+  #app #researchTowersSection .pln-card > h3::before { display: none !important; }
+  #app #researchTowersSection .pln-actions { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; }
+}
+
+@media (min-width: 760px) { @layer panelo {
+  #app #researchTowersSection .spec-stat-row { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  #app #researchSection .research-summary-card { grid-template-columns: auto minmax(0, 1fr) auto !important; align-items: center !important; gap: 32px !important; }
+  #app #researchSection .research-summary-stats { display: flex !important; gap: 32px !important; }
+  #app #researchSection .research-control-deck { grid-template-columns: minmax(0, 1fr) auto !important; align-items: end !important; gap: 20px !important; }
+  #app #researchSection .research-season-bar { grid-template-columns: repeat(9, minmax(48px, 64px)) !important; }
+  #app #researchSection .research-deck-row-tools { grid-template-columns: auto 260px !important; align-items: end !important; column-gap: 16px !important; }
+  #app #researchSection .research-deck-row-tools .research-deck-label { grid-column: 1 / -1; }
+  #app #researchSection .research-quick-segment { grid-template-columns: 64px 64px !important; }
+  #app #researchSection .research-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #app #researchSection .rh-season { grid-column: span min(var(--n), 2); }
+  #app #researchSection .research-season-card-group { grid-template-columns: repeat(min(var(--n), 2), minmax(0, 1fr)) !important; }
+  #app #researchTowersRoyalSection .ri-summary { grid-template-columns: 170px 170px minmax(0, 1fr) auto !important; align-items: center !important; }
+  #app #researchTowersRoyalSection .ri-stat-wide { grid-column: auto !important; }
+  #app #researchTowersRoyalSection .ri-reset { grid-column: auto; margin: 0 16px !important; }
+  #app #artifactSection .artifact-stats { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  #app #researchTowersBuildingsSection .building-resource-grid { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
+  #app #researchTowersBuildingsSection .building-step-card { display: grid !important; grid-template-columns: 110px minmax(0, 1fr) 220px !important; align-items: center !important; padding: 8px 0 !important; }
+  #app #researchTowersBuildingsSection .building-step-card header { margin: 0 !important; }
+  #app #researchTowersBuildingsSection .building-prerequisite { margin: 0 !important; border: 0 !important; border-inline-start: 1px solid var(--eh-line) !important; }
+  #app #researchTowersBuildingsSection .building-row-list { grid-template-columns: 1fr 1fr !important; align-items: start; }
+} }
+@media (min-width: 1100px) { @layer panelo {
+  /* Eight tower columns side by side: nothing to scroll for. */
+  #app #researchTowersSection .spec-banners { display: grid !important; grid-template-columns: repeat(8, minmax(0, 1fr)) !important; gap: 8px !important; overflow: visible !important; }
+  #app #researchTowersSection .spec-banner { min-width: 0 !important; width: auto !important; }
+  #app #researchSection .research-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  #app #researchSection .rh-season { grid-column: span var(--n); }
+  #app #researchSection .research-season-card-group { grid-template-columns: repeat(var(--n), minmax(0, 1fr)) !important; }
+  /* Royal Institute: pick a section on the left, set its nodes on the right. */
+  #app #researchTowersRoyalSection .ri-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) !important; }
+  #app #researchTowersRoyalSection .ri-body > * { grid-column: 1 / -1; }
+  #app #researchTowersRoyalSection .ri-body > .ri-stage { grid-column: 1; grid-row: 2; align-self: start; }
+  #app #researchTowersRoyalSection .ri-body > .ri-sections { grid-column: 2; grid-row: 2; }
+  /* Artifacts: the picker sits beside the title. */
+  #app #artifactSection .artifact-hero { grid-template-columns: minmax(0, 1fr) auto !important; align-items: center !important; }
+} }
+
+@layer panelo {
+  #app #researchTowersSection .research-summary-title { font: 800 17px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink) !important; }
+  #app #researchTowersSection .spec-summary > .spec-tool-controls { grid-column: 1 / -1; justify-self: start; padding: 0 !important; border: 0 !important; }
+  #app #researchTowersSection .spec-summary > .spec-summary-head { grid-column: 1 / -1; }
+  #app #researchTowersSection .spec-hero-plan { padding: 16px !important; align-content: start; }
+  #app #researchTowersSection .spec-hero-plan-head { min-height: 0 !important; }
+  #app #researchTowersSection .spec-troop-tab { display: flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important; }
+  #app #researchTowersSection :is(.spec-troop-name, .spec-troop-pct) { display: inline !important; flex: none !important; font-size: 14px !important; }
+  #app #researchTowersSection .spec-troop-icon { flex: none; }
+  #app #researchTowersSection .spec-banner-badges { gap: 10px !important; }
+  #app #researchTowersSection .spec-badge-name { display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 2.5em; align-content: center; }
+  #app #researchTowersSection .spec-badge-max { background: var(--eh-well) !important; }
+  #app #researchTowersSection .spec-community { display: grid !important; gap: 10px !important; }
+  #app #researchTowersSection .spec-community > * { margin: 0 !important; }
+  #app #researchTowersSection .spec-community h4 { font: 800 17px/1.3 var(--ff-font-ui) !important; }
+  #app #researchTowersSection :is(.spec-contrib-signin, .spec-contrib-identity) { font-size: 14px !important; display: flex; flex-wrap: wrap; gap: 4px 8px; }
+  #app #researchTowersSection .spec-contrib-signin-link { color: var(--eh-accent-ink) !important; }
+  #app #researchTowersSection .spec-contrib-fold > summary { min-height: 44px; display: flex; align-items: center; gap: 10px; font: 600 14px/1.2 var(--ff-font-ui); color: var(--eh-ink); cursor: pointer; border-top: 1px solid var(--eh-line); padding-top: 6px; }
+  #app #researchTowersSection .spec-contrib-fold > summary::before { content: ''; width: 8px; height: 8px; border: solid var(--eh-ink-2); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+  #app #researchTowersSection .spec-contrib-fold[open] > summary::before { transform: rotate(45deg); }
+
+  #app #researchSection .research-card-meta { margin-top: -6px !important; justify-content: space-between !important; }
+  #app #researchSection :is(.research-card-unlock, .research-card-resource, .research-card-pct) { letter-spacing: 0 !important; text-transform: none !important; }
+  #app #researchSection .research-card-head { min-height: 0 !important; }
+  #app #researchSection .research-season-card-group { height: 100%; }
+  #app #researchSection .rh-season { grid-template-rows: auto 1fr; }
+  #app #researchSection .research-tech-card { height: auto !important; grid-template-rows: auto auto 1fr auto auto auto; }
+  #app #researchSection .research-source-note { font-size: 13px !important; letter-spacing: 0 !important; text-transform: none !important; border: 0 !important; text-align: start !important; margin: var(--rh-gap) 0 0 !important; padding: 0 !important; color: var(--eh-ink-2) !important; }
+
+  #app #researchTowersSection .ri-meter { height: 8px !important; border: 0 !important; border-radius: 4px !important; background: var(--eh-line) !important; overflow: hidden; margin: 6px 0 !important; }
+  #app #researchTowersSection .ri-meter > span { display: block; height: 100%; border-radius: 4px; background: var(--eh-accent) !important; }
+  #app #researchTowersRoyalSection .ri-body > :is(.ri-currency, .ri-notes) { order: 5; }
+  #app #researchTowersRoyalSection .ri-body > .ri-source { order: 6; }
+  #app #researchTowersRoyalSection .ri-notes { padding: 12px 16px !important; }
+  #app #researchTowersSection :is(.ri-playbook, .artifact-rail-link) { font: 600 14px/1.4 var(--ff-font-ui) !important; color: var(--eh-accent-ink) !important; text-align: start !important; text-decoration: underline; text-underline-offset: 3px; display: inline-block; margin: 6px 0 0 !important; }
+
+  #app #artifactSection .artifact-rail { display: contents !important; }
+  #app #artifactSection .artifact-rail-slots { justify-content: flex-start !important; padding: 8px 0 0 !important; margin: 0 !important; }
+  #app #artifactSection .artifact-rail-link { order: 9; justify-self: start !important; margin: 0 !important; }
+
+  #app #researchTowersBuildingsSection .building-tool-header { overflow: visible !important; border-radius: 0 !important; clip-path: none !important; display: block !important; }
+  #app #researchTowersBuildingsSection .building-resource-card__icon { width: 26px !important; height: 26px !important; min-width: 0 !important; border: 0 !important; background: none !important; padding: 0 !important; box-shadow: none !important; }
+  #app #researchTowersBuildingsSection .building-resource-card { grid-template-columns: 26px minmax(0, 1fr) !important; column-gap: 10px !important; }
+  #app #researchTowersBuildingsSection .building-resource-card :is(small, .building-resource-card__label) { font: 500 13px/1.3 var(--ff-font-ui) !important; color: var(--eh-ink-2) !important; }
+  #app #researchTowersBuildingsSection .building-resource-card strong { font: 700 15px/1.3 var(--ff-font-ui) !important; white-space: nowrap !important; overflow-wrap: normal !important; font-variant-numeric: tabular-nums; }
+  #app #researchTowersBuildingsSection .building-prerequisite span { font: 500 13px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink-2) !important; }
+  #app #researchTowersBuildingsSection .building-prerequisite strong { font: 600 14px/1.4 var(--ff-font-ui) !important; color: var(--eh-ink) !important; }
+  #app #researchTowersBuildingsSection .building-hero-card__control { padding: 0 !important; margin: 0 !important; }
+
+  #app #researchTowersSection .rh-head { margin: 0 0 var(--rh-gap) !important; }
+
+  /* The open tree: same buttons and lines as the rest, wider numbers, readable locked names. */
+  #app .research-calculator .research-game-titlebar { display: none !important; }
+  .research-calculator .research-game-section-nav button > span { width: auto !important; min-width: 0 !important; padding: 0 !important; background: none !important; color: var(--pn-accent-ink, var(--ff-action)) !important; font-size: 13px !important; }
+}
+@media (max-width: 759px) { @layer panelo {
+  #app #researchTowersSection .spec-troop-tab { flex-direction: column !important; gap: 2px !important; min-height: 58px !important; }
+  #app #researchTowersSection .spec-troop-pct { font-size: 13px !important; }
+  #app #researchTowersSection .spec-troop-tab { position: relative; }
+} }
+@media (min-width: 760px) { @layer panelo {
+  #app #researchTowersSection .spec-summary > .spec-summary-head { grid-column: 1; }
+  #app #researchTowersSection .spec-summary > .spec-tool-controls { grid-column: 2; }
+  #app #researchTowersSection .spec-hero-plan { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; column-gap: 20px !important; }
+  #app #researchTowersSection .spec-hero-plan > * { grid-column: 1 / -1; }
+  #app #researchTowersSection .spec-hero-plan > .spec-path-decision { grid-column: 1; }
+  #app #researchTowersSection .spec-hero-plan > .spec-path-modes { grid-column: 2; align-self: stretch; }
+  #app #researchTowersBuildingsSection .building-resource-grid--step .building-resource-card__icon { display: none !important; }
+  #app #researchTowersBuildingsSection .building-resource-grid--step .building-resource-card { grid-template-columns: minmax(0, 1fr) !important; padding: 8px 10px !important; }
+  #app #researchTowersBuildingsSection .building-resource-grid--step .building-resource-card strong { font-size: 14px !important; }
+  #app #researchTowersBuildingsSection .building-mode-switch { width: 340px !important; }
+  #app #researchTowersBuildingsSection .building-hero-card { padding: 0 !important; border: 0 !important; background: none !important; max-width: 340px; }
+} }
+
+@layer panelo {
+  #app #researchSection .research-season-bar { grid-auto-flow: row !important; min-width: 0 !important; }
+  #app #researchTowersSection .spec-hero-plan-title { text-transform: none !important; letter-spacing: 0 !important; }
+  #app #researchTowersSection .spec-hero-plan-head { padding: 0 !important; margin: 0 !important; }
+  #app #researchTowersSection :is(.spec-troop-name, .spec-troop-pct) { position: static !important; width: auto !important; height: auto !important; margin: 0 !important; clip: auto !important; overflow: visible !important; white-space: nowrap !important; }
+  #app #artifactSection .artifact-hero { margin-top: 6px !important; }
+  #app #researchTowersSection :is(.spec-subtitle, .research-desc, .ri-head p, .artifact-hero-copy > p, .building-tool-header p, .rh-head p) { max-width: 72ch !important; }
+}
+@media (max-width: 759px) { @layer panelo {
+  #app #researchTowersSection .spec-summary > .spec-summary-head { grid-column: 1 / -1; padding: 0 !important; }
+  #app #researchTowersSection .spec-summary > .spec-tool-controls { position: static !important; }
+  #app #researchTowersSection .spec-easy-medals { position: static !important; }
+  #app #researchTowersSection .spec-banner { scroll-snap-align: start; }
+  /* Three short actions on one line. */
+  #app #artifactSection .artifact-primary-actions { display: grid !important; grid-template-columns: none !important; grid-auto-flow: column !important; grid-auto-columns: auto !important; gap: 8px !important; }
+  #app #artifactSection .artifact-primary-actions button { padding: 8px 6px !important; }
+} }
+
+@layer panelo {
+  #app #researchTowersSection .spec-tool-controls { grid-area: auto !important; }
+  #app #researchTowersSection .spec-summary-head { grid-area: auto !important; }
+  #app #researchTowersSection .spec-summary > .spec-tool-controls { order: 1; }
+  /* One open tower research fills the page; the plan is one tap back. */
+  #app #researchTowersSection .spec-tool[data-view='detail'] .spec-summary { display: none !important; }
+  #app #researchTowersSection .spec-detail { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  #app #researchTowersSection .spec-detail-title h3 { font: 800 24px/1.2 var(--ff-font-ui) !important; letter-spacing: -0.02em !important; }
+  #app #researchTowersSection .spec-back { border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r-in) !important; background: var(--eh-card) !important; color: var(--eh-ink) !important; box-shadow: none !important; }
+  #app #researchTowersSection .spec-node-guide { border: 0 !important; background: none !important; padding: 0 !important; margin: 0 !important; font-size: 14px !important; color: var(--eh-ink-2) !important; }
+  #app #researchTowersSection .spec-node-guide strong { display: none !important; }
+  #app #researchTowersSection :is(.spec-detail-section, .spec-node-inspector) { border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r) !important; background: var(--eh-card) !important; padding: 16px !important; margin: 0 !important; box-shadow: none !important; }
+  #app #researchTowersSection :is(.spec-detail-section > label, .spec-detail-section h4, .spec-node-inspector-kicker) { font: 600 13px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink-2) !important; }
+  #app #researchTowersSection #spec-medals-input { min-height: 44px !important; border: 1px solid var(--eh-field) !important; border-radius: var(--eh-r-in) !important; background: var(--eh-well) !important; color: var(--eh-ink) !important; font: 500 15px/1.3 var(--ff-font-ui) !important; }
+}
+@media (max-width: 759px) { @layer panelo { #app #researchTowersSection .spec-detail { display: grid !important; gap: var(--rh-gap) !important; } } }
+@media (min-width: 760px) { @layer panelo {
+  #app #researchTowersSection .spec-summary { grid-template-columns: minmax(0, 1fr) auto !important; }
+  #app #researchTowersSection .spec-summary > .spec-summary-head { grid-column: 1 !important; }
+  #app #researchTowersSection .spec-summary > .spec-tool-controls { grid-column: 2 !important; grid-row: 1 !important; order: 0; }
+  #app #researchTowersSection .spec-detail { display: grid !important; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr) !important; gap: 16px 24px !important; align-items: start; }
+  #app #researchTowersSection .spec-detail > * { grid-column: 2; min-width: 0; }
+  #app #researchTowersSection :is(.spec-detail-bar, .spec-node-guide) { grid-column: 1 / -1 !important; }
+  #app #researchTowersSection .spec-detail-workspace { display: contents !important; }
+  #app #researchTowersSection .spec-detail-workspace > * { grid-column: 2; margin: 0 !important; width: auto !important; max-width: none !important; }
+  #app #researchTowersSection .spec-detail-workspace > :first-child { grid-column: 1 !important; grid-row: 3 / span 6 !important; justify-self: center; width: min(100%, 560px) !important; }
+} }
+
+@layer panelo {
+  #app #researchTowersSection .spec-summary > .spec-summary-head { grid-column: 1 / -1 !important; }
+  #app #researchTowersSection .spec-summary > .spec-tool-controls { grid-column: 1 / -1 !important; }
+  #app #researchTowersSection :is(.spec-troop-name, .spec-troop-pct) { clip-path: none !important; opacity: 1 !important; color: inherit !important; }
+
+  /* ---------- An open tech tree ---------- */
+  .research-calculator.research-calculator { border-color: var(--eh-line) !important; background: var(--pn-bg, var(--ff-bg)) !important; font-family: var(--ff-font-ui) !important; }
+  .research-calculator .research-game-titlebar { display: none !important; }
+  .research-calculator .research-calc-top { border-color: var(--eh-line) !important; padding-bottom: 14px !important; }
+  .research-calculator .research-calc-title { font: 800 22px/1.2 var(--ff-font-ui) !important; letter-spacing: -0.02em !important; color: var(--eh-ink) !important; outline: 0 !important; }
+  .research-calculator :is(.research-calc-season, .research-calc-primary) { color: var(--eh-ink-2) !important; font-weight: 600 !important; }
+  .research-calculator .research-calc-sub { font: 500 14px/1.4 var(--ff-font-ui) !important; letter-spacing: 0 !important; color: var(--eh-ink-2) !important; }
+  .research-calculator :is(.research-calc-btn, .research-calc-close) { min-height: 44px !important; border: 1px solid var(--eh-line) !important; border-radius: 12px !important; background: var(--eh-card) !important; color: var(--eh-ink) !important; font: 600 14px/1.2 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; box-shadow: none !important; }
+  .research-calculator .research-game-shell { border: 0 !important; background: none !important; box-shadow: none !important; padding: 0 !important; }
+  .research-calculator .research-game-shell::before, .research-calculator .research-game-shell::after { display: none !important; }
+  .research-calculator .research-game-section-nav { padding: 14px 0 !important; border: 0 !important; margin: 0 !important; }
+  .research-calculator .research-game-section-nav button { min-height: 44px !important; padding: 8px 14px !important; gap: 8px !important; border: 1px solid var(--eh-line) !important; border-radius: 12px !important; background: var(--eh-card) !important; }
+  .research-calculator .research-game-section-nav strong { font: 600 14px/1.2 var(--ff-font-ui) !important; color: var(--eh-ink) !important; }
+  .research-calculator .research-game-section { border: 1px solid var(--eh-line) !important; border-radius: 16px !important; background: var(--eh-card) !important; }
+  .research-calculator .research-game-section-heading { border-color: var(--eh-line) !important; padding: 12px 16px !important; margin: 0 0 12px !important; width: auto !important; max-width: none !important; justify-content: flex-start !important; }
+  .research-calculator .research-game-section-heading span { color: var(--eh-accent-ink) !important; font: 700 14px/1.2 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; }
+  .research-calculator .research-game-section-heading h4 { font: 700 16px/1.2 var(--ff-font-ui) !important; color: var(--eh-ink) !important; }
+  .research-calculator .game-tech-name { font: 600 13px/1.25 var(--ff-font-ui) !important; color: var(--eh-ink) !important; }
+  .research-calculator .game-tech-node-wrap { opacity: 1 !important; }
+  .research-calculator .game-tech-tap { opacity: 1 !important; }
+  .research-calculator .research-node-inspector { border: 1px solid var(--eh-line) !important; border-radius: 16px !important; background: var(--eh-card) !important; box-shadow: none !important; }
+  .research-calculator .research-calc-total { border-color: var(--eh-line) !important; background: var(--pn-bg, var(--ff-bg)) !important; }
+  .research-calculator :is(.research-tree-total-label, .research-total-group-label) { color: var(--eh-ink-2) !important; font: 600 13px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; }
+  .research-calculator .research-tree-total-label { color: var(--eh-ink) !important; font-size: 16px !important; font-weight: 800 !important; }
+  .research-calculator .research-total-costs > * { border: 1px solid var(--eh-line) !important; border-radius: 12px !important; background: var(--eh-card) !important; color: var(--eh-ink) !important; box-shadow: none !important; }
+  .research-calculator .research-total-costs * { color: var(--eh-ink) !important; letter-spacing: 0 !important; }
+}
+@media (min-width: 760px) { @layer panelo {
+  #app #researchTowersSection .spec-summary > .spec-summary-head { grid-column: 1 !important; }
+  #app #researchTowersSection .spec-summary > .spec-tool-controls { grid-column: 2 !important; }
+} }
+
+@layer panelo {
+  .research-calculator .game-tech-name { max-width: none !important; width: 100% !important; font-size: 12.5px !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; display: block !important; -webkit-line-clamp: unset !important; }
+  .research-calculator .research-game-tree-viewport { border: 0 !important; background: none !important; box-shadow: none !important; padding: 0 !important; }
+  .research-calculator .research-total-group .research-total-costs > * { min-height: 44px !important; }
+  .research-calculator .research-calc-btn { white-space: nowrap !important; }
+}
+
+@media (min-width: 760px) and (max-width: 1099px) { @layer panelo {
+  #app #researchSection .research-control-deck { grid-template-columns: minmax(0, 1fr) !important; }
+  #app #researchSection .research-season-bar { grid-template-columns: repeat(9, minmax(0, 1fr)) !important; }
+  #app #researchSection .research-deck-row-tools { grid-template-columns: auto minmax(0, 1fr) !important; }
+  #app #researchTowersBuildingsSection .building-resource-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  #app #researchTowersBuildingsSection .building-step-card { grid-template-columns: 110px minmax(0, 1fr) !important; }
+  #app #researchTowersBuildingsSection .building-prerequisite { grid-column: 1 / -1; border: 0 !important; border-top: 1px solid var(--eh-line) !important; margin-top: 8px !important; }
+} }
+@media (min-width: 760px) { #researchTowersSection .eh-tool { padding-inline: 14px; } }
+@media (min-width: 1100px) { #researchTowersSection .eh-tool { white-space: nowrap; } }
+@media (min-width: 760px) and (max-width: 899px) { #researchTowersSection .eh-group { padding-inline: 10px; gap: 6px; } #researchTowersSection .eh-nav { gap: 10px; } #researchTowersSection .eh-tool { padding-inline: 9px; font-size: 13.5px; } }
+
+@layer panelo {
+  /* Every dropdown looks like one. */
+  #app #researchTowersSection :is(.pln-field select, .building-hero-card__control select) { appearance: none !important; padding: 10px 40px 10px 14px !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238794a6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: right 14px center !important; background-size: 12px 8px !important; }
+  [dir='rtl'] #app #researchTowersSection :is(.pln-field select, .building-hero-card__control select) { padding: 10px 14px 10px 40px !important; background-position: left 14px center !important; }
+  /* Wiping progress never looks like filling it in. */
+  #app#app #researchTowersSection :is(.artifact-danger, .ri-reset, .ri-section-actions [data-ri-action='reset-section'], [data-spec-reset]), .research-calculator.research-calculator #resetAllTechBtn { color: var(--pn-danger, var(--ff-danger, #ff7a85)) !important; border-color: color-mix(in srgb, var(--pn-danger, var(--ff-danger, #ff7a85)) 45%, transparent) !important; }
+
+  #app #researchTowersSection .spec-hero-plan { gap: 14px !important; }
+  #app #researchTowersSection .spec-hero-plan-head { align-self: start !important; flex-wrap: nowrap !important; }
+  #app #researchTowersSection .spec-hero-plan-jump { margin: 0 !important; }
+  #app #researchTowersSection .spec-path-mode { font-size: 13.5px !important; padding-inline: 6px !important; gap: 6px !important; }
+  #app #researchTowersSection .spec-troop-tabs { margin: 0 !important; }
+  #app #researchTowersSection .spec-hint { margin: 12px 0 !important; padding: 0 !important; }
+  #app #researchTowersSection .spec-badge-meta { margin: 0 0 8px !important; }
+  #app #researchTowersSection .spec-badge { margin-bottom: 8px !important; }
+  #app #researchTowersSection [data-route-next='true'] .spec-badge { outline-offset: 1px !important; }
+  #app #researchTowersSection :is(.spec-crest-name, .spec-node-inspector, .spec-node-inspector *) { font-family: var(--ff-font-ui) !important; }
+  #app #researchTowersSection .spec-node-state-options :is(button, label) { min-height: 44px !important; font-size: 14px !important; }
+  #app #researchTowersSection .spec-back { width: 44px !important; height: 44px !important; min-width: 44px !important; }
+  #app #researchTowersSection .spec-detail-bar { gap: 12px !important; }
+  /* In the page's flow, so the bottom menu never sits on them. */
+  #app #researchTowersSection .spec-detail-actions { position: static !important; padding: 0 !important; margin: 0 !important; background: none !important; display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+
+  #app #researchTowersRoyalSection .ri-node-stepper :is(button, input) { min-width: 44px !important; min-height: 44px !important; }
+
+  #app #artifactSection .artifact-workspace > .artifact-hero { margin-top: 6px !important; }
+  #app #artifactSection .artifact-bonuses ul { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 0 20px !important; }
+  #app #artifactSection .artifact-bonus { padding: 10px 0 !important; height: 100%; align-items: start !important; }
+  #app #artifactSection .artifact-bonus :is(strong, small) { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; display: block !important; }
+  #app #artifactSection .artifact-bonus strong { font: 600 14px/1.35 var(--ff-font-ui) !important; }
+  #app #artifactSection .artifact-bonus small { font: 500 12.5px/1.4 var(--ff-font-ui) !important; color: var(--eh-ink-2) !important; }
+  #app #artifactSection .artifact-level-actions button, #app #artifactSection .artifact-level-number input { min-height: 44px !important; }
+
+  #app #researchTowersSection .pln-note { border: 0 !important; border-radius: var(--eh-r-in) !important; background: var(--eh-well) !important; color: var(--eh-ink-2) !important; padding: 12px 14px !important; font-size: 14px !important; }
+
+  .research-calculator .game-tree-connector:not(.game-tree-connector--authored) { width: 66.667% !important; }
+  .research-calculator .research-node-inspector { padding: 16px !important; }
+  .research-calculator .research-node-inspector :is(.research-node-inspector-kicker, .research-node-inspector-detail > div > span, .research-node-inspector-detail span, .research-node-inspector summary, h5, .research-cost-curve-title) { font-family: var(--ff-font-ui) !important; font-size: 13px !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink-2) !important; }
+  .research-calculator .research-node-inspector-cost, .research-calculator .research-node-inspector-cost * { border: 0 !important; background: none !important; padding-inline: 0 !important; box-shadow: none !important; font: 700 16px/1.3 var(--ff-font-ui) !important; color: var(--eh-ink) !important; }
+  .research-calculator .research-node-inspector-controls { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 8px !important; }
+  .research-calculator .research-node-inspector-controls button { grid-column: span 2; min-height: 44px !important; font: 600 14px/1.15 var(--ff-font-ui) !important; color: var(--eh-ink) !important; background: none !important; border: 1px solid var(--eh-line) !important; }
+  .research-calculator .research-node-inspector-controls :is([data-inspector-action='decrease'], [data-inspector-action='increase'], button:first-child, button:last-child) { grid-column: span 3; order: -1; font-size: 18px !important; }
+  .research-calculator .research-node-inspector-controls [data-inspector-action='max'] { background: var(--eh-accent) !important; border: 0 !important; color: var(--pn-accent-fg, var(--ff-on-accent)) !important; }
+  .research-calculator :is(.game-tech-buff-pill, .research-buff-chip, .research-buff-detail) { font-size: 12px !important; font-family: var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; }
+}
+@media (max-width: 759px) { @layer panelo {
+  #app #researchTowersSection .spec-easy-medals { width: 100% !important; }
+  #app #researchTowersSection .spec-summary > .spec-tool-controls { justify-self: stretch !important; order: 3 !important; }
+  #app #artifactSection .artifact-stat-label [translate='no'] { display: none !important; }
+  #app #artifactSection .artifact-tier-actions { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 8px !important; padding: 14px 16px 16px !important; }
+  #app #artifactSection .artifact-tier-actions > span { grid-column: 1 / -1; }
+  #app #artifactSection .artifact-tier-actions button { min-height: 44px !important; width: auto !important; }
+} }
+@media (min-width: 760px) { @layer panelo {
+  #app #artifactSection .artifact-bonuses ul { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .research-calculator .research-calc-top { padding-inline-end: 72px !important; position: relative; }
+  .research-calculator .research-calc-close { position: absolute !important; inset-inline-end: 16px; top: 16px; }
+  #app #researchTowersBuildingsSection .building-planner-view > .building-hero-card { margin-top: 0 !important; }
+} }
+@media (min-width: 1100px) { @layer panelo {
+  /* The two switches of the cost page share one row. */
+  #app #researchTowersBuildingsSection .building-upgrades-tool { position: relative; }
+  #app #researchTowersBuildingsSection .building-planner-view > .building-hero-card { position: absolute; inset-inline-start: 364px; margin-top: calc(-1 * (54px + var(--rh-gap))) !important; }
+  #app #researchTowersBuildingsSection .building-select-control { display: flex !important; align-items: center !important; gap: 12px !important; height: 54px; white-space: nowrap; }
+  #app #researchTowersBuildingsSection .building-select-control select { width: 160px !important; }
+} }
+@layer panelo {
+  #app #researchSection .research-card-buff-pill { display: inline-block !important; }
+  #app #researchSection .research-card-buff-pill strong { white-space: nowrap !important; }
+}
+
+/* ---------- Lists, totals and small slips ---------- */
+@layer panelo {
+  /* What a tree cost and what is left: two equal boxes. */
+  .research-calculator .research-total-group { align-items: stretch !important; }
+  .research-calculator .research-total-costs > * { justify-content: center !important; gap: 10px !important; min-height: 44px !important; padding: 8px 12px !important; }
+  .research-calculator.research-calculator .research-total-costs > * :is(*) { padding: 0 !important; font-size: 13px !important; }
+  .research-calculator.research-calculator .research-total-costs > * > :last-child { font: 700 15px/1.2 var(--ff-font-ui) !important; }
+  .research-calculator.research-calculator .research-total-costs .research-cost-icon { width: 16px !important; height: 16px !important; }
+
+  #app #researchTowersSection .building-search-control input { border: 0 !important; background: none !important; box-shadow: none !important; padding: 0 !important; min-height: 0 !important; }
+  #app #researchTowersSection .building-search-icon { flex: none; width: 18px; height: 18px; line-height: 0; }
+  #app #researchTowersSection .building-search-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+  #app #artifactSection .artifact-rail-slots { padding: 8px 4px !important; margin: 0 -4px !important; }
+  #app #artifactSection .artifact-node-badge, #app #artifactSection .artifact-node-badge * { color: #cfe4ff !important; }
+
+  #app #researchTowersRoyalSection .ri-map-node.is-selected .ri-map-disc { outline-offset: 1px !important; }
+  #app #researchTowersRoyalSection .ri-map-level { margin-top: 4px !important; }
+}
+:root[data-theme='light'] #researchTowersSection :is(.spec-ack-head h4, .spec-ack-plate--lead .spec-ack-plate-name) { color: #7a4f00; }
+#researchTowersSection .spec-ack a { color: var(--eh-accent-ink); }
+@media (max-width: 759px) { @layer panelo {
+  .research-calculator.research-calculator { height: 100dvh !important; max-height: none !important; padding-bottom: calc(8px + env(safe-area-inset-bottom)) !important; }
+  .research-calculator .research-total-groups { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; width: 100% !important; }
+  .research-calculator .research-game-section-nav { flex-wrap: wrap !important; overflow: visible !important; }
+  #app #artifactSection .artifact-rail-slots { margin-bottom: 4px !important; }
+  /* A row says its whole effect, with its level under it; a locked one has nothing to press. */
+  #app #artifactSection .artifact-row:not(.is-locked) { grid-template-columns: minmax(0, 1fr) !important; gap: 4px !important; padding-bottom: 8px !important; }
+  #app #artifactSection .artifact-row:not(.is-locked) .artifact-row-level { justify-self: end; }
+  #app #artifactSection .artifact-row-text small { white-space: normal !important; overflow: visible !important; }
+  #app #artifactSection .artifact-row-level button, #app #artifactSection .artifact-list button { min-width: 44px !important; min-height: 44px !important; }
+  #app #artifactSection .artifact-row.is-locked .artifact-row-level button { display: none !important; }
+  #app #artifactSection .artifact-row-level { gap: 2px !important; }
+  #app #artifactSection .artifact-row-level span { min-width: 44px !important; }
+} }
+@media (min-width: 760px) { @layer panelo {
+  /* The tree starts under the title, not in the middle of its column. */
+  .research-calculator .research-game-tree { margin-inline: 0 auto !important; }
+} }

@@ -671,7 +671,7 @@ const es = {
   countersHide: 'Ocultar contadores',
   researchTitle: 'Calculadora de Investigación Tech',
   researchDesc:
-    'Sigue el progreso tech y calcula WB y CM restantes. Árboles S0 y militares usan diseño in-game; ramas de tropas abren en vistas dedicadas.',
+    'Marca tu nivel en cada tecnología y mira las Insignias de Guerra y Medallas de Valor que te faltan.',
   toggleHeroInfo: 'Mostrar Paneles de Información',
   filterBySeasonTitle: 'Filtrar por Temporada',
   seasonLabel: 'Temporada',
@@ -1984,6 +1984,14 @@ const es = {
   hubPdfsTab: 'PDF',
   hubBuildingsTab: 'Edificios',
   hubRoyalTab: 'Instituto Real',
+  hubTowersGroup: 'Torres',
+  hubResearchGroup: 'Tecnología',
+  hubToolsGroup: 'Útiles',
+  hubPlannerTab: 'Planificador',
+  hubTechTreesTab: 'Árboles tech',
+  hubPathPlannerTab: 'Plan de ruta',
+  hubUpgradeCostsTab: 'Costes de mejora',
+  hubCastlePlannerTab: 'Plan de castillo',
   hubClassRoadmapTab: 'Rutas',
   youtubeChoosePlaylist: 'Elige una lista de reproducción',
   youtubeFeatured: 'Lista destacada',
@@ -2263,7 +2271,7 @@ const es = {
     // Investigación: acciones orientadas a progreso y copia completa de la interfaz estática.
     researchTitle: 'Planificador de investigación tecnológica',
     researchDesc:
-      'Planifica las tecnologías de la Academia de Rise of Empires / Rise of Castles. Registra tu progreso y calcula las Insignias de Guerra y Medallas de Valor que te faltan. Los árboles S0 y militares conservan el diseño del juego; las ramas de tropa se abren por separado.',
+      'Marca tu nivel en cada tecnología y mira las Insignias de Guerra y Medallas de Valor que te faltan.',
     researchSeasonLabel: 'Temporadas',
     researchQuickLabel: 'Atajos',
     researchSelectAll: 'Todas',

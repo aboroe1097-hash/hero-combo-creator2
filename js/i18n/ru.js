@@ -665,7 +665,7 @@ const ru = {
   countersHide: 'Скрыть контр-комбо',
   researchTitle: 'Калькулятор исследований',
   researchDesc:
-    'Отслеживайте прогресс технологий и считайте оставшиеся WB и CM. Деревья S0 и военные используют игровую раскладку; ветки войск открываются в отдельном виде.',
+    'Укажите свой уровень в каждой технологии и увидите, сколько военных значков (WB) и медалей отваги (CM) ещё нужно.',
   toggleHeroInfo: 'Показывать панели информации о героях',
   filterBySeasonTitle: 'Фильтр сезонов',
   seasonLabel: 'Сезон',
@@ -1952,6 +1952,14 @@ const ru = {
   hubPdfsTab: 'PDF',
   hubBuildingsTab: 'Здания',
   hubRoyalTab: 'Королевский институт',
+  hubTowersGroup: 'Башни',
+  hubResearchGroup: 'Наука',
+  hubToolsGroup: 'Ещё',
+  hubPlannerTab: 'Планировщик',
+  hubTechTreesTab: 'Деревья',
+  hubPathPlannerTab: 'План пути',
+  hubUpgradeCostsTab: 'Стоимость',
+  hubCastlePlannerTab: 'План замка',
   hubClassRoadmapTab: 'Дорожные карты',
   youtubeChoosePlaylist: 'Выберите плейлист',
   youtubeFeatured: 'Рекомендуемый плейлист',
@@ -2497,7 +2505,7 @@ Object.assign(ru, {
 
   researchTitle: 'Калькулятор исследований',
   researchDesc:
-    'Отслеживайте прокачку технологий и считайте, сколько WB и CM осталось. Деревья S0 и военных технологий повторяют игровую схему; ветки войск открываются отдельно.',
+    'Укажите свой уровень в каждой технологии и увидите, сколько военных значков (WB) и медалей отваги (CM) ещё нужно.',
   researchSeasonLabel: 'Сезоны',
   researchQuickLabel: 'Быстро',
   researchSelectAll: 'Все',

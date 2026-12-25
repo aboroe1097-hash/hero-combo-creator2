@@ -657,7 +657,7 @@ const id = {
   countersHide: 'Sembunyikan counter',
   researchTitle: 'Kalkulator Penelitian Tech',
   researchDesc:
-    'Lacak progres tech dan hitung WB serta CM tersisa. Pohon S0 dan militer memakai tata letak in-game; cabang pasukan dibuka di tampilan cabang khusus.',
+    'Isi level tiap teknologi dan lihat sisa War Badge (WB) serta Courage Medal (CM) yang kamu butuhkan.',
   toggleHeroInfo: 'Tampilkan Panel Info Hero',
   filterBySeasonTitle: 'Filter Musim',
   seasonLabel: 'Musim',
@@ -1959,6 +1959,14 @@ const id = {
   hubPdfsTab: 'PDF',
   hubBuildingsTab: 'Bangunan',
   hubRoyalTab: 'Institut Kerajaan',
+  hubTowersGroup: 'Menara',
+  hubResearchGroup: 'Penelitian',
+  hubToolsGroup: 'Alat',
+  hubPlannerTab: 'Perencana',
+  hubTechTreesTab: 'Pohon tech',
+  hubPathPlannerTab: 'Perencana jalur',
+  hubUpgradeCostsTab: 'Biaya upgrade',
+  hubCastlePlannerTab: 'Perencana kastil',
   hubClassRoadmapTab: 'Peta jalan',
   youtubeChoosePlaylist: 'Pilih daftar putar',
   youtubeFeatured: 'Daftar putar unggulan',
@@ -2386,7 +2394,7 @@ Object.assign(id, {
 
   researchTitle: 'Kalkulator Riset Teknologi',
   researchDesc:
-    'Lacak progres riset dan hitung sisa WB serta CM. Pohon S0 dan militer mengikuti layout dalam game; cabang pasukan dibuka di tampilan terpisah.',
+    'Isi level tiap teknologi dan lihat sisa War Badge (WB) serta Courage Medal (CM) yang kamu butuhkan.',
   researchSeasonLabel: 'Season',
   researchQuickLabel: 'Cepat',
   researchSelectAll: 'Semua',

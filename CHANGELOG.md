@@ -2,6 +2,15 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 17.0.18 - 2026-12-24
+
+- The Research & Towers Hub has a new bar. Its six sub-tabs, and the four planners that sat hidden under the tech trees, are now five places that always fit the screen: Towers, Research, Artifacts, Castle and Tools, each with its own tools under it. On a phone the tool row stays in reach while you scroll, and the five places come back when you scroll up.
+- Presets, Path planner, Castle planner and Stamina each have a page of their own. Older links to them, and to every other tool of the hub, still open the right page.
+- Every page of the hub has the same shape: one title size, even margins, one main button per card, and buttons tall enough to tap. The season buttons of the tech trees all fit a phone instead of being cut off.
+- Towers: the plan is shorter and names the next upgrade first. On a computer all eight towers sit side by side. The list of node costs starts folded.
+- Royal Institute, Artifacts and Upgrade costs use the full width on a computer, and show their numbers in one strip on a phone.
+- The new names are translated into every language of the site.
+
 ## 17.0.17 - 2026-12-24
 
 - The Map Planner opens on the map. Its eight rows of buttons became one row of tools above the map, zoom buttons on it, and four side panels: Structures, Layers, Mission and Plan. On a phone the map is on the first screen, and the panels sit under it. Every tool, layer and plan option is still there.

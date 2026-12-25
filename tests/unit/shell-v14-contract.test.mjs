@@ -239,12 +239,21 @@ test('More controller localizes all supported languages and preserves keyboard f
 
 test('Towers Specialization lives inside the Research & Towers Hub', () => {
   assert.doesNotMatch(index, /specialization-towers\.html/);
-  // The tab pill is the hub; Towers Specialization is its default sub-tab.
+  // The tab pill is the hub; its five places are static markup, and Towers opens first.
   assert.doesNotMatch(index, /id="tabSpecialization"/);
   assert.match(index, /id="tabResearchTowers"[\s\S]*?data-i18n="tabResearchTowers"/);
-  assert.match(index, /data-hub-subtab="towers"[\s\S]*?data-i18n="tabTowersSpecialization"/);
-  assert.match(index, /data-hub-subtab="research"[\s\S]*?data-i18n="tabResearch"/);
-  assert.match(index, /data-hub-subtab="artifact"[\s\S]*?data-i18n="tabArtifact"/);
+  const places = [...index.matchAll(/data-rh-group="(\w+)"\s+data-hub-first="(\w+)"/g)];
+  assert.deepEqual(
+    places.map(([, place, tool]) => `${place}:${tool}`),
+    [
+      'towers:towers',
+      'research:research',
+      'artifacts:artifact',
+      'castle:buildings',
+      'tools:stamina',
+    ]
+  );
+  assert.match(index, /class="eh-group active"\s+data-rh-group="towers"/);
   // Both former tabs keep working as deep links through the hub.
   assert.match(shellJs, /\['tabResearchTowers',\s*'researchTowers'\]/);
   assert.match(shellJs, /legacyResearchTowersHashes/);
@@ -279,10 +288,10 @@ test('main destinations use Hub badges while status badges stay on their subtool
   for (const id of ['tabHeroesCombos', 'tabResearchTowers', 'tabEdenMap']) {
     assert.match(index, new RegExp(`id="${id}"[\\s\\S]*?<span class="tab-badge[^>]*>HUB<`));
   }
-  // The Eden Hub's bar is names only.
+  // The bars of the Eden Hub and the Research & Towers Hub are names only.
   assert.doesNotMatch(edenHubTemplate, /data-subtool-badge/);
-  assert.match(index, /data-hub-subtab="towers"[\s\S]*?data-subtool-badge="BETA"/);
-  assert.match(index, /data-hub-subtab="artifact"[\s\S]*?data-subtool-badge="NEW"/);
+  const researchBar = index.match(/id="researchTowersSection"[\s\S]*?<\/nav>/)[0];
+  assert.doesNotMatch(researchBar, /data-subtool-badge/);
   assert.doesNotMatch(shellJs, /shell-more-building-note|To be completed before next season/);
   assert.doesNotMatch(shellCss, /shell-more-tool--building|shell-more-building-note/);
 });

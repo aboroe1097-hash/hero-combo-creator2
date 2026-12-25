@@ -243,12 +243,12 @@ test('verified Pages artifact loads standalone pages, lazy chunks, and its servi
     { tab: '#tabHeroesCombos', marker: '#generatorHeroes' },
     { tab: '#tabHeroesCombos', subtab: 'heroes', marker: '#heroesTabContent .heroes-tab-inner' },
     { tab: '#tabResearchTowers', marker: '#specializationToolRoot .spec-tool' },
-    { tab: '#tabResearchTowers', subtab: 'research', marker: '#techListContainer' },
+    { tab: '#tabResearchTowers', place: 'research', marker: '#techListContainer' },
     { tab: '#tabMaterials', marker: '#materialCalculatorRoot .dm-plan-panel' },
     { tab: '#tabStrife', marker: '#strifeToolRoot .strife-monster-card' },
     { tab: '#tabEdenMap', marker: '#edenMapRoot' },
   ];
-  for (const { tab, subtab, marker } of lazySurfaces) {
+  for (const { tab, subtab, place, marker } of lazySurfaces) {
     const tool = page.locator(tab);
     let openedMore = false;
     if (!(await tool.isVisible())) {
@@ -260,6 +260,7 @@ test('verified Pages artifact loads standalone pages, lazy chunks, and its servi
     await tool.click();
     if (openedMore) await expect(page.locator('#shellMorePanel')).toBeHidden();
     if (subtab) await page.locator(`[data-hub-subtab="${subtab}"]`).click();
+    if (place) await page.locator(`[data-rh-group="${place}"]`).click();
     await expect(page.locator(marker).first()).toBeVisible({ timeout: 30000 });
   }
 
