@@ -2,6 +2,12 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 17.0.19 - 2026-12-25
+
+- The Map Planner opens with the land filling the map and centered, on a phone and on a computer. Before, it opened small and off to one side. Show the structures and the view steps back, so that all of them fit.
+- The season board, and past seasons, have one scroll bar instead of two: the page moves the season along. The section buttons, popups and the voting link work as before.
+- Artifacts: the "Locked" labels under the circles are no longer cut off.
+
 ## 17.0.18 - 2026-12-24
 
 - The Research & Towers Hub has a new bar. Its six sub-tabs, and the four planners that sat hidden under the tech trees, are now five places that always fit the screen: Towers, Research, Artifacts, Castle and Tools, each with its own tools under it. On a phone the tool row stays in reach while you scroll, and the five places come back when you scroll up.

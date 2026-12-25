@@ -55,6 +55,9 @@ export const EDEN_STRATEGY_FLOOR = {
   opacity: 0.92,
   bounds: { minX: 0, maxX: WORLD_W, minY: 0, maxY: WORLD_H },
   centerAnchor: { label: 'Throne', x: 800, y: 800 },
+  // Where the drawn land sits inside the picture, as shares of its width and height.
+  // The rest is see-through, so the opening view fits this box and not the picture.
+  land: { left: 0.024, right: 0.758, top: 0.255, bottom: 0.87 },
   focusSectors: [],
 };
 

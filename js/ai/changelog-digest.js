@@ -1,10 +1,19 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.18";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.19";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "17.0.19",
+    "date": "2026-12-25",
+    "highlights": [
+      "The Map Planner opens with the land filling the map and centered, on a phone and on a computer. Before, it opened small and off to one side. Show the structures and the view steps back, so that all of them fit.",
+      "The season board, and past seasons, have one scroll bar instead of two: the page moves the season along. The section buttons, popups and the voting link work as before.",
+      "Artifacts: the \"Locked\" labels under the circles are no longer cut off."
+    ]
+  },
   {
     "version": "17.0.18",
     "date": "2026-12-24",
@@ -93,15 +102,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
     "highlights": [
       "Counters: King Arthur + Theodora + Cleopatra VII, with Cleopatra on Archers, now shows as a counter to every Beowulf lineup, including Warden + Ramses II + Beowulf and Beowulf + Ramses II + Theodora. Lineups that already listed it keep their own reason and now say Cleopatra lead…",
       "Troop picks for general heroes: a lineup can now say which troop a hero who leads any troop type (such as Cleopatra VII or Isabella I) actually leads. Counter cards and Combo Generator results show the pick as a small coloured tag under that hero. Picks are kept in js/combo-troo…"
-    ]
-  },
-  {
-    "version": "17.0.9",
-    "date": "2026-12-20",
-    "highlights": [
-      "Screenshot uploads: the two WAEL accounts count as two players. \"‼WAEL‼\" is one account and \"‼WAEL ‼\" (with a space before the last marks) is the other; a read that drops that space counts for \"‼WAEL‼\".",
-      "Q. Immortal is its own account again and no longer counts as blaze banner 2. \"Immortal\" in banner duty lists still means blaze banner 2.",
-      "Тихий^^ and Тихий58 count as one player."
     ]
   }
 ].map((release) =>

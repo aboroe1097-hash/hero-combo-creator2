@@ -390,6 +390,13 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
 /* Season frame: the room between the tool row and the site's dock. */
 @layer panelo {
   .eden-map-root .vts-eden-hub-frame { background: none !important; border-radius: 0 !important; }
+  .eden-map-root .eh-season-track > .vts-eden-hub-frame { position: sticky; top: var(--season-dock, 0px); }
+  .eden-map-root .eh-season-track::after { content: ''; display: block; height: var(--season-room, 0px); }
+}
+/* Jumps inside the season stop under the tool row instead of pulling the page along. */
+html:has(.vts-eden-subtab-panel.active:is(.eh-season-track, :has(.eh-season-track))) { scroll-padding-top: var(--season-dock, 0px); }
+@media (min-width: 769px) {
+  .eden-map-root .eh-season-track > .vts-eden-hub-frame { height: calc(100dvh - var(--season-dock, 6.5rem)); }
 }
 @media (max-width: 768px) {
   .eden-map-root .vts-eden-hub-frame { height: calc(100dvh - 48px - 92px - env(safe-area-inset-bottom, 0px)); }
