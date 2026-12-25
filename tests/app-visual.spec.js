@@ -131,9 +131,6 @@ test.describe('visual regression', () => {
         height: Math.min(640, Math.floor(box.height))
       }
     });
-    const printed = screenshot.toString('base64');
-    for (let i = 0; i < printed.length; i += 4000)
-      console.log(`\nBASE64MAP ${i} ${printed.slice(i, i + 4000)} END`);
     expect(screenshot).toMatchSnapshot('eden-map-default.png', { maxDiffPixelRatio: 0.06 });
   });
 });
