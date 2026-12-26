@@ -7,7 +7,6 @@
   --dl-ink: var(--pn-fg, var(--ff-text, #eef4ff));
   --dl-ink-2: var(--pn-fg-muted, var(--ff-text-dim, #9fb0cc));
   --dl-accent: var(--pn-accent, var(--ff-action, #38bdf8));
-  --dl-accent-fg: var(--pn-accent-fg, #04121f);
   --dl-accent-ink: var(--pn-accent-ink, var(--ff-action, #7dd3fc));
   --dl-soft: var(--pn-accent-soft, var(--ff-surface-selected, rgb(125 211 252 / 0.14)));
   --dl-field: color-mix(in srgb, var(--dl-ink-2) 62%, var(--dl-well));
@@ -276,13 +275,10 @@
   font-variant-numeric: tabular-nums;
 }
 /* A long word for Download takes the row, and Open and Share move below it together. */
-.download-card__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
+.download-card__actions,
 .download-card__more {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -299,11 +295,6 @@
   font: 700 14px/1.2 var(--dl-font);
   text-decoration: none;
   cursor: pointer;
-}
-.downloads-btn--primary {
-  flex: 1 1 auto;
-  background: var(--dl-accent);
-  color: var(--dl-accent-fg);
 }
 .downloads-btn--soft {
   flex: 1 1 auto;

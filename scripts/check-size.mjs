@@ -714,7 +714,8 @@ const LIMITS = {
     // grid stylesheet, and no game data is loaded. Keep the same focused shape.
     // 16.7.12: the shared Panelo layer and page rules measure 68.9 KiB;
     // retain ~1.1 KiB.
-    'downloads.html': { desktop: 71 * 1024, mobile: 71 * 1024 },
+    // 17.1.0: the three views and the cards with a page picture measure 71.1 KiB.
+    'downloads.html': { desktop: 71.5 * 1024, mobile: 71.5 * 1024 },
     // Measured from the 16.5.0 production build: 26,810 bytes desktop and
     // 125,788 bytes mobile, including the responsive mobile stylesheet.
     // 16.5.4 fun pass (tower tiers, modes, results screen): 33.5 KiB desktop
