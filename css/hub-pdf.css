@@ -692,8 +692,8 @@
     transition: none;
   }
 }
-/* The narrowest phones: a smaller picture keeps the three buttons on one row. */
-@media (max-width: 379px) {
+/* Phones: a smaller picture keeps the three buttons on one row. */
+@media (max-width: 429px) {
   .hub-pdf-doc {
     grid-template-columns: 64px minmax(0, 1fr);
     column-gap: 10px;
