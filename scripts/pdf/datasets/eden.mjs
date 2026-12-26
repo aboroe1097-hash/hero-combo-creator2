@@ -6,6 +6,7 @@ import {
   bars,
   callout,
   cards,
+  columns,
   escapeHtml,
   formatNumber,
   icon,
@@ -34,6 +35,12 @@ const BUILDING_LABELS = Object.freeze({
   ac4: 'Assault Camp IV',
 });
 
+/** 'gate-1' -> 'Gate 1': the data's ids are not names a player reads. */
+const structureName = (id) =>
+  String(id)
+    .replace(/-/g, ' ')
+    .replace(/^./, (letter) => letter.toUpperCase());
+
 function buildingColumns(keys) {
   return [
     { label: 'Level', align: 'left' },
@@ -57,7 +64,8 @@ export async function edenHonorBuildings() {
   const discountRows = keys.map((key, index) => [
     BUILDING_LABELS[key],
     totals[index],
-    ...discounts.map((discount) => Math.ceil(totals[index] * (1 - discount.rate))),
+    // The first tier is "no discount", the total already in the second column.
+    ...discounts.slice(1).map((discount) => Math.ceil(totals[index] * (1 - discount.rate))),
   ]);
 
   const missingYields = Object.values(ops.BUILDING_HONOR_YIELDS || {}).every(
@@ -81,24 +89,25 @@ export async function edenHonorBuildings() {
       },
     ],
     sections: [
-      section(
-        'Total cost per building',
-        bars({
-          items: keys.map((key, index) => ({
-            label: BUILDING_LABELS[key],
-            value: totals[index],
-            color: key === 'fortress' ? 'fire' : key === 'workshop' ? 'gold' : 'cyan',
-          })),
-        }),
-        { keep: true }
-      ),
-      section(
-        'Discount tiers',
-        cards(
-          discounts.map(
-            (
-              discount
-            ) => `<div class="card cap" style="--tone:${TONES[discount.rate ? 'green' : 'muted']}">
+      columns([
+        section(
+          'Total cost per building',
+          bars({
+            items: keys.map((key, index) => ({
+              label: BUILDING_LABELS[key],
+              value: totals[index],
+              color: key === 'fortress' ? 'fire' : key === 'workshop' ? 'gold' : 'cyan',
+            })),
+          }),
+          { keep: true }
+        ),
+        section(
+          'Discount tiers',
+          cards(
+            discounts.map(
+              (
+                discount
+              ) => `<div class="card cap" style="--tone:${TONES[discount.rate ? 'green' : 'muted']}">
               <div class="big">${Math.round(discount.rate * 100)}%</div>
               <div class="lbl">${escapeHtml(discount.label.replace(/ · \d+%$/, ''))}</div>
               <div style="margin-top:1mm"><b style="color:#fff">${escapeHtml(
@@ -107,23 +116,25 @@ export async function edenHonorBuildings() {
                 )
               )}</b> <span class="muted">all six</span></div>
             </div>`
+            ),
+            { cols: 2 }
           ),
-          { cols: discounts.length }
+          { keep: true }
         ),
-        { keep: true }
-      ),
+      ]),
       section(
         'Cost to reach each level',
         table({
           columns: buildingColumns(keys),
           rows: levelRows,
+          dense: true,
           footer: ['Total', ...totals],
           caption: 'Cost of the upgrade that reaches each level; level 1 is free.',
         }),
         { keep: true }
       ),
       section(
-        'What each discount tier actually saves',
+        'Cost after each discount',
         table({
           columns: [
             { label: 'Building', align: 'left' },
@@ -131,6 +142,7 @@ export async function edenHonorBuildings() {
             ...discounts.slice(1).map((discount) => ({ label: discount.label })),
           ],
           rows: discountRows,
+          dense: true,
           caption: 'Applied to the full level 1–20 total, rounded up.',
         }),
         { keep: true }
@@ -194,7 +206,7 @@ export async function edenSpecialtyHonor() {
     </div>`
   );
   // 143 levels as a three-column list instead of five pages of table.
-  const levelList = `<div style="columns:4;column-gap:2.4mm;font-size:6.4pt">${levels
+  const levelList = `<div style="columns:4;column-gap:2.4mm;font-size:7.2pt;line-height:1.55">${levels
     .map(
       (row) =>
         `<div style="display:flex;justify-content:space-between;gap:1mm;padding:.2mm 1.2mm;break-inside:avoid;background:${
@@ -233,6 +245,7 @@ export async function edenSpecialtyHonor() {
             .map((row) => ({ label: `Level ${row.level}`, value: row.cumulative })),
         })
       ),
+      `<div class="pagebreak"></div>`,
       section(
         'Honor per level · level / Honor / total',
         (missing.length
@@ -281,9 +294,9 @@ export async function edenSiegeStructures() {
           return `<div class="card" style="padding:1.6mm 2mm"><div style="display:flex;align-items:center;gap:1.4mm;margin-bottom:1mm">${icon(
             STRUCTURE_ICON[structure.group] || 'eden-town',
             'ic'
-          )}<div><div style="font-weight:700;color:#fff;font-size:7.6pt">${escapeHtml(structure.id)}</div><div class="muted" style="font-size:6pt">${escapeHtml(
-            structure.group
-          )} · Lv ${escapeHtml(structure.level)}</div></div></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.6mm">${stat(
+          )}<div><div style="font-weight:700;color:#fff;font-size:7.6pt">${escapeHtml(structureName(structure.id))}</div><div class="muted" style="font-size:6pt">${
+            structure.level ? `Lv ${escapeHtml(structure.level)}` : '&nbsp;'
+          }</div></div></div><div style="display:grid;grid-template-columns:1.25fr 1.25fr .8fr .8fr;gap:.6mm">${stat(
             structure.loyalty,
             'cyan'
           )}${stat(structure.durability, 'fire')}${stat(structure.attackers, 'red')}${stat(structure.support, 'green')}</div></div>`;
@@ -309,7 +322,7 @@ export async function edenSiegeStructures() {
             { label: 'Banner sup' },
           ],
           rows: structures.map((s) => [
-            s.id,
+            structureName(s.id),
             s.group,
             s.level,
             s.occupation,
@@ -323,6 +336,7 @@ export async function edenSiegeStructures() {
             s.bannerAttackers,
             s.bannerSupport,
           ]),
+          dense: true,
           caption: 'Damage = loyalty and durability removed per successful siege hit.',
         }),
         { keep: true }
@@ -369,38 +383,39 @@ export async function edenTileLevels() {
         }),
         { keep: true }
       ),
-      section(
-        'Tile requirements and rewards',
-        table({
-          columns: [
-            { label: 'Tile level', align: 'left' },
-            { label: 'Loyalty' },
-            { label: 'Resistance' },
-            { label: 'Influence' },
-            { label: 'Honor' },
-          ],
-          rows: tiles.map((tile) => [
-            tile.level,
-            tile.loyalty,
-            tile.resistance,
-            tile.influence,
-            tile.honor,
-          ]),
-        }),
-        { keep: true }
-      ),
-      section(
-        'Blue Loyalty specialty ranks',
-        table({
-          columns: [
-            { label: 'Rank' },
-            { label: 'Specialty points' },
-            { label: 'Extra loyalty per camp' },
-          ],
-          rows: specialty.map((row) => [row.rank, row.specialtyPoints, row.extraLoyalty]),
-          caption: `+${formatNumber(specialty[1] ? specialty[1].extraLoyalty : 60)} per rank after rank 1, for each Coalition Camp.`,
-        }),
-        { keep: true }
+      columns(
+        [
+          section(
+            'Tile requirements and rewards',
+            table({
+              columns: [
+                { label: 'Level', align: 'left' },
+                { label: 'Loyalty' },
+                { label: 'Resistance' },
+                { label: 'Influence' },
+                { label: 'Honor' },
+              ],
+              rows: tiles.map((tile) => [
+                tile.level,
+                tile.loyalty,
+                tile.resistance,
+                tile.influence,
+                tile.honor,
+              ]),
+            }),
+            { keep: true }
+          ),
+          section(
+            'Blue Loyalty specialty ranks',
+            table({
+              columns: [{ label: 'Rank' }, { label: 'Points' }, { label: 'Loyalty per camp' }],
+              rows: specialty.map((row) => [row.rank, row.specialtyPoints, row.extraLoyalty]),
+              caption: `+${formatNumber(specialty[1] ? specialty[1].extraLoyalty : 60)} per rank after rank 1, for each Coalition Camp.`,
+            }),
+            { keep: true }
+          ),
+        ],
+        { widths: '3fr 2fr' }
       ),
     ],
   };

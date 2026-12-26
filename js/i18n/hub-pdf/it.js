@@ -1,6 +1,17 @@
 // Italian copy for the hub PDFs tabs. Keys and {tokens} mirror ./en.js.
 export default Object.freeze({
-  panelTitle: 'Crea un PDF',
+  panelTitle: 'PDF',
+  panelIntro: 'Scegli il contenuto, guarda subito la prima pagina, poi scarica o condividi.',
+  readyIntro: 'Fogli finiti, pronti da scaricare o inviare.',
+  viewBuild: 'Crea il tuo',
+  viewReady: 'Pronti',
+  imageShort: 'Immagine',
+  shareFile: 'Condividi',
+  open: 'Apri',
+  download: 'Scarica',
+  copied: 'Link copiato',
+  pagesOne: '1 pagina',
+  pagesMany: '{n} pagine',
   detail: 'Livello di dettaglio',
   detailSummary: 'Riepilogo',
   theme: 'Tema',
@@ -20,9 +31,6 @@ export default Object.freeze({
   quickTitle: 'Download rapidi',
   quickAll: 'Tutti i download',
   summaryTitle: 'Il tuo PDF',
-  summaryIncludes: 'Include',
-  summaryNone: 'Nessuna selezione',
-  summaryAll: 'Tutti',
   yes: 'Sì',
   no: 'No',
   allSeasons: 'Tutte le stagioni',
@@ -41,7 +49,8 @@ export default Object.freeze({
   troopUniversal: 'Qualsiasi truppa',
   troopMixed: 'Truppe miste',
   heroesDocTitle: 'Rapporto Eroi e Combo',
-  heroesDocSubtitle: 'Elenco degli eroi, classifiche del generatore di combo e skin per le stagioni, la truppa e l’accesso scelti.',
+  heroesDocSubtitle:
+    'Elenco degli eroi, classifiche del generatore di combo e skin per le stagioni, la truppa e l’accesso scelti.',
   heroesSeasons: 'Stagioni',
   heroesTroop: 'Truppa',
   heroesAccess: 'Accesso',
@@ -57,7 +66,8 @@ export default Object.freeze({
   heroesSkinLanes: 'Conta le combo che richiedono una skin',
   heroesMatchCount: '{n} eroi corrispondono a queste scelte.',
   heroesTroopNote: 'Gli eroi per qualsiasi truppa compaiono con ogni filtro di truppa.',
-  heroesUnknownNote: 'Posizione e copie provengono dall’Atlante degli eroi. «Sconosciuto» significa che l’Atlante non ha ancora una scheda per quell’eroe.',
+  heroesUnknownNote:
+    'Posizione e copie provengono dall’Atlante degli eroi. «Sconosciuto» significa che l’Atlante non ha ancora una scheda per quell’eroe.',
   seasonHeading: 'Stagione {season}',
   secRoster: 'Riepilogo dell’elenco',
   secHeroList: 'Elenco degli eroi',
@@ -65,10 +75,12 @@ export default Object.freeze({
   secCombos: 'Migliori combo',
   secSkins: 'Skin',
   secSkinCosts: 'Costi delle stelle delle skin',
-  combosIntro: 'I ranghi seguono la classifica del generatore di combo. Il punteggio è relativo alle combo idonee con queste scelte, quindi cambia quando cambiano le scelte.',
+  combosIntro:
+    'I ranghi seguono la classifica del generatore di combo. Il punteggio è relativo alle combo idonee con queste scelte, quindi cambia quando cambiano le scelte.',
   skillsNote: 'Il testo delle abilità è riportato come lo registra l’Atlante degli eroi.',
   skinTypeNote: 'I tipi di skin sono indicatori di stagione della fonte, non livelli.',
-  skinCostNote: 'Quantità di oggetti per passaggio. Un trattino indica che il livello non ha quel passaggio.',
+  skinCostNote:
+    'Quantità di oggetti per passaggio. Un trattino indica che il livello non ha quel passaggio.',
   skinMust: 'obbligatoria',
   skinRecommended: 'consigliata',
   skinPending: 'Dettagli in attesa',
@@ -103,13 +115,16 @@ export default Object.freeze({
   colTarget: 'Bersaglio',
   colEffect: 'Effetto',
   srcHeroRoster: 'Elenco eroi e Atlante degli eroi',
-  srcHeroRosterNote: 'Gli stessi dati degli eroi usati dalla scheda Eroi e dal generatore di combo.',
+  srcHeroRosterNote:
+    'Gli stessi dati degli eroi usati dalla scheda Eroi e dal generatore di combo.',
   srcComboRanking: 'Classifica del generatore di combo',
-  srcComboRankingNote: 'Classifica meta della community con le regole delle skin, come la usa il generatore.',
+  srcComboRankingNote:
+    'Classifica meta della community con le regole delle skin, come la usa il generatore.',
   srcSkins: 'Catalogo delle skin',
   srcSkinsNote: 'Livelli delle skin e costi verificati degli oggetti per le stelle.',
   researchDocTitle: 'Rapporto Ricerca e Torri',
-  researchDocSubtitle: 'Costi in medaglie della ricerca dell’accademia e costi delle torri di specializzazione per la stagione, gli alberi, la truppa e le colonne scelte.',
+  researchDocSubtitle:
+    'Costi in medaglie della ricerca dell’accademia e costi delle torri di specializzazione per la stagione, gli alberi, la truppa e le colonne scelte.',
   resIncludeResearch: 'Ricerca dell’accademia',
   resIncludeTowers: 'Torri di specializzazione',
   resSeason: 'Stagione di ricerca',
@@ -125,9 +140,12 @@ export default Object.freeze({
   secResearch: 'Ricerca dell’accademia',
   secTowers: 'Torri di specializzazione',
   secTowerNodes: 'Nodi delle torri',
-  researchTotalsNote: 'I totali valgono per ogni nodo al livello massimo. Un trattino indica che l’albero non usa quella medaglia; «Sconosciuto» indica che manca una scala di costi.',
-  towersIntro: 'Ogni colonna della torre contiene quattro ricerche. I nodi sono contati per ricerca.',
-  towersMedalNote: 'I costi in medaglie del foglio sono la trascrizione della community, nodo per nodo e livello per livello. I totali del pianificatore provengono dal pianificatore pubblico e possono differire. Un * segnala una sezione del foglio ancora parziale.',
+  researchTotalsNote:
+    'I totali valgono per ogni nodo al livello massimo. Un trattino indica che l’albero non usa quella medaglia; «Sconosciuto» indica che manca una scala di costi.',
+  towersIntro:
+    'Ogni colonna della torre contiene quattro ricerche. I nodi sono contati per ricerca.',
+  towersMedalNote:
+    'I costi in medaglie del foglio sono la trascrizione della community, nodo per nodo e livello per livello. I totali del pianificatore provengono dal pianificatore pubblico e possono differire. Un * segnala una sezione del foglio ancora parziale.',
   colTree: 'Albero',
   colNodes: 'Nodi',
   colNode: 'Nodo',
@@ -142,9 +160,11 @@ export default Object.freeze({
   colMedalsPerLevel: 'Medaglie per livello',
   colNodeTotal: 'Totale del nodo',
   srcResearch: 'Dati del tracker delle ricerche',
-  srcResearchNote: 'Il database delle tecnologie della scheda Ricerca, con le sue regole sui tipi di costo.',
+  srcResearchNote:
+    'Il database delle tecnologie della scheda Ricerca, con le sue regole sui tipi di costo.',
   classDocTitle: 'Percorso di sviluppo della classe',
-  classCaution: 'Percorso di accelerazione della community, non la build migliore in assoluto. Adatta i rami di truppe, risorse, stagione e alleanza al tuo account.',
+  classCaution:
+    'Percorso di accelerazione della community, non la build migliore in assoluto. Adatta i rami di truppe, risorse, stagione e alleanza al tuo account.',
   classChoose: 'Classe',
   classAll: 'Tutte le classi',
   classStages: 'Fasi',
@@ -176,7 +196,8 @@ export default Object.freeze({
   cardAlliance: 'Alleanza',
   cardGeneral: 'Generale',
   edenDocTitle: 'Riferimento Eden',
-  edenDocSubtitle: 'Tabelle dell’Eden Operations Lab e strutture della mappa, filtrate per edifici, livelli, gruppi e settori scelti.',
+  edenDocSubtitle:
+    'Tabelle dell’Eden Operations Lab e strutture della mappa, filtrate per edifici, livelli, gruppi e settori scelti.',
   eden_buildings: 'Costi degli edifici d’onore',
   eden_specialty: 'Onore per livello di specialità',
   eden_siege: 'Strutture d’assedio',
@@ -190,13 +211,17 @@ export default Object.freeze({
   edenDataset: 'Dataset della mappa',
   edenSector: 'Settore',
   sectorAll: 'Tutti i settori',
-  edenMapUnavailable: 'Impossibile caricare i dati della mappa di Eden, quindi le strutture della mappa non sono disponibili.',
+  edenMapUnavailable:
+    'Impossibile caricare i dati della mappa di Eden, quindi le strutture della mappa non sono disponibili.',
   buildingPerLevel: 'Costo per livello',
-  buildingRangeNote: 'Costo in materiali per migliorare dal livello {from} al livello {to}. Gli sconti si applicano al totale e sono arrotondati per eccesso.',
-  buildingLevelNote: 'Costo in materiali del miglioramento che raggiunge ogni livello, con lo sconto «{discount}» applicato e arrotondato per eccesso.',
+  buildingRangeNote:
+    'Costo in materiali per migliorare dal livello {from} al livello {to}. Gli sconti si applicano al totale e sono arrotondati per eccesso.',
+  buildingLevelNote:
+    'Costo in materiali del miglioramento che raggiunge ogni livello, con lo sconto «{discount}» applicato e arrotondato per eccesso.',
   honorBetween: 'Onore dal livello {from} al {to}',
   specialtySummaryNote: 'Il riepilogo mostra un livello ogni dieci e gli estremi dell’intervallo.',
-  specialtyNote: 'Sconosciuto significa che la tabella di origine non pubblica quel livello. I valori cumulativi sono riportati come forniti.',
+  specialtyNote:
+    'Sconosciuto significa che la tabella di origine non pubblica quel livello. I valori cumulativi sono riportati come forniti.',
   routeBreakpoints: 'Soglie dei percorsi',
   siegeNote: 'I danni indicano la lealtà e la durabilità tolte da un colpo d’assedio riuscito.',
   blueLoyalty: 'Ranghi della specialità Lealtà blu',

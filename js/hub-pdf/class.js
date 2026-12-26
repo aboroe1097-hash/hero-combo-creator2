@@ -102,10 +102,8 @@ export function buildClassDocument(rawChoices, copy) {
               { label: copy.colFinal, value: profile.finalLevel },
             ],
           },
-          paragraph(copy.strengths),
-          list(profile.strengths),
-          paragraph(copy.watchOuts),
-          list(profile.tradeoffs),
+          list(profile.strengths, copy.strengths),
+          list(profile.tradeoffs, copy.watchOuts),
         ],
       });
     }

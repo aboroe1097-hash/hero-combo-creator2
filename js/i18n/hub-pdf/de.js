@@ -1,6 +1,18 @@
 // German copy for the hub PDFs tabs. Keys and {tokens} mirror ./en.js.
 export default Object.freeze({
-  panelTitle: 'PDF erstellen',
+  panelTitle: 'PDFs',
+  panelIntro:
+    'Wähle den Inhalt, sieh dabei die erste Seite und lade das PDF dann herunter oder teile es.',
+  readyIntro: 'Fertige Blätter zum Herunterladen oder Verschicken.',
+  viewBuild: 'Selbst erstellen',
+  viewReady: 'Fertige',
+  imageShort: 'Bild',
+  shareFile: 'Teilen',
+  open: 'Öffnen',
+  download: 'Herunterladen',
+  copied: 'Link kopiert',
+  pagesOne: '1 Seite',
+  pagesMany: '{n} Seiten',
   detail: 'Detailgrad',
   detailSummary: 'Übersicht',
   theme: 'Farbthema',
@@ -15,14 +27,12 @@ export default Object.freeze({
   downloadImage: 'Als Bild speichern',
   preparing: 'Dokument wird vorbereitet …',
   downloaded: 'Heruntergeladen',
-  buildFailed: 'Das Dokument konnte nicht erstellt werden. Lade die Seite neu und versuche es erneut.',
+  buildFailed:
+    'Das Dokument konnte nicht erstellt werden. Lade die Seite neu und versuche es erneut.',
   emptySelection: 'Wähle mindestens einen Inhalt aus.',
   quickTitle: 'Schnelle Downloads',
   quickAll: 'Alle Downloads',
   summaryTitle: 'Dein PDF',
-  summaryIncludes: 'Enthält',
-  summaryNone: 'Nichts ausgewählt',
-  summaryAll: 'Alle',
   yes: 'Ja',
   no: 'Nein',
   allSeasons: 'Alle Saisons',
@@ -41,7 +51,8 @@ export default Object.freeze({
   troopUniversal: 'Jede Truppe',
   troopMixed: 'Gemischte Truppen',
   heroesDocTitle: 'Bericht Helden & Kombos',
-  heroesDocSubtitle: 'Heldenliste, Ranglisten des Kombo-Generators und Skins für die gewählten Saisons, Truppen und Zugänge.',
+  heroesDocSubtitle:
+    'Heldenliste, Ranglisten des Kombo-Generators und Skins für die gewählten Saisons, Truppen und Zugänge.',
   heroesSeasons: 'Saisons',
   heroesTroop: 'Truppe',
   heroesAccess: 'Zugang',
@@ -57,7 +68,8 @@ export default Object.freeze({
   heroesSkinLanes: 'Kombos mitzählen, die einen Skin erfordern',
   heroesMatchCount: '{n} Helden passen zu dieser Auswahl.',
   heroesTroopNote: 'Helden für jede Truppe erscheinen bei jedem Truppenfilter.',
-  heroesUnknownNote: 'Position und Kopien stammen aus dem Helden-Atlas. „Unbekannt“ heißt, dass der Atlas für diesen Helden noch keinen Eintrag hat.',
+  heroesUnknownNote:
+    'Position und Kopien stammen aus dem Helden-Atlas. „Unbekannt“ heißt, dass der Atlas für diesen Helden noch keinen Eintrag hat.',
   seasonHeading: 'Saison {season}',
   secRoster: 'Übersicht der Heldenliste',
   secHeroList: 'Heldenliste',
@@ -65,10 +77,12 @@ export default Object.freeze({
   secCombos: 'Top-Kombos',
   secSkins: 'Skins',
   secSkinCosts: 'Kosten für Skin-Sterne',
-  combosIntro: 'Die Ränge folgen der Rangliste des Kombo-Generators. Die Punktzahl ist relativ zu den Kombos, die zu dieser Auswahl passen, und ändert sich mit der Auswahl.',
+  combosIntro:
+    'Die Ränge folgen der Rangliste des Kombo-Generators. Die Punktzahl ist relativ zu den Kombos, die zu dieser Auswahl passen, und ändert sich mit der Auswahl.',
   skillsNote: 'Fähigkeitstexte werden so wiedergegeben, wie der Helden-Atlas sie führt.',
   skinTypeNote: 'Skin-Typen sind Saisonkennungen aus der Quelle, keine Stufen.',
-  skinCostNote: 'Gegenstandsmengen pro Schritt. Ein Strich bedeutet, dass die Stufe diesen Schritt nicht hat.',
+  skinCostNote:
+    'Gegenstandsmengen pro Schritt. Ein Strich bedeutet, dass die Stufe diesen Schritt nicht hat.',
   skinMust: 'Pflicht',
   skinRecommended: 'empfohlen',
   skinPending: 'Details ausstehend',
@@ -109,7 +123,8 @@ export default Object.freeze({
   srcSkins: 'Skin-Katalog',
   srcSkinsNote: 'Skin-Stufen und geprüfte Gegenstandskosten für Sterne.',
   researchDocTitle: 'Bericht Forschung & Türme',
-  researchDocSubtitle: 'Medaillenkosten der Akademie-Forschung und Kosten der Spezialisierungstürme für die gewählte Saison, Bäume, Truppe und Spalten.',
+  researchDocSubtitle:
+    'Medaillenkosten der Akademie-Forschung und Kosten der Spezialisierungstürme für die gewählte Saison, Bäume, Truppe und Spalten.',
   resIncludeResearch: 'Akademie-Forschung',
   resIncludeTowers: 'Spezialisierungstürme',
   resSeason: 'Forschungssaison',
@@ -125,9 +140,11 @@ export default Object.freeze({
   secResearch: 'Akademie-Forschung',
   secTowers: 'Spezialisierungstürme',
   secTowerNodes: 'Turmknoten',
-  researchTotalsNote: 'Summen gelten für jeden Knoten auf Maximalstufe. Ein Strich bedeutet, dass der Baum diese Medaille nicht nutzt; „Unbekannt“ bedeutet, dass eine Kostenleiter fehlt.',
+  researchTotalsNote:
+    'Summen gelten für jeden Knoten auf Maximalstufe. Ein Strich bedeutet, dass der Baum diese Medaille nicht nutzt; „Unbekannt“ bedeutet, dass eine Kostenleiter fehlt.',
   towersIntro: 'Jede Turmspalte enthält vier Forschungen. Knoten werden pro Forschung gezählt.',
-  towersMedalNote: 'Die Medaillenkosten der Arbeitsmappe sind die Community-Abschrift, Knoten für Knoten und Stufe für Stufe. Planer-Summen stammen aus dem öffentlichen Planer und können abweichen. Ein * markiert einen noch unvollständigen Abschnitt der Arbeitsmappe.',
+  towersMedalNote:
+    'Die Medaillenkosten der Arbeitsmappe sind die Community-Abschrift, Knoten für Knoten und Stufe für Stufe. Planer-Summen stammen aus dem öffentlichen Planer und können abweichen. Ein * markiert einen noch unvollständigen Abschnitt der Arbeitsmappe.',
   colTree: 'Baum',
   colNodes: 'Knoten',
   colNode: 'Knoten',
@@ -144,7 +161,8 @@ export default Object.freeze({
   srcResearch: 'Daten des Forschungs-Trackers',
   srcResearchNote: 'Die Technologie-Datenbank hinter dem Forschungs-Tab mit ihren Kostenregeln.',
   classDocTitle: 'Fahrplan Klassenentwicklung',
-  classCaution: 'Beschleunigungspfad der Community, kein absolut bester Build. Passe Truppen-, Ressourcen-, Saison- und Allianzzweige an deinen Account an.',
+  classCaution:
+    'Beschleunigungspfad der Community, kein absolut bester Build. Passe Truppen-, Ressourcen-, Saison- und Allianzzweige an deinen Account an.',
   classChoose: 'Klasse',
   classAll: 'Alle Klassen',
   classStages: 'Abschnitte',
@@ -176,7 +194,8 @@ export default Object.freeze({
   cardAlliance: 'Allianz',
   cardGeneral: 'Allgemein',
   edenDocTitle: 'Eden-Nachschlagewerk',
-  edenDocSubtitle: 'Tabellen aus dem Eden Operations Lab und Kartenstrukturen, gefiltert nach den gewählten Gebäuden, Stufen, Gruppen und Sektoren.',
+  edenDocSubtitle:
+    'Tabellen aus dem Eden Operations Lab und Kartenstrukturen, gefiltert nach den gewählten Gebäuden, Stufen, Gruppen und Sektoren.',
   eden_buildings: 'Kosten der Ehrengebäude',
   eden_specialty: 'Ehre pro Spezialisierungsstufe',
   eden_siege: 'Belagerungsstrukturen',
@@ -190,15 +209,20 @@ export default Object.freeze({
   edenDataset: 'Kartendatensatz',
   edenSector: 'Sektor',
   sectorAll: 'Alle Sektoren',
-  edenMapUnavailable: 'Die Eden-Kartendaten konnten nicht geladen werden, daher sind keine Kartenstrukturen verfügbar.',
+  edenMapUnavailable:
+    'Die Eden-Kartendaten konnten nicht geladen werden, daher sind keine Kartenstrukturen verfügbar.',
   buildingPerLevel: 'Kosten pro Stufe',
-  buildingRangeNote: 'Materialkosten für den Ausbau von Stufe {from} auf Stufe {to}. Rabatte gelten für die Summe und werden aufgerundet.',
-  buildingLevelNote: 'Materialkosten des Ausbaus, der die jeweilige Stufe erreicht, mit dem Rabatt „{discount}“, aufgerundet.',
+  buildingRangeNote:
+    'Materialkosten für den Ausbau von Stufe {from} auf Stufe {to}. Rabatte gelten für die Summe und werden aufgerundet.',
+  buildingLevelNote:
+    'Materialkosten des Ausbaus, der die jeweilige Stufe erreicht, mit dem Rabatt „{discount}“, aufgerundet.',
   honorBetween: 'Ehre von Stufe {from} bis {to}',
   specialtySummaryNote: 'Die Übersicht zeigt jede zehnte Stufe sowie die Bereichsgrenzen.',
-  specialtyNote: 'Unbekannt bedeutet, dass die Quelltabelle diese Stufe nicht veröffentlicht. Kumulierte Werte werden wie geliefert wiedergegeben.',
+  specialtyNote:
+    'Unbekannt bedeutet, dass die Quelltabelle diese Stufe nicht veröffentlicht. Kumulierte Werte werden wie geliefert wiedergegeben.',
   routeBreakpoints: 'Schwellen der Routen',
-  siegeNote: 'Schadenswerte sind Loyalität und Haltbarkeit, die ein erfolgreicher Belagerungstreffer abzieht.',
+  siegeNote:
+    'Schadenswerte sind Loyalität und Haltbarkeit, die ein erfolgreicher Belagerungstreffer abzieht.',
   blueLoyalty: 'Ränge der blauen Loyalitätsspezialisierung',
   edenDataVersion: 'Datenversion Eden Operations',
   edenGapsTitle: 'Community-Daten',

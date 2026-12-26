@@ -51,6 +51,16 @@ export function defaultEdenChoices() {
   };
 }
 
+/** 'season5' -> 'Season 5', 'wonders_x12' -> 'Wonders X12', 'gate-1' -> 'Gate 1'. */
+export function datasetName(id) {
+  return String(id)
+    .replace(/[_-]+/g, ' ')
+    .replace(/([a-z])(\d)/g, (match, letter, digit, index, all) =>
+      /(^|\s)x$/i.test(all.slice(0, index + 1)) ? match : `${letter} ${digit}`
+    )
+    .replace(/(^|\s)([a-z])/g, (match, gap, letter) => gap + letter.toUpperCase());
+}
+
 function clamp(value, min, max, fallback) {
   const number = Math.floor(Number(value));
   if (!Number.isFinite(number)) return fallback;
@@ -139,15 +149,21 @@ export function buildEdenDocument(rawChoices, copy, settings = {}, { mapStore = 
           [
             textCol(copy.colBuilding),
             numCol(copy.colNoDiscount),
-            numCol(interpolate(copy.colWithDiscount, { discount: discount.label })),
+            ...(rate
+              ? [numCol(interpolate(copy.colWithDiscount, { discount: discount.label }))]
+              : []),
           ],
           keys.map((key, index) => [
             EDEN_BUILDINGS[key],
             totals[index],
-            discounted(totals[index], rate),
+            ...(rate ? [discounted(totals[index], rate)] : []),
           ]),
           {
-            footer: [copy.docTotal, sumKnown(totals), discounted(sumKnown(totals), rate)],
+            footer: [
+              copy.docTotal,
+              sumKnown(totals),
+              ...(rate ? [discounted(sumKnown(totals), rate)] : []),
+            ],
             caption: interpolate(copy.buildingRangeNote, { from, to }),
           }
         ),
@@ -287,7 +303,7 @@ export function buildEdenDocument(rawChoices, copy, settings = {}, { mapStore = 
         table(
           detail === 'full' ? fullColumns : summaryColumns,
           structures.map((s) => [
-            s.id,
+            datasetName(s.id),
             s.group,
             s.level,
             s.loyalty,
@@ -444,7 +460,7 @@ export function buildEdenDocument(rawChoices, copy, settings = {}, { mapStore = 
               }))
             : [],
       });
-      choiceRows.push({ label: copy.edenDataset, value: datasetId });
+      choiceRows.push({ label: copy.edenDataset, value: datasetName(datasetId) });
       choiceRows.push({
         label: copy.edenSector,
         value: choices.sector === 'all' ? copy.sectorAll : choices.sector,
@@ -501,7 +517,7 @@ export function edenForm(copy, choices = defaultEdenChoices(), { mapStore = null
         disabled: value === 'map' && !catalog.length,
       })),
     },
-    { type: 'heading', label: copy.eden_buildings },
+    { type: 'heading', label: copy.eden_buildings, include: 'buildings' },
     {
       type: 'checks',
       name: 'buildings',
@@ -523,7 +539,7 @@ export function edenForm(copy, choices = defaultEdenChoices(), { mapStore = null
       min: 1,
       max: EDEN_BUILDING_MAX_LEVEL,
     },
-    { type: 'heading', label: copy.eden_specialty },
+    { type: 'heading', label: copy.eden_specialty, include: 'specialty' },
     {
       type: 'range',
       label: copy.edenSpecialtyRange,
@@ -532,21 +548,22 @@ export function edenForm(copy, choices = defaultEdenChoices(), { mapStore = null
       min: 1,
       max: EDEN_SPECIALTY_MAX_LEVEL,
     },
-    { type: 'heading', label: copy.eden_siege },
+    { type: 'heading', label: copy.eden_siege, include: 'siege' },
     {
       type: 'checks',
       name: 'groups',
       label: copy.edenGroups,
       options: EDEN_STRUCTURE_GROUPS.map((value) => ({ value, label: value })),
     },
-    { type: 'heading', label: copy.eden_map },
+    { type: 'heading', label: copy.eden_tiles, include: 'tiles' },
+    { type: 'heading', label: copy.eden_map, include: 'map' },
     ...(catalog.length
       ? [
           {
             type: 'select',
             name: 'dataset',
             label: copy.edenDataset,
-            options: catalog.map((entry) => ({ value: entry.id, label: entry.id })),
+            options: catalog.map((entry) => ({ value: entry.id, label: datasetName(entry.id) })),
           },
           {
             type: 'select',

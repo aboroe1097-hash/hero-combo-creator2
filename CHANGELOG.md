@@ -2,6 +2,15 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 17.1.0 - 2026-12-26
+
+- The downloads page is now "PDFs and sharing", with three views: ready-made sheets, build your own, and share a plan. Each sheet shows a picture of its first page, how many pages it has, and buttons to download, open or share it. Old links still work.
+- The PDFs tab in the four hubs shows the first page of your PDF and the page count while you choose. Each part has its own switch, and on a phone the Download button always stays on screen. On phones that support it, a Share button sends the file straight to another app.
+- Every PDF has the same margins, a footer with page numbers, and text as large as its pages allow. The siege table is no longer cut off at the right edge.
+- Fixed: the Honor building PDF showed the discounted costs one column too far to the right, so 27% showed the full price. Each cost now sits under its own discount.
+- Fixed: the Eden PDF could not load its map data, so Map structures was switched off. It works again, season by season.
+- Fixed: Class PDFs left out "Strengths and watch-outs" and the Yellow follow-up path, and long numbers had no separators.
+
 ## 17.0.20 - 2026-12-26
 
 - The Route Planner is built around the list of points. Type a coordinate and press Enter, or paste a whole list at once, and the points join into one route: the first is the start and the last is the end. There is no Start, Waypoint or Destination mode to pick any more.

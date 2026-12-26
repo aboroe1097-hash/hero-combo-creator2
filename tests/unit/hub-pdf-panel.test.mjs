@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import en from '../../js/i18n/hub-pdf/en.js';
@@ -119,69 +120,35 @@ test('the panel markup escapes the copy it prints', () => {
   assert.match(html, /&lt;img src=x/);
 });
 
-test('the Your PDF card summarises the current choices next to the download buttons', async () => {
-  const { summaryItems, renderPanelHtml } = await import('../../js/hub-pdf/panel-view.js');
-  const copy = {
-    summaryNone: 'Nothing selected',
-    summaryAll: 'All',
-    summaryIncludes: 'Includes',
-  };
-  const fields = [
-    {
-      type: 'checks',
-      name: 'seasons',
-      label: 'Seasons',
-      options: ['S0', 'S1', 'S2', 'S3', 'S4'].map((value) => ({ value, label: value })),
-    },
-    {
-      type: 'select',
-      name: 'troop',
-      label: 'Troop',
-      options: [
-        { value: 'all', label: 'All troops' },
-        { value: 'archer', label: 'Archers' },
-      ],
-    },
-    { type: 'range', label: 'Levels', fromName: 'from', toName: 'to', min: 1, max: 20 },
-    { type: 'toggle', name: 'skins', label: 'Skins' },
-    { type: 'toggle', name: 'combos', label: 'Top combos' },
-  ];
-  const summarise = (choices) =>
-    Object.fromEntries(summaryItems(fields, choices, copy).map((item) => [item.label, item.value]));
-  assert.deepEqual(
-    summarise({ seasons: ['S0', 'S1', 'S2', 'S3', 'S4'], troop: 'archer', skins: true }),
-    { Seasons: 'All', Troop: 'Archers', Levels: '1–20', Includes: 'Skins' }
-  );
-  assert.equal(summarise({ seasons: ['S1', 'S3'] }).Seasons, 'S1, S3');
-  assert.equal(summarise({ seasons: ['S0', 'S1', 'S2', 'S3'] }).Seasons, '4 / 5');
-  assert.equal(summarise({ seasons: [] }).Seasons, 'Nothing selected');
-
-  // The whole panel is one form wrapped in the two-column .hub-pdf grid.
-  const html = renderPanelHtml({
-    hub: 'heroes',
-    copy: {
-      ...copy,
-      panelTitle: 'Build a PDF',
-      summaryTitle: 'Your PDF',
-      downloadPdf: 'Download PDF',
-      downloadImage: 'Download image',
-      detail: 'Detail',
-      detailSummary: 'Summary',
-      detailFull: 'Full',
-      theme: 'Theme',
-      themeDark: 'Dark',
-      themeLight: 'Light',
-      quickTitle: 'Quick downloads',
-      quickAll: 'All downloads',
-    },
-    def: { form: () => fields, quick: [['roc-heroes-by-season.pdf', 'Heroes by season']] },
-    choices: { seasons: ['S0'] },
-    settings: { detail: 'summary', theme: 'dark' },
-    fields,
-  });
+test('building shows page one, a page count and one bar with the downloads', () => {
+  const state = stateFor('eden', edenPdf);
+  const html = renderPanelHtml(state);
   assert.match(html, /^<form class="hub-pdf hub-pdf-form"/u);
-  assert.match(html, /<aside class="hub-pdf-side">/u);
-  assert.match(html, /href="downloads\.html#doc-heroes-by-season"/u);
+  assert.match(html, /<div class="hub-pdf-preview"><\/div>/u);
+  assert.match(html, /<p class="hub-pdf-pages" aria-live="polite">/u);
+  assert.match(html, /data-download="pdf"[\s\S]*data-download="png"/u);
+  assert.doesNotMatch(html, /data-share /u, 'Share shows only where files can be shared');
+  assert.match(renderPanelHtml({ ...state, share: true }), /data-share /u);
+  // Every part of the document is a card with its own switch.
+  assert.equal(html.match(/role="switch"/gu)?.length, 5);
+});
+
+test('ready-made files link the documents the build writes, by their real ids', async () => {
+  const { EXPORTS } = await import('../../scripts/pdf/manifest.mjs');
+  const ids = new Set(EXPORTS.map((entry) => entry.id));
+  for (const [hub, def] of Object.entries({ heroes: heroesPdf, eden: edenPdf })) {
+    const html = renderPanelHtml({ ...stateFor(hub, def), view: 'ready' });
+    const linked = [...html.matchAll(/data-share-doc="([^"]+)"/gu)].map((match) => match[1]);
+    assert.equal(linked.length, def.quick.length);
+    linked.forEach((id) => assert.ok(ids.has(id), `${id} is a built document`));
+    assert.match(html, /downloads\/thumbs\//u);
+  }
+});
+
+test('the hub data the panel prepares reaches the builder as its fourth argument', () => {
+  const source = readFileSync(new URL('../../js/hub-pdf/panel.js', import.meta.url), 'utf8');
+  assert.match(source, /def\.prepare\?\.\(\)/u);
+  assert.match(source, /state\.def\.build\([^)]*state\.ctx\)/u);
 });
 
 test('short choices are one-tap segmented buttons; the scope form is one card of rows', () => {

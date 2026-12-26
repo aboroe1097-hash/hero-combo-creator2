@@ -55,7 +55,7 @@ function medalMarks(codes) {
 
 const STYLE = `<style>
 .tree { background: ${'#121b2d'}; border: .5pt solid #24314b; border-radius: 2.4mm; padding: 1.8mm 2mm 2mm; margin: 0 0 2mm; break-inside: avoid; }
-.tree.long { break-inside: auto; }
+.tree.long { break-inside: avoid; }
 .tree-head { display: flex; align-items: center; gap: 1.6mm; margin: 0 0 1.6mm; }
 .tree-head .name { font-family: 'Sora', 'Inter', sans-serif; font-size: 8.6pt; font-weight: 700; color: #fff; }
 .tree-head .grow { flex: 1 1 auto; }

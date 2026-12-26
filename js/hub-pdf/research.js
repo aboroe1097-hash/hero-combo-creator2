@@ -458,7 +458,7 @@ export function researchForm(copy, choices = defaultResearchChoices()) {
         { value: 'towers', label: copy.resIncludeTowers },
       ],
     },
-    { type: 'heading', label: copy.resIncludeResearch },
+    { type: 'heading', label: copy.resIncludeResearch, include: 'research' },
     {
       type: 'select',
       name: 'season',
@@ -474,7 +474,7 @@ export function researchForm(copy, choices = defaultResearchChoices()) {
       label: copy.resFamily,
       options: researchFamilyOptions(copy, choices.season),
     },
-    { type: 'heading', label: copy.resIncludeTowers },
+    { type: 'heading', label: copy.resIncludeTowers, include: 'towers' },
     {
       type: 'select',
       name: 'troop',

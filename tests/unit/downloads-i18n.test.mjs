@@ -43,7 +43,7 @@ test('downloads locale normalization keeps the kr code and falls back to English
   assert.equal(normalizeDownloadsLocale('ko-KR'), 'kr');
   assert.equal(normalizeDownloadsLocale('it-IT'), 'it');
   assert.equal(normalizeDownloadsLocale('not-supported'), 'en');
-  assert.equal(getDownloadsCopy('it', PACKS).title, 'Download della community');
+  assert.equal(getDownloadsCopy('it', PACKS).title, 'PDF e condivisione');
   assert.notEqual(getDownloadsCopy('de', PACKS).title, getDownloadsCopy('en', PACKS).title);
 });
 
@@ -55,7 +55,7 @@ test('downloads group and stat labels are authored per locale', () => {
   assert.equal(getDownloadsCopy('ar', PACKS).download, 'تنزيل');
   // Every locale authors the new interface copy rather than falling back.
   for (const locale of LOCALES.filter((code) => code !== 'en')) {
-    for (const key of ['download', 'open', 'searchLabel', 'showAll', 'customLink']) {
+    for (const key of ['download', 'open', 'searchLabel', 'showAll', 'shareNote', 'pagesMany']) {
       assert.ok(PACKS[locale][key], `${locale}.${key}`);
     }
     assert.match(PACKS[locale].showing, /\{count\}/, `${locale}.showing keeps {count}`);
@@ -69,7 +69,7 @@ test('downloads locale packs load on demand and fall back to English on failure'
     ok: true,
     json: async () => PACKS,
   }));
-  assert.equal(loaded.title, 'Téléchargements communautaires');
+  assert.equal(loaded.title, 'PDF et partage');
 
   const fallback = await loadDownloadsCopy('de', '/missing-downloads-copy.json', async () => ({
     ok: false,

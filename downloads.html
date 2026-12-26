@@ -2,7 +2,7 @@
 <html lang="en" class="downloads-page-root">
   <head>
     <meta charset="UTF-8" />
-    <title>Community Downloads | VTS 1097</title>
+    <title>PDFs and sharing | VTS 1097</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
@@ -12,7 +12,7 @@
       name="description"
       content="Download every Rise of Castles data breakdown as a PDF — research costs, Unit Specialisation medals, Eden tables, Dragon Master costs, and the hero roster by season."
     />
-    <meta name="vts-app-version" content="17.0.20" />
+    <meta name="vts-app-version" content="17.1.0" />
     <meta id="themeColorMeta" name="theme-color" content="#0f172a" />
     <link rel="canonical" href="https://roc-vts.com/downloads.html" />
     <link rel="icon" type="image/png" href="images/logo.png" />
@@ -30,88 +30,79 @@
     <a class="downloads-skip-link" href="#downloadsGroups">Skip to download list</a>
     <main class="downloads-shell">
       <header class="downloads-header">
-        <p class="downloads-brandline">RoC VTS Toolkit — VTS 1097</p>
-        <h1>Community downloads</h1>
+        <h1>PDFs and sharing</h1>
         <p class="downloads-intro">
-          Printable references built from the same game data as the site. Free, no sign-up, one tap
-          per document.
+          Take a ready-made sheet, build your own, or send a plan from any tool.
         </p>
-        <p id="downloadsStats" class="downloads-stats" hidden></p>
+        <nav class="downloads-views" aria-label="PDFs and sharing">
+          <a href="?view=ready" data-view-to="ready" aria-current="page">Ready-made</a>
+          <a href="?view=build" data-view-to="build">Build your own</a>
+          <a href="?view=share" data-view-to="share">Share a plan</a>
+        </nav>
       </header>
 
-      <details class="downloads-note">
-        <summary>
-          <strong>Community data.</strong>
-          <span class="downloads-note-summary"
-            >Check anything expensive in the live game first.</span
-          >
-        </summary>
-        <p class="downloads-note-body">
-          These figures come from community workbooks and in-game captures, and they can change when
-          the game is updated. Check anything expensive against the live game before you commit
-          resources. Where a value is not published, the document says so rather than guessing.
-        </p>
-      </details>
-
-      <div class="downloads-toolbar" role="search">
-        <label class="downloads-search">
-          <span class="downloads-visually-hidden" id="downloadsSearchLabel">Search documents</span>
-          <svg
-            class="downloads-search-icon"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path
-              d="M11 4a7 7 0 1 0 4.4 12.4l4.1 4.1 1.4-1.4-4.1-4.1A7 7 0 0 0 11 4Zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"
+      <section data-view="ready">
+        <div class="downloads-toolbar" role="search">
+          <label class="downloads-search">
+            <span class="downloads-visually-hidden" id="downloadsSearchLabel"
+              >Search documents</span
+            >
+            <svg
+              class="downloads-search-icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M11 4a7 7 0 1 0 4.4 12.4l4.1 4.1 1.4-1.4-4.1-4.1A7 7 0 0 0 11 4Zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"
+              />
+            </svg>
+            <input
+              id="downloadsSearch"
+              type="search"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Search by name, e.g. Eden or skins"
+              aria-labelledby="downloadsSearchLabel"
             />
-          </svg>
-          <input
-            id="downloadsSearch"
-            type="search"
-            autocomplete="off"
-            spellcheck="false"
-            placeholder="Search by name, e.g. Eden or skins"
-            aria-labelledby="downloadsSearchLabel"
-          />
-        </label>
-        <div
-          id="downloadsFilters"
-          class="downloads-filters"
-          role="group"
-          aria-label="Category"
-        ></div>
-      </div>
-
-      <p id="downloadsStatus" class="downloads-status" role="status" aria-live="polite">
-        Loading the download list…
-      </p>
-      <div id="downloadsGroups"></div>
-
-      <aside class="downloads-custom">
-        <div>
-          <h2 class="downloads-custom-title">Need something more specific?</h2>
-          <p class="downloads-custom-body">
-            Build your own PDF of heroes, top combos and skins, filtered by season and troop.
-          </p>
+          </label>
+          <div
+            id="downloadsFilters"
+            class="downloads-filters"
+            role="group"
+            aria-label="Category"
+          ></div>
         </div>
-        <a
-          class="downloads-btn downloads-btn--ghost"
-          href="index.html#heroesCombos"
-          data-downloads-custom-link
-          >Open the PDF builder</a
-        >
-      </aside>
 
-      <footer class="downloads-footer">
-        <p>
-          Looking for the interactive versions? The
-          <a href="index.html#research">research planner</a>,
-          <a href="specialization-towers.html">Specialization Towers</a>, and
-          <a href="index.html#edenMap">Eden map planner</a> all run in the browser.
+        <p id="downloadsStatus" class="downloads-status" role="status" aria-live="polite">
+          Loading the download list…
         </p>
-        <p>Questions or corrections? Ask in the community Discord.</p>
-      </footer>
+        <div id="downloadsGroups"></div>
+
+        <details class="downloads-note">
+          <summary>
+            <strong>Community data.</strong>
+            <span class="downloads-note-summary"
+              >Check anything expensive in the live game first.</span
+            >
+          </summary>
+          <p class="downloads-note-body">
+            These figures come from community workbooks and in-game captures, and they can change
+            when the game is updated. Check anything expensive against the live game before you
+            commit resources. Where a value is not published, the document says so rather than
+            guessing.
+          </p>
+        </details>
+        <p id="downloadsStats" class="downloads-stats" hidden></p>
+      </section>
+
+      <section data-view="build" hidden>
+        <div id="downloadsBuild" class="downloads-tools"></div>
+      </section>
+      <section data-view="share" hidden>
+        <div id="downloadsShare" class="downloads-tools"></div>
+        <p class="downloads-stats" id="downloadsShareNote"></p>
+      </section>
     </main>
     <noscript>
       <main class="downloads-shell">

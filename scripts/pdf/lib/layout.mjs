@@ -164,10 +164,27 @@ export function formatDuration(seconds) {
   return parts.length ? parts.join(' ') : `${total}s`;
 }
 
-function styles() {
+// Text for a CSS `content` string: the page margin boxes print it as is.
+function cssString(value) {
+  return `"${String(value ?? '')
+    .replace(/["\\\\]/g, '\\\\$&')
+    .replace(/[<>\n\r]/g, ' ')}"`;
+}
+
+function styles({ title, brand, site }) {
   return `
 ${pdfFontFaceCss()}
-@page { size: A4; margin: 0; }
+/* One margin for every sheet: 10 mm at the sides and top, 14 mm at the bottom,
+   where the running title, the page number and the site print. The page
+   background fills the margins, so the dark sheet still runs edge to edge. */
+@page {
+  size: A4;
+  margin: 10mm 10mm 14mm;
+  background: ${BG};
+  @bottom-left { content: ${cssString(title)}; font: 600 6.6pt ${PDF_FONT_STACK}; color: ${TEXT}; vertical-align: top; padding-top: 4mm; white-space: nowrap; }
+  @bottom-center { content: ${cssString(`${brand}  ·  ${site}`)}; font: 400 6.6pt ${PDF_FONT_STACK}; color: ${MUTED}; vertical-align: top; padding-top: 4mm; white-space: nowrap; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 600 6.6pt ${PDF_FONT_STACK}; color: ${TEXT}; vertical-align: top; padding-top: 4mm; }
+}
 :root { color-scheme: dark; }
 * { box-sizing: border-box; }
 html {
@@ -182,29 +199,14 @@ body {
   line-height: 1.35;
   color: ${TEXT};
 }
-/* The page padding repeats on every printed page; the footer is fixed, so it
-   prints on every page too. */
-.sheet {
-  padding: 9mm 9mm 13mm;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-.foot {
-  position: fixed; left: 9mm; right: 9mm; bottom: 4.5mm;
-  display: flex; justify-content: space-between; align-items: center;
-  border-top: .4pt solid ${LINE}; padding-top: 1.6mm;
-  font-size: 6.4pt; color: ${MUTED};
-}
-.foot b { color: ${TEXT}; font-weight: 600; }
-.foot .flame { display: inline-block; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: ${FIRE}; margin-right: 1.4mm; }
-
+.sheet { padding: 0 .3mm; }
 /* Masthead: crest, title and the key numbers in one band. */
 .masthead {
   position: relative; display: flex; align-items: center; gap: 4mm;
   background: ${CARD}; border: .5pt solid ${LINE}; border-radius: 3.2mm;
-  padding: 4mm 5mm 4.6mm; margin: 0 0 4mm;
+  padding: 4mm 4mm 4.6mm; margin: 0 0 5mm;
 }
-.rule { position: absolute; left: 3mm; right: 3mm; bottom: 0; height: .9mm; display: flex; }
+.rule { position: absolute; left: 4mm; right: 4mm; bottom: 0; height: .9mm; display: flex; }
 .rule i { flex: 1 1 0; }
 .crest { width: 13mm; height: 13mm; border-radius: 50%; flex: none; }
 .mast-text { flex: 1 1 auto; min-width: 0; }
@@ -236,13 +238,16 @@ h1 {
 
 h2 {
   font-family: ${PDF_DISPLAY_STACK}; font-size: 9.5pt; font-weight: 700; color: #ffffff;
-  margin: 4.5mm 0 2mm; padding: 0 0 0 2.6mm; position: relative; break-after: avoid;
+  margin: 5mm 0 2.4mm; padding: 0 0 0 2.6mm; position: relative; break-after: avoid;
   letter-spacing: .01em;
 }
 h2::before {
   content: ''; position: absolute; left: 0; top: .7mm; bottom: .7mm; width: .9mm;
   border-radius: 1mm; background: ${FIRE};
 }
+section:first-child > h2, .cols h2 { margin-top: 0; }
+.cols { display: grid; gap: 4mm; align-items: start; margin: 0; }
+.cols > section { min-width: 0; }
 h3 {
   font-family: ${PDF_DISPLAY_STACK}; font-size: 8pt; font-weight: 700; margin: 2.4mm 0 1.2mm;
   color: ${TEXT}; break-after: avoid;
@@ -367,6 +372,11 @@ section.keep { break-inside: avoid; }
 /* Tables: dark, tight and numeric-first. */
 table { width: 100%; border-collapse: collapse; font-size: 7.4pt; margin: 0 0 2mm; background: ${CARD}; }
 table.fixed { table-layout: fixed; }
+/* Many columns: narrower gutters and headers that wrap keep them on the page. */
+table.dense { font-size: 7pt; }
+table.dense th { padding-left: 1mm; padding-right: 1mm; font-size: 5.8pt; letter-spacing: .02em; }
+table.dense td { padding: .75mm 1mm; }
+td .qty { margin-bottom: 0; }
 thead { display: table-header-group; }
 tr { break-inside: avoid; }
 th, td { padding: .9mm 2mm; text-align: left; vertical-align: middle; }
@@ -407,8 +417,8 @@ td.gap { color: ${FIRE}; font-style: italic; font-weight: 400; }
 .callout.info strong { color: ${CYAN}; }
 .note { font-size: 6.4pt; color: ${MUTED}; margin: .8mm 0 2.6mm; }
 .sources {
-  margin-top: 3mm; padding: 1.6mm 2.6mm; border-radius: 2mm; border: .5pt dashed ${LINE};
-  font-size: 6.2pt; color: ${MUTED}; break-inside: avoid;
+  margin-top: 2mm;
+  font-size: 6.4pt; color: ${MUTED}; break-inside: avoid;
 }
 .sources h2 { display: inline; margin: 0 1.6mm 0 0; padding: 0; font-size: 6.4pt; color: ${TEXT}; }
 .sources h2::before { display: none; }
@@ -529,7 +539,7 @@ export function cards(items, { cols = 3 } = {}) {
 // rows: array of arrays (raw values) or objects for custom render
 // widths: optional column widths (e.g. ['34%', '16%']) that fix the layout, so
 // repeated tables of the same shape line up from section to section.
-export function table({ columns, rows, footer, caption, widths }) {
+export function table({ columns, rows, footer, caption, widths, dense = false }) {
   const alignOf = (column) => (column.align === 'left' ? '' : 'num');
   const head = columns.map((c) => `<th class="${alignOf(c)}">${escapeHtml(c.label)}</th>`).join('');
   const colgroup = widths
@@ -572,7 +582,7 @@ export function table({ columns, rows, footer, caption, widths }) {
         .join('')}</tr></tfoot>`
     : '';
   const captionHtml = caption ? `<div class="note">${escapeHtml(caption)}</div>` : '';
-  return `<table class="${widths ? 'fixed' : ''}">${colgroup}<thead><tr>${head}</tr></thead><tbody>${body}</tbody>${footerRow}</table>${captionHtml}`;
+  return `<table class="${[widths && 'fixed', dense && 'dense'].filter(Boolean).join(' ')}">${colgroup}<thead><tr>${head}</tr></thead><tbody>${body}</tbody>${footerRow}</table>${captionHtml}`;
 }
 
 // Horizontal bar chart. `items`: [{ label, value, display?, color? }]
@@ -605,6 +615,11 @@ export function callout({ title, body, tone = 'warn' }) {
 // instead of splitting it with a lone header row at the bottom of a page.
 export function section(title, inner, { keep = false } = {}) {
   return `<section${keep ? ' class="keep"' : ''}><h2>${escapeHtml(title)}</h2>${inner}</section>`;
+}
+
+/** Two or more sections side by side. `widths` are grid tracks, e.g. '3fr 2fr'. */
+export function columns(items, { widths } = {}) {
+  return `<div class="cols" style="grid-template-columns:${widths || `repeat(${items.length}, minmax(0, 1fr))`}">${items.join('')}</div>`;
 }
 
 // Assembles the full document. `sections` is an array of HTML strings.
@@ -645,15 +660,11 @@ export function renderDocument({
     .filter(Boolean)
     .join(', ');
   const crest = crestDataUrl();
-  const site = escapeHtml(String(branding.siteUrl).replace(/^https?:\/\//, ''));
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <title>${escapeHtml(title)}</title>
-<style>${styles()}</style></head>
+<style>${styles({ title, brand: `${branding.displayName} v${branding.appVersion}`, site: String(branding.siteUrl).replace(/^https?:\/\//, '') })}</style></head>
 <body>
-<div class="foot"><span><i class="flame"></i><b>${escapeHtml(branding.displayName)}</b> v${escapeHtml(
-    branding.appVersion
-  )}</span><span>${site}</span></div>
 <main class="sheet">
 <header class="masthead">
   ${crest ? `<img class="crest" src="${crest}" alt="">` : ''}

@@ -474,6 +474,7 @@ export function heroesForm(copy) {
         { value: 'skins', label: copy.heroesSkins },
       ],
     },
+    { type: 'heading', label: copy.heroesCombos, include: 'combos' },
     {
       type: 'select',
       name: 'comboCount',
@@ -484,6 +485,8 @@ export function heroesForm(copy) {
       })),
     },
     { type: 'toggle', name: 'skinLanes', label: copy.heroesSkinLanes },
+    { type: 'heading', label: copy.heroesList, include: 'list' },
+    { type: 'heading', label: copy.heroesSkins, include: 'skins' },
   ];
 }
 

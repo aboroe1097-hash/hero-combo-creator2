@@ -11,10 +11,9 @@ import { fetchLocalePack } from './fetch-locale-pack.js';
 
 const COPY = Object.freeze({
   en: Object.freeze({
-    title: 'Community downloads',
+    title: 'PDFs and sharing',
     skip: 'Skip to download list',
-    intro:
-      'Printable references built from the same game data as the site. Free, no sign-up, one tap per document.',
+    intro: 'Take a ready-made sheet, build your own, or send a plan from any tool.',
     summary: '{count} documents · {size} · updated {date}',
     noteStrong: 'Community data.',
     noteSummary: 'Check anything expensive in the live game first.',
@@ -32,9 +31,43 @@ const COPY = Object.freeze({
     noMatches: 'No document matches “{query}”.',
     noMatchesCategory: 'No document in this category yet.',
     showAll: 'Show all documents',
-    customTitle: 'Need something more specific?',
-    customBody: 'Build your own PDF of heroes, top combos and skins, filtered by season and troop.',
-    customLink: 'Open the PDF builder',
+    views: Object.freeze({ ready: 'Ready-made', build: 'Build your own', share: 'Share a plan' }),
+    pagesOne: '1 page',
+    pagesMany: '{n} pages',
+    share: 'Share',
+    shareAria: 'Share {title}',
+    copied: 'Link copied',
+    ways: Object.freeze({ link: 'Link', image: 'Picture', text: 'Text', file: 'File' }),
+    shareNote:
+      'On the main site, the Share button in the header copies a link to the page you are on.',
+    builders: Object.freeze({
+      heroes: Object.freeze({
+        title: 'Heroes and combos',
+        body: 'Top combos per troop, hero stats and skins, by season and access.',
+      }),
+      research: Object.freeze({
+        title: 'Research and towers',
+        body: 'Medal costs by season, tree, troop and tower column.',
+      }),
+      eden: Object.freeze({
+        title: 'Eden',
+        body: 'Building costs with your discount, Honor levels, siege, tiles and maps.',
+      }),
+      class: Object.freeze({
+        title: 'Class development',
+        body: 'Resets, skill order and card targets for one class or all four.',
+      }),
+    }),
+    tools: Object.freeze({
+      generator: 'Combo Generator',
+      manual: 'Manual Builder',
+      map: 'Eden Map Planner',
+      routes: 'Eden Route Planner',
+      operations: 'Eden Operations Lab',
+      materials: 'DM Materials',
+      towers: 'Specialization Towers',
+      battle: 'Battle Simulator',
+    }),
     loading: 'Loading the download list…',
     error:
       'The download list could not be loaded. Reload the page, or open a document directly from the downloads folder.',

@@ -1,6 +1,17 @@
 // Indonesian copy for the hub PDFs tabs. Keys and {tokens} mirror ./en.js.
 export default Object.freeze({
-  panelTitle: 'Buat PDF',
+  panelTitle: 'PDF',
+  panelIntro: 'Pilih isinya, lihat halaman pertama langsung, lalu unduh atau bagikan.',
+  readyIntro: 'Lembar jadi, siap diunduh atau dikirim.',
+  viewBuild: 'Buat sendiri',
+  viewReady: 'Siap pakai',
+  imageShort: 'Gambar',
+  shareFile: 'Bagikan',
+  open: 'Buka',
+  download: 'Unduh',
+  copied: 'Tautan disalin',
+  pagesOne: '1 halaman',
+  pagesMany: '{n} halaman',
   detail: 'Tingkat detail',
   detailSummary: 'Ringkas',
   theme: 'Tema',
@@ -20,9 +31,6 @@ export default Object.freeze({
   quickTitle: 'Unduhan cepat',
   quickAll: 'Semua unduhan',
   summaryTitle: 'PDF kamu',
-  summaryIncludes: 'Berisi',
-  summaryNone: 'Belum ada yang dipilih',
-  summaryAll: 'Semua',
   yes: 'Ya',
   no: 'Tidak',
   allSeasons: 'Semua musim',
@@ -41,7 +49,8 @@ export default Object.freeze({
   troopUniversal: 'Semua jenis pasukan',
   troopMixed: 'Pasukan campuran',
   heroesDocTitle: 'Laporan Hero & Kombo',
-  heroesDocSubtitle: 'Daftar hero, peringkat Generator Kombo, dan skin untuk musim, pasukan, dan akses yang kamu pilih.',
+  heroesDocSubtitle:
+    'Daftar hero, peringkat Generator Kombo, dan skin untuk musim, pasukan, dan akses yang kamu pilih.',
   heroesSeasons: 'Musim',
   heroesTroop: 'Pasukan',
   heroesAccess: 'Akses',
@@ -57,7 +66,8 @@ export default Object.freeze({
   heroesSkinLanes: 'Hitung kombo yang memerlukan skin',
   heroesMatchCount: '{n} hero cocok dengan pilihan ini.',
   heroesTroopNote: 'Hero untuk semua pasukan muncul di setiap filter pasukan.',
-  heroesUnknownNote: 'Posisi dan salinan berasal dari Atlas Hero. “Tidak diketahui” berarti Atlas belum punya catatan untuk hero tersebut.',
+  heroesUnknownNote:
+    'Posisi dan salinan berasal dari Atlas Hero. “Tidak diketahui” berarti Atlas belum punya catatan untuk hero tersebut.',
   seasonHeading: 'Musim {season}',
   secRoster: 'Ringkasan daftar',
   secHeroList: 'Daftar hero',
@@ -65,10 +75,12 @@ export default Object.freeze({
   secCombos: 'Kombo terbaik',
   secSkins: 'Skin',
   secSkinCosts: 'Biaya bintang skin',
-  combosIntro: 'Peringkat mengikuti peringkat Generator Kombo. Skor bersifat relatif terhadap kombo yang memenuhi syarat untuk pilihan ini, jadi berubah saat pilihan berubah.',
+  combosIntro:
+    'Peringkat mengikuti peringkat Generator Kombo. Skor bersifat relatif terhadap kombo yang memenuhi syarat untuk pilihan ini, jadi berubah saat pilihan berubah.',
   skillsNote: 'Teks skill ditampilkan sesuai catatan Atlas Hero.',
   skinTypeNote: 'Tipe skin adalah penanda musim dari sumber, bukan tingkatan.',
-  skinCostNote: 'Jumlah item per langkah. Tanda pisah berarti tingkatan itu tidak memiliki langkah tersebut.',
+  skinCostNote:
+    'Jumlah item per langkah. Tanda pisah berarti tingkatan itu tidak memiliki langkah tersebut.',
   skinMust: 'wajib',
   skinRecommended: 'disarankan',
   skinPending: 'Detail menyusul',
@@ -105,11 +117,13 @@ export default Object.freeze({
   srcHeroRoster: 'Daftar hero dan Atlas Hero',
   srcHeroRosterNote: 'Data hero yang sama dengan yang dipakai tab Hero dan Generator Kombo.',
   srcComboRanking: 'Peringkat Generator Kombo',
-  srcComboRankingNote: 'Peringkat meta komunitas beserta aturan skin, seperti yang dipakai generator.',
+  srcComboRankingNote:
+    'Peringkat meta komunitas beserta aturan skin, seperti yang dipakai generator.',
   srcSkins: 'Katalog skin',
   srcSkinsNote: 'Tingkatan skin dan biaya item bintang yang sudah diverifikasi.',
   researchDocTitle: 'Laporan Riset & Menara',
-  researchDocSubtitle: 'Biaya medali riset akademi dan biaya menara spesialisasi untuk musim, pohon, pasukan, dan kolom yang kamu pilih.',
+  researchDocSubtitle:
+    'Biaya medali riset akademi dan biaya menara spesialisasi untuk musim, pohon, pasukan, dan kolom yang kamu pilih.',
   resIncludeResearch: 'Riset akademi',
   resIncludeTowers: 'Menara spesialisasi',
   resSeason: 'Musim riset',
@@ -125,9 +139,11 @@ export default Object.freeze({
   secResearch: 'Riset akademi',
   secTowers: 'Menara spesialisasi',
   secTowerNodes: 'Node menara',
-  researchTotalsNote: 'Total dihitung untuk setiap node pada level maksimum. Tanda pisah berarti pohon itu tidak memakai medali tersebut; “Tidak diketahui” berarti ada tangga biaya yang hilang.',
+  researchTotalsNote:
+    'Total dihitung untuk setiap node pada level maksimum. Tanda pisah berarti pohon itu tidak memakai medali tersebut; “Tidak diketahui” berarti ada tangga biaya yang hilang.',
   towersIntro: 'Setiap kolom menara berisi empat riset. Node dihitung per riset.',
-  towersMedalNote: 'Biaya medali workbook adalah transkripsi komunitas, node demi node dan level demi level. Total planner berasal dari planner publik dan bisa berbeda. Tanda * menandai bagian workbook yang masih parsial.',
+  towersMedalNote:
+    'Biaya medali workbook adalah transkripsi komunitas, node demi node dan level demi level. Total planner berasal dari planner publik dan bisa berbeda. Tanda * menandai bagian workbook yang masih parsial.',
   colTree: 'Pohon',
   colNodes: 'Node',
   colNode: 'Node',
@@ -144,7 +160,8 @@ export default Object.freeze({
   srcResearch: 'Data pelacak riset',
   srcResearchNote: 'Basis data teknologi di balik tab Riset, dengan aturan jenis biayanya.',
   classDocTitle: 'Peta jalan Pengembangan Kelas',
-  classCaution: 'Jalur percepatan dari komunitas, bukan build terbaik mutlak. Sesuaikan cabang pasukan, sumber daya, musim, dan aliansi dengan akunmu.',
+  classCaution:
+    'Jalur percepatan dari komunitas, bukan build terbaik mutlak. Sesuaikan cabang pasukan, sumber daya, musim, dan aliansi dengan akunmu.',
   classChoose: 'Kelas',
   classAll: 'Semua kelas',
   classStages: 'Tahapan',
@@ -176,7 +193,8 @@ export default Object.freeze({
   cardAlliance: 'Aliansi',
   cardGeneral: 'Umum',
   edenDocTitle: 'Referensi Eden',
-  edenDocSubtitle: 'Tabel Eden Operations Lab dan struktur peta, disaring menurut bangunan, level, grup, dan sektor yang kamu pilih.',
+  edenDocSubtitle:
+    'Tabel Eden Operations Lab dan struktur peta, disaring menurut bangunan, level, grup, dan sektor yang kamu pilih.',
   eden_buildings: 'Biaya bangunan kehormatan',
   eden_specialty: 'Honor per level spesialisasi',
   eden_siege: 'Struktur pengepungan',
@@ -192,13 +210,18 @@ export default Object.freeze({
   sectorAll: 'Semua sektor',
   edenMapUnavailable: 'Data peta Eden tidak dapat dimuat, jadi struktur peta tidak tersedia.',
   buildingPerLevel: 'Biaya per level',
-  buildingRangeNote: 'Biaya material untuk meningkatkan dari level {from} ke level {to}. Diskon diterapkan pada total dan dibulatkan ke atas.',
-  buildingLevelNote: 'Biaya material peningkatan yang mencapai setiap level, dengan diskon “{discount}” diterapkan dan dibulatkan ke atas.',
+  buildingRangeNote:
+    'Biaya material untuk meningkatkan dari level {from} ke level {to}. Diskon diterapkan pada total dan dibulatkan ke atas.',
+  buildingLevelNote:
+    'Biaya material peningkatan yang mencapai setiap level, dengan diskon “{discount}” diterapkan dan dibulatkan ke atas.',
   honorBetween: 'Honor dari level {from} sampai {to}',
-  specialtySummaryNote: 'Ringkasan menampilkan setiap level kelipatan sepuluh dan kedua ujung rentang.',
-  specialtyNote: 'Tidak diketahui berarti tabel sumber tidak memuat level itu. Angka kumulatif ditampilkan sesuai yang diberikan.',
+  specialtySummaryNote:
+    'Ringkasan menampilkan setiap level kelipatan sepuluh dan kedua ujung rentang.',
+  specialtyNote:
+    'Tidak diketahui berarti tabel sumber tidak memuat level itu. Angka kumulatif ditampilkan sesuai yang diberikan.',
   routeBreakpoints: 'Ambang rute',
-  siegeNote: 'Angka kerusakan adalah loyalitas dan ketahanan yang berkurang oleh satu serangan pengepungan yang berhasil.',
+  siegeNote:
+    'Angka kerusakan adalah loyalitas dan ketahanan yang berkurang oleh satu serangan pengepungan yang berhasil.',
   blueLoyalty: 'Peringkat spesialisasi Loyalitas Biru',
   edenDataVersion: 'Versi data Eden Operations',
   edenGapsTitle: 'Data komunitas',

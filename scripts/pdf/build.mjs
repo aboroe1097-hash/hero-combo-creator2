@@ -105,6 +105,7 @@ if (jobs.length) {
   const byId = new Map(results.map((result) => [result.id, result]));
   summaries.forEach((summary) => {
     summary.bytes = byId.get(summary.id)?.bytes ?? 0;
+    summary.pages = byId.get(summary.id)?.pages ?? 0;
   });
 
   const totalBytes = summaries.reduce((sum, summary) => sum + summary.bytes, 0);
@@ -114,7 +115,9 @@ if (jobs.length) {
     .sort((a, b) => a.filename.localeCompare(b.filename))
     .forEach((summary) => {
       const kib = (summary.bytes / 1024).toFixed(1);
-      console.log(`  ${summary.filename.padEnd(40)} ${kib.padStart(8)} KiB`);
+      console.log(
+        `  ${summary.filename.padEnd(40)} ${kib.padStart(8)} KiB  ${summary.pages} p  ×${byId.get(summary.id)?.size}`
+      );
     });
   console.log(`  ${'TOTAL'.padEnd(40)} ${(totalBytes / 1024).toFixed(1).padStart(8)} KiB`);
 

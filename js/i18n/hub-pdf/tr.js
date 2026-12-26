@@ -1,6 +1,17 @@
 // Turkish copy for the hub PDFs tabs. Keys and {tokens} mirror ./en.js.
 export default Object.freeze({
-  panelTitle: 'PDF oluştur',
+  panelTitle: 'PDF’ler',
+  panelIntro: 'İçeriği seç, ilk sayfayı anında gör, sonra indir ya da paylaş.',
+  readyIntro: 'İndirmeye ya da göndermeye hazır bitmiş sayfalar.',
+  viewBuild: 'Kendin oluştur',
+  viewReady: 'Hazır',
+  imageShort: 'Resim',
+  shareFile: 'Paylaş',
+  open: 'Aç',
+  download: 'İndir',
+  copied: 'Bağlantı kopyalandı',
+  pagesOne: '1 sayfa',
+  pagesMany: '{n} sayfa',
   detail: 'Ayrıntı düzeyi',
   detailSummary: 'Özet',
   theme: 'Tema',
@@ -20,9 +31,6 @@ export default Object.freeze({
   quickTitle: 'Hızlı indirmeler',
   quickAll: 'Tüm indirmeler',
   summaryTitle: 'PDF’in',
-  summaryIncludes: 'İçerik',
-  summaryNone: 'Hiçbir şey seçilmedi',
-  summaryAll: 'Tümü',
   yes: 'Evet',
   no: 'Hayır',
   allSeasons: 'Tüm sezonlar',
@@ -41,7 +49,8 @@ export default Object.freeze({
   troopUniversal: 'Her birlik',
   troopMixed: 'Karışık birlikler',
   heroesDocTitle: 'Kahramanlar ve Kombolar raporu',
-  heroesDocSubtitle: 'Seçtiğin sezonlar, birlik ve erişim için kahraman listesi, Kombo Oluşturucu sıralamaları ve kostümler.',
+  heroesDocSubtitle:
+    'Seçtiğin sezonlar, birlik ve erişim için kahraman listesi, Kombo Oluşturucu sıralamaları ve kostümler.',
   heroesSeasons: 'Sezonlar',
   heroesTroop: 'Birlik',
   heroesAccess: 'Erişim',
@@ -57,7 +66,8 @@ export default Object.freeze({
   heroesSkinLanes: 'Kostüm gerektiren komboları da say',
   heroesMatchCount: 'Bu seçimlere {n} kahraman uyuyor.',
   heroesTroopNote: 'Her birliğe uyan kahramanlar tüm birlik filtrelerinde listelenir.',
-  heroesUnknownNote: 'Dizilim ve kopya bilgisi Kahraman Atlası’ndan gelir. “Bilinmiyor”, Atlas’ta o kahraman için henüz kayıt olmadığı anlamına gelir.',
+  heroesUnknownNote:
+    'Dizilim ve kopya bilgisi Kahraman Atlası’ndan gelir. “Bilinmiyor”, Atlas’ta o kahraman için henüz kayıt olmadığı anlamına gelir.',
   seasonHeading: 'Sezon {season}',
   secRoster: 'Liste özeti',
   secHeroList: 'Kahraman listesi',
@@ -65,7 +75,8 @@ export default Object.freeze({
   secCombos: 'En iyi kombolar',
   secSkins: 'Kostümler',
   secSkinCosts: 'Kostüm yıldız maliyetleri',
-  combosIntro: 'Sıralar Kombo Oluşturucu sıralamasını izler. Puan, bu seçimlerle uygun olan kombolara göredir; seçimler değişince puan da değişir.',
+  combosIntro:
+    'Sıralar Kombo Oluşturucu sıralamasını izler. Puan, bu seçimlerle uygun olan kombolara göredir; seçimler değişince puan da değişir.',
   skillsNote: 'Yetenek metinleri Kahraman Atlası’ndaki haliyle verilmiştir.',
   skinTypeNote: 'Kostüm türleri kaynaktaki sezon işaretleridir, kademe değildir.',
   skinCostNote: 'Adım başına eşya miktarları. Tire, kademede o adımın olmadığını gösterir.',
@@ -103,13 +114,16 @@ export default Object.freeze({
   colTarget: 'Hedef',
   colEffect: 'Etki',
   srcHeroRoster: 'Kahraman listesi ve Kahraman Atlası',
-  srcHeroRosterNote: 'Kahramanlar sekmesinin ve Kombo Oluşturucu’nun kullandığı aynı kahraman verileri.',
+  srcHeroRosterNote:
+    'Kahramanlar sekmesinin ve Kombo Oluşturucu’nun kullandığı aynı kahraman verileri.',
   srcComboRanking: 'Kombo Oluşturucu sıralaması',
-  srcComboRankingNote: 'Oluşturucunun kullandığı, kostüm kurallarıyla birlikte topluluk meta sıralaması.',
+  srcComboRankingNote:
+    'Oluşturucunun kullandığı, kostüm kurallarıyla birlikte topluluk meta sıralaması.',
   srcSkins: 'Kostüm kataloğu',
   srcSkinsNote: 'Kostüm kademeleri ve doğrulanmış yıldız eşya maliyetleri.',
   researchDocTitle: 'Araştırma ve Kuleler raporu',
-  researchDocSubtitle: 'Seçtiğin sezon, ağaçlar, birlik ve sütunlar için akademi araştırması madalya maliyetleri ve uzmanlaşma kulesi maliyetleri.',
+  researchDocSubtitle:
+    'Seçtiğin sezon, ağaçlar, birlik ve sütunlar için akademi araştırması madalya maliyetleri ve uzmanlaşma kulesi maliyetleri.',
   resIncludeResearch: 'Akademi araştırması',
   resIncludeTowers: 'Uzmanlaşma kuleleri',
   resSeason: 'Araştırma sezonu',
@@ -125,9 +139,11 @@ export default Object.freeze({
   secResearch: 'Akademi araştırması',
   secTowers: 'Uzmanlaşma kuleleri',
   secTowerNodes: 'Kule düğümleri',
-  researchTotalsNote: 'Toplamlar her düğümün en yüksek seviyesi içindir. Tire, ağacın o madalyayı kullanmadığını; “Bilinmiyor” bir maliyet basamağının eksik olduğunu gösterir.',
+  researchTotalsNote:
+    'Toplamlar her düğümün en yüksek seviyesi içindir. Tire, ağacın o madalyayı kullanmadığını; “Bilinmiyor” bir maliyet basamağının eksik olduğunu gösterir.',
   towersIntro: 'Her kule sütununda dört araştırma vardır. Düğümler araştırma başına sayılır.',
-  towersMedalNote: 'Çalışma kitabı madalya maliyetleri, topluluğun düğüm düğüm ve seviye seviye aktardığı değerlerdir. Planlayıcı toplamları herkese açık planlayıcıdan gelir ve farklı olabilir. * işareti, çalışma kitabında hâlâ eksik olan bir bölümü gösterir.',
+  towersMedalNote:
+    'Çalışma kitabı madalya maliyetleri, topluluğun düğüm düğüm ve seviye seviye aktardığı değerlerdir. Planlayıcı toplamları herkese açık planlayıcıdan gelir ve farklı olabilir. * işareti, çalışma kitabında hâlâ eksik olan bir bölümü gösterir.',
   colTree: 'Ağaç',
   colNodes: 'Düğüm',
   colNode: 'Düğüm',
@@ -142,9 +158,11 @@ export default Object.freeze({
   colMedalsPerLevel: 'Seviye başına madalya',
   colNodeTotal: 'Düğüm toplamı',
   srcResearch: 'Araştırma takipçisi verileri',
-  srcResearchNote: 'Araştırma sekmesinin arkasındaki teknoloji veritabanı ve maliyet türü kuralları.',
+  srcResearchNote:
+    'Araştırma sekmesinin arkasındaki teknoloji veritabanı ve maliyet türü kuralları.',
   classDocTitle: 'Sınıf Geliştirme yol haritası',
-  classCaution: 'Topluluğun hızlandırma yolu; mutlak en iyi yapı değildir. Birlik, kaynak, sezon ve ittifak dallarını hesabına göre uyarla.',
+  classCaution:
+    'Topluluğun hızlandırma yolu; mutlak en iyi yapı değildir. Birlik, kaynak, sezon ve ittifak dallarını hesabına göre uyarla.',
   classChoose: 'Sınıf',
   classAll: 'Tüm sınıflar',
   classStages: 'Aşamalar',
@@ -156,7 +174,8 @@ export default Object.freeze({
   classTargets: 'Son hedefler ve kart yerleri',
   classCompare: 'Sınıf karşılaştırması',
   classRedHelp: 'Sıfırlarken önce bu işaretli düğümleri güvenceye al.',
-  classYellowHelp: 'Tablonun belirttiği yerlerde, kırmızı öncelikten sonra bunları maksimuma çıkar.',
+  classYellowHelp:
+    'Tablonun belirttiği yerlerde, kırmızı öncelikten sonra bunları maksimuma çıkar.',
   classSourceLine: 'Yol haritası kaynağı: {url}',
   strengths: 'Bu sınıfın sana kazandırdıkları',
   watchOuts: 'Dikkat edilecekler',
@@ -176,7 +195,8 @@ export default Object.freeze({
   cardAlliance: 'İttifak',
   cardGeneral: 'Genel',
   edenDocTitle: 'Eden başvuru belgesi',
-  edenDocSubtitle: 'Seçtiğin binalar, seviyeler, gruplar ve sektörlere göre süzülmüş Eden Operations Lab tabloları ve harita yapıları.',
+  edenDocSubtitle:
+    'Seçtiğin binalar, seviyeler, gruplar ve sektörlere göre süzülmüş Eden Operations Lab tabloları ve harita yapıları.',
   eden_buildings: 'Onur binası maliyetleri',
   eden_specialty: 'Uzmanlık seviyesine göre Onur',
   eden_siege: 'Kuşatma yapıları',
@@ -192,13 +212,17 @@ export default Object.freeze({
   sectorAll: 'Tüm sektörler',
   edenMapUnavailable: 'Eden harita verileri yüklenemedi, bu yüzden harita yapıları kullanılamıyor.',
   buildingPerLevel: 'Seviye başına maliyet',
-  buildingRangeNote: 'Seviye {from}’den seviye {to}’ye yükseltmenin malzeme maliyeti. İndirimler toplama uygulanır ve yukarı yuvarlanır.',
-  buildingLevelNote: 'Her seviyeye ulaşan yükseltmenin malzeme maliyeti; “{discount}” indirimi uygulanmış ve yukarı yuvarlanmıştır.',
+  buildingRangeNote:
+    'Seviye {from}’den seviye {to}’ye yükseltmenin malzeme maliyeti. İndirimler toplama uygulanır ve yukarı yuvarlanır.',
+  buildingLevelNote:
+    'Her seviyeye ulaşan yükseltmenin malzeme maliyeti; “{discount}” indirimi uygulanmış ve yukarı yuvarlanmıştır.',
   honorBetween: 'Seviye {from} ile {to} arası Onur',
   specialtySummaryNote: 'Özet, her onuncu seviyeyi ve aralığın uçlarını gösterir.',
-  specialtyNote: 'Bilinmiyor, kaynak tablonun o seviyeyi yayımlamadığı anlamına gelir. Birikimli değerler verildiği gibi aktarılır.',
+  specialtyNote:
+    'Bilinmiyor, kaynak tablonun o seviyeyi yayımlamadığı anlamına gelir. Birikimli değerler verildiği gibi aktarılır.',
   routeBreakpoints: 'Rota eşikleri',
-  siegeNote: 'Hasar değerleri, başarılı bir kuşatma vuruşunun düşürdüğü sadakat ve dayanıklılıktır.',
+  siegeNote:
+    'Hasar değerleri, başarılı bir kuşatma vuruşunun düşürdüğü sadakat ve dayanıklılıktır.',
   blueLoyalty: 'Mavi Sadakat uzmanlık kademeleri',
   edenDataVersion: 'Eden Operations veri sürümü',
   edenGapsTitle: 'Topluluk verileri',
