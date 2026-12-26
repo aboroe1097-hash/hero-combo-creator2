@@ -31,6 +31,13 @@ function decodePayload(file) {
   return raw;
 }
 
+/** 'season5' -> 'Season 5', 'wonders_x12' -> 'Wonders X12'. */
+const mapName = (id) =>
+  String(id)
+    .replace(/_/g, ' ')
+    .replace(/^season(\d)/, 'season $1')
+    .replace(/(^|\s)([a-z])/g, (match, gap, letter) => gap + letter.toUpperCase());
+
 export async function edenMapStructures() {
   const file = path.join(REPO_ROOT, 'js', 'eden-datasets.payload.json');
   if (!fs.existsSync(file)) throw new Error(`Missing Eden dataset payload at ${file}`);
@@ -57,7 +64,7 @@ export async function edenMapStructures() {
   });
 
   const catalogRows = (store.catalog || []).map((entry) => [
-    entry.id,
+    mapName(entry.id),
     entry.wonderVersion || '—',
     entry.sectorMode || '—',
     entry.source || '—',
@@ -75,7 +82,7 @@ export async function edenMapStructures() {
 
   const datasetSections = perDataset.map((dataset) =>
     section(
-      `${dataset.datasetId} · ${dataset.structures.length} structures · ${shortNumber(dataset.points)} pts`,
+      `${mapName(dataset.datasetId)} · ${dataset.structures.length} structures · ${shortNumber(dataset.points)} pts`,
       cards(
         [...dataset.typeCounts.entries()]
           .sort((x, y) => y[1] - x[1])
@@ -95,7 +102,7 @@ export async function edenMapStructures() {
               key
             )}</div><div class="muted" style="font-size:5.8pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(
               sector.label || ''
-            )}</div><div style="margin-top:.8mm"><b style="color:#fff">${items.length}</b> <span class="muted">·</span> <b style="color:${TONES.gold}">${escapeHtml(
+            )}</div><div style="margin-top:.8mm;white-space:nowrap"><b style="color:#fff">${items.length}</b> <span class="muted">·</span> <b style="color:${TONES.gold}">${escapeHtml(
               shortNumber(points)
             )}</b> <span class="muted">pts</span></div></div>`;
           }),

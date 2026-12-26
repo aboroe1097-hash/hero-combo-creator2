@@ -1,10 +1,22 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.20";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.1.0";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "17.1.0",
+    "date": "2026-12-26",
+    "highlights": [
+      "The downloads page is now \"PDFs and sharing\", with three views: ready-made sheets, build your own, and share a plan. Each sheet shows a picture of its first page, how many pages it has, and buttons to download, open or share it. Old links still work.",
+      "The PDFs tab in the four hubs shows the first page of your PDF and the page count while you choose. Each part has its own switch, and on a phone the Download button always stays on screen. On phones that support it, a Share button sends the file straight to another app.",
+      "Every PDF has the same margins, a footer with page numbers, and text as large as its pages allow. The siege table is no longer cut off at the right edge.",
+      "Fixed: the Honor building PDF showed the discounted costs one column too far to the right, so 27% showed the full price. Each cost now sits under its own discount.",
+      "Fixed: the Eden PDF could not load its map data, so Map structures was switched off. It works again, season by season.",
+      "Fixed: Class PDFs left out \"Strengths and watch-outs\" and the Yellow follow-up path, and long numbers had no separators."
+    ]
+  },
   {
     "version": "17.0.20",
     "date": "2026-12-26",
@@ -97,15 +109,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "Eden Hub, Eden Loyalty: numbers are no longer cut off, labels no longer break in the middle of a word or touch their boxes, and the pictures are full size, with each production source right under its own picture. The layout follows the room it has, so it fits a phone, a tablet, …",
       "Eden Loyalty: every preset button is visible without scrolling, and the live summary boxes lose their empty space. The h, m and s beside the time boxes now follow the chosen language.",
       "Phones: the bottom bar shows both lines of \"Heroes & Combos Hub\" and \"Research & Towers Hub\" in full."
-    ]
-  },
-  {
-    "version": "17.0.11",
-    "date": "2026-12-20",
-    "highlights": [
-      "New Eden signup page (eden-signup.html) for players outside the Competition #13 signup: merging alliances, other states and VTS members who skipped the competition give their game name, state, alliance and the game-time hours they are active in Eden. Total power and a note are o…",
-      "VTS Admin → 2027 Signups: a new Eden signups card lists every entry with its hours, marks anyone who is already in the Competition #13 signup (and shows their competition hours when they differ), greys out a second copy sent from another phone, and exports one Eden availability …",
-      "Firestore rules: a new eden_signups collection. Anyone signed in can create and correct only their own entry; only admins can list or delete entries. The rules need a deploy before the page can save."
     ]
   }
 ].map((release) =>

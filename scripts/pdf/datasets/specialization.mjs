@@ -238,10 +238,6 @@ export async function specializationTowers() {
   const researchIds = Object.keys(research);
   const totalNodes = researchIds.reduce((sum, id) => sum + (research[id].nodes?.length || 0), 0);
   const plannerTotal = columnIds.reduce((sum, id) => sum + (columns[id].totalCost || 0), 0);
-  const brief = (text, limit = 96) => {
-    const value = String(text || '').trim();
-    return value.length > limit ? `${value.slice(0, limit - 1)}…` : value;
-  };
 
   const columnCards = columnIds.map((columnId) => {
     const column = columns[columnId];
@@ -262,10 +258,10 @@ export async function specializationTowers() {
     const skills = TROOP_ORDER.map((troop) => {
       const skill = legionSkills[columnId]?.[troop];
       if (!skill) return '';
-      return `<div style="margin-top:.8mm;font-size:6pt;line-height:1.3"><span class="dot" style="background:${troopColor(
+      return `<div style="margin-top:.8mm;font-size:6.6pt;line-height:1.35"><span class="dot" style="background:${troopColor(
         troop
       )}"></span><b style="color:#fff">${escapeHtml(skill.name)}</b> <span class="muted">${escapeHtml(
-        brief(skill.desc)
+        String(skill.desc || '').trim()
       )}</span></div>`;
     }).join('');
     return `<div class="card cap" style="--tone:${TONES.violet}">

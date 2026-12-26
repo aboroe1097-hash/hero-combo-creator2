@@ -26,8 +26,8 @@ export function note(text) {
   return { type: 'note', text };
 }
 
-export function list(items, ordered = false) {
-  return { type: 'list', items, ordered };
+export function list(items, title = '') {
+  return { type: 'list', items, title };
 }
 
 /** Fill {tokens} in a copy string; an unknown token is left as it was. */

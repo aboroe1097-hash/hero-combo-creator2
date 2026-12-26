@@ -4,7 +4,8 @@
 // settings that matter (detail and theme) and the two downloads — nothing about
 // paper, orientation, printing or source notes exists here.
 
-import { escapeHtml } from './document.js';
+import { formatBytes } from '../downloads-model.js';
+import { escapeHtml, interpolate } from './document.js';
 
 export const PANEL_SETTINGS = Object.freeze({ detail: 'summary', theme: 'dark' });
 
@@ -51,7 +52,9 @@ function usesSegments(options) {
 
 /** One radio-button row. `attr` is data-field (scope) or data-setting. */
 function segmentsHtml({ id, name, attr, options, value }) {
-  return `<div class="hub-pdf-segments" id="${id}-options">${options
+  // Five or more longer names run as pills over two lines instead of a tight strip.
+  const wrap = options.length > 4 && options.map((option) => option.label).join('').length > 24;
+  return `<div class="hub-pdf-segments${wrap ? ' hub-pdf-segments--wrap' : ''}" id="${id}-options">${options
     .map(
       (option) =>
         `<label class="hub-pdf-seg"><input type="radio" name="${name}" value="${escapeHtml(option.value)}" ${attr}="${name}"${String(option.value) === String(value) ? ' checked' : ''}><span>${escapeHtml(option.label)}</span></label>`
@@ -60,19 +63,17 @@ function segmentsHtml({ id, name, attr, options, value }) {
 }
 
 /** A labelled row of the form card: label on the left, control on the right. */
-function row({ id, label, control, group = '', field = '' }) {
+function row({ id, label, control, group = '', field = '', extra = '' }) {
   const role = group ? ` role="${group}" aria-labelledby="${id}-label"` : '';
   const data = field ? ` data-field="${field}"` : '';
   const labelHtml = group
     ? `<span class="hub-pdf-row-label" id="${id}-label">${label}</span>`
     : `<label class="hub-pdf-row-label" for="${id}">${label}</label>`;
-  return `<div class="hub-pdf-row"${role}${data}>${labelHtml}<div class="hub-pdf-row-control">${control}</div></div>`;
+  return `<div class="hub-pdf-row"${role}${data}><div class="hub-pdf-row-head">${labelHtml}${extra}</div><div class="hub-pdf-row-control">${control}</div></div>`;
 }
 
 function renderField(field, state) {
   const { hub, choices, copy } = state;
-  if (field.type === 'heading')
-    return `<h3 class="hub-pdf-subhead">${escapeHtml(field.label)}</h3>`;
   if (field.type === 'text') return `<p class="hub-pdf-note">${escapeHtml(field.label)}</p>`;
   const id = fieldId(hub, field.name || field.fromName);
   if (field.type === 'select') {
@@ -99,7 +100,7 @@ function renderField(field, state) {
     });
   }
   if (field.type === 'toggle') {
-    return `<div class="hub-pdf-row hub-pdf-row--toggle"><span class="hub-pdf-row-label" aria-hidden="true"></span><div class="hub-pdf-row-control"><label class="hub-pdf-toggle"><input type="checkbox" name="${field.name}" data-field="${field.name}"${choices[field.name] ? ' checked' : ''}><span>${escapeHtml(field.label)}</span></label></div></div>`;
+    return `<div class="hub-pdf-row hub-pdf-row--toggle"><div class="hub-pdf-row-control"><label class="hub-pdf-toggle"><input type="checkbox" name="${field.name}" data-field="${field.name}"${choices[field.name] ? ' checked' : ''}><span>${escapeHtml(field.label)}</span></label></div></div>`;
   }
   if (field.type === 'checks') {
     const selected = new Set((choices[field.name] || []).map(String));
@@ -117,7 +118,8 @@ function renderField(field, state) {
       label: escapeHtml(field.label),
       group: 'group',
       field: field.name,
-      control: `${chips}${bulk}`,
+      extra: bulk,
+      control: chips,
     });
   }
   if (field.type === 'range') {
@@ -135,7 +137,7 @@ function renderField(field, state) {
   return '';
 }
 
-/** Detail and theme, as two short button rows in the "Your PDF" card. */
+/** Detail and theme, as two short button rows beside the page picture. */
 function renderSettings(state) {
   const { hub, settings, copy } = state;
   const setting = (name, label, options) => {
@@ -152,80 +154,98 @@ function renderSettings(state) {
 }
 
 // "roc-heroes-by-season.pdf" -> "heroes-by-season", the downloads page anchor.
+const DOC_IDS = Object.freeze({ 'eden-honor-building-costs': 'eden-honor-buildings' });
+
 function quickDocId(file) {
-  return String(file)
+  const id = String(file)
     .replace(/^roc-/u, '')
     .replace(/\.pdf$/u, '');
+  return DOC_IDS[id] || id;
 }
 
+const ICON_GET =
+  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>';
+const ICON_OPEN =
+  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+const ICON_SHARE =
+  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V4m0 0L8 8m4-4 4 4M6 12v7a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-7"/></svg>';
+
+/** The hub's ready-made files: page one as a picture, the name, Download and Open. */
 function renderQuick(state) {
-  const { def, copy } = state;
+  const { def, copy, hub } = state;
   const items = (def.quick || [])
-    .map(
-      ([file, label]) =>
-        `<li class="hub-pdf-quick-item"><a class="hub-pdf-quick-link" href="downloads.html#doc-${escapeHtml(quickDocId(file))}">${escapeHtml(label)}</a><a class="hub-pdf-quick-get" href="downloads/${escapeHtml(file)}" download aria-label="${escapeHtml(`${copy.downloadPdf}: ${label}`)}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg></a></li>`
-    )
+    .map(([file, label]) => {
+      const id = quickDocId(file);
+      // The build's own list has the full title, what is inside, pages and size.
+      const entry = (state.documents || []).find((item) => item.id === id) || {};
+      const title = entry.title || label;
+      const href = `downloads/${escapeHtml(file)}`;
+      const facts = [
+        entry.pages &&
+          interpolate(entry.pages === 1 ? copy.pagesOne : copy.pagesMany, { n: entry.pages }),
+        entry.bytes && formatBytes(entry.bytes),
+      ].filter(Boolean);
+      return `<li class="hub-pdf-doc"><a class="hub-pdf-doc-page" href="${href}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="downloads/thumbs/${escapeHtml(id)}.jpg" alt="" width="331" height="468" loading="lazy" decoding="async"></a><div class="hub-pdf-doc-text"><h3>${escapeHtml(title)}</h3>${entry.subtitle ? `<p>${escapeHtml(entry.subtitle)}</p>` : ''}${facts.length ? `<p class="hub-pdf-doc-facts">${escapeHtml(facts.join(' · '))}</p>` : ''}</div><div class="hub-pdf-doc-go"><a class="hub-pdf-btn hub-pdf-btn--soft" href="${href}" download aria-label="${escapeHtml(`${copy.downloadPdf}: ${title}`)}">${ICON_GET}${escapeHtml(copy.download)}</a><span><a class="hub-pdf-btn hub-pdf-btn--icon" href="${href}" target="_blank" rel="noopener" title="${escapeHtml(copy.open)}" aria-label="${escapeHtml(`${copy.open}: ${title}`)}">${ICON_OPEN}</a><button type="button" class="hub-pdf-btn hub-pdf-btn--icon" data-share-doc="${escapeHtml(id)}" data-file="${escapeHtml(file)}" title="${escapeHtml(copy.shareFile)}" aria-label="${escapeHtml(`${copy.shareFile}: ${title}`)}">${ICON_SHARE}</button></span></div></li>`;
+    })
     .join('');
-  if (!items) return '';
-  return `<section class="hub-pdf-quick" aria-labelledby="${fieldId(state.hub, 'quick')}"><h3 id="${fieldId(state.hub, 'quick')}">${escapeHtml(copy.quickTitle)}</h3><ul>${items}</ul><a class="hub-pdf-quick-all" href="downloads.html">${escapeHtml(copy.quickAll)} →</a></section>`;
+  return `<section class="hub-pdf-quick" aria-label="${escapeHtml(copy.quickTitle)}" id="${fieldId(hub, 'quick')}"><ul>${items}</ul><a class="hub-pdf-quick-all" href="downloads.html">${escapeHtml(copy.quickAll)}</a></section>`;
 }
 
 /**
- * What the current choices put in the document, one line per scope field, so
- * the reader sees the result next to the Download button instead of scrolling
- * back through the form. Pure: (fields, choices, copy) -> [{ label, value }].
+ * The scope as cards: the choices every sheet uses first, then one card per part
+ * of the document. A part's title is its own on/off switch, and its choices show
+ * only while it is on, so nothing on screen is ever without effect.
  */
-export function summaryItems(fields, choices, copy) {
-  const items = [];
-  const included = [];
-  for (const field of fields || []) {
-    if (field.type === 'checks') {
-      const options = (field.options || []).filter((option) => !option.disabled);
-      const selected = new Set((choices[field.name] || []).map(String));
-      const picked = options.filter((option) => selected.has(String(option.value)));
-      let value;
-      if (!picked.length) value = copy.summaryNone;
-      else if (picked.length === options.length) value = copy.summaryAll;
-      else if (picked.length <= 3) value = picked.map((option) => option.label).join(', ');
-      else value = `${picked.length} / ${options.length}`;
-      items.push({ label: field.label, value });
-    } else if (field.type === 'select') {
-      const option = (field.options || []).find(
-        (entry) => String(entry.value) === String(choices[field.name])
-      );
-      if (option) items.push({ label: field.label, value: option.label });
-    } else if (field.type === 'range') {
-      const from = choices[field.fromName] ?? field.min;
-      const to = choices[field.toName] ?? field.max;
-      items.push({ label: field.label, value: `${from}–${to}` });
-    } else if (field.type === 'toggle' && choices[field.name]) {
-      included.push(field.label);
-    }
+function renderScope(state, fields) {
+  const { choices } = state;
+  const include = fields.find((field) => field.type === 'checks' && field.name === 'include');
+  const owned = new Set(
+    fields.filter((f) => f.type === 'heading' && f.include).map((f) => f.include)
+  );
+  const cards = [{ body: [] }];
+  for (const field of fields) {
+    if (field.type === 'heading') cards.push({ head: field, body: [] });
+    else if (field === include && owned.size) continue;
+    else cards.at(-1).body.push(renderField(field, state));
   }
-  if (included.length) items.push({ label: copy.summaryIncludes, value: included.join(', ') });
-  return items;
-}
-
-export function renderSummaryHtml(state) {
-  const items = summaryItems(state.fields, state.choices, state.copy);
-  return items
-    .map(
-      (item) =>
-        `<div class="hub-pdf-summary-row"><dt>${escapeHtml(item.label)}</dt><dd>${escapeHtml(item.value)}</dd></div>`
-    )
+  const on = new Set((choices.include || []).map(String));
+  return cards
+    .filter((card) => card.head || card.body.length)
+    .map(({ head, body }) => {
+      const inner = body.length ? `<div class="hub-pdf-part-body">${body.join('')}</div>` : '';
+      if (!head) return `<section class="hub-pdf-part">${inner}</section>`;
+      if (!head.include) {
+        return `<section class="hub-pdf-part"><h3 class="hub-pdf-part-title">${escapeHtml(head.label)}</h3>${inner}</section>`;
+      }
+      const option = include?.options.find((entry) => entry.value === head.include);
+      const off = option?.disabled;
+      return `<section class="hub-pdf-part hub-pdf-part--switch${off ? ' is-unavailable' : ''}" aria-label="${escapeHtml(head.label)}"><label class="hub-pdf-switch"><span>${escapeHtml(head.label)}</span><input type="checkbox" role="switch" name="include" value="${escapeHtml(head.include)}"${on.has(head.include) && !off ? ' checked' : ''}${off ? ' disabled' : ''}><i aria-hidden="true"></i></label>${inner}</section>`;
+    })
     .join('');
 }
 
 /**
- * The panel markup: the hub's scope form on the left, and a sticky "Your PDF"
- * card on the right with the live summary, the two settings and the downloads.
- * The whole panel is one form so every control reports through one listener.
+ * The panel markup: Build your own or Ready-made. Building shows page one of the
+ * document with its page count, the two settings, the scope cards, and one bar
+ * with the downloads that stays in reach. The whole panel is one form so every
+ * control reports through one listener.
  */
 export function renderPanelHtml(state) {
-  const { copy, def, hub } = state;
+  const { copy, def, hub, view = 'build', share = false } = state;
   const fields = def.form(copy, state.choices, state.ctx);
-  const scope = fields.map((field) => renderField(field, state)).join('');
-  return `<form class="hub-pdf hub-pdf-form" data-hub="${escapeHtml(hub)}"><div class="hub-pdf-main"><div class="hub-pdf-head"><h2>${escapeHtml(copy.panelTitle)}</h2></div><div class="hub-pdf-scope">${scope}</div></div><aside class="hub-pdf-side"><section class="hub-pdf-card" aria-labelledby="${fieldId(hub, 'summary')}"><h3 id="${fieldId(hub, 'summary')}" class="hub-pdf-card-title">${escapeHtml(copy.summaryTitle)}</h3><dl class="hub-pdf-summary" aria-live="polite">${renderSummaryHtml(state)}</dl>${renderSettings(state)}<div class="hub-pdf-actions"><button type="button" class="hub-pdf-btn hub-pdf-btn--primary" data-download="pdf">${escapeHtml(copy.downloadPdf)}</button><button type="button" class="hub-pdf-btn" data-download="png">${escapeHtml(copy.downloadImage)}</button></div><p class="hub-pdf-status" role="status" aria-live="polite"></p></section>${renderQuick(state)}</aside></form>`;
+  const tab = (name, label) =>
+    `<button type="button" data-view-to="${name}" aria-pressed="${view === name}">${escapeHtml(label)}</button>`;
+  const views = def.quick?.length
+    ? `<div class="hub-pdf-views" role="group" aria-label="${escapeHtml(copy.panelTitle)}">${tab('build', copy.viewBuild)}${tab('ready', copy.viewReady)}</div>`
+    : '';
+  const head = `<header class="hub-pdf-head"><div><h2>${escapeHtml(copy.panelTitle)}</h2><p>${escapeHtml(view === 'ready' ? copy.readyIntro : copy.panelIntro)}</p></div>${views}</header>`;
+  const open = `<form class="hub-pdf hub-pdf-form" data-hub="${escapeHtml(hub)}" data-view="${view}">${head}`;
+  if (view === 'ready') return `${open}${renderQuick(state)}</form>`;
+  return `${open}<aside class="hub-pdf-side"><section class="hub-pdf-card" aria-label="${escapeHtml(copy.summaryTitle)}"><div class="hub-pdf-preview"></div><div class="hub-pdf-card-text"><h3 class="hub-pdf-card-title">${escapeHtml(copy.summaryTitle)}</h3><p class="hub-pdf-pages" aria-live="polite"></p>${renderSettings(state)}</div></section><div class="hub-pdf-bar"><div class="hub-pdf-actions"><button type="button" class="hub-pdf-btn hub-pdf-btn--primary" data-download="pdf">${ICON_GET}${escapeHtml(copy.downloadPdf)}</button><button type="button" class="hub-pdf-btn" data-download="png" aria-label="${escapeHtml(copy.downloadImage)}">${escapeHtml(copy.imageShort)}</button>${
+    share
+      ? `<button type="button" class="hub-pdf-btn hub-pdf-btn--icon" data-share aria-label="${escapeHtml(copy.shareFile)}">${ICON_SHARE}</button>`
+      : ''
+  }</div><p class="hub-pdf-status" role="status" aria-live="polite"></p></div></aside><div class="hub-pdf-scope">${renderScope(state, fields)}</div></form>`;
 }
 
 function slugPart(value) {

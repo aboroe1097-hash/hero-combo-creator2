@@ -83,3 +83,44 @@ export function groupExports(exports) {
   }
   return groups.filter((group) => group.entries.length);
 }
+
+/** The four PDF builders. Each opens the PDFs tab of its own hub. */
+export const PDF_BUILDERS = Object.freeze([
+  { key: 'heroes', href: 'index.html#heroesCombos?subtab=pdfs', icon: DOWNLOAD_GROUPS[4].icon },
+  { key: 'research', href: 'index.html#researchTowers?subtab=pdfs', icon: DOWNLOAD_GROUPS[0].icon },
+  { key: 'eden', href: 'index.html#edenHub?subtab=pdfs', icon: DOWNLOAD_GROUPS[2].icon },
+  { key: 'class', href: 'index.html#classDevelopment?subtab=pdfs', icon: DOWNLOAD_GROUPS[1].icon },
+]);
+
+/** The tools a player can send something from, and what each one gives. */
+export const SHARE_TOOLS = Object.freeze([
+  { key: 'generator', href: 'index.html#heroesCombos?subtab=generator', ways: ['image', 'text'] },
+  { key: 'manual', href: 'index.html#heroesCombos?subtab=manual', ways: ['link'] },
+  { key: 'map', href: 'index.html#edenMap', ways: ['link', 'image', 'file'] },
+  { key: 'routes', href: 'index.html#edenHub?subtab=pathing', ways: ['link', 'image'] },
+  {
+    key: 'operations',
+    href: 'index.html#edenHub?subtab=operations',
+    ways: ['link', 'image', 'file'],
+  },
+  { key: 'materials', href: 'index.html#materials', ways: ['link', 'file'] },
+  { key: 'towers', href: 'specialization-towers.html', ways: ['file'] },
+  { key: 'battle', href: 'battle-simulator.html', ways: ['text', 'file'] },
+]);
+
+/**
+ * Send one ready-made PDF: the file itself where the phone can take one, else a
+ * link to its card. Resolves to 'copied' when the link went to the clipboard.
+ */
+export async function shareDocument({ id, filename, title }) {
+  const url = new URL(`downloads.html#doc-${id}`, location.href).href;
+  if (navigator.share && navigator.canShare) {
+    const response = await fetch(`downloads/${filename}`);
+    const file = new File([await response.blob()], filename, { type: 'application/pdf' });
+    const files = response.ok && navigator.canShare({ files: [file] });
+    await navigator.share(files ? { files: [file], title } : { title, url });
+    return 'shared';
+  }
+  await navigator.clipboard.writeText(url);
+  return 'copied';
+}

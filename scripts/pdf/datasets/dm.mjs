@@ -5,6 +5,7 @@ import { loadSiteModule } from '../lib/env.mjs';
 import {
   callout,
   cards,
+  columns,
   chip,
   escapeHtml,
   icon,
@@ -246,27 +247,32 @@ export async function dmCrafting() {
         ]) + cards(slotCards, { cols: dm.DM_SLOT_IDS.length }),
         { keep: true }
       ),
-      section('Normal gear consumed', cards(gearCards, { cols: gearCards.length }), { keep: true }),
-      section(
-        'Unlock order',
-        cards(
-          [
-            `<div class="card"><div class="lbl" style="margin-bottom:1mm">Offensive</div>${slotOrder(dm.DM_EQUIPMENT_PRIORITY.offensive)}</div>`,
-            `<div class="card"><div class="lbl" style="margin-bottom:1mm">Defensive</div>${slotOrder(dm.DM_EQUIPMENT_PRIORITY.defensive)}</div>`,
-          ],
-          { cols: 2 }
+      columns([
+        section('Normal gear consumed', cards(gearCards, { cols: gearCards.length }), {
+          keep: true,
+        }),
+        section(
+          'Unlock order',
+          cards(
+            [
+              `<div class="card"><div class="lbl" style="margin-bottom:1mm">Offensive</div>${slotOrder(dm.DM_EQUIPMENT_PRIORITY.offensive)}</div>`,
+              `<div class="card"><div class="lbl" style="margin-bottom:1mm">Defensive</div>${slotOrder(dm.DM_EQUIPMENT_PRIORITY.defensive)}</div>`,
+            ],
+            { cols: 1 }
+          ),
+          { keep: true }
         ),
-        { keep: true }
-      ),
+      ]),
       section(
         'Normal materials per set',
         table({
-          widths: ['30%', '70%'],
+          widths: ['24%', '76%'],
           columns: [
             { label: 'Set', align: 'left' },
             { label: 'Materials', align: 'left', render: (value) => value },
           ],
           rows: stockpileRows,
+          dense: true,
         }),
         { keep: true }
       ),

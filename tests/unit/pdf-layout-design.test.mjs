@@ -81,14 +81,23 @@ test('the masthead carries the crest, site fonts and no empty revision', () => {
   assert.match(html, /<div class="rule"><i style="background:#7dd3fc"><\/i>/);
 });
 
-test('the sheet runs edge to edge with a footer on every page', () => {
+test('every page has the same margins, a dark background and a numbered footer', () => {
   const html = renderDocument({ branding, title: 'T', sections: [] });
-  assert.match(html, /@page \{ size: A4; margin: 0; \}/);
-  assert.match(html, /box-decoration-break: clone/);
-  assert.match(html, /<div class="foot">[\s\S]*roc-vts\.com<\/span><\/div>/);
+  assert.match(html, /@page \{\s*size: A4;\s*margin: 10mm 10mm 14mm;\s*background: #0b1220;/);
+  assert.match(html, /counter\(page\) " \/ " counter\(pages\)/);
+  assert.match(html, /@bottom-center \{ content: "[^"]*roc-vts\.com"/);
   const render = readFileSync(join(repoRoot, 'scripts/pdf/lib/render.mjs'), 'utf8');
-  assert.match(render, /margin: \{ top: '0', right: '0', bottom: '0', left: '0' \}/);
+  assert.match(render, /preferCSSPageSize: true/);
   assert.doesNotMatch(render, /displayHeaderFooter: true/);
+});
+
+test('Honor building costs sit under their own discount', async () => {
+  const { EXPORTS } = await import('../../scripts/pdf/manifest.mjs');
+  const doc = await EXPORTS.find((entry) => entry.id === 'eden-honor-buildings').build();
+  const table = doc.sections.join('').split('Cost after each discount')[1];
+  const workshop = table.match(/<tr[^>]*>(?:(?!<\/tr>)[\s\S])*Workshop[\s\S]*?<\/tr>/)[0];
+  const numbers = workshop.match(/\d{1,3}(?:,\d{3})+/g);
+  assert.deepEqual(numbers, ['6,850,515', '5,000,876', '4,384,330', '3,014,227']);
 });
 
 test('headline stats sit in the masthead', () => {

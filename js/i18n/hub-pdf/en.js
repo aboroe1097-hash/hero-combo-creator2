@@ -2,7 +2,18 @@
 // Every other locale in this folder carries the same keys and the same {tokens}.
 // Game data names (heroes, skills, buildings, structures) stay as the data has them.
 export default Object.freeze({
-  panelTitle: 'Build a PDF',
+  panelTitle: 'PDFs',
+  panelIntro: 'Choose what goes in, see page one as you go, then download or share it.',
+  readyIntro: 'Finished sheets, ready to download or send.',
+  viewBuild: 'Build your own',
+  viewReady: 'Ready-made',
+  imageShort: 'Image',
+  shareFile: 'Share',
+  open: 'Open',
+  download: 'Download',
+  copied: 'Link copied',
+  pagesOne: '1 page',
+  pagesMany: '{n} pages',
   detail: 'Detail level',
   detailSummary: 'Summary',
   theme: 'Theme',
@@ -22,9 +33,6 @@ export default Object.freeze({
   quickTitle: 'Quick downloads',
   quickAll: 'All downloads',
   summaryTitle: 'Your PDF',
-  summaryIncludes: 'Includes',
-  summaryNone: 'Nothing selected',
-  summaryAll: 'All',
   yes: 'Yes',
   no: 'No',
   allSeasons: 'All seasons',
@@ -43,7 +51,8 @@ export default Object.freeze({
   troopUniversal: 'Any troop',
   troopMixed: 'Mixed troops',
   heroesDocTitle: 'Heroes & Combos report',
-  heroesDocSubtitle: 'Hero roster, Combo Generator rankings and skins for the seasons, troop and access you chose.',
+  heroesDocSubtitle:
+    'Hero roster, Combo Generator rankings and skins for the seasons, troop and access you chose.',
   heroesSeasons: 'Seasons',
   heroesTroop: 'Troop',
   heroesAccess: 'Access',
@@ -59,7 +68,8 @@ export default Object.freeze({
   heroesSkinLanes: 'Count combos that require a skin',
   heroesMatchCount: '{n} heroes match these choices.',
   heroesTroopNote: 'Any-troop heroes are listed under every troop filter.',
-  heroesUnknownNote: 'Placement and copies come from the Hero Atlas. “Unknown” means the Atlas has no record for that hero yet.',
+  heroesUnknownNote:
+    'Placement and copies come from the Hero Atlas. “Unknown” means the Atlas has no record for that hero yet.',
   seasonHeading: 'Season {season}',
   secRoster: 'Roster summary',
   secHeroList: 'Hero list',
@@ -67,7 +77,8 @@ export default Object.freeze({
   secCombos: 'Top combos',
   secSkins: 'Skins',
   secSkinCosts: 'Skin star-up costs',
-  combosIntro: 'Ranks follow the Combo Generator ranking. The score is relative to the combos that qualify under these choices, so it changes when the choices change.',
+  combosIntro:
+    'Ranks follow the Combo Generator ranking. The score is relative to the combos that qualify under these choices, so it changes when the choices change.',
   skillsNote: 'Skill text is reproduced as the Hero Atlas records it.',
   skinTypeNote: 'Skin type values are season markers from the source, not tiers.',
   skinCostNote: 'Item quantities per step. A dash means the tier has no such step.',
@@ -111,7 +122,8 @@ export default Object.freeze({
   srcSkins: 'Skin catalogue',
   srcSkinsNote: 'Skin tiers and verified star-up item costs.',
   researchDocTitle: 'Research & Towers report',
-  researchDocSubtitle: 'Academy research medal costs and Unit Specialization tower costs for the season, trees, troop and columns you chose.',
+  researchDocSubtitle:
+    'Academy research medal costs and Unit Specialization tower costs for the season, trees, troop and columns you chose.',
   resIncludeResearch: 'Academy research',
   resIncludeTowers: 'Specialization towers',
   resSeason: 'Research season',
@@ -127,9 +139,11 @@ export default Object.freeze({
   secResearch: 'Academy research',
   secTowers: 'Specialization towers',
   secTowerNodes: 'Tower nodes',
-  researchTotalsNote: 'Totals are for every node at maximum level. A dash means the tree does not use that medal; “Unknown” means a cost ladder is missing.',
+  researchTotalsNote:
+    'Totals are for every node at maximum level. A dash means the tree does not use that medal; “Unknown” means a cost ladder is missing.',
   towersIntro: 'Each tower column holds four researches. Nodes are counted per research.',
-  towersMedalNote: 'Workbook medal costs are the community transcription, node by node and level by level. Planner totals come from the public planner corpus and can differ from the workbook. A * marks a workbook section that is still partial.',
+  towersMedalNote:
+    'Workbook medal costs are the community transcription, node by node and level by level. Planner totals come from the public planner corpus and can differ from the workbook. A * marks a workbook section that is still partial.',
   colTree: 'Tree',
   colNodes: 'Nodes',
   colNode: 'Node',
@@ -146,7 +160,8 @@ export default Object.freeze({
   srcResearch: 'Research tracker data',
   srcResearchNote: 'The tech database behind the Research tab, with its cost-type rules.',
   classDocTitle: 'Class Development roadmap',
-  classCaution: 'Community acceleration path, not an absolute best build. Adapt troop, resource, season and alliance branches to your account.',
+  classCaution:
+    'Community acceleration path, not an absolute best build. Adapt troop, resource, season and alliance branches to your account.',
   classChoose: 'Class',
   classAll: 'All classes',
   classStages: 'Stages',
@@ -178,7 +193,8 @@ export default Object.freeze({
   cardAlliance: 'Alliance',
   cardGeneral: 'General',
   edenDocTitle: 'Eden reference',
-  edenDocSubtitle: 'Eden Operations Lab tables and map structures, filtered to the buildings, levels, groups and sectors you chose.',
+  edenDocSubtitle:
+    'Eden Operations Lab tables and map structures, filtered to the buildings, levels, groups and sectors you chose.',
   eden_buildings: 'Honor building costs',
   eden_specialty: 'Specialty Honor levels',
   eden_siege: 'Siege structures',
@@ -194,11 +210,14 @@ export default Object.freeze({
   sectorAll: 'All sectors',
   edenMapUnavailable: 'The Eden map data could not be loaded, so map structures are not available.',
   buildingPerLevel: 'Cost per level',
-  buildingRangeNote: 'Material cost to upgrade from level {from} to level {to}. Discounts are applied to the total and rounded up.',
-  buildingLevelNote: 'Material cost of the upgrade that reaches each level, with the discount “{discount}” applied and rounded up.',
+  buildingRangeNote:
+    'Material cost to upgrade from level {from} to level {to}. Discounts are applied to the total and rounded up.',
+  buildingLevelNote:
+    'Material cost of the upgrade that reaches each level, with the discount “{discount}” applied and rounded up.',
   honorBetween: 'Honor from level {from} to {to}',
   specialtySummaryNote: 'Summary lists every tenth level plus the range ends.',
-  specialtyNote: 'Unknown means the source chart does not publish that level. Cumulative figures are reproduced as supplied.',
+  specialtyNote:
+    'Unknown means the source chart does not publish that level. Cumulative figures are reproduced as supplied.',
   routeBreakpoints: 'Route breakpoints',
   siegeNote: 'Damage figures are the loyalty and durability removed by a successful siege hit.',
   blueLoyalty: 'Blue Loyalty specialty ranks',
