@@ -315,6 +315,15 @@ test('Eden hub discovers X8 and keeps both historical hubs without a redeploy', 
 
 test('Eden hub scrolls the season with the page, on one scroll bar', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
+  // The deploy builds with the live Firebase settings. Its real season list would arrive
+  // part way through and reload the framed season, so this test reads none.
+  await page.route('**/js/firebase-eden.js*', (route) =>
+    route.fulfill({
+      contentType: 'text/javascript',
+      body: `export const initFirebase = () => ({ configured: false, app: null });
+      export const ensureAnonymousAuth = async () => null;`,
+    })
+  );
   await page.route('**/hub-scroll-fixture.html', (route) =>
     route.fulfill({
       contentType: 'text/html',
