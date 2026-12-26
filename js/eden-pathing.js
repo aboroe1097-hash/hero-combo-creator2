@@ -150,7 +150,8 @@ function mountPlanner(message = '') {
     load: loadLibrary,
     save: saveLibrary,
     canSave: () => storageOk,
-    shareUrl: (code) => `${location.origin}${location.pathname}#edenHub?subtab=pathing&plan=${code}`,
+    shareUrl: (code) =>
+      `${location.origin}${location.pathname}#edenHub?subtab=pathing&plan=${code}`,
     showLink(url) {
       const input = root.querySelector('[data-path-share-input]');
       root.querySelector('[data-path-share]').hidden = false;
@@ -171,7 +172,10 @@ function mountPlanner(message = '') {
 // length follows in parentheses.
 function legCopy(item) {
   if (item.legWalked != null && item.legWalked !== item.legTiles) {
-    return copy('pathingLegTilesWalked', { tiles: num(item.legTiles), walked: num(item.legWalked) });
+    return copy('pathingLegTilesWalked', {
+      tiles: num(item.legTiles),
+      walked: num(item.legWalked),
+    });
   }
   return copy('pathingLegTiles', { tiles: num(item.legTiles) });
 }
@@ -220,7 +224,10 @@ async function exportPlan(button) {
       .filter(({ route }) => route.stops.length);
     const states = routes.map(({ route }) => {
       const built = buildRouteLegs(route.stops, router);
-      return { ...built, steps: formatSteps(route.stops, built.legs, { structureLabel, text: copy }) };
+      return {
+        ...built,
+        steps: formatSteps(route.stops, built.legs, { structureLabel, text: copy }),
+      };
     });
 
     const W = 1600;
@@ -313,7 +320,10 @@ async function exportPlan(button) {
     g.translate(pad, mapTop);
     const ox = (mapW - bw * mapScale) / 2 - bounds.minX * mapScale;
     const oy = -bounds.minY * mapScale;
-    const project = (x, y) => ({ x: (x - y) * 0.5 * mapScale + ox, y: (x + y) * 0.25 * mapScale + oy });
+    const project = (x, y) => ({
+      x: (x - y) * 0.5 * mapScale + ox,
+      y: (x + y) * 0.25 * mapScale + oy,
+    });
     g.direction = 'ltr';
     planner.paintGround(g, project, mapScale, mapW, mapH);
     const lineScale = Math.max(1, Math.min(1.6, mapScale * 1.2));
@@ -362,20 +372,16 @@ async function exportPlan(button) {
     // The branding footer is Latin text in a fixed layout in every language.
     g.direction = 'ltr';
     g.textAlign = 'left';
-    drawCanvasFooter(
-      g,
-      getExportBranding(),
-      {
-        x: pad,
-        y: footerY,
-        width: W - pad * 2,
-        fontLine1: '700 15px Inter, system-ui, sans-serif',
-        fontLine2: '500 13px Inter, system-ui, sans-serif',
-        lineGap: 20,
-        mutedColor: colors.muted,
-        accentColor: light ? '#0369a1' : '#38bdf8',
-      }
-    );
+    drawCanvasFooter(g, getExportBranding(), {
+      x: pad,
+      y: footerY,
+      width: W - pad * 2,
+      fontLine1: '700 15px Inter, system-ui, sans-serif',
+      fontLine2: '500 13px Inter, system-ui, sans-serif',
+      lineGap: 20,
+      mutedColor: colors.muted,
+      accentColor: light ? '#0369a1' : '#38bdf8',
+    });
 
     const blob = await new Promise((resolve) => out.toBlob(resolve, 'image/png'));
     if (!blob) throw new Error('PNG encoding failed');

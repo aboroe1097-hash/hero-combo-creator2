@@ -32,7 +32,8 @@ const SAVED = {
   },
 };
 // The same three points as a link made by 17.0.18.
-const OLD_LINK = 'WzEsIk9sZCBsaW5rIixbWyIiLDEsW1syMjksMzM0LDBdLFsyNTIsNDg3LDJdLFsxOTQsNTA0LDBdXV1dXQ';
+const OLD_LINK =
+  'WzEsIk9sZCBsaW5rIixbWyIiLDEsW1syMjksMzM0LDBdLFsyNTIsNDg3LDJdLFsxOTQsNTA0LDBdXV1dXQ';
 
 async function openPlanner(page, { saved = null, plan = '' } = {}) {
   await page.addInitScript((library) => {

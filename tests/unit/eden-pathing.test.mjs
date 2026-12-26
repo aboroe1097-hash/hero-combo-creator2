@@ -442,7 +442,18 @@ test('the shortest order keeps the start and the end', () => {
 test('a point that is left out is stored, but not shared or counted', () => {
   const library = normalizeLibrary({
     activeId: 'p1',
-    plans: { p1: { routes: [{ stops: [{ x: 1, y: 2 }, { x: 3, y: 4, off: true }] }] } },
+    plans: {
+      p1: {
+        routes: [
+          {
+            stops: [
+              { x: 1, y: 2 },
+              { x: 3, y: 4, off: true },
+            ],
+          },
+        ],
+      },
+    },
   });
   const plan = library.plans.p1;
   assert.equal(plan.routes[0].stops[1].off, true);
