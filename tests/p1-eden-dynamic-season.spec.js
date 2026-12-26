@@ -313,6 +313,62 @@ test('Eden hub discovers X8 and keeps both historical hubs without a redeploy', 
   );
 });
 
+test('Eden hub scrolls the season with the page, on one scroll bar', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.route('**/hub-scroll-fixture.html', (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: `<!doctype html><link rel="stylesheet" href="/css/eden-hub-v18.css"><div style="height:200px"></div>
+      <div id="edenMapRoot" class="eden-map-root">
+      <button data-eden-subtab="previous">Previous seasons</button>
+      <div class="vts-eden-subtab-panel" data-eden-subtab-panel="previous"></div>
+    </div>`,
+    })
+  );
+  await page.route('**/eden-x1.html*', (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: `<!doctype html><button onclick="document.getElementById('end').scrollIntoView({behavior:'smooth'})">Jump</button>
+      <div style="height:3000px">Historic season</div><h2 id="end">End</h2><div style="height:1500px"></div>`,
+    })
+  );
+  await page.goto('/hub-scroll-fixture.html');
+  await page.evaluate(async () => (await import('/js/eden-hub.js')).bootEdenHub());
+  await page.locator('[data-eden-subtab="previous"]').click();
+  const frame = page.locator('[data-eden-subtab-panel="previous"] iframe');
+  await expect(frame).toBeVisible();
+  const read = () =>
+    frame.evaluate((node) => ({
+      season: Math.round(node.contentWindow.scrollY),
+      room: node.contentDocument.documentElement.scrollHeight - node.contentWindow.innerHeight,
+      own: node.contentWindow.getComputedStyle(node.contentDocument.documentElement).overflowY,
+      top: Math.round(node.getBoundingClientRect().top),
+    }));
+  await expect.poll(async () => (await read()).own).toBe('hidden');
+
+  // The page's own scroll reaches the end of the season.
+  await page.evaluate(() => window.scrollTo(0, 1500));
+  await expect.poll(async () => (await read()).season).toBeGreaterThan(900);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect
+    .poll(async () => {
+      const now = await read();
+      return now.room - now.season;
+    })
+    .toBeLessThan(2);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect.poll(async () => (await read()).season).toBe(0);
+
+  // A jump inside the season arrives, and the page follows it.
+  await page
+    .frameLocator('[data-eden-subtab-panel="previous"] iframe')
+    .getByRole('button', { name: 'Jump' })
+    .click();
+  await expect.poll(async () => (await read()).season).toBeGreaterThan(2900);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(2900);
+  expect(Math.abs((await read()).top)).toBeLessThan(80);
+});
+
 test('Eden hub season tab explains an unpublished season instead of doing nothing', async ({
   page,
 }) => {

@@ -215,26 +215,101 @@ async function loadPathing(panel) {
   }
 }
 
-// The season is a page of its own inside a frame. Reading it first tucks the site
-// header away, so there is one scroll at a time instead of two fighting each other.
-function dockFrameOnScroll(frame) {
+// The season is a page of its own inside a frame, but it reads as part of this one.
+// The frame stays one screen tall and sticks under the tool row, inside a track as long
+// as the season itself; scrolling the page moves the season inside the frame. The frame
+// keeps its screen size, so popups and pinned bars in the season sit where they should.
+const frameJoins = new WeakMap();
+function joinFrameScroll(frame) {
+  const track = frame.parentElement;
   let inner;
   try {
     inner = frame.contentWindow;
-    if (!inner?.document) return;
+    if (!track || !inner?.document?.body) return;
   } catch {
     return;
   }
-  inner.addEventListener(
-    'scroll',
-    () => {
-      const nav = frame.closest('#edenMapRoot')?.querySelector('.eh-tools:not([hidden])');
-      const dock = nav ? nav.getBoundingClientRect().height + 2 : 0;
-      const away = frame.getBoundingClientRect().top - dock;
-      if (inner.scrollY > 8 && away > 4) window.scrollBy({ top: away, behavior: 'auto' });
-    },
-    { passive: true }
-  );
+  const doc = inner.document;
+  const page = doc.scrollingElement || doc.documentElement;
+  // Where the two last agreed, so that a move is not echoed back.
+  let sentPage = null;
+  let seasonAt = 0;
+  let settling = 0; // the season is scrolling itself; the page follows once it stops
+  let room = -1;
+
+  const dock = () => {
+    const nav = frame.closest('#edenMapRoot')?.querySelector('.eh-tools:not([hidden])');
+    return nav ? Math.round(nav.getBoundingClientRect().height) + 2 : 0;
+  };
+  const popupOpen = () => inner.getComputedStyle(doc.body).overflowY === 'hidden';
+  const start = () => track.getBoundingClientRect().top + window.scrollY - dock();
+
+  const pageToSeason = () => {
+    if (!frame.offsetParent) return;
+    if (popupOpen()) {
+      // Hold the page still behind an open popup, once the frame is fully in view.
+      const hold = start() + inner.scrollY;
+      if (window.scrollY > hold + 1 || (inner.scrollY > 0 && window.scrollY < hold - 1))
+        window.scrollTo({ top: hold, behavior: 'instant' });
+      return;
+    }
+    if (settling || Math.abs(inner.scrollY - seasonAt) >= 2) {
+      seasonToPage();
+      return;
+    }
+    if (sentPage !== null && Math.abs(window.scrollY - sentPage) < 2) return;
+    sentPage = null;
+    const top = Math.min(room, Math.max(0, window.scrollY - start()));
+    if (Math.abs(inner.scrollY - top) < 1) return;
+    seasonAt = top;
+    inner.scrollTo({ top, behavior: 'instant' });
+  };
+  // A jump button or the ballot link moves the season itself: bring the page along after,
+  // because moving the page part way would cut the jump short.
+  const seasonToPage = () => {
+    if (!frame.offsetParent) return;
+    if (!settling && Math.abs(inner.scrollY - seasonAt) < 2) return;
+    clearTimeout(settling);
+    settling = setTimeout(followSeason, 'onscrollend' in inner ? 450 : 200);
+  };
+  const followSeason = () => {
+    if (!settling) return;
+    clearTimeout(settling);
+    settling = 0;
+    seasonAt = inner.scrollY;
+    if (!frame.isConnected || !frame.offsetParent) return;
+    const shown = Math.min(room, Math.max(0, window.scrollY - start()));
+    if (Math.abs(inner.scrollY - shown) < 2) return;
+    sentPage = Math.round(start() + inner.scrollY);
+    window.scrollTo({ top: sentPage, behavior: 'instant' });
+  };
+  const measure = () => {
+    if (!frame.isConnected || !frame.offsetParent) return;
+    const next = Math.max(0, page.scrollHeight - inner.innerHeight);
+    document.documentElement.style.setProperty('--season-dock', `${dock()}px`);
+    if (next !== room) {
+      room = next;
+      track.style.setProperty('--season-room', `${room}px`);
+    }
+    sentPage = null;
+    pageToSeason();
+  };
+
+  frameJoins.get(track)?.abort();
+  const join = new AbortController();
+  frameJoins.set(track, join);
+  const { signal } = join;
+  track.classList.add('eh-season-track');
+  doc.documentElement.style.overflow = 'hidden';
+  if (!popupOpen()) doc.body.style.overflow = 'visible';
+  window.addEventListener('scroll', pageToSeason, { passive: true, signal });
+  inner.addEventListener('scroll', seasonToPage, { passive: true, signal });
+  inner.addEventListener('scrollend', followSeason, { passive: true, signal });
+  const watcher = new ResizeObserver(measure);
+  signal.addEventListener('abort', () => watcher.disconnect());
+  watcher.observe(doc.body);
+  watcher.observe(frame);
+  measure();
 }
 
 function loadFramedSeason(panel, src, title) {
@@ -256,7 +331,7 @@ function loadFramedSeason(panel, src, title) {
   frame.title = title;
   frame.src = src;
   frame.setAttribute('loading', 'lazy');
-  frame.addEventListener('load', () => dockFrameOnScroll(frame));
+  frame.addEventListener('load', () => joinFrameScroll(frame));
   panel.appendChild(frame);
   panel.dataset.edenHubLoaded = '1';
 }

@@ -90,6 +90,17 @@ const MIN_SCALE = 0.12;
 const MAX_SCALE = 3.2;
 const ZOOM_OVERVIEW_MAX = 0.54;
 const ZOOM_DETAIL_MIN = 0.82;
+const ZOOM_LAND_MAX = 1.2;
+const LAYERS_PAST_LAND = [
+  'structures',
+  'reference',
+  'screenshots',
+  'terrain',
+  'zones',
+  'heatmap',
+  'fog',
+  'territory',
+];
 const ZOOM_PRESETS = [0.25, 0.42, 0.54, 0.75, 0.82, 1.0, 1.5, 2.0, MAX_SCALE];
 const STATUS_COLORS = {
   owned: '#22c55e',
@@ -765,6 +776,43 @@ export function initEdenMapPlanner() {
     if ([...typeSelect.options].some((o) => o.value === prevType)) typeSelect.value = prevType;
   }
 
+  /** True while the land picture is all there is to see, so nothing lies outside it. */
+  function showsOnlyLand() {
+    return (
+      sectorKey === 'FULL' &&
+      layers.strategyFloor &&
+      EDEN_STRATEGY_FLOOR.layout === 'screen' &&
+      !LAYERS_PAST_LAND.some((layer) => layers[layer]) &&
+      !plan.paths?.length &&
+      !plan.drawings?.length &&
+      !plan.customTargets?.length
+    );
+  }
+
+  /** Fill the canvas with the drawn land and center it. */
+  function fitViewToLand() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const { land, screenAspect, bounds: b } = EDEN_STRATEGY_FLOOR;
+    const picW = (b.maxX - b.minX + b.maxY - b.minY) * 0.5;
+    const picH = picW / (screenAspect || 1.6);
+    const next = clampScale(
+      Math.min(
+        ZOOM_LAND_MAX,
+        (rect.width * 0.9) / ((land.right - land.left) * picW),
+        (rect.height * 0.8) / ((land.bottom - land.top) * picH)
+      )
+    );
+    // On a phone the zoom buttons take the top right corner, so the land sits a little lower.
+    const centerY = rect.height * (rect.width < 480 ? 0.565 : 0.5);
+    const midX = (b.minX + b.maxX - b.minY - b.maxY) * 0.25;
+    const midY = (b.minX + b.maxX + b.minY + b.maxY) * 0.125;
+    return {
+      scale: next,
+      offsetX: rect.width * 0.5 - (midX + ((land.left + land.right) / 2 - 0.5) * picW) * next,
+      offsetY: centerY - (midY + ((land.top + land.bottom) / 2 - 0.5) * picH) * next,
+    };
+  }
+
   function fitViewToBounds(b, { sectorFocus = false } = {}) {
     const rect = canvas.parentElement.getBoundingClientRect();
     const pad = sectorFocus ? 0.07 : 0.1;
@@ -838,7 +886,7 @@ export function initEdenMapPlanner() {
     }
     const b = sectorKey === 'FULL' ? MAP_BOUNDS : getSectorBounds(sectorKey);
     const sectorFocus = sectorKey !== 'FULL';
-    const target = fitViewToBounds(b, { sectorFocus });
+    const target = showsOnlyLand() ? fitViewToLand() : fitViewToBounds(b, { sectorFocus });
     const gen = ++fitAnimGen;
 
     if (smooth && sectorKey !== 'FULL') {
@@ -2083,7 +2131,15 @@ export function initEdenMapPlanner() {
       syncMissionControls,
       toggleLayer: (layer) => {
         if (layer === 'teams' && !isTeamPlanEnabled(plan)) return;
+        // Still on the opening view: step back when a layer reaches past the drawn land.
+        const opening = showsOnlyLand() ? fitViewToLand() : null;
+        const untouched =
+          opening &&
+          Math.abs(opening.scale - scale) < 0.001 &&
+          Math.abs(opening.offsetX - offsetX) < 1 &&
+          Math.abs(opening.offsetY - offsetY) < 1;
         layers[layer] = !layers[layer];
+        if (untouched && !showsOnlyLand()) fitView();
         const btn = document.querySelector(`[data-eden-layer="${layer}"]`);
         if (btn) btn.classList.toggle('active', layers[layer]);
         if (layer === 'strategyFloor') ensureStrategyFloorLoaded();

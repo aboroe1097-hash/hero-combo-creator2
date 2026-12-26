@@ -799,6 +799,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     #edenX1TopNamesOverview,
     #edenX1MyStatsCard,
     #edenX1PublicWeightedCard,
+    #edenX1TopPerformersCard,
     #edenX1PublicDashboard
   ) {
   scroll-margin-top: clamp(5rem, 12svh, 8rem);

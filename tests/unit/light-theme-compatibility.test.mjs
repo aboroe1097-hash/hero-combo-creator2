@@ -195,7 +195,7 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 1795 since 17.0.12: the Operations Lab stylesheet ships at last; 1790.8 KiB.
   // 1822 since 17.0.16: the Eden Hub's one stylesheet measures 1817.2 KiB.
   // 1834 since 17.0.17: the second part of the Eden Hub, less the map's retired button rows.
-  // 1885 since 17.0.18: the Research & Towers Hub's one stylesheet.
+  // 1885 since 17.0.19: the Research & Towers Hub's one stylesheet.
   assert.match(sizeCheck, /totalCssBytes: 1885 \* 1024/);
   // 33480 since 16.6.20: PDFs embed pinned fonts and measure the same everywhere.
   // 33990 since 16.7.10: the Panelo look and Appearance panel measure 33,982.0 KiB.
@@ -213,7 +213,7 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 34599 since 17.0.15: the winter scene measures 34594.7 KiB.
   // 34725 since 17.0.16: the Eden Hub revamp and its Home picture measure 34719.7 KiB.
   // 34740 since 17.0.17: the second part of the Eden Hub.
-  // 34792 since 17.0.18: the Research & Towers Hub revamp.
+  // 34792 since 17.0.19: the Research & Towers Hub revamp.
   assert.match(sizeCheck, /totalDeployBytes: 34792 \* 1024/);
   // 736 since the 2027 signup revival: sharing js/all-star-boh-model.js between
   // the member route, the admin dashboard and the AI public-data adapter emits
@@ -236,7 +236,7 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 17.0.13 adds the assistant's lazy chunks and answer view (932).
   // 934 since 17.0.15: the winter scene's lazy script and stylesheet.
   // 936 since 17.0.16: the Eden Hub's stylesheet and Home picture.
-  // 937 since 17.0.18: the Research & Towers Hub's stylesheet.
+  // 937 since 17.0.19: the Research & Towers Hub's stylesheet.
   assert.match(sizeCheck, /deployFileCount: 937/);
   // 16.7.12: the six standalone pages load the Panelo layer and its page rules.
   assert.match(sizeCheck, /'profile\.html': \{ desktop: 68 \* 1024, mobile: 68 \* 1024 \}/);
