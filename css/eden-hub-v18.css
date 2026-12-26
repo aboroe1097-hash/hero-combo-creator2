@@ -57,7 +57,7 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
 
 /* Tool pages. In the panelo layer so it beats the older per-page !important rules. */
 @layer panelo {
-  .eden-map-root :is(.loyalty-header, .eden-ops-hero, .bounty-hero, .thunder-hero, .eden-map-header, .eden-pathing-head) { border: 0 !important; background: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 0 16px !important; border-radius: 0 !important; text-align: start !important; overflow: visible !important; }
+  .eden-map-root :is(.loyalty-header, .eden-ops-hero, .bounty-hero, .thunder-hero, .eden-map-header) { border: 0 !important; background: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 0 16px !important; border-radius: 0 !important; text-align: start !important; overflow: visible !important; }
   .eden-map-root :is(.loyalty-header, .eden-ops-hero, .bounty-hero, .eden-map-header)::before, .eden-map-root :is(.eden-ops-hero, .bounty-hero)::after { display: none !important; }
   .eden-map-root :is(.loyalty-title, .eden-ops-hero h2, .bounty-hero-title, .eden-page-title) { font: 800 24px/1.2 var(--ff-font-ui) !important; letter-spacing: -0.02em !important; text-transform: none !important; color: var(--eh-ink) !important; margin: 0 !important; background: none !important; -webkit-text-fill-color: currentColor !important; text-align: start !important; }
   .eden-map-root :is(.loyalty-desc, .eden-ops-hero p:not(.eden-ops-kicker), .bounty-hero-tagline, .eden-page-desc) { font-size: 15px !important; line-height: 1.5 !important; color: var(--eh-ink-2) !important; margin: 4px 0 0 !important; max-width: 60ch !important; text-align: start !important; }
@@ -127,7 +127,6 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
   .eden-map-root .thunder-hero .thunder-kicker { display: none !important; }
   .eden-map-root .thunder-hero h2, .eden-map-root .eden-path-head h2 { font: 800 24px/1.2 var(--ff-font-ui) !important; letter-spacing: -0.02em !important; color: var(--eh-ink) !important; margin: 0 !important; }
   .eden-map-root :is(.thunder-progress, .thunder-focus, .thunder-credit) { border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r) !important; background: var(--eh-card) !important; box-shadow: none !important; }
-  .eden-map-root .eden-pathing-root { padding: 0 !important; background: none !important; --path-panel: var(--eh-card) !important; --path-panel-2: var(--eh-well) !important; --path-line: var(--eh-line) !important; --path-text: var(--eh-ink) !important; --path-muted: var(--eh-ink-2) !important; }
 
   /* Royal Bounty: the hub's own colours, and grid children may shrink. */
   .eden-map-root .bounty-guide-root { --bounty-gold: var(--eh-ink) !important; --bounty-hairline: var(--eh-line) !important; --bounty-gold-soft: var(--eh-soft) !important; --bounty-parchment: var(--eh-card) !important; --bounty-red: var(--eh-accent) !important; --bounty-red-soft: var(--eh-soft) !important; --bounty-muted: var(--eh-ink-2) !important; }
@@ -378,13 +377,7 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
 
 /* Route Planner */
 @layer panelo {
-  .eden-map-root .eden-path-head { margin-bottom: 14px !important; }
   .eden-map-root .eden-path-head p { font-size: 15px !important; }
-  .eden-map-root :is(.eden-path-mapwrap, .eden-path-sheet) { border-radius: var(--eh-r) !important; }
-  .eden-map-root .eden-path-block h3 { font: 800 16px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink) !important; }
-  .eden-map-root :is(.eden-path-field, .eden-path-colors legend, .eden-path-modes legend) { font-size: 13px !important; font-weight: 600 !important; }
-  .eden-map-root .eden-path-field :is(input, select) { border-color: var(--eh-field) !important; border-radius: var(--eh-r-in) !important; }
-  .eden-map-root :is(.eden-path-btn, .eden-path-mode span) { border-radius: var(--eh-r-in) !important; font-size: 14px !important; font-weight: 600 !important; }
 }
 
 /* Season frame: the room between the tool row and the site's dock. */

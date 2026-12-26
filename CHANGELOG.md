@@ -2,6 +2,15 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 17.0.20 - 2026-12-26
+
+- The Route Planner is built around the list of points. Type a coordinate and press Enter, or paste a whole list at once, and the points join into one route: the first is the start and the last is the end. There is no Start, Waypoint or Destination mode to pick any more.
+- Add a point between any two others, change its numbers in place, drag it to another spot in the list, or switch it off to see the route without it. The total shows what each change adds or saves before you commit to it. Undo and redo cover every step.
+- "Shortest order" sorts the points in between, "Add gate on the way" picks the gate with the smallest detour, and one team's route can be merged into another's.
+- The map is a preview, because it is not complete or to scale: a click on it adds nothing unless "Edit on the map" is switched on.
+- Saved plans and shared links from before still open and give the same routes and tile counts. A route holds up to 30 points instead of 16. The PNG export is still there.
+- Routes on the Map Planner and the Route Planner are worked out about ten times faster.
+
 ## 17.0.19 - 2026-12-25
 
 - The Map Planner opens with the land filling the map and centered, on a phone and on a computer. Before, it opened small and off to one side. Show the structures and the view steps back, so that all of them fit.

@@ -128,38 +128,84 @@ function heuristic(ax, ay, bx, by) {
   return Math.hypot(ax - bx, ay - by);
 }
 
+// The open list of the route search: a binary heap ordered by f, then by the order the
+// entries were found. That tie-break keeps the paths the plain sorted list gave.
+const _heap = { f: [], node: [], g: [], seq: [] };
+let _heapSize = 0;
+
+function heapBefore(a, b) {
+  return _heap.f[a] < _heap.f[b] || (_heap.f[a] === _heap.f[b] && _heap.seq[a] < _heap.seq[b]);
+}
+
+function heapSwap(a, b) {
+  for (const list of Object.values(_heap)) {
+    const kept = list[a];
+    list[a] = list[b];
+    list[b] = kept;
+  }
+}
+
+function heapPush(f, node, g, seq) {
+  let i = _heapSize;
+  _heapSize += 1;
+  _heap.f[i] = f;
+  _heap.node[i] = node;
+  _heap.g[i] = g;
+  _heap.seq[i] = seq;
+  while (i > 0) {
+    const parent = (i - 1) >> 1;
+    if (!heapBefore(i, parent)) break;
+    heapSwap(i, parent);
+    i = parent;
+  }
+}
+
+function heapDrop() {
+  _heapSize -= 1;
+  heapSwap(0, _heapSize);
+  let i = 0;
+  for (;;) {
+    const left = 2 * i + 1;
+    let least = i;
+    if (left < _heapSize && heapBefore(left, least)) least = left;
+    if (left + 1 < _heapSize && heapBefore(left + 1, least)) least = left + 1;
+    if (least === i) return;
+    heapSwap(i, least);
+    i = least;
+  }
+}
+
+const ROUTE_STEPS = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+const _best = new Float64Array(_grid.cols * _grid.rows);
+const _from = new Int32Array(_grid.cols * _grid.rows);
+
 export function findRoute(ax, ay, bx, by) {
   const start = worldToCell(ax, ay);
   const end = worldToCell(bx, by);
   const { cols, rows, cost, blocked } = _grid;
+  const startNode = start.gy * cols + start.gx;
+  const endNode = end.gy * cols + end.gx;
 
-  if (blocked[start.gy * cols + start.gx] || blocked[end.gy * cols + end.gx]) {
+  if (blocked[startNode] || blocked[endNode]) {
     const direct = Math.round(Math.hypot(bx - ax, by - ay));
     return { path: [{ x: ax, y: ay }, { x: bx, y: by }], distance: direct, blocked: true };
   }
 
-  const open = [{ gx: start.gx, gy: start.gy, f: 0, g: 0 }];
-  const cameFrom = new Map();
-  const gScore = new Map();
-  const key = (gx, gy) => `${gx},${gy}`;
-  gScore.set(key(start.gx, start.gy), 0);
+  _best.fill(Infinity);
+  _from.fill(-1);
+  _best[startNode] = 0;
+  _heapSize = 0;
+  let seq = 0;
+  heapPush(0, startNode, 0, seq);
 
-  const neighbors = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
-
-  while (open.length) {
-    open.sort((a, b) => a.f - b.f);
-    const cur = open.shift();
-    if (cur.gx === end.gx && cur.gy === end.gy) {
+  while (_heapSize) {
+    const node = _heap.node[0];
+    const g = _heap.g[0];
+    heapDrop();
+    if (node === endNode) {
       const path = [];
-      let k = key(cur.gx, cur.gy);
-      let node = { gx: cur.gx, gy: cur.gy };
-      while (node) {
-        path.unshift(cellToWorld(node.gx, node.gy));
-        const prev = cameFrom.get(k);
-        if (!prev) break;
-        node = prev;
-        k = key(node.gx, node.gy);
-      }
+      for (let n = node; n >= 0; n = _from[n]) path.push(cellToWorld(n % cols, Math.floor(n / cols)));
+      path.reverse();
       path[0] = { x: ax, y: ay };
       path[path.length - 1] = { x: bx, y: by };
       let dist = 0;
@@ -171,19 +217,22 @@ export function findRoute(ax, ay, bx, by) {
       }
       return { path, distance: Math.round(dist), blocked: false };
     }
+    // A shorter way to this cell was found after this entry was queued.
+    if (g > _best[node]) continue;
 
-    for (const [dx, dy] of neighbors) {
-      const ngx = cur.gx + dx, ngy = cur.gy + dy;
+    const gx = node % cols;
+    const gy = (node - gx) / cols;
+    for (const [dx, dy] of ROUTE_STEPS) {
+      const ngx = gx + dx, ngy = gy + dy;
       if (ngx < 0 || ngy < 0 || ngx >= cols || ngy >= rows) continue;
-      const nidx = ngy * cols + ngx;
-      if (blocked[nidx]) continue;
-      const step = (dx && dy) ? 1.414 : 1;
-      const tg = cur.g + step * cost[nidx];
-      const nk = key(ngx, ngy);
-      if (tg < (gScore.get(nk) ?? Infinity)) {
-        cameFrom.set(nk, { gx: cur.gx, gy: cur.gy });
-        gScore.set(nk, tg);
-        open.push({ gx: ngx, gy: ngy, g: tg, f: tg + heuristic(ngx, ngy, end.gx, end.gy) });
+      const next = ngy * cols + ngx;
+      if (blocked[next]) continue;
+      const tg = g + ((dx && dy) ? 1.414 : 1) * cost[next];
+      if (tg < _best[next]) {
+        _best[next] = tg;
+        _from[next] = node;
+        seq += 1;
+        heapPush(tg + heuristic(ngx, ngy, end.gx, end.gy), next, tg, seq);
       }
     }
   }
