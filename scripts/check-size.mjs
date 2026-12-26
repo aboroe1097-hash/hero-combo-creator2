@@ -269,7 +269,9 @@ const LIMITS = {
   // Eden Loyalty) measure 12546.1 KiB. Retain ~5 KiB.
   // 17.0.15: the winter snow and snowman, a lazy chunk fetched only from December 23
   // to January 6, measure 12553.7 KiB. Retain ~4 KiB.
-  totalJsBytes: 12580 * 1024,
+  // 17.0.20: the rebuilt Route Planner (typed and pasted points, undo, merge) and its
+  // new copy in 12 languages, all lazy, measure 12618.8 KiB in CI. Retain ~4 KiB.
+  totalJsBytes: 12623 * 1024,
   // Specialization Towers, Skin Atlas, and the player/Admin All-Star surfaces
   // ship as lazy CSS chunks without changing the primary route's initial CSS
   // graph. The touch-safe Specialization inspector, mobile command view, and
@@ -462,7 +464,8 @@ const LIMITS = {
   // 17.0.17: the second part of the Eden Hub. Retain ~4 KiB.
   // 17.0.18: the Research & Towers Hub revamp measures 34783.9 KiB in CI
   // before the review fixes. Retain ~4 KiB.
-  totalDeployBytes: 34792 * 1024,
+  // 17.0.20: the rebuilt Route Planner measures 34832.9 KiB in CI. Retain ~4 KiB.
+  totalDeployBytes: 34837 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.

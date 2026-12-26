@@ -179,7 +179,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 12551 since 17.0.14: the two production comparisons on Eden Loyalty measure 12546.1 KiB.
   // 12558 since 17.0.15: the lazy winter scene measures 12553.7 KiB.
   // 12580 since 17.0.16: the Eden Hub's Home and its copy in 13 languages measure 12574.8 KiB.
-  assert.match(sizeCheck, /totalJsBytes: 12580 \* 1024/);
+  // 12623 since 17.0.20: the rebuilt Route Planner and its copy measure 12618.8 KiB.
+  assert.match(sizeCheck, /totalJsBytes: 12623 \* 1024/);
   // 427 since 16.5.0 Phase 0: removing the unconsumed .u-* utilities from
   // atmosphere.css and four dead compatibility tokens from _tokens.css measured
   // 431,155 -> 428,135 bytes, so the ceiling drops by the verified reclaim.
@@ -214,7 +215,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 34725 since 17.0.16: the Eden Hub revamp and its Home picture measure 34719.7 KiB.
   // 34740 since 17.0.17: the second part of the Eden Hub.
   // 34792 since 17.0.19: the Research & Towers Hub revamp.
-  assert.match(sizeCheck, /totalDeployBytes: 34792 \* 1024/);
+  // 34837 since 17.0.20: the rebuilt Route Planner measures 34832.9 KiB.
+  assert.match(sizeCheck, /totalDeployBytes: 34837 \* 1024/);
   // 736 since the 2027 signup revival: sharing js/all-star-boh-model.js between
   // the member route, the admin dashboard and the AI public-data adapter emits
   // two chunks no single route owned before (measured 733 files, three spare).
