@@ -14,13 +14,16 @@ import {
   encodePlanShare,
   estimatePathers,
   formatSteps,
+  joinStops,
   moveStop,
   nextRouteColor,
   normalizeLibrary,
   rasterizeStep,
+  readPoints,
   removeStop,
   setEnd,
   setStart,
+  shortestOrder,
   stopRole,
   suggestGate,
 } from '../../js/eden-pathing-model.js';
@@ -389,5 +392,79 @@ test('Eden Pathing is a lazy, enabled Eden Hub sub-tool', () => {
   assert.match(app, /drawCanvasFooter/);
   // The route engine is the Eden Map's, not a copy.
   assert.match(app, /findRoute/);
+  assert.match(app, /from '\.\/eden-pathing-planner\.js'/);
   assert.doesNotMatch(app, /const MOUNTAINS\s*=/);
+});
+
+test('coordinates are read out of typed text, pasted lists and game chat', () => {
+  const read = (text) => readPoints(text).points.map((p) => `${p.x}:${p.y}`);
+  const three = ['229:334', '252:487', '194:504'];
+  assert.deepEqual(read('229:334'), ['229:334']);
+  assert.deepEqual(read('229.334'), ['229:334']);
+  assert.deepEqual(read('229:334, 252:487 194:504'), three);
+  assert.deepEqual(read('229:334 -> 252:487 → 194:504'), three);
+  assert.deepEqual(read('1. 229:334\n2. 252 487\n3) 194,504'), three);
+  assert.deepEqual(read('(#1097 X:229 Y:334)\nx252 y487\nS1097 194:504'), three);
+  assert.deepEqual(read('٢٢٩:٣٣٤\n252：487\n194，504'), three);
+  // What cannot be used is handed back instead of being dropped silently.
+  assert.deepEqual(readPoints('2000:5\nmeet here\n5:6').bad, ['2000:5', 'meet here']);
+  // Digits with nothing between them are a guess, and say so.
+  assert.deepEqual(readPoints('120450'), {
+    points: [{ x: 120, y: 450 }],
+    bad: [],
+    guess: true,
+  });
+  assert.deepEqual(readPoints('120').points, []);
+});
+
+test('two routes join at the nearer ends and keep the direction of the first', () => {
+  const xs = (stops) => stops.map((stop) => stop.x);
+  const first = [createStop(0, 0), createStop(10, 0)];
+  const after = joinStops(first, [createStop(30, 0), createStop(11, 0)]);
+  assert.deepEqual(xs(after.stops), [0, 10, 11, 30]);
+  assert.deepEqual([after.first, after.turned], [false, true]);
+  // A shared end is one point, not two.
+  const before = joinStops([createStop(10, 0), createStop(20, 0)], first);
+  assert.deepEqual(xs(before.stops), [0, 10, 20]);
+  assert.deepEqual([before.first, before.turned], [true, false]);
+  assert.deepEqual(xs(joinStops([], first).stops), [0, 10]);
+});
+
+test('the shortest order keeps the start and the end', () => {
+  const stops = [0, 30, 10, 40, 20, 50].map((x) => createStop(x, 0));
+  const length = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  assert.deepEqual(
+    shortestOrder(stops, length).map((stop) => stop.x),
+    [0, 10, 20, 30, 40, 50]
+  );
+});
+
+test('a point that is left out is stored, but not shared or counted', () => {
+  const library = normalizeLibrary({
+    activeId: 'p1',
+    plans: { p1: { routes: [{ stops: [{ x: 1, y: 2 }, { x: 3, y: 4, off: true }] }] } },
+  });
+  const plan = library.plans.p1;
+  assert.equal(plan.routes[0].stops[1].off, true);
+  assert.equal(decodePlanShare(encodePlanShare(plan)).routes[0].stops.length, 1);
+});
+
+test('the route of the overhaul request still measures 212 tiles', () => {
+  const router = createTerrainRouter({
+    findRoute,
+    isImpassable: (x, y) => getTerrainAt(x, y) === 'mountain',
+  });
+  const stops = [createStop(229, 334), createStop(252, 487), createStop(194, 504)];
+  const built = buildRouteLegs(stops, router);
+  assert.equal(built.tiles, 212);
+  assert.equal(built.pathers, 6);
+});
+
+test('the planner only uses copy that every locale pack carries', () => {
+  const planner = read('../../js/eden-pathing-planner.js');
+  const keys = new Set([...planner.matchAll(/'(pathing[A-Z]\w*)'/g)].map((match) => match[1]));
+  assert.ok(keys.size > 50, `found ${keys.size} keys`);
+  for (const key of keys) assert.notEqual(EN_T(key), key, key);
+  // The map is a preview: only the switch lets a tap change the route.
+  assert.match(planner, /let mapEdit = false;/);
 });

@@ -1,10 +1,22 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.19";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.0.20";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "17.0.20",
+    "date": "2026-12-26",
+    "highlights": [
+      "The Route Planner is built around the list of points. Type a coordinate and press Enter, or paste a whole list at once, and the points join into one route: the first is the start and the last is the end. There is no Start, Waypoint or Destination mode to pick any more.",
+      "Add a point between any two others, change its numbers in place, drag it to another spot in the list, or switch it off to see the route without it. The total shows what each change adds or saves before you commit to it. Undo and redo cover every step.",
+      "\"Shortest order\" sorts the points in between, \"Add gate on the way\" picks the gate with the smallest detour, and one team's route can be merged into another's.",
+      "The map is a preview, because it is not complete or to scale: a click on it adds nothing unless \"Edit on the map\" is switched on.",
+      "Saved plans and shared links from before still open and give the same routes and tile counts. A route holds up to 30 points instead of 16. The PNG export is still there.",
+      "Routes on the Map Planner and the Route Planner are worked out about ten times faster."
+    ]
+  },
   {
     "version": "17.0.19",
     "date": "2026-12-25",
@@ -94,14 +106,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
       "New Eden signup page (eden-signup.html) for players outside the Competition #13 signup: merging alliances, other states and VTS members who skipped the competition give their game name, state, alliance and the game-time hours they are active in Eden. Total power and a note are o…",
       "VTS Admin → 2027 Signups: a new Eden signups card lists every entry with its hours, marks anyone who is already in the Competition #13 signup (and shows their competition hours when they differ), greys out a second copy sent from another phone, and exports one Eden availability …",
       "Firestore rules: a new eden_signups collection. Anyone signed in can create and correct only their own entry; only admins can list or delete entries. The rules need a deploy before the page can save."
-    ]
-  },
-  {
-    "version": "17.0.10",
-    "date": "2026-12-20",
-    "highlights": [
-      "Counters: King Arthur + Theodora + Cleopatra VII, with Cleopatra on Archers, now shows as a counter to every Beowulf lineup, including Warden + Ramses II + Beowulf and Beowulf + Ramses II + Theodora. Lineups that already listed it keep their own reason and now say Cleopatra lead…",
-      "Troop picks for general heroes: a lineup can now say which troop a hero who leads any troop type (such as Cleopatra VII or Isabella I) actually leads. Counter cards and Combo Generator results show the pick as a small coloured tag under that hero. Picks are kept in js/combo-troo…"
     ]
   }
 ].map((release) =>

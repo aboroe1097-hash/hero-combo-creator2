@@ -9,14 +9,14 @@
 
 export const PATHING_WORLD_MAX = 1600;
 export const PATHING_MAX_ROUTES = 8;
-export const PATHING_MAX_STOPS = 16;
+export const PATHING_MAX_STOPS = 30;
 export const PATHING_MAX_PLANS = 24;
 export const PATHING_COLOR_COUNT = 6;
 export const PATHING_NAME_MAX = 48;
 export const PATHING_SHARE_VERSION = 1;
 // The share code is part of a URL; anything longer than a full plan could be
 // is rejected before it is decoded.
-export const PATHING_SHARE_MAX_LENGTH = 6000;
+export const PATHING_SHARE_MAX_LENGTH = 8000;
 // Pathers are assigned this many tiles each: the officers confirmed 40 as the
 // alliance's rule, so the sheets state it as one. A pather covers a started
 // block, so the count is the tiles divided by this and rounded up.
@@ -213,7 +213,8 @@ export function createTerrainRouter({ findRoute, isImpassable = () => false, cac
     const from = passableNear(a);
     const to = passableNear(b);
     const result = findRoute(from.x, from.y, to.x, to.y) || {};
-    const path = Array.isArray(result.path) && result.path.length ? [...result.path] : [from, to];
+    // Two points inside one 10-tile cell come back as a single step: join them.
+    const path = Array.isArray(result.path) && result.path.length > 1 ? [...result.path] : [from, to];
     if (from !== a) path.unshift({ x: a.x, y: a.y });
     if (to !== b) path.push({ x: b.x, y: b.y });
     return { path, blocked: Boolean(result.blocked) };
@@ -401,6 +402,7 @@ export function encodePlanShare(plan) {
       cleanName(route.name),
       normalizeColor(route.color),
       (route.stops || [])
+        .filter((stop) => !stop.off)
         .slice(0, PATHING_MAX_STOPS)
         .map((stop) => [
           clampTile(stop.x),
@@ -468,7 +470,10 @@ export function decodePlanShare(code, { resolveStructure = () => null } = {}) {
 function normalizeStoredStop(stop) {
   if (!stop || typeof stop !== 'object') return null;
   if (!Number.isFinite(Number(stop.x)) || !Number.isFinite(Number(stop.y))) return null;
-  return createStop(stop.x, stop.y, stop.kind, stop.type);
+  const clean = createStop(stop.x, stop.y, stop.kind, stop.type);
+  // A skipped point stays in the list but not in the route.
+  if (stop.off) clean.off = true;
+  return clean;
 }
 
 export function normalizePlan(raw) {
@@ -507,4 +512,99 @@ export function newPlanId(library) {
   let n = Object.keys(library.plans).length + 1;
   while (library.plans[`p${n}`]) n += 1;
   return `p${n}`;
+}
+
+// ---------------------------------------------------------------------------
+// Building a route from typed or pasted coordinates.
+
+/**
+ * Reads every coordinate out of free text: "229:334", "229 334", "X:229 Y:334",
+ * a numbered list, or one point per line. `bad` holds what could not be used.
+ */
+export function readPoints(text) {
+  const points = [];
+  const bad = [];
+  const plain = String(text ?? '')
+    // Arabic digits and the wide signs of Chinese and Japanese keyboards.
+    .replace(/[\u0660-\u0669\u06f0-\u06f9]/g, (digit) => String(digit.charCodeAt(0) % 16))
+    .replace(/：/g, ':')
+    .replace(/[，、،；]/g, ',');
+  const lines = plain
+    .replace(/(?:#|\bstate\s*|\bs)\d{2,5}\b/gi, ' ')
+    .replace(/x\s*[:=]?\s*(\d+)\s*[,;]?\s*y\s*[:=]?\s*(\d+)/gi, ' $1:$2 ')
+    .split(/\n|\||→|->|>/);
+  for (const line of lines) {
+    if (!line.trim()) continue;
+    const strict = [...line.matchAll(/(\d+)\s*:\s*(\d+)/g)];
+    const pairs = strict.length
+      ? strict
+      : [...line.replace(/^\s*\d{1,2}[.)]\s+(?=\d+\D+\d)/, '').matchAll(/(\d+)\s*[.,;/\s]\s*(\d+)/g)];
+    if (!pairs.length) bad.push(line.trim());
+    for (const [, x, y] of pairs) {
+      if (Number(x) <= PATHING_WORLD_MAX && Number(y) <= PATHING_WORLD_MAX) points.push({ x: Number(x), y: Number(y) });
+      else bad.push(`${x}:${y}`);
+    }
+  }
+  // Digits with nothing between them: 120450 is read as 120:450, and the caller says so.
+  const run = plain.trim();
+  if (!points.length && /^\d{5,8}$/.test(run)) {
+    for (const cut of run.length === 8 ? [4] : [3, 4]) {
+      const [x, y] = [run.slice(0, cut), run.slice(cut)];
+      if (Number(x) <= PATHING_WORLD_MAX && Number(y) <= PATHING_WORLD_MAX && !/^0\d/.test(y)) return { points: [{ x: Number(x), y: Number(y) }], bad: [], guess: true };
+    }
+  }
+  return { points, bad };
+}
+
+/**
+ * Joins `other` onto `base`, keeping the direction of `base`: `other` goes
+ * before or after it, turned round when that leaves the smaller gap.
+ */
+export function joinStops(base = [], other = []) {
+  if (!base.length || !other.length) return { stops: [...base, ...other], first: false, turned: false };
+  const gap = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const turned = [...other].reverse();
+  const ways = [[base, other], [base, turned, 1], [other, base], [turned, base, 1]];
+  ways.sort((a, b) => gap(a[0].at(-1), a[1][0]) - gap(b[0].at(-1), b[1][0]));
+  const [a, b, flip] = ways[0];
+  return { stops: [...a, ...(gap(a.at(-1), b[0]) === 0 ? b.slice(1) : b)], first: b === base, turned: Boolean(flip) };
+}
+
+/**
+ * The order of the points in between that makes the route shortest; the start
+ * and the end stay. `length(a, b)` is the length of one leg.
+ */
+export function shortestOrder(stops = [], length) {
+  const n = stops.length - 2;
+  if (n < 2) return [...stops];
+  const d = stops.map((a) => stops.map((b) => (a === b ? 0 : length(a, b))));
+  const total = (order) => order.reduce((sum, v, i) => (i ? sum + d[order[i - 1]][v] : 0), 0);
+  let best = stops.map((_, i) => i);
+  // Nearest next point, then swaps until nothing gets shorter.
+  const near = [0];
+  const left = new Set(best.slice(1, -1));
+  while (left.size) {
+    const next = [...left].sort((a, b) => d[near.at(-1)][a] - d[near.at(-1)][b])[0];
+    near.push(next);
+    left.delete(next);
+  }
+  near.push(n + 1);
+  const improve = (order) => {
+    let now = order;
+    for (let again = true; again; ) {
+      again = false;
+      for (let i = 1; i <= n; i += 1) {
+        for (let j = 1; j <= n; j += 1) {
+          if (i === j) continue;
+          const moved = [...now];
+          moved.splice(j, 0, ...moved.splice(i, 1));
+          const flipped = i < j ? [...now.slice(0, i), ...now.slice(i, j + 1).reverse(), ...now.slice(j + 1)] : now;
+          for (const way of [moved, flipped]) if (total(way) < total(now) - 1e-6) { now = way; again = true; }
+        }
+      }
+    }
+    return now;
+  };
+  for (const way of [improve(best), improve(near)]) if (total(way) < total(best) - 1e-6) best = way;
+  return best.map((i) => stops[i]);
 }

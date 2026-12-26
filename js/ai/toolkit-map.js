@@ -170,7 +170,7 @@ const entries = [
     kind: 'tab',
     hash: 'edenHub?subtab=pathing',
     summary:
-      'Draw pathing routes on the Eden map (start, waypoints, destination, gates) and get the tile count and pathers needed. The confirmed rule is 40 tiles per pather, one pather per started block of 40 tiles. Plans save on the device and share as a link.',
+      'Build pathing routes from typed or pasted coordinates (start, points in between, end, gates), merge teams, and get the tile count and pathers needed. The confirmed rule is 40 tiles per pather, one pather per started block of 40 tiles. Plans save on the device and share as a link.',
     answers: ['How many pathers does this route need?', 'Where do I plan an Eden path?'],
     keywords: [
       'pathing',
