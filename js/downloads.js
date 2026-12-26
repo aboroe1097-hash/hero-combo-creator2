@@ -161,7 +161,9 @@ function card(entry, group, copy) {
   share.title = copy.share;
   share.append(icon(ICON_SHARE, 'downloads-btn__icon'));
   share.addEventListener('click', () => sendDocument(entry, share, copy));
-  actions.append(download, open, share);
+  const more = make('span', 'download-card__more');
+  more.append(open, share);
+  actions.append(download, more);
   article.append(page, text, actions);
   return article;
 }

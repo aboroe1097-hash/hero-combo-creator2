@@ -275,7 +275,13 @@
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
+/* A long word for Download takes the row, and Open and Share move below it together. */
 .download-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.download-card__more {
   display: flex;
   gap: 6px;
 }
@@ -369,7 +375,7 @@
   stroke-linejoin: round;
 }
 .downloads-tool__text {
-  flex: 1;
+  flex: 1 1 55%;
   min-width: 0;
 }
 .downloads-tool strong {
@@ -388,6 +394,8 @@
 .downloads-tool__ways {
   display: flex;
   flex-wrap: wrap;
+  flex: 0 1 auto;
+  min-width: 0;
   justify-content: end;
   gap: 4px 10px;
 }
@@ -501,5 +509,15 @@
   }
   .download-card {
     break-inside: avoid;
+  }
+}
+/* The narrowest phones: a smaller picture keeps the three buttons on one row. */
+@media (max-width: 379px) {
+  .download-card {
+    grid-template-columns: 76px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+  .download-card .downloads-btn--soft {
+    padding-inline: 8px;
   }
 }

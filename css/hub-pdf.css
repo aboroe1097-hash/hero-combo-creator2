@@ -133,7 +133,10 @@
 }
 .hub-pdf-setting .hub-pdf-segments {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(min-content, 1fr));
+}
+.hub-pdf-setting .hub-pdf-seg span {
+  padding-inline: 4px;
 }
 
 /* Scope cards: a part's title is its switch */
@@ -536,8 +539,10 @@
 .hub-pdf-doc .hub-pdf-doc-facts {
   font-size: 13px;
 }
-.hub-pdf-doc-go {
+.hub-pdf-doc-go,
+.hub-pdf-doc-go > span {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 .hub-pdf-doc-go .hub-pdf-btn {
@@ -548,7 +553,7 @@
   width: 44px;
 }
 .hub-pdf-doc-go .hub-pdf-btn--soft {
-  flex: 1;
+  flex: 1 1 auto;
 }
 .hub-pdf-quick-all {
   justify-self: start;
@@ -685,5 +690,20 @@
   .hub-pdf-switch i,
   .hub-pdf-switch i::before {
     transition: none;
+  }
+}
+/* The narrowest phones: a smaller picture keeps the three buttons on one row. */
+@media (max-width: 379px) {
+  .hub-pdf-doc {
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+  .hub-pdf-doc-go,
+  .hub-pdf-doc-go > span,
+  .hub-pdf-doc-go .hub-pdf-btn--soft {
+    gap: 4px;
+  }
+  .hub-pdf-doc-go .hub-pdf-btn--soft {
+    padding-inline: 6px;
   }
 }

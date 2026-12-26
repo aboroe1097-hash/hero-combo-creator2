@@ -271,7 +271,9 @@ const LIMITS = {
   // to January 6, measure 12553.7 KiB. Retain ~4 KiB.
   // 17.0.20: the rebuilt Route Planner (typed and pasted points, undo, merge) and its
   // new copy in 12 languages, all lazy, measure 12618.8 KiB in CI. Retain ~4 KiB.
-  totalJsBytes: 12623 * 1024,
+  // 17.1.0: the PDFs and sharing page, the hub PDF builder with its page picture, and
+  // their copy in 12 languages, all lazy, measure 12637.6 KiB in CI. Retain ~4 KiB.
+  totalJsBytes: 12642 * 1024,
   // Specialization Towers, Skin Atlas, and the player/Admin All-Star surfaces
   // ship as lazy CSS chunks without changing the primary route's initial CSS
   // graph. The touch-safe Specialization inspector, mobile command view, and
@@ -329,7 +331,8 @@ const LIMITS = {
   // retired button rows. Retain ~4 KiB.
   // 17.0.18: one shape for every page of the Research & Towers Hub measures
   // 1877.7 KiB in CI before the review fixes. Retain ~4 KiB.
-  totalCssBytes: 1885 * 1024,
+  // 17.1.0: the PDF builder and downloads styles measure 1887.9 KiB. Retain ~4 KiB.
+  totalCssBytes: 1892 * 1024,
   // The 16.0.0 token-authority commit retires 39 per-rule light overrides and
   // consolidates the dashboard/Eden token blocks; total CSS measures 1429.6
   // KiB locally. Admin and Eden routes each shed roughly 0.3-0.5 kB while the
@@ -465,7 +468,8 @@ const LIMITS = {
   // 17.0.18: the Research & Towers Hub revamp measures 34783.9 KiB in CI
   // before the review fixes. Retain ~4 KiB.
   // 17.0.20: the rebuilt Route Planner measures 34832.9 KiB in CI. Retain ~4 KiB.
-  totalDeployBytes: 34837 * 1024,
+  // 17.1.0: the PDFs and sharing release measures 34847.5 KiB in CI. Retain ~4 KiB.
+  totalDeployBytes: 34852 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.
@@ -579,7 +583,9 @@ const LIMITS = {
   // 17.0.15 adds the winter scene's lazy script and stylesheet: 934.
   // 17.0.16 adds the Eden Hub's stylesheet and its Home picture: 936.
   // 17.0.18 adds the Research & Towers Hub's stylesheet: 937.
-  deployFileCount: 937,
+  // 17.1.0 adds a picture of page one for each of the 14 PDFs, and a chunk shared by
+  // the downloads page and the hub PDFs tab: 952.
+  deployFileCount: 952,
   routeCssBytes: {
     'index.html': { desktop: 530 * 1024, mobile: 625 * 1024 },
     // The audited v14.2.15 profile route links 24,013 bytes of responsive

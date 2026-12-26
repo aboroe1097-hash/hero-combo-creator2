@@ -180,7 +180,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 12558 since 17.0.15: the lazy winter scene measures 12553.7 KiB.
   // 12580 since 17.0.16: the Eden Hub's Home and its copy in 13 languages measure 12574.8 KiB.
   // 12623 since 17.0.20: the rebuilt Route Planner and its copy measure 12618.8 KiB.
-  assert.match(sizeCheck, /totalJsBytes: 12623 \* 1024/);
+  // 12642 since 17.1.0: PDFs and sharing and its copy measure 12637.6 KiB.
+  assert.match(sizeCheck, /totalJsBytes: 12642 \* 1024/);
   // 427 since 16.5.0 Phase 0: removing the unconsumed .u-* utilities from
   // atmosphere.css and four dead compatibility tokens from _tokens.css measured
   // 431,155 -> 428,135 bytes, so the ceiling drops by the verified reclaim.
@@ -197,7 +198,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 1822 since 17.0.16: the Eden Hub's one stylesheet measures 1817.2 KiB.
   // 1834 since 17.0.17: the second part of the Eden Hub, less the map's retired button rows.
   // 1885 since 17.0.19: the Research & Towers Hub's one stylesheet.
-  assert.match(sizeCheck, /totalCssBytes: 1885 \* 1024/);
+  // 1892 since 17.1.0: the PDF builder and downloads styles measure 1887.9 KiB.
+  assert.match(sizeCheck, /totalCssBytes: 1892 \* 1024/);
   // 33480 since 16.6.20: PDFs embed pinned fonts and measure the same everywhere.
   // 33990 since 16.7.10: the Panelo look and Appearance panel measure 33,982.0 KiB.
   // 34152 since 16.7.11: the Eden Season Strategy release measures 34,147.9 KiB.
@@ -216,7 +218,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 34740 since 17.0.17: the second part of the Eden Hub.
   // 34792 since 17.0.19: the Research & Towers Hub revamp.
   // 34837 since 17.0.20: the rebuilt Route Planner measures 34832.9 KiB.
-  assert.match(sizeCheck, /totalDeployBytes: 34837 \* 1024/);
+  // 34852 since 17.1.0: the PDFs and sharing release measures 34847.5 KiB.
+  assert.match(sizeCheck, /totalDeployBytes: 34852 \* 1024/);
   // 736 since the 2027 signup revival: sharing js/all-star-boh-model.js between
   // the member route, the admin dashboard and the AI public-data adapter emits
   // two chunks no single route owned before (measured 733 files, three spare).
@@ -239,7 +242,7 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 934 since 17.0.15: the winter scene's lazy script and stylesheet.
   // 936 since 17.0.16: the Eden Hub's stylesheet and Home picture.
   // 937 since 17.0.19: the Research & Towers Hub's stylesheet.
-  assert.match(sizeCheck, /deployFileCount: 937/);
+  assert.match(sizeCheck, /deployFileCount: 952/);
   // 16.7.12: the six standalone pages load the Panelo layer and its page rules.
   assert.match(sizeCheck, /'profile\.html': \{ desktop: 68 \* 1024, mobile: 68 \* 1024 \}/);
   assert.match(sizeCheck, /'arcade\.html': \{ desktop: 491 \* 1024, mobile: 587 \* 1024 \}/);
