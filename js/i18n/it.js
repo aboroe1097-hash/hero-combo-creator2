@@ -915,7 +915,7 @@ const it = {
   seoFeatureLoyalty: 'Calcolatore lealtà Eden — percorsi di potenziamento e % veleno',
   seoFeatureResearch:
     'Calcolatore ricerche tecnologiche — distintivi, medaglie e alberi con layout di gioco',
-  betaNote: 'v{version} - Strumento della community VTS s1097',
+  betaNote: 'v{version} - Strumento della community',
   tabManual: 'Creazione manuale',
   tabGenerator: 'Generatore di combo',
   tabCodex: 'Tabelle eroi',

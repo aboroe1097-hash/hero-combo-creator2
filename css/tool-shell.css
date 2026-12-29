@@ -11,7 +11,7 @@
   gap: 0.75rem;
   width: min(100% - 2rem, 1180px);
   margin: max(12px, env(safe-area-inset-top)) auto 0;
-  padding: 0.55rem 0.65rem 0.55rem 0.75rem;
+  padding: 0.5rem 0.625rem 0.5rem 0.75rem;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--accent-cyan, #67e8f9) 26%, transparent);
   border-radius: var(--radius-xl, 18px);
@@ -44,7 +44,7 @@
   min-width: 44px;
   min-height: 44px;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.625rem;
   color: var(--text-primary, #f8fafc);
   text-decoration: none;
 }
@@ -68,7 +68,7 @@
 .tool-shell-words strong {
   overflow: hidden;
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.01em;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -76,8 +76,8 @@
 
 .tool-shell-words small {
   color: var(--text-muted, #94a3b8);
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -107,15 +107,15 @@
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
   min-height: 44px;
-  padding-inline: 0.95rem;
+  padding-inline: 1rem;
   border: 1px solid color-mix(in srgb, var(--accent-cyan, #67e8f9) 40%, transparent);
-  border-radius: 12px;
+  border-radius: 8px;
   background: color-mix(in srgb, var(--accent-cyan, #67e8f9) 10%, transparent);
   color: var(--text-primary, #f8fafc);
-  font-size: 0.82rem;
-  font-weight: 800;
+  font-size: 0.875rem;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-decoration: none;
   text-transform: uppercase;
@@ -182,7 +182,7 @@
 @media (max-width: 480px) {
   .tool-shell-bar {
     width: calc(100% - 1.5rem);
-    padding: 0.45rem 0.5rem 0.45rem 0.55rem;
+    padding: 0.5rem;
   }
 
   .tool-shell-words {
@@ -190,8 +190,8 @@
   }
 
   .tool-shell-back {
-    padding-inline: 0.7rem;
-    font-size: 0.74rem;
+    padding-inline: 0.75rem;
+    font-size: 0.75rem;
     letter-spacing: 0.03em;
   }
 }

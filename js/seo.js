@@ -5,6 +5,8 @@ import { resolveRuntimeLocale } from './locale-format.js';
 export const SITE_URL = 'https://roc-vts.com';
 export const SITE_NAME = 'RoC VTS Toolkit';
 export const SITE_LOGO = `${SITE_URL}/images/logo.png`;
+/** 1200x630 picture that chat apps and social sites show beside a shared link. */
+export const SITE_SHARE_IMAGE = `${SITE_URL}/images/share-card.jpg`;
 
 function seoStrings(lang) {
   const t = translations[lang] || translations.en;
@@ -72,7 +74,7 @@ export function applySeo(lang = resolveRuntimeLocale()) {
   setMeta('property', 'og:title', title);
   setMeta('property', 'og:description', description);
   setMeta('property', 'og:url', pageUrl);
-  setMeta('property', 'og:image', SITE_LOGO);
+  setMeta('property', 'og:image', SITE_SHARE_IMAGE);
   setMeta('property', 'og:image:alt', title);
   setMeta('property', 'og:type', 'website');
   setMeta('property', 'og:site_name', SITE_NAME);
@@ -80,7 +82,7 @@ export function applySeo(lang = resolveRuntimeLocale()) {
   setMeta('name', 'twitter:card', 'summary_large_image');
   setMeta('name', 'twitter:title', title);
   setMeta('name', 'twitter:description', description);
-  setMeta('name', 'twitter:image', SITE_LOGO);
+  setMeta('name', 'twitter:image', SITE_SHARE_IMAGE);
 
   setLink('canonical', pageUrl);
 

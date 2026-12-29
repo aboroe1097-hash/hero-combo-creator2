@@ -540,7 +540,7 @@ const de = {
   introFeaturedTools: 'Ausgewählte Werkzeuge',
   introFootnote:
     'Von der Community entwickelt · Für Mobilgeräte optimiert · Keine Installation erforderlich',
-  betaNote: 'v{version} - VTS s1097 Community-Tool',
+  betaNote: 'v{version} - Community-Tool',
   tabManual: 'Manueller Bau',
   tabGenerator: 'Kombi-Generator',
   tabCodex: 'Heldentabellen',

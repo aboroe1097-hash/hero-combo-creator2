@@ -34,7 +34,7 @@
 
   :root[data-ui-style='panelo'] body.admin-standalone-page .admin-brand-row {
     grid-template-columns: 56px minmax(0, 1fr) !important;
-    column-gap: 0.9rem !important;
+    column-gap: 0.875rem !important;
     align-items: center !important;
   }
 
@@ -65,7 +65,7 @@
 
   :root[data-ui-style='panelo'] .admin-shell-copy {
     max-width: 60ch !important;
-    font-size: 0.85rem !important;
+    font-size: 0.875rem !important;
   }
 
   /* ---------- Dashboard header: status on one line ---------- */
@@ -74,7 +74,7 @@
     flex-direction: row !important;
     flex-wrap: wrap !important;
     align-items: center !important;
-    gap: 0.4rem 0.6rem !important;
+    gap: 0.375rem 0.625rem !important;
   }
 
   :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-header > div:first-child > .dash-h1,
@@ -101,7 +101,7 @@
   }
 
   :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-cloud-banner {
-    padding: 0.35rem 0.4rem 0.35rem 0.75rem !important;
+    padding: 0.375rem 0.375rem 0.375rem 0.75rem !important;
     border-inline-start: 3px solid var(--ff-warning) !important;
   }
 
@@ -117,7 +117,7 @@
   }
 
   :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-command-season {
-    padding-block: 0.6rem !important;
+    padding-block: 0.625rem !important;
     border-color: var(--pn-border) !important;
   }
 
@@ -142,7 +142,7 @@
     align-items: center !important;
     gap: 0.5rem !important;
     min-height: 44px !important;
-    padding: 0.5rem 0.85rem !important;
+    padding: 0.5rem 0.875rem !important;
     border: 1px solid var(--pn-border) !important;
     border-radius: var(--pn-r-md) !important;
     background: var(--pn-bg-2) !important;
@@ -156,13 +156,13 @@
   }
 
   :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-command-shortcuts strong {
-    font-size: 0.85rem !important;
+    font-size: 0.875rem !important;
     font-weight: 600 !important;
   }
 
   :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-command-step {
     color: var(--pn-fg-muted) !important;
-    font-size: 0.7rem !important;
+    font-size: 0.75rem !important;
   }
 
   /* ---------- Most used tools, in place of the activity log ----------
@@ -177,15 +177,15 @@
   :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-quick-tools button {
     display: flex !important;
     align-items: center !important;
-    gap: 0.6rem !important;
+    gap: 0.625rem !important;
     min-width: 0 !important;
     min-height: 52px !important;
-    padding: 0.6rem 0.85rem !important;
+    padding: 0.625rem 0.875rem !important;
     border: 1px solid var(--pn-border) !important;
     border-radius: var(--pn-r-lg) !important;
     background: var(--pn-card) !important;
     color: var(--pn-fg) !important;
-    font: 600 0.88rem/1.25 var(--ff-font-ui) !important;
+    font: 600 0.875rem/1.25 var(--ff-font-ui) !important;
     text-align: start !important;
     cursor: pointer !important;
   }
@@ -234,7 +234,6 @@
   }
 
   :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-subtab-group-title {
-    font-family: var(--ff-font-ui) !important;
     font-weight: 600 !important;
     letter-spacing: 0.06em !important;
     color: var(--pn-fg-muted) !important;
@@ -255,9 +254,9 @@
   :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-subtab-btn .tab-badge {
     position: static !important;
     transform: none !important;
-    margin-inline-start: 0.4rem !important;
-    padding: 0 0.35rem !important;
-    font-size: 0.58rem !important;
+    margin-inline-start: 0.375rem !important;
+    padding: 0 0.375rem !important;
+    font-size: 0.75rem !important;
   }
 
   /* ---------- Wide screens: sticky sidebar ---------- */
@@ -335,7 +334,7 @@
       align-items: stretch !important;
       gap: 0.75rem !important;
       margin: 0 !important;
-      padding: 0.6rem !important;
+      padding: 0.625rem !important;
     }
 
     :root[data-ui-style='panelo'] #ocrDashboardRoot .pn-admin-rail .dash-subtab-group {
@@ -343,16 +342,16 @@
       flex: none !important;
       flex-direction: column !important;
       align-items: stretch !important;
-      gap: 0.15rem !important;
+      gap: 0.125rem !important;
       width: 100% !important;
     }
 
     :root[data-ui-style='panelo'] #ocrDashboardRoot .pn-admin-rail .dash-subtab-group-title {
       flex: none !important;
       width: auto !important;
-      margin: 0 0 0.2rem !important;
+      margin: 0 0 0.25rem !important;
       padding: 0 0.5rem !important;
-      font-size: 0.66rem !important;
+      font-size: 0.75rem !important;
       text-align: start !important;
     }
 
@@ -367,16 +366,17 @@
       justify-content: flex-start !important;
       width: 100% !important;
       min-height: 32px !important;
-      padding: 0.35rem 0.6rem !important;
+      padding: 0.375rem 0.625rem !important;
       border: 1px solid transparent !important;
       background: transparent !important;
       box-shadow: none !important;
-      font-size: 0.82rem !important;
+      font-size: 0.875rem !important;
       text-align: start !important;
     }
 
     :root[data-ui-style='panelo'] #ocrDashboardRoot .pn-admin-rail .dash-subtab-btn span {
       font-size: inherit !important;
+      white-space: normal !important;
     }
 
     :root[data-ui-style='panelo']

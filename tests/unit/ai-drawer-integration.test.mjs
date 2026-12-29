@@ -134,7 +134,7 @@ test('the assistant consent settings preserve grants and remain responsive', () 
   assert.match(assistantCss, /\.ai-dialog-body \{[\s\S]*overflow-y: auto;/);
   assert.match(
     assistantCss,
-    /@media \(max-width: 620px\)[\s\S]*\.ai-overlay \{[\s\S]*place-items: end center;[\s\S]*\.ai-dialog \{[\s\S]*width: 100%;[\s\S]*border-radius: 20px 20px 0 0;/
+    /@media \(max-width: 620px\)[\s\S]*\.ai-overlay \{[\s\S]*place-items: end center;[\s\S]*\.ai-dialog \{[\s\S]*width: 100%;[\s\S]*border-radius: 14px 14px 0 0;/
   );
   assert.match(assistantCss, /padding-block-end: max\(0rem, env\(safe-area-inset-bottom\)\)/);
 });

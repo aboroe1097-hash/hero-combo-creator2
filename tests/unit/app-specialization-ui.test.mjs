@@ -38,7 +38,7 @@ test('mobile integrated troop tabs become three compact icon-only controls', () 
   );
   assert.match(mobileSpecCss, /\.spec-troop-tab\s*\{[\s\S]*?min-height:\s*44px/u);
   assert.match(mobileSpecCss, /\.spec-troop-tab\s*\{[\s\S]*?place-items:\s*center/u);
-  assert.match(mobileSpecCss, /\.spec-troop-icon\s*\{[\s\S]*?font-size:\s*1\.42rem/u);
+  assert.match(mobileSpecCss, /\.spec-troop-icon\s*\{[\s\S]*?font-size:\s*1.5rem/u);
   assert.match(
     mobileSpecCss,
     /\.spec-troop-name,\s*\.spec-troop-pct\s*\{[\s\S]*?clip-path:\s*inset\(50%\)/u

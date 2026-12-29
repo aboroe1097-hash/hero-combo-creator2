@@ -192,7 +192,7 @@ async function showHeroTooltip(e, heroName) {
           </div>
         </div>
         <p class="hero-tooltip-target ${targetClass}">
-          <svg class="hero-tooltip-target-icon" fill="currentColor" viewBox="0 0 20 20"><path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-5.029-5.912c.328-.521.529-1.134.529-1.788a4.991 4.991 0 00-1.854-3.791A3.99 3.99 0 0114 12H6a3.99 3.99 0 012.354-8.491A4.991 4.991 0 006.5 7.3c0 .654.2 1.267.529 1.788A5.972 5.972 0 002 15v3h14z"></path></svg>
+          <svg class="hero-tooltip-target-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c.6-4 3.2-6 6.5-6s5.9 2 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5c2 .8 3.2 2.7 3.5 5.5" /></svg>
           ${escapeHtml(localizedTarget)}
         </p>
         <p class="hero-tooltip-desc">${formattedDesc}</p>
@@ -243,7 +243,7 @@ async function showHeroTooltip(e, heroName) {
       </div>
       
       <button id="closeTooltipBtn" class="hero-tooltip-close" type="button" aria-label="${escapeHtml(heroUi('closeHeroInfo'))}" title="${escapeHtml(heroUi('close'))}">
-        <svg class="hero-tooltip-close-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+        <svg class="hero-tooltip-close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
     </div>
 

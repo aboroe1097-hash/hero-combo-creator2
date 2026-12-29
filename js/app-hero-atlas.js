@@ -14,7 +14,7 @@ import { translations } from './translations.js';
 import { baseRankedCombos, filterCombosForSkinMode, rankedCombos } from './combos-db.js';
 import { heroesExtendedData } from './heroes-info.js';
 import { allHeroesData } from './heroes-data.js';
-import { heroBonusPoints } from './hero-bonuses.js';
+import { heroFinalRating } from './hero-bonuses.js';
 import { escapeHtml, formatLocaleNumber } from './utils.js';
 import {
   getHeroSkins,
@@ -51,11 +51,6 @@ import {
   renderCounterMatchupList,
   renderCountersToggle,
 } from './combo-counters.js';
-
-function getHeroFinalScore(heroName, autoRating) {
-  const bonus = heroBonusPoints[heroName] || 0;
-  return Math.min(100, Math.max(0, autoRating + bonus));
-}
 
 function getExactSkinAssetUrl(skin) {
   const imageUrl = String(skin?.imageUrl || '')
@@ -433,7 +428,7 @@ function computeHeroRankings() {
         ? (s.weightedScore / s.appearances) * 0.6 + (s.appearances / total) * 100 * 0.4
         : 0;
     s.autoRating = autoRating;
-    s.finalRating = getHeroFinalScore(h.name, autoRating);
+    s.finalRating = heroFinalRating(h.name, autoRating);
   });
 
   return stats;
@@ -1363,7 +1358,7 @@ function renderSkinsView() {
       ? `
     <div class="skins-gallery-tools">
       <div class="hero-search-wrap skins-gallery-search">
-        <svg class="hero-search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 15.803a7.5 7.5 0 0 0 10.607 0Z"/></svg>
+        <svg class="hero-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
         <input id="skinsGallerySearch" class="hero-search-input" type="search" placeholder="${escapeHtml(heroUi('skinGallerySearchPh'))}" aria-label="${escapeHtml(heroUi('skinGallerySearchPh'))}" value="${escapeHtml(skinSearch)}" autocomplete="off" spellcheck="false" />
       </div>
       <div class="skins-type-pills" role="group" aria-label="${escapeHtml(heroUi('skinTypeFilterAria'))}">
@@ -2040,7 +2035,7 @@ function renderCodexView() {
       <div class="heroes-toolbar-sticky heroes-toolbar-sticky--codex">
         <div class="heroes-toolbar">
           <div class="hero-search-wrap heroes-search-field">
-            <svg class="hero-search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 15.803a7.5 7.5 0 0 0 10.607 0Z"/></svg>
+            <svg class="hero-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
             <input id="heroesTabSearch" name="heroesSearch" class="hero-search-input" type="search" placeholder="${escapeHtml(t.heroSearchPh || 'Search heroes...')}" aria-label="${escapeHtml(t.heroSearchPh || 'Search heroes...')}" value="${escapeHtml(_heroesTabState.search)}" autocomplete="off" spellcheck="false" />
           </div>
           <div class="heroes-toolbar-actions">
@@ -2272,7 +2267,7 @@ function renderHeroesTab({ suppressLocaleRefresh = false } = {}) {
               ${hero.State === 'Paid' ? paidIconHtml() : ''}
             </span>
             <span class="rank-meta">
-              <span style="color:${tagColor};font-weight:800;">${hero.season}</span>
+              <span style="color:${tagColor};font-weight:700;">${hero.season}</span>
               ${hero.releaseSeason && hero.releaseSeason !== hero.season ? `<span class="rank-apps">${escapeHtml(heroUi('original'))} ${escapeHtml(hero.releaseSeason)}</span>` : ''}
               <span class="rank-troop ${getTroopColorClass(hero.Type)}">${getLocalizedTroop(hero.Type)}</span>
               ${s.appearances ? `<span class="rank-apps">${escapeHtml(heroUi(s.appearances === 1 ? 'comboOne' : 'comboMany', { n: s.appearances }))}</span>` : `<span class="rank-apps rank-apps-zero">${escapeHtml(heroUi('notRanked'))}</span>`}
@@ -2310,7 +2305,7 @@ function renderHeroesTab({ suppressLocaleRefresh = false } = {}) {
         <div class="heroes-toolbar-sticky">
           <div class="heroes-toolbar">
             <div class="hero-search-wrap heroes-search-field">
-              <svg class="hero-search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 15.803a7.5 7.5 0 0 0 10.607 0Z"/></svg>
+              <svg class="hero-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
               <input id="heroesTabSearch" name="heroesSearch" class="hero-search-input" type="search" placeholder="${escapeHtml(t.heroSearchPh || 'Search heroes...')}" aria-label="${escapeHtml(t.heroSearchPh || 'Search heroes...')}" value="${escapeHtml(search)}" autocomplete="off" spellcheck="false" />
             </div>
             <div class="heroes-toolbar-actions">

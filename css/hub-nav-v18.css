@@ -12,8 +12,8 @@
   --eh-accent-ink: var(--pn-accent-ink, var(--ff-action));
   --eh-soft: var(--pn-accent-soft, var(--ff-surface-selected));
   --eh-field: color-mix(in srgb, var(--eh-ink-2) 62%, var(--eh-well));
-  --eh-r: 16px;
-  --eh-r-in: 12px;
+  --eh-r: 14px;
+  --eh-r-in: 10px;
 }
 .eh-nav, .eh-nav * { box-sizing: border-box; min-width: 0; }
 /* Phone: the group row scrolls away and the tool row stays in reach. */
@@ -22,21 +22,59 @@
 .eh-nav { transition: top 0.18s ease-out; }
 @media (prefers-reduced-motion: reduce) { .eh-nav { transition: none; } }
 .eh-groups { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 4px; border: 1px solid var(--eh-line); border-radius: var(--eh-r); background: var(--eh-card); }
-.eh-group { display: grid; justify-items: center; gap: 3px; min-height: 50px; padding: 6px 2px 5px; border: 0; border-radius: var(--eh-r-in); background: none; color: var(--eh-ink-2); font: 600 12px/1.2 var(--ff-font-ui); cursor: pointer; }
-.eh-nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.eh-group.active { background: var(--eh-soft); color: var(--eh-accent-ink); font-weight: 700; }
+.eh-group { display: grid; justify-items: center; gap: 2px; min-height: 50px; padding: 6px 2px; border: 0; border-radius: var(--eh-r-in); background: none; color: var(--eh-ink-2); font: 600 12px/1.2 var(--ff-font-ui); cursor: pointer; }
+.eh-nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.eh-group.active { background: var(--eh-soft); color: var(--eh-accent-ink); font-weight: 600; }
 .eh-tools { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; border-bottom: 1px solid var(--eh-line); }
 .eh-tools[hidden] { display: none; }
 .eh-tool { min-height: 44px; padding: 8px 4px; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; background: none; color: var(--eh-ink-2); font: 600 14px/1.2 var(--ff-font-ui); cursor: pointer; }
-.eh-tool.active { border-color: var(--eh-accent-ink); color: var(--eh-ink); font-weight: 700; }
+.eh-tool.active { border-color: var(--eh-accent-ink); color: var(--eh-ink); font-weight: 600; }
 .eh-nav button:focus-visible { outline: 3px solid var(--eh-accent); outline-offset: 2px; }
 /* Long words in one place's name. */
-@media (max-width: 420px) { .eh-group:is(:lang(ru), :lang(de), :lang(fr), :lang(hr), :lang(es)) { font-size: 11px; letter-spacing: -0.01em; padding-inline: 0; } }
-@media (max-width: 379px) { .eh-group { font-size: 11px; letter-spacing: -0.01em; padding-inline: 0; } }
+@media (max-width: 420px) { .eh-group:is(:lang(ru), :lang(de), :lang(fr), :lang(hr), :lang(es)) { font-size: 12px; letter-spacing: -0.01em; padding-inline: 0; } }
+@media (max-width: 379px) { .eh-group { font-size: 12px; letter-spacing: -0.01em; padding-inline: 0; } }
 @media (min-width: 760px) {
   .eh-nav { top: 0; padding: 6px 0 8px; display: flex; align-items: center; gap: 20px; border-bottom: 1px solid var(--eh-line); margin-bottom: 20px; }
   .eh-groups { flex: none; grid-template-columns: repeat(5, auto); }
   .eh-group { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; font-size: 14px; }
   .eh-tools { display: flex; border: 0; align-self: stretch; margin-bottom: -8px; }
   .eh-tool { padding: 8px 16px; margin: 0; }
+}
+
+/* Spacing and frames, the same on every hub. The rules are in docs/design-system.md:
+   one page edge, one frame per group, corners 14 outside, 10 inside, 8 on controls. */
+@layer panelo {
+  /* One page edge: hub pages add nothing to the shell's own margin. */
+  #app #edenMapSection { padding-inline: 0 !important; }
+
+  /* Heroes & Combos: the tool is the frame, so the groups inside it are parted by space and one line. */
+  :root[data-ui-style='panelo'] #app :is(#generatorSection, #manualSection, #heroesSection) { padding: 20px !important; }
+  :root[data-ui-style='panelo'] #app :is(#generatorSection, #manualSection) :is(.tool-filter-block, .core-tool-workspace, .season-catchup-hint, .season-catchup-card),
+  :root[data-ui-style='panelo'] #app #heroesSection :is(.heroes-toolbar, .heroes-season-tabs, .heroes-filter-pills:not(.heroes-filter-pills--atlas-mode)) {
+    padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; clip-path: none !important;
+  }
+  :root[data-ui-style='panelo'] #app :is(.generator-filter-panel, .manual-filter-panel) { gap: 20px 32px !important; margin-bottom: 20px !important; border-radius: 0 !important; overflow: visible !important; }
+  :root[data-ui-style='panelo'] #app .generator-filter-panel > .tool-filter-block--season { row-gap: 8px !important; }
+  :root[data-ui-style='panelo'] #app :is(#generatorSection, #manualSection) .core-tool-workspace { padding-top: 20px !important; border-top: 1px solid var(--pn-border) !important; }
+  :root[data-ui-style='panelo'] #app :is(#generatorSection, #manualSection) .core-tool-commandbar { margin: 0 0 12px !important; padding: 0 0 12px !important; box-shadow: none !important; border-radius: 0 !important; background: none !important; clip-path: none !important; }
+
+  /* A note is text beside a plain label. It must not look like the season buttons above it. */
+  :root[data-ui-style='panelo'] #app .season-catchup-hint { gap: 12px 24px !important; margin-top: 12px !important; color: var(--pn-fg-muted) !important; }
+  :root[data-ui-style='panelo'] #app .season-catchup-badge { display: none !important; } /* the note's own title says the same */
+  :root[data-ui-style='panelo'] #app .season-catchup-card { grid-template-columns: 1fr !important; }
+  :root[data-ui-style='panelo'] #app .season-catchup-copy :is(strong, span) { color: inherit !important; line-height: 1.35 !important; }
+
+  /* A row inside a frame takes the inner corner. */
+  :root[data-ui-style='panelo'] #app .hero-rank-row { border-radius: var(--pn-r-lg) !important; }
+
+  /* Saved-combo bar: one main button; the one that removes work says so in red text. */
+  :root[data-ui-style='panelo'] #app :is(.btn--clear, .btn--image, .btn--text) { border: 1px solid var(--pn-border-strong) !important; background: var(--pn-card-2) !important; color: var(--pn-fg) !important; box-shadow: none !important; }
+  :root[data-ui-style='panelo'] #app .btn--clear { color: var(--status-danger, #fb7185) !important; }
+  :root[data-ui-style='panelo'] #app .btn--save { border: 1px solid var(--pn-accent) !important; background: var(--pn-accent) !important; color: var(--pn-accent-fg) !important; box-shadow: none !important; }
+  :root[data-ui-style='panelo'] #app :is(.btn--save, .btn--clear, .btn--image, .btn--text) { border-radius: var(--pn-r-md) !important; text-shadow: none !important; }
+
+  @media (max-width: 640px) {
+    :root[data-ui-style='panelo'] #app :is(#generatorSection, #manualSection, #heroesSection) { padding: 16px 12px !important; }
+    :root[data-ui-style='panelo'] #app :is(.generator-filter-panel, .manual-filter-panel) { gap: 20px !important; }
+  }
 }

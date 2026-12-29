@@ -501,7 +501,7 @@ const id = {
   introEnterToolkit: 'Buka kumpulan alat',
   introFeaturedTools: 'Alat unggulan',
   introFootnote: 'Dibuat oleh komunitas · Siap di perangkat seluler · Tidak perlu instalasi',
-  betaNote: 'v{version} - Alat Komunitas VTS s1097',
+  betaNote: 'v{version} - Alat Komunitas',
   tabManual: 'Mode Manual',
   tabGenerator: 'Generator Kombo',
   tabCodex: 'Tabel Hero',

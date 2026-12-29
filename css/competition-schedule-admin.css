@@ -12,11 +12,11 @@
 #ocrDashboardRoot .dash-comp-schedule-subtitle {
   margin: 0;
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text-primary);
 }
 #ocrDashboardRoot .dash-comp-schedule-subtitle {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 #ocrDashboardRoot .dash-comp-schedule .dash-card-subtitle {
   margin: 0;
@@ -53,12 +53,11 @@
   display: flex;
   align-items: center;
   min-height: var(--tap-min, 44px);
-  font-family: var(--ff-font-mono, monospace);
-  font-weight: 700;
+  font-weight: 600;
 }
 #ocrDashboardRoot .dash-comp-schedule-now {
   margin: 0;
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--text-primary);
 }
@@ -81,7 +80,7 @@
 #ocrDashboardRoot .dash-comp-schedule-default-help {
   grid-column: 1 / -1;
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--text-muted);
   line-height: 1.45;
 }
@@ -97,13 +96,13 @@
 }
 #ocrDashboardRoot .dash-comp-schedule-head {
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-muted);
 }
 #ocrDashboardRoot .dash-comp-schedule-label {
-  font-weight: 700;
+  font-weight: 600;
 }
 /* Dates and clocks read left to right in every locale. */
 #ocrDashboardRoot .dash-comp-schedule-row .dash-input {
@@ -111,7 +110,7 @@
   min-width: 0;
 }
 #ocrDashboardRoot .dash-comp-schedule-local {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--text-muted);
 }
 #ocrDashboardRoot .dash-comp-timeline-current,
@@ -133,7 +132,7 @@
   padding: 8px 10px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
 }
 #ocrDashboardRoot .dash-comp-timeline-step.is-current {
   border-color: var(--ff-cyan, var(--brand));
@@ -141,12 +140,11 @@
   background: var(--surface-2);
 }
 #ocrDashboardRoot .dash-comp-timeline-name {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 #ocrDashboardRoot .dash-comp-timeline-when {
   color: var(--text-muted);
-  font-family: var(--ff-font-mono, monospace);
   font-size: 0.75rem;
   text-align: start;
 }
@@ -161,7 +159,7 @@
 #ocrDashboardRoot .dash-boh-slot-picker legend {
   padding: 0;
   margin-bottom: 6px;
-  font-weight: 700;
+  font-weight: 600;
 }
 #ocrDashboardRoot .dash-boh-slot-options {
   display: flex;
@@ -179,7 +177,7 @@
   background: var(--surface-2);
   color: var(--text-primary);
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 #ocrDashboardRoot .dash-boh-slot[aria-pressed='true'] {
@@ -197,7 +195,7 @@
   border-radius: 50%;
   background: var(--ff-cyan, var(--brand));
   color: #04121a;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 #ocrDashboardRoot .dash-boh-slots-cell {
   white-space: normal;
@@ -209,7 +207,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill, 999px);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -221,14 +219,14 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--ff-gold, #d4a017) 12%, transparent);
   color: var(--ff-gold, #d4a017);
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 /* Signups list: player, power, times, board, actions. */
 #ocrDashboardRoot .dash-boh-signup-summary {
   margin: 4px 0 10px;
   color: var(--text-muted);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 #ocrDashboardRoot .dash-boh-signup-table td,
@@ -241,8 +239,8 @@
 }
 #ocrDashboardRoot .dash-boh-player-name {
   display: block;
-  font-weight: 800;
-  font-size: 0.95rem;
+  font-weight: 700;
+  font-size: 1rem;
   color: var(--text);
   text-transform: none;
   letter-spacing: 0;
@@ -251,7 +249,7 @@
   display: block;
   margin-top: 2px;
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
@@ -261,8 +259,8 @@
 }
 #ocrDashboardRoot .dash-boh-power-total {
   display: block;
-  font-size: 1.15rem;
-  font-weight: 800;
+  font-size: 1.25rem;
+  font-weight: 700;
   color: var(--ff-cyan, var(--brand));
   font-variant-numeric: tabular-nums;
 }
@@ -276,7 +274,7 @@
 #ocrDashboardRoot .dash-boh-power-part {
   display: inline-flex;
   gap: 4px;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -286,7 +284,7 @@
 }
 #ocrDashboardRoot .dash-boh-power-missing {
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-style: italic;
 }
 #ocrDashboardRoot .dash-boh-slot-chips {
@@ -302,12 +300,12 @@
 }
 #ocrDashboardRoot .dash-boh-hits {
   display: grid;
-  gap: 3px;
+  gap: 2px;
 }
 #ocrDashboardRoot .dash-boh-hits-label {
   color: var(--text-muted);
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 #ocrDashboardRoot .dash-boh-hours {
   display: grid;
@@ -322,8 +320,8 @@
   border-radius: 4px;
   background: color-mix(in srgb, var(--text-muted) 10%, transparent);
   color: color-mix(in srgb, var(--text-muted) 70%, transparent);
-  font-size: 0.6rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 #ocrDashboardRoot .dash-boh-hour.is-on {
@@ -336,7 +334,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill, 999px);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-muted);
 }
 #ocrDashboardRoot .dash-boh-consent.is-public {
@@ -387,7 +385,7 @@
   gap: 6px;
   padding: 12px;
   border: 1px solid rgb(148 163 184 / 22%);
-  border-radius: 12px;
+  border-radius: 10px;
 }
 
 #ocrDashboardRoot .dash-eden-signup-row.is-duplicate {
@@ -415,7 +413,7 @@
 }
 
 #ocrDashboardRoot .dash-eden-signup-meta {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   opacity: 0.75;
 }
 
@@ -430,8 +428,8 @@
   padding: 2px 8px;
   border: 1px solid rgb(148 163 184 / 35%);
   border-radius: 999px;
-  font-size: 0.74rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   white-space: nowrap;
 }
 

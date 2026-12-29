@@ -501,7 +501,7 @@ const ar = {
   introEnterToolkit: 'دخول مجموعة الأدوات',
   introFeaturedTools: 'الأدوات المميزة',
   introFootnote: 'من تطوير المجتمع · جاهزة للجوال · لا تتطلب تثبيتًا',
-  betaNote: 'v{version} - أداة مجتمع VTS s1097',
+  betaNote: 'v{version} - أداة المجتمع',
   tabManual: 'بناء يدوي',
   tabGenerator: 'مولد التشكيلات',
   tabCodex: 'جداول الأبطال',

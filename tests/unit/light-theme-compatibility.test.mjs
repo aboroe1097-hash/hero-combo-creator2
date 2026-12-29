@@ -219,7 +219,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 34792 since 17.0.19: the Research & Towers Hub revamp.
   // 34837 since 17.0.20: the rebuilt Route Planner measures 34832.9 KiB.
   // 34852 since 17.1.0: the PDFs and sharing release measures 34847.5 KiB.
-  assert.match(sizeCheck, /totalDeployBytes: 34852 \* 1024/);
+  // 35324 since 17.1.1: our own fonts, app icons and share card.
+  assert.match(sizeCheck, /totalDeployBytes: 35324 \* 1024/);
   // 736 since the 2027 signup revival: sharing js/all-star-boh-model.js between
   // the member route, the admin dashboard and the AI public-data adapter emits
   // two chunks no single route owned before (measured 733 files, three spare).
@@ -242,19 +243,20 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 934 since 17.0.15: the winter scene's lazy script and stylesheet.
   // 936 since 17.0.16: the Eden Hub's stylesheet and Home picture.
   // 937 since 17.0.19: the Research & Towers Hub's stylesheet.
-  assert.match(sizeCheck, /deployFileCount: 952/);
+  // 966 since 17.1.1: fonts and their licences, app icons and the share card.
+  assert.match(sizeCheck, /deployFileCount: 966/);
   // 16.7.12: the six standalone pages load the Panelo layer and its page rules.
-  assert.match(sizeCheck, /'profile\.html': \{ desktop: 68 \* 1024, mobile: 68 \* 1024 \}/);
+  assert.match(sizeCheck, /'profile\.html': \{ desktop: 70 \* 1024, mobile: 70 \* 1024 \}/);
   assert.match(sizeCheck, /'arcade\.html': \{ desktop: 491 \* 1024, mobile: 587 \* 1024 \}/);
   assert.match(
     sizeCheck,
-    /'battle-simulator\.html': \{ desktop: 110 \* 1024, mobile: 110 \* 1024 \}/
+    /'battle-simulator\.html': \{ desktop: 111 \* 1024, mobile: 111 \* 1024 \}/
   );
   assert.match(
     sizeCheck,
-    /'specialization-towers\.html': \{ desktop: 129 \* 1024, mobile: 129 \* 1024 \}/
+    /'specialization-towers\.html': \{ desktop: 131 \* 1024, mobile: 131 \* 1024 \}/
   );
   // The member registration route now has a measured line of its own: it hosts
   // the signup form, so its stylesheet can no longer grow unmeasured.
-  assert.match(sizeCheck, /'vtsscore\.html': \{ desktop: 77 \* 1024, mobile: 77 \* 1024 \}/);
+  assert.match(sizeCheck, /'vtsscore\.html': \{ desktop: 78\.5 \* 1024, mobile: 78\.5 \* 1024 \}/);
 });

@@ -508,7 +508,7 @@ const ru = {
   introEnterToolkit: 'Открыть набор инструментов',
   introFeaturedTools: 'Основные инструменты',
   introFootnote: 'Создано сообществом · Готово для мобильных устройств · Установка не требуется',
-  betaNote: 'v{version} - Инструмент сообщества VTS s1097',
+  betaNote: 'v{version} - Инструмент сообщества',
   tabManual: 'Ручной Режим',
   tabGenerator: 'Генератор Комбо',
   tabCodex: 'Таблицы героев',

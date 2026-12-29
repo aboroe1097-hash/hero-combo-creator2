@@ -47,7 +47,7 @@ import {
   specializationTowersV2Text,
 } from './i18n/specialization-towers-v2/index.js';
 
-export const APP_VERSION = '17.1.0';
+export const APP_VERSION = '17.1.1';
 export const SPECIALIZATION_COLUMN_COUNT = 8;
 export const SPECIALIZATION_RESEARCHES_PER_COLUMN = 4;
 export const SPECIALIZATION_MILESTONE_PERCENTAGES = [25, 50, 75, 100];
@@ -250,8 +250,8 @@ function iconSvg(name) {
   const paths = {
     export: '<path d="M12 3v12m0-12 4 4m-4-4L8 7M5 12v7h14v-7"/>',
     import: '<path d="M12 15V3m0 12 4-4m-4 4-4-4M5 12v7h14v-7"/>',
-    undo: '<path d="M9 7 4 12l5 5M5 12h8a6 6 0 1 1 0 12"/>',
-    redo: '<path d="m15 7 5 5-5 5m4-5h-8a6 6 0 1 0 0 12"/>',
+    undo: '<path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3"/>',
+    redo: '<path d="m15 5 5 5-5 5M20 10H10a5 5 0 0 0 0 10h3"/>',
     breakdown: '<path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/>',
     reset: '<path d="M4 4v6h6M5.5 15a7 7 0 1 0 .8-8"/>',
     theme: '<path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/>',

@@ -73,7 +73,7 @@ test('Skin Atlas styles remain lazy, responsive, keyboard-visible, and RTL-safe'
   assert.match(detailCss, /min-height: 44px/);
   assert.match(detailCss, /\.atlas-mode-btn:focus-visible/);
   assert.match(detailCss, /minmax\(min\(19rem, 100%\), 1fr\)/);
-  assert.match(detailCss, /padding-inline-start: 0\.9rem/);
+  assert.match(detailCss, /padding-inline-start: 0\.875rem/);
   assert.match(detailCss, /inset-inline-start: 0/);
   assert.match(detailCss, /\[data-theme='light'\] \.skin-tier-rank,[\s\S]*?color: #1e293b/);
 });

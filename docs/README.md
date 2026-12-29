@@ -28,9 +28,10 @@ Current guides describe the repository baseline reviewed on 2026-09-05. Historic
 | .github/PULL_REQUEST_TEMPLATE.md | [.github/PULL_REQUEST_TEMPLATE.md](../.github/PULL_REQUEST_TEMPLATE.md) |
 | Agent Instructions | [AGENTS.md](../AGENTS.md) |
 | Changelog | [CHANGELOG.md](../CHANGELOG.md) |
+| Design system | [design-system.md](design-system.md) |
 | CLAUDE.md — repository working notes | [CLAUDE.md](../CLAUDE.md) |
 | Contributing | [CONTRIBUTING.md](../CONTRIBUTING.md) |
-| RoC VTS Toolkit - VTS 1097 (v17.1.0) | [README.md](../README.md) |
+| RoC VTS Toolkit - VTS 1097 (v17.1.1) | [README.md](../README.md) |
 | Security Policy | [SECURITY.md](../SECURITY.md) |
 | Architecture and data ownership | [docs/architecture.md](architecture.md) |
 | DM Planner & Enhancement — i18n Key Spec | [docs/dm-i18n-key-spec.md](dm-i18n-key-spec.md) |

@@ -816,7 +816,7 @@ const en = {
   seoFeatureEden: 'Eden Map Planner — Season 5 structures, paths, team plan',
   seoFeatureLoyalty: 'Eden Loyalty Calculator — upgrade paths & poison %',
   seoFeatureResearch: 'Tech Research Calculator — badges, medals, game-layout trees',
-  betaNote: 'v{version} - VTS s1097 Community Tool',
+  betaNote: 'v{version} - Community Tool',
   tabManual: 'Manual Builder',
   tabGenerator: 'Combo Generator',
   tabCodex: 'Hero Tables',

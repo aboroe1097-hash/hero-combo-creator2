@@ -101,7 +101,7 @@ import {
   writeBattleProfileOverride,
 } from './battle-simulator-profile-store.js';
 
-const APP_VERSION = '17.1.0';
+const APP_VERSION = '17.1.1';
 const THEME_STORAGE_KEY = 'vts_theme';
 const SIDE_IDS = ['A', 'B'];
 const STAT_DISPLAY_ORDER = [
@@ -1267,7 +1267,7 @@ function icon(name) {
     chevron: '<path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/>',
     play: '<path stroke-linecap="round" stroke-linejoin="round" d="m8 5 11 7-11 7V5Z"/>',
   };
-  return `<svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">${paths[name] || ''}</svg>`;
+  return `<svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">${paths[name] || ''}</svg>`;
 }
 
 function pageTemplate() {

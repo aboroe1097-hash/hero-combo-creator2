@@ -13,8 +13,12 @@ export const heroBonusPoints = {
   'Cleopatra VII': 2,
   'Bleeding Steed': 3,
   'BeastQueen': 3,
+};
 
-  // X8 catch-up Atlas ordering until enough curated X8 combos exist.
+// X8 catch-up ratings, set by hand before X8 heroes had ranked combos. Each one is
+// the lowest rating the hero can show, not an amount to add: added on top of the
+// auto rating, every X8 hero went past 100 and tied there.
+export const heroRatingFloors = {
   'Cyrus': 90,
   'Warhammer': 88,
   'Warden': 87,
@@ -23,3 +27,9 @@ export const heroBonusPoints = {
   'Scarlet Reaver': 81,
   'Skanda': 80,
 };
+
+/** The rating the Hero Atlas shows and sorts by, 0-100. */
+export function heroFinalRating(heroName, autoRating) {
+  const adjusted = autoRating + (heroBonusPoints[heroName] || 0);
+  return Math.min(100, Math.max(0, adjusted, heroRatingFloors[heroName] || 0));
+}

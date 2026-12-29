@@ -151,7 +151,7 @@ export function mountGameClock(el, options = {}) {
 }
 
 // Build the clock icon SVG once at module level — reused on every tick
-const CLOCK_ICON_SVG = `<svg class="clock-inline-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
+const CLOCK_ICON_SVG = `<svg class="clock-inline-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
 
 function tickGameClocks() {
   const state = getGameTimeState();

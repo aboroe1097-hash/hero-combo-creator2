@@ -40,7 +40,7 @@
   gap: 20px;
   align-items: center;
   border: 1px solid var(--tp-line);
-  border-radius: 20px;
+  border-radius: 14px;
   background: linear-gradient(135deg, var(--tp-panel), var(--tp-bg));
   padding: clamp(18px, 3vw, 34px);
 }
@@ -63,7 +63,7 @@
 }
 .thunder-hero h2 {
   margin: 4px 0 10px;
-  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-size: clamp(1.5rem, 3vw, 2rem);
 }
 .thunder-hero > div > p:not(.thunder-kicker) {
   max-width: 670px;
@@ -73,7 +73,7 @@
 }
 .thunder-kicker {
   color: #72c7ff;
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: 0.12em;
 }
 .thunder-credit {
@@ -96,18 +96,18 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  border-radius: 12px;
+  border-radius: 10px;
   color: #17130a;
   background: #f2c94c;
-  font-weight: 950;
+  font-weight: 600;
 }
 .thunder-credit > div {
   display: grid;
-  gap: 3px;
+  gap: 2px;
 }
 .thunder-credit span:last-child {
   color: var(--tp-muted);
-  font-size: 0.82rem;
+  font-size: 0.875rem;
 }
 .thunder-week-nav {
   display: flex;
@@ -118,7 +118,7 @@
 }
 .thunder-week-nav button {
   flex: 0 0 auto;
-  padding: 9px 14px;
+  padding: 8px 14px;
   border: 1px solid var(--tp-line);
   border-radius: 999px;
   color: var(--tp-muted);
@@ -136,7 +136,7 @@
   padding: 14px 16px;
   text-align: start;
   border: 1px solid var(--tp-line);
-  border-radius: 14px;
+  border-radius: 8px;
   color: var(--tp-text);
   background: var(--tp-panel);
   appearance: none;
@@ -154,12 +154,12 @@
   margin-top: 14px;
   padding: 18px;
   border: 1px solid var(--tp-line);
-  border-radius: 16px;
+  border-radius: 14px;
   background: var(--tp-panel);
 }
 .thunder-guide-intro .thunder-kicker,
 .thunder-guide-intro h3 {
-  margin: 0 0 7px;
+  margin: 0 0 6px;
 }
 .thunder-role-guides {
   display: grid;
@@ -174,7 +174,7 @@
   align-items: start;
   padding: clamp(16px, 2.5vw, 26px);
   border: 1px solid var(--tp-line);
-  border-radius: 15px;
+  border-radius: 14px;
   background: linear-gradient(145deg, var(--tp-panel), var(--tp-bg));
 }
 .thunder-role-guides img {
@@ -182,7 +182,7 @@
   height: clamp(360px, 46vw, 520px);
   object-fit: contain;
   border: 1px solid var(--tp-line);
-  border-radius: 11px;
+  border-radius: 10px;
   background: #080b11;
 }
 .thunder-role-figs {
@@ -206,7 +206,7 @@
 }
 .thunder-role-guides ul {
   display: grid;
-  gap: 5px;
+  gap: 4px;
   margin: 10px 0 0;
   padding-inline-start: 18px;
   color: var(--tp-muted);
@@ -221,7 +221,7 @@
 .thunder-focus article,
 .thunder-jumps {
   border: 1px solid var(--tp-line);
-  border-radius: 18px;
+  border-radius: 14px;
   background: var(--tp-panel);
   padding: 18px;
 }
@@ -261,12 +261,12 @@
   width: 100%;
   height: auto;
   border: 1px solid var(--tp-line);
-  border-radius: 12px;
+  border-radius: 10px;
 }
 .thunder-phase-visuals figcaption {
   color: var(--tp-muted);
-  font-size: 0.78rem;
-  padding-top: 5px;
+  font-size: 0.75rem;
+  padding-top: 4px;
 }
 .thunder-focus li button {
   width: 100%;
@@ -279,7 +279,7 @@
   padding: 12px;
 }
 .thunder-focus li button {
-  border-radius: 12px;
+  border-radius: 8px;
   align-items: flex-start;
   line-height: 1.45;
   cursor: pointer;
@@ -293,8 +293,8 @@
   border: 2px solid var(--tp-line);
   border-radius: 6px;
   color: transparent;
-  font-size: 0.8rem;
-  font-weight: 900;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 .thunder-focus li button[aria-pressed='true'] {
   border-color: color-mix(in srgb, #34d399 45%, var(--tp-line));
@@ -315,9 +315,9 @@
   border-radius: 999px;
   background: var(--tp-bg);
   color: var(--tp-muted);
-  font-size: 0.72rem;
-  font-weight: 800;
-  padding: 1px 7px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 1px 6px;
 }
 .thunder-week-nav button[aria-pressed='true'] small {
   background: rgb(8 16 30 / 18%);
@@ -341,11 +341,11 @@
 }
 .thunder-pager button {
   border: 1px solid var(--tp-line);
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--tp-bg);
   color: var(--tp-text);
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   padding: 8px 14px;
   cursor: pointer;
 }
@@ -359,7 +359,7 @@
   justify-items: center;
   gap: 6px;
   border: 1px solid var(--tp-line);
-  border-radius: 16px;
+  border-radius: 14px;
   background: color-mix(in srgb, var(--tp-bg) 80%, transparent);
   padding: 14px;
   text-align: center;
@@ -370,7 +370,7 @@
 .thunder-progress-title {
   color: var(--tp-muted);
   font-size: 0.75rem;
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -385,23 +385,23 @@
     conic-gradient(#34d399 calc(var(--pct, 0) * 1%), var(--tp-line) 0);
 }
 .thunder-progress-ring b {
-  font-size: 1.15rem;
+  font-size: 1.25rem;
 }
 .thunder-progress-count,
 .thunder-progress-note,
 .thunder-progress-done {
   color: var(--tp-muted);
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   line-height: 1.4;
 }
 .thunder-progress-go {
   width: 100%;
   border: 0;
-  border-radius: 12px;
+  border-radius: 8px;
   background: #78d7ff;
   color: #08101e;
   font: inherit;
-  font-weight: 800;
+  font-weight: 600;
   padding: 8px 12px;
   cursor: pointer;
 }
@@ -418,7 +418,7 @@
 .thunder-tool-link {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 3px 12px;
+  gap: 2px 12px;
   align-items: center;
   margin-top: 14px;
   padding: 14px 16px;
@@ -477,7 +477,7 @@
   min-height: 88px;
   padding: 14px 12px;
   border: 1px solid #3e718d;
-  border-radius: 13px;
+  border-radius: 14px;
   color: var(--tp-text);
   background: linear-gradient(145deg, color-mix(in srgb, #72c7ff 13%, var(--tp-bg)), var(--tp-bg));
   overflow: hidden;
@@ -511,7 +511,7 @@
   overflow: auto;
   margin-top: 18px;
   border: 1px solid var(--tp-line);
-  border-radius: 16px;
+  border-radius: 14px;
   background: var(--tp-bg);
   box-shadow: 0 16px 32px rgb(0 0 0 / 12%);
 }
@@ -525,7 +525,7 @@
 .thunder-table-wrap caption {
   text-align: start;
   color: var(--tp-text);
-  font-weight: 900;
+  font-weight: 600;
   padding: 16px 18px;
   background: linear-gradient(
     90deg,
@@ -536,14 +536,14 @@
 .thunder-table-wrap th,
 .thunder-table-wrap td {
   border-top: 1px solid var(--tp-line);
-  padding: 11px 14px;
+  padding: 10px 14px;
   text-align: start;
   line-height: 1.4;
 }
 .thunder-table-wrap thead th {
   color: #07101c;
   background: #82d4f4;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
@@ -574,7 +574,7 @@
 .thunder-table-wrap tr.is-jump th,
 .thunder-table-wrap tr.is-jump td:first-of-type {
   color: #ffe27a;
-  font-weight: 900;
+  font-weight: 600;
 }
 .thunder-table-wrap tr.is-primary-jump {
   background: color-mix(in srgb, #72c7ff 12%, var(--tp-bg));
@@ -642,11 +642,11 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 9px;
+  border-radius: 8px;
 }
 .thunder-poison-example figcaption {
-  padding-top: 7px;
-  font-size: 0.78rem;
+  padding-top: 6px;
+  font-size: 0.75rem;
 }
 .thunder-ratios {
   display: grid;
@@ -655,7 +655,7 @@
 }
 .thunder-ratios span {
   display: grid;
-  gap: 5px;
+  gap: 4px;
   padding: 10px;
   border: 1px solid var(--tp-line);
   border-radius: 10px;
@@ -736,7 +736,7 @@
   }
   .thunder-table-wrap {
     margin-inline: -6px;
-    border-radius: 12px;
+    border-radius: 10px;
   }
   .thunder-ratios {
     grid-template-columns: 1fr;

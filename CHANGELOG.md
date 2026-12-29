@@ -2,6 +2,18 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 17.1.1 - 2026-12-28
+
+- Hero Atlas: the X8 heroes no longer all show 100. Cyrus leads with 90, then Warhammer 88, Warden 87, Bjorn 85, Ragnar 83, Scarlet Reaver 81 and Skanda 80. Before, their scores went over the limit, so the list put them in alphabetical order.
+- Every page follows one set of rules for spacing, corners and borders, written down in docs/design-system.md. On a phone, all content now starts at the same distance from the screen edge; Research & Towers and the Eden Hub used to sit further in.
+- Heroes & Combos: the filters are no longer boxes inside boxes, the catch-up notes read as notes instead of looking like buttons, and the Manual Builder's bar has one main button, Save, in place of four bright colours.
+- Text is easier to read. The whole toolkit uses one font in six sizes, and nothing is smaller than 12px; most text on a phone used to be. Arabic pages have a proper Arabic font, and Russian text has a Cyrillic font that matches the rest.
+- Icons are one set, drawn the same way everywhere, and each tool has its own. Strife over Dragon has crossed swords and VTS Admin a padlock; both used to be the same shield.
+- The tabs mark what is new with a dot instead of a small label on top of the name. The More menu still spells it out.
+- Velo's Rampart fits a phone without sliding sideways, and its theme button no longer shows the sun and the moon at once.
+- Admin on a phone: the Pathers summary shows its values again. They sat outside the card.
+- A link to the site shared in a chat now shows a wide picture with the name and six heroes, and the icon of the installed app is sharp at every size.
+
 ## 17.1.0 - 2026-12-26
 
 - The downloads page is now "PDFs and sharing", with three views: ready-made sheets, build your own, and share a plan. Each sheet shows a picture of its first page, how many pages it has, and buttons to download, open or share it. Old links still work.

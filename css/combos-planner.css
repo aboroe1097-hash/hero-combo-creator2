@@ -41,11 +41,7 @@
   background: var(--cp-bg);
   color: var(--cp-ink);
   font:
-    14px/1.35 Sora,
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    sans-serif;
+    14px/1.35 var(--ff-font-ui);
   padding: 12px 16px 40px;
 }
 
@@ -118,7 +114,7 @@
 .combos-planner.comfortable {
   --cp-row-h: 44px;
   --cp-portrait: 34px;
-  font-size: 14.5px;
+  font-size: 14px;
 }
 .combos-planner [hidden] {
   display: none !important;
@@ -140,7 +136,7 @@
   white-space: nowrap;
 }
 .combos-planner h2 {
-  font-size: 13px;
+  font-size: 14px;
   margin: 0;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -148,9 +144,9 @@
 .combos-planner .badge {
   display: inline-block;
   vertical-align: 3px;
-  padding: 1px 7px;
-  font-size: 10px;
-  font-weight: 700;
+  padding: 1px 6px;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   border-radius: 999px;
@@ -220,7 +216,7 @@
   margin-left: auto;
 }
 .combos-planner .howto {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--cp-muted);
 }
 .combos-planner .howto[open] {
@@ -233,7 +229,7 @@
   margin: 6px 0 0;
   padding-left: 18px;
   display: grid;
-  gap: 3px;
+  gap: 2px;
 }
 .combos-planner details summary {
   cursor: pointer;
@@ -260,7 +256,7 @@
   white-space: nowrap;
 }
 .combos-planner .status {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--cp-muted);
   flex: 1 1 260px;
   min-height: 1.2em;
@@ -298,7 +294,7 @@
   border-radius: 8px;
   border: 1px solid var(--cp-line);
   background: var(--cp-panel);
-  font-size: 13px;
+  font-size: 14px;
 }
 .combos-planner .livebar .livetext {
   font-weight: 600;
@@ -335,20 +331,19 @@
   padding: 4px 8px;
   min-height: 32px;
   width: 100%;
-  font-size: 13px;
+  font-size: 14px;
 }
 .combos-planner textarea {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 12.5px;
+  font-size: 12px;
   resize: vertical;
 }
 .combos-planner button {
   background: var(--cp-panel2);
   border: 1px solid var(--cp-line);
   border-radius: 6px;
-  padding: 3px 10px;
+  padding: 2px 10px;
   min-height: 30px;
-  font-size: 13px;
+  font-size: 14px;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -393,7 +388,7 @@
 }
 .combos-planner kbd {
   font: inherit;
-  font-size: 11.5px;
+  font-size: 12px;
   padding: 0 4px;
   border: 1px solid var(--cp-line);
   border-bottom-width: 2px;
@@ -430,7 +425,7 @@
   border: 1px solid var(--cp-line);
   border-radius: 10px;
   box-shadow: var(--cp-shadow);
-  font-size: 13px;
+  font-size: 14px;
 }
 .combos-planner .keys table {
   border-collapse: collapse;
@@ -439,12 +434,12 @@
 .combos-planner .keys th {
   text-align: left;
   font-weight: 400;
-  padding: 3px 10px 3px 0;
+  padding: 2px 10px 2px 0;
   white-space: nowrap;
   vertical-align: top;
 }
 .combos-planner .keys td {
-  padding: 3px 0;
+  padding: 2px 0;
   color: var(--cp-muted);
 }
 .combos-planner .keys p {
@@ -452,7 +447,7 @@
   color: var(--cp-muted);
 }
 .combos-planner .hint {
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--cp-muted);
   margin: 0;
 }
@@ -540,8 +535,8 @@
 .combos-planner .checkline {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 13px;
+  gap: 4px;
+  font-size: 14px;
   color: var(--cp-muted);
   white-space: nowrap;
 }
@@ -567,8 +562,8 @@
 }
 .combos-planner .warn {
   margin: 0;
-  padding: 5px 8px;
-  font-size: 13px;
+  padding: 4px 8px;
+  font-size: 14px;
   background: var(--cp-x8-bg);
   border: 1px solid var(--cp-x8-line);
   border-radius: 6px;
@@ -675,10 +670,10 @@
 .combos-planner .skin {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
   margin-left: 4px;
   color: var(--cp-focus);
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 .combos-planner .skintext {
@@ -720,8 +715,8 @@
   height: auto;
   border-radius: 4px;
   padding: 1px 6px;
-  font-size: 10.5px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -738,9 +733,9 @@
   clip-path: none;
 }
 .combos-planner .chip {
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1;
-  padding: 2px 5px;
+  padding: 2px 4px;
   border-radius: 999px;
   border: 1px solid var(--cp-line);
   color: var(--cp-muted);
@@ -749,7 +744,7 @@
 .combos-planner .chip.tier {
   color: var(--cp-x8);
   border-color: var(--cp-x8-line);
-  font-weight: 700;
+  font-weight: 600;
 }
 .combos-planner .chip.new {
   color: var(--cp-x8);
@@ -779,7 +774,7 @@
   border-radius: 8px;
   background: var(--cp-panel2);
   border: 1px solid var(--cp-line);
-  font-size: 13px;
+  font-size: 14px;
 }
 .combos-planner .focusbar .who {
   min-width: 0;
@@ -836,7 +831,7 @@
   border-left: 3px solid var(--cp-line);
 }
 .combos-planner.comfortable .row {
-  padding-block: 5px;
+  padding-block: 4px;
 }
 .combos-planner .row.troop-Cavalry,
 .combos-planner .qrow.troop-Cavalry {
@@ -867,7 +862,7 @@
   background: var(--cp-row-mixed);
 }
 .combos-planner .rank {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--cp-muted);
@@ -883,7 +878,7 @@
 }
 .combos-planner .row.x8 .rank {
   color: var(--cp-x8);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.04em;
 }
 .combos-planner .row.match2,
@@ -934,7 +929,7 @@
   border: 2px dashed var(--cp-focus);
   border-radius: 6px;
   background: var(--cp-target-bg);
-  font-size: 12.5px;
+  font-size: 12px;
 }
 .combos-planner .suggestmark .text {
   flex: 1 1 auto;
@@ -956,10 +951,10 @@
   margin: 1px 0;
   padding: 0;
   border: 1.5px dashed var(--cp-focus);
-  border-radius: 5px;
+  border-radius: 4px;
   background: var(--cp-target-bg);
   color: var(--cp-focus);
-  font-size: 11px;
+  font-size: 12px;
 }
 .combos-planner .gap span {
   opacity: 0;
@@ -995,7 +990,7 @@
   gap: 6px;
   width: 100%;
   min-height: 28px;
-  padding: 3px 10px;
+  padding: 2px 10px;
   border: 0;
   border-radius: 0;
   border-bottom: 1px solid var(--cp-line);
@@ -1021,7 +1016,7 @@
   gap: 6px;
   align-items: center;
   min-height: var(--cp-row-h);
-  padding: 2px 8px 2px 8px;
+  padding: 2px 8px;
   border-bottom: 1px solid var(--cp-line);
   border-left: 3px solid var(--cp-line);
   cursor: pointer;
@@ -1048,7 +1043,7 @@
 .combos-planner .qrow .meta {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   font-size: 12px;
   color: var(--cp-muted);
 }
@@ -1079,7 +1074,7 @@
   padding-left: 20px;
   display: grid;
   gap: 4px;
-  font-size: 13px;
+  font-size: 14px;
 }
 .combos-planner .pastelist .ok {
   color: var(--cp-arc);
@@ -1145,7 +1140,7 @@
   background: var(--cp-panel);
   color: var(--cp-ink);
   border: 1px solid var(--cp-line);
-  border-radius: 12px;
+  border-radius: 10px;
   box-shadow: var(--cp-shadow);
 }
 .combos-planner .dialog h2 {
@@ -1169,11 +1164,10 @@
   display: grid;
   grid-template-columns: 18px minmax(0, 1fr) auto;
   gap: 8px;
-  padding: 3px 8px;
+  padding: 2px 8px;
   border-bottom: 1px solid var(--cp-line);
 }
 .combos-planner .difflist code {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1183,7 +1177,7 @@
   white-space: nowrap;
 }
 .combos-planner .difflist .mark {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--cp-arc);
 }
 .combos-planner .difflist .removed .mark {

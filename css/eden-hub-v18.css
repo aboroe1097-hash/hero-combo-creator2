@@ -4,42 +4,42 @@
 .eden-map-root { padding-top: 0 !important; }
 
 /* Home */
-.eh-row > svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.eh-row > svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 #edenHomeRoot :is(button, a):focus-visible { outline: 3px solid var(--eh-accent); outline-offset: 2px; }
-#edenHomeRoot { display: grid; gap: 14px; font-family: var(--ff-font-ui); color: var(--eh-ink); }
+#edenHomeRoot { display: grid; gap: 14px; color: var(--eh-ink); }
 #edenHomeRoot :is(h2, h3, p) { margin: 0; }
-.eh-season { position: relative; overflow: hidden; display: grid; align-content: end; justify-items: start; min-height: 264px; padding: 16px; box-shadow: inset 0 0 0 1px var(--eh-line); border-radius: 20px; color: #fff; background: #0b1710 url('../images/eden-hub/season-map.webp') 43% 44% / 265% auto no-repeat; isolation: isolate; }
+.eh-season { position: relative; overflow: hidden; display: grid; align-content: end; justify-items: start; min-height: 264px; padding: 16px; box-shadow: inset 0 0 0 1px var(--eh-line); border-radius: 14px; color: #fff; background: #0b1710 url('../images/eden-hub/season-map.webp') 43% 44% / 265% auto no-repeat; isolation: isolate; }
 .eh-season::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(6 14 10 / 0.96) 20%, rgb(6 14 10 / 0.84) 56%, rgb(6 14 10 / 0.1) 88%); }
 .eh-season p { font-size: 14px; font-weight: 600; color: #c9f2d4; }
-.eh-season h2 { font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+.eh-season h2 { font-size: 32px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; color: #fff; }
 .eh-season span { display: block; margin-top: 4px; font-size: 14px; color: #e3ebe6; }
 .eh-season-go { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.eh-primary, .eh-quiet { min-height: 46px; padding: 10px 18px; border-radius: var(--eh-r-in); border: 0; font: 700 15px/1.2 var(--ff-font-ui); cursor: pointer; }
+.eh-primary, .eh-quiet { min-height: 46px; padding: 10px 18px; border-radius: var(--eh-r-in); border: 0; font: 700 16px/1.2 var(--ff-font-ui); cursor: pointer; }
 .eh-primary { background: var(--eh-accent); color: var(--pn-accent-fg, var(--ff-on-accent)); }
 .eh-quiet { background: rgb(255 255 255 / 0.14); color: #fff; }
-.eh-next, .eh-row { display: flex; align-items: center; gap: 14px; width: 100%; text-align: start; color: var(--eh-ink); text-decoration: none; cursor: pointer; font-family: var(--ff-font-ui); }
+.eh-next, .eh-row { display: flex; align-items: center; gap: 14px; width: 100%; text-align: start; color: var(--eh-ink); text-decoration: none; cursor: pointer; }
 .eh-next { padding: 12px 16px 12px 12px; border: 1px solid var(--eh-line); border-radius: var(--eh-r); background: var(--eh-card); }
 .eh-next i { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; font-style: normal; background: radial-gradient(var(--eh-card) 57%, transparent 59%), conic-gradient(var(--eh-accent) calc(var(--p, 0) * 1%), var(--eh-line) 0); }
 .eh-next b { font-size: 12px; }
 .eh-next span, .eh-row span { flex: 1; }
-.eh-next small, .eh-row small { display: block; font-size: 13px; line-height: 1.35; color: var(--eh-ink-2); }
+.eh-next small, .eh-row small { display: block; font-size: 14px; line-height: 1.35; color: var(--eh-ink-2); }
 .eh-next strong { display: block; font-size: 16px; }
 .eh-next em, .eh-row em { flex: none; width: 9px; height: 9px; margin-inline-end: 4px; border: solid var(--eh-ink-2); border-width: 2px 2px 0 0; transform: rotate(45deg); }
 [dir='rtl'] :is(.eh-next, .eh-row) em { transform: rotate(-135deg); }
 .eh-jobs { display: grid; gap: 14px; }
 .eh-jobs section { padding: 14px 0 0; border: 1px solid var(--eh-line); border-radius: var(--eh-r); background: var(--eh-card); overflow: hidden; }
-.eh-jobs h3 { padding: 0 16px 6px; font-size: 16px; font-weight: 800; }
+.eh-jobs h3 { padding: 0 16px 6px; font-size: 16px; font-weight: 700; }
 .eh-row { min-height: 60px; padding: 10px 16px; border: 0; background: none; }
 .eh-row + .eh-row { border-top: 1px solid var(--eh-line); }
 .eh-row > svg { flex: none; width: 24px; height: 24px; color: var(--eh-accent-ink); }
-.eh-row strong { display: block; font-size: 15px; font-weight: 700; }
+.eh-row strong { display: block; font-size: 16px; font-weight: 700; }
 .eh-row:hover, .eh-next:hover { background: var(--pn-hover, var(--ff-surface-hover)); }
 a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); background: var(--eh-card); }
 
 @media (min-width: 760px) {
   #edenHomeRoot { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .eh-season { grid-column: span 2; min-height: 300px; padding: 28px; background-size: cover; background-position: 70% 40%; }
-  .eh-season h2 { font-size: 46px; }
+  .eh-season h2 { font-size: 32px; }
   .eh-season::before { background: linear-gradient(90deg, rgb(6 14 10 / 0.92) 25%, rgb(6 14 10 / 0.1) 75%); }
   .eh-next { flex-direction: column; justify-content: center; text-align: center; gap: 16px; }
   .eh-next i { width: 116px; height: 116px; }
@@ -59,14 +59,14 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
 @layer panelo {
   .eden-map-root :is(.loyalty-header, .eden-ops-hero, .bounty-hero, .thunder-hero, .eden-map-header) { border: 0 !important; background: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 0 16px !important; border-radius: 0 !important; text-align: start !important; overflow: visible !important; }
   .eden-map-root :is(.loyalty-header, .eden-ops-hero, .bounty-hero, .eden-map-header)::before, .eden-map-root :is(.eden-ops-hero, .bounty-hero)::after { display: none !important; }
-  .eden-map-root :is(.loyalty-title, .eden-ops-hero h2, .bounty-hero-title, .eden-page-title) { font: 800 24px/1.2 var(--ff-font-ui) !important; letter-spacing: -0.02em !important; text-transform: none !important; color: var(--eh-ink) !important; margin: 0 !important; background: none !important; -webkit-text-fill-color: currentColor !important; text-align: start !important; }
-  .eden-map-root :is(.loyalty-desc, .eden-ops-hero p:not(.eden-ops-kicker), .bounty-hero-tagline, .eden-page-desc) { font-size: 15px !important; line-height: 1.5 !important; color: var(--eh-ink-2) !important; margin: 4px 0 0 !important; max-width: 60ch !important; text-align: start !important; }
+  .eden-map-root :is(.loyalty-title, .eden-ops-hero h2, .bounty-hero-title, .eden-page-title) { font: 700 24px/1.2 var(--ff-font-ui) !important; letter-spacing: -0.02em !important; text-transform: none !important; color: var(--eh-ink) !important; margin: 0 !important; background: none !important; -webkit-text-fill-color: currentColor !important; text-align: start !important; }
+  .eden-map-root :is(.loyalty-desc, .eden-ops-hero p:not(.eden-ops-kicker), .bounty-hero-tagline, .eden-page-desc) { font-size: 16px !important; line-height: 1.5 !important; color: var(--eh-ink-2) !important; margin: 4px 0 0 !important; max-width: 60ch !important; text-align: start !important; }
   .eden-map-root :is(.loyalty-eden-link-btn, .bounty-hero-kicker, .eden-ops-hero .eden-ops-kicker, .bounty-hero-cta) { display: none !important; }
 
   /* Cards */
   .eden-map-root :is(.loyalty-inputs > .loyalty-panel, .loyalty-sticky, .loyalty-result-card, .loyalty-step-card, .eden-ops-workspace, .eden-ops-board, .eden-ops-brief, .eden-ops-sources, .eden-ops-more, .bounty-section) { border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r) !important; background: var(--eh-card) !important; box-shadow: none !important; padding: 16px !important; }
-  .eden-map-root :is(.loyalty-panel-title, .loyalty-sticky-title, .eden-ops-section-head h3, .eden-ops-board > summary h3, .bounty-section-title) { font: 800 17px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink) !important; border: 0 !important; padding: 0 !important; margin: 0 0 12px !important; }
-  .eden-map-root :is(.loyalty-stat-label, .loyalty-level-label, .loyalty-field-label, .loyalty-source-label, .loyalty-presets-label, .bounty-stat-label) { font: 600 13px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink-2) !important; }
+  .eden-map-root :is(.loyalty-panel-title, .loyalty-sticky-title, .eden-ops-section-head h3, .eden-ops-board > summary h3, .bounty-section-title) { font: 700 16px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink) !important; border: 0 !important; padding: 0 !important; margin: 0 0 12px !important; }
+  .eden-map-root :is(.loyalty-stat-label, .loyalty-level-label, .loyalty-field-label, .loyalty-source-label, .loyalty-presets-label, .bounty-stat-label) { font: 600 14px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink-2) !important; }
 
   /* Fields */
   .eden-map-root :is(.loyalty-input, .eden-ops-workspace input:not([type='checkbox'], [type='range']), .eden-ops-workspace select) { min-height: 46px !important; border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r-in) !important; background: var(--eh-well) !important; font: 700 16px/1 var(--ff-font-ui) !important; color: var(--eh-ink) !important; }
@@ -81,12 +81,12 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
   .loyalty-root .loyalty-presets button.loyalty-preset-btn.loyalty-preset-btn { min-height: 44px !important; padding: 8px 14px !important; border: 1px solid var(--eh-line) !important; border-radius: 999px !important; background: var(--eh-card) !important; font: 600 14px/1.2 var(--ff-font-ui) !important; color: var(--eh-ink) !important; flex: 0 1 auto !important; width: auto !important; }
   .loyalty-root .loyalty-sticky-title { display: none !important; }
   .loyalty-root .loyalty-sticky-stats { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 16px !important; margin: 0 0 16px !important; }
-  .loyalty-root .loyalty-stat-value { font: 800 28px/1.15 var(--ff-font-ui) !important; letter-spacing: -0.02em !important; color: var(--eh-ink) !important; }
+  .loyalty-root .loyalty-stat-value { font: 700 32px/1.15 var(--ff-font-ui) !important; letter-spacing: -0.02em !important; color: var(--eh-ink) !important; }
   .loyalty-root .loyalty-stat:nth-child(2) .loyalty-stat-value { font-size: 20px !important; line-height: 1.6 !important; }
-  .loyalty-root .loyalty-stat-sub { font: 700 14px/1 var(--ff-font-ui) !important; color: var(--ff-warning) !important; }
+  .loyalty-root .loyalty-stat-sub { font: 600 14px/1 var(--ff-font-ui) !important; color: var(--ff-warning) !important; }
   .loyalty-root .loyalty-stat--compare { grid-column: 1 / -1 !important; border-top: 1px solid var(--eh-line) !important; padding-top: 14px !important; }
   .loyalty-root .loyalty-compare-bar { height: 10px !important; }
-  .loyalty-root :is(.loyalty-compare-sources, .loyalty-compare-foot) { font-size: 13px !important; }
+  .loyalty-root :is(.loyalty-compare-sources, .loyalty-compare-foot) { font-size: 14px !important; }
   .eden-map-root :is(.loyalty-calc-btn, .eden-ops-primary) { min-height: 50px !important; border: 0 !important; border-radius: var(--eh-r-in) !important; background: var(--eh-accent) !important; color: var(--pn-accent-fg, var(--ff-on-accent)) !important; font: 700 16px/1.2 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; box-shadow: none !important; }
   .loyalty-root .loyalty-calc-btn--end { width: 100% !important; margin-top: 14px !important; }
   .loyalty-root .loyalty-sticky-stats { align-items: end !important; }
@@ -112,45 +112,45 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
   /* Loyalty results */
   .loyalty-root .loyalty-result-summary { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 14px !important; }
   .loyalty-root .loyalty-result-card--compare { display: none !important; }
-  .loyalty-root :is(.loyalty-result-label, .loyalty-step-card-grid dt) { font: 600 13px/1.35 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink-2) !important; margin: 0 0 2px !important; }
-  .loyalty-root .loyalty-result-value { font: 800 18px/1.3 var(--ff-font-ui) !important; color: var(--eh-ink) !important; }
-  .loyalty-root .loyalty-result-hint { font-size: 13px !important; }
+  .loyalty-root :is(.loyalty-result-label, .loyalty-step-card-grid dt) { font: 600 14px/1.35 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink-2) !important; margin: 0 0 2px !important; }
+  .loyalty-root .loyalty-result-value { font: 700 20px/1.3 var(--ff-font-ui) !important; color: var(--eh-ink) !important; }
+  .loyalty-root .loyalty-result-hint { font-size: 14px !important; }
   .loyalty-root .loyalty-step-card { padding: 14px 16px !important; }
-  .loyalty-root .loyalty-step-card-head { margin: 0 0 10px !important; padding: 0 !important; border: 0 !important; font-size: 17px !important; }
+  .loyalty-root .loyalty-step-card-head { margin: 0 0 10px !important; padding: 0 !important; border: 0 !important; font-size: 16px !important; }
   .loyalty-root .loyalty-step-card-grid { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 10px 8px !important; }
   .loyalty-root .loyalty-step-card-grid div { grid-column: span 2 !important; }
   .loyalty-root .loyalty-step-card-grid div:is(:nth-child(3), :nth-child(4)) { grid-column: span 3 !important; order: 2 !important; }
-  .loyalty-root .loyalty-step-card-grid dd { white-space: nowrap !important; font: 700 14px/1.4 var(--ff-font-ui) !important; color: var(--eh-ink) !important; margin: 0 !important; }
+  .loyalty-root .loyalty-step-card-grid dd { white-space: nowrap !important; font: 600 14px/1.4 var(--ff-font-ui) !important; color: var(--eh-ink) !important; margin: 0 !important; }
 
   /* Playbook, pathing, map and PDFs */
   .eden-map-root .thunder-playbook { padding: 0 !important; background: none !important; max-width: none !important; }
   .eden-map-root .thunder-hero .thunder-kicker { display: none !important; }
-  .eden-map-root .thunder-hero h2, .eden-map-root .eden-path-head h2 { font: 800 24px/1.2 var(--ff-font-ui) !important; letter-spacing: -0.02em !important; color: var(--eh-ink) !important; margin: 0 !important; }
+  .eden-map-root .thunder-hero h2, .eden-map-root .eden-path-head h2 { font: 700 24px/1.2 var(--ff-font-ui) !important; letter-spacing: -0.02em !important; color: var(--eh-ink) !important; margin: 0 !important; }
   .eden-map-root :is(.thunder-progress, .thunder-focus, .thunder-credit) { border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r) !important; background: var(--eh-card) !important; box-shadow: none !important; }
 
   /* Royal Bounty: the hub's own colours, and grid children may shrink. */
   .eden-map-root .bounty-guide-root { --bounty-gold: var(--eh-ink) !important; --bounty-hairline: var(--eh-line) !important; --bounty-gold-soft: var(--eh-soft) !important; --bounty-parchment: var(--eh-card) !important; --bounty-red: var(--eh-accent) !important; --bounty-red-soft: var(--eh-soft) !important; --bounty-muted: var(--eh-ink-2) !important; }
   .eden-map-root .bounty-main { grid-template-columns: minmax(0, 1fr) !important; gap: 14px !important; }
   .eden-map-root .bounty-main * { min-width: 0; }
-  .eden-map-root .bounty-section-title { font-size: 19px !important; }
+  .eden-map-root .bounty-section-title { font-size: 20px !important; }
   .eden-map-root .bounty-section-head { border: 0 !important; padding: 0 !important; }
   .eden-map-root .bounty-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
   .eden-map-root .bounty-stat-card { border: 0 !important; background: var(--eh-well) !important; padding: 14px !important; text-align: start !important; border-radius: var(--eh-r-in) !important; }
   .eden-map-root .bounty-stat-card::before { display: none !important; }
-  .eden-map-root .bounty-stat-value { font-size: 30px !important; }
+  .eden-map-root .bounty-stat-value { font-size: 32px !important; }
   .eden-map-root :is(.bounty-loop-step, .bounty-panel, .bounty-level-track, [class*='bounty-rule']:not(ol, ul, section)) { border-color: var(--eh-line) !important; }
   .eden-map-root :is(.bounty-loop-step, .bounty-panel, .bounty-level-track) { background: var(--eh-well) !important; }
-  .eden-map-root .bounty-panel-title { font: 700 15px/1.35 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; text-align: start !important; color: var(--eh-ink) !important; }
+  .eden-map-root .bounty-panel-title { font: 700 16px/1.35 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; text-align: start !important; color: var(--eh-ink) !important; }
   .eden-map-root .bounty-level-track { flex-wrap: wrap !important; overflow: visible !important; }
   .eden-map-root .bounty-hero-inner { max-width: none !important; margin: 0 !important; }
   .eden-map-root .bounty-nav-track { flex-wrap: wrap !important; overflow: visible !important; gap: 6px !important; padding: 0 !important; }
-  #edenMapRoot .bounty-nav-link { min-height: 44px !important; box-sizing: border-box !important; padding: 11px 9px !important; border: 1px solid var(--eh-line) !important; border-radius: 999px !important; background: var(--eh-card) !important; color: var(--eh-ink) !important; font: 600 13.5px/1.5 var(--ff-font-ui) !important; }
+  #edenMapRoot .bounty-nav-link { min-height: 44px !important; box-sizing: border-box !important; padding: 10px 8px !important; border: 1px solid var(--eh-line) !important; border-radius: 999px !important; background: var(--eh-card) !important; color: var(--eh-ink) !important; font: 600 14px/1.5 var(--ff-font-ui) !important; }
   .eden-map-root .bounty-nav-link.active { background: var(--eh-soft) !important; border-color: var(--eh-accent) !important; color: var(--eh-accent-ink) !important; }
   .eden-map-root .bounty-nav, .eden-map-root .bounty-nav > * { padding-inline: 0 !important; margin-inline: 0 !important; }
   .eden-map-root .bounty-nav { position: static !important; background: none !important; border: 0 !important; }
 
-  .eden-map-root .bounty-level-track { padding-top: 34px !important; }
-  .eden-map-root .bounty-level-burst { top: -21px !important; background: var(--eh-accent) !important; color: var(--pn-accent-fg, var(--ff-on-accent)) !important; font-size: 10px !important; }
+  .eden-map-root .bounty-level-track { padding-top: 32px !important; }
+  .eden-map-root .bounty-level-burst { top: -21px !important; background: var(--eh-accent) !important; color: var(--pn-accent-fg, var(--ff-on-accent)) !important; font-size: 12px !important; }
   .eden-map-root .bounty-setup-figures { align-items: start !important; }
 
   /* Operations Lab: planners first, the checklist after them, one surface. */
@@ -162,17 +162,17 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
   .eden-map-root .eden-ops-shell[data-view='checklist'] > :is(.eden-ops-tool-nav, .eden-ops-brief, .eden-ops-workspace, .eden-ops-more, .eden-ops-sources) { display: none !important; }
   .eden-map-root .eden-ops-shell[data-view='planners'] > .eden-ops-board { display: none !important; }
   .eden-map-root .eden-ops-board > summary { display: none !important; }
-  .eden-map-root .eden-ops-hero > div > span { font-size: 13px !important; color: var(--eh-ink-2) !important; display: block !important; margin-top: 6px !important; }
-  .eden-map-root .eden-ops-roles > p { font: 800 17px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink) !important; margin: 0 0 12px !important; }
+  .eden-map-root .eden-ops-hero > div > span { font-size: 14px !important; color: var(--eh-ink-2) !important; display: block !important; margin-top: 6px !important; }
+  .eden-map-root .eden-ops-roles > p { font: 700 16px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink) !important; margin: 0 0 12px !important; }
   .eden-map-root .eden-ops-roles > div { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
   .eden-map-root .eden-ops-roles button { background: var(--eh-well) !important; border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r-in) !important; padding: 10px 12px !important; box-shadow: none !important; }
   .eden-map-root .eden-ops-roles button[aria-pressed='true'] { background: var(--eh-soft) !important; border-color: var(--eh-accent) !important; }
   .eden-map-root .eden-ops-roles button > span { display: none !important; }
   .eden-map-root .eden-ops-next { background: var(--eh-well) !important; border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r-in) !important; padding: 14px !important; }
-  .eden-map-root .eden-ops-next-copy > small { color: var(--eh-ink-2) !important; font: 600 13px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; }
+  .eden-map-root .eden-ops-next-copy > small { color: var(--eh-ink-2) !important; font: 600 14px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; }
   .eden-map-root .eden-ops-search { border-radius: var(--eh-r-in) !important; background: var(--eh-well) !important; border: 1px solid var(--eh-line) !important; }
   :root[data-ui-style] #edenMapRoot .eden-ops-search input[type='search'], #edenMapRoot .eden-ops-search input[type='search'] { border: 0 !important; background: none !important; box-shadow: none !important; }
-  .eden-map-root .eden-ops-op .eden-ops-primary, .eden-map-root .eden-ops-op button[data-ops-tool] { background: none !important; border: 1px solid var(--eh-accent) !important; color: var(--eh-accent-ink) !important; min-height: 44px !important; font-size: 15px !important; }
+  .eden-map-root .eden-ops-op .eden-ops-primary, .eden-map-root .eden-ops-op button[data-ops-tool] { background: none !important; border: 1px solid var(--eh-accent) !important; color: var(--eh-accent-ink) !important; min-height: 44px !important; font-size: 16px !important; }
   .eden-map-root .eden-ops-shell { color-scheme: dark; }
   [data-theme='light'] .eden-map-root .eden-ops-shell { color-scheme: light; }
   .eden-map-root .eden-ops-shell input[type='checkbox'] { width: 22px !important; height: 22px !important; accent-color: var(--eh-accent) !important; flex: none !important; }
@@ -180,7 +180,7 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
   .eden-map-root .eden-ops-steps input[type='checkbox'] { appearance: none !important; margin: 0 !important; border: 2px solid var(--eh-field) !important; border-radius: 6px !important; background: transparent !important; }
   .eden-map-root .eden-ops-steps input[type='checkbox']:checked { border-color: var(--eh-accent) !important; background: var(--eh-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23071019' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10.5l3.5 3.5L15 7'/%3E%3C/svg%3E") center / 100% no-repeat !important; }
   .eden-map-root :is(.eden-ops-op-icon, .eden-ops-next-copy strong > span) { display: none !important; }
-  .eden-map-root .eden-ops-count { font: 600 13px/1.4 var(--ff-font-ui) !important; }
+  .eden-map-root .eden-ops-count { font: 600 14px/1.4 var(--ff-font-ui) !important; }
   .eden-map-root .eden-ops-kicker { display: none !important; }
   .eden-map-root .eden-ops-stage { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
   .eden-map-root .eden-ops-op { background: var(--eh-well) !important; border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r-in) !important; }
@@ -199,7 +199,7 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
 }
 
 .eh-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid var(--eh-line); border-radius: var(--eh-r); background: var(--eh-card); max-width: 460px; width: 100%; box-sizing: border-box; }
-.eh-seg button { min-height: 44px; border: 0; border-radius: var(--eh-r-in); background: none; color: var(--eh-ink-2); font: 700 15px/1.2 var(--ff-font-ui); cursor: pointer; }
+.eh-seg button { min-height: 44px; border: 0; border-radius: var(--eh-r-in); background: none; color: var(--eh-ink-2); font: 700 16px/1.2 var(--ff-font-ui); cursor: pointer; }
 .eh-seg button[aria-pressed='true'] { background: var(--eh-soft); color: var(--eh-accent-ink); }
 #edenMapRoot .eden-ops-plan-actions { position: relative; }
 #edenMapRoot .eh-more { position: static; }
@@ -208,9 +208,9 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
 .eh-more > div { position: absolute; z-index: 20; inset-inline: 0 auto; top: calc(100% + 6px); display: grid; gap: 6px; width: 180px; padding: 8px; border: 1px solid var(--eh-line); border-radius: var(--eh-r-in); background: var(--eh-card); box-shadow: 0 12px 30px rgb(0 0 0 / 0.4); }
 @media (min-width: 760px) { @layer panelo { .eden-map-root .eden-ops-roles > div { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } } }
 
-.eh-note { margin: 0; font-size: 13px; color: var(--eh-ink-2); }
+.eh-note { margin: 0; font-size: 14px; color: var(--eh-ink-2); }
 @media (min-width: 760px) { .eh-more > div { inset-inline: auto 0; } }
-.eh-find { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--eh-ink-2); stroke-width: 2; stroke-linecap: round; }
+.eh-find { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--eh-ink-2); stroke-width: 1.75; stroke-linecap: round; }
 [data-theme='light'] .eden-map-root { --eh-accent-ink: color-mix(in srgb, var(--pn-accent) 48%, #0f172a); }
 @media (min-width: 760px) { @layer panelo {
   .eden-map-root .eden-ops-hero > div:first-child { flex: 1 !important; }
@@ -222,14 +222,14 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
 #edenMapRoot .eden-map-header > div:first-child { flex: 1; min-width: 0; }
 #edenMapRoot [data-eden-side-panel][hidden] { display: none !important; }
 .eh-map-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; border: 1px solid var(--eh-line); border-radius: var(--eh-r); background: var(--eh-card); }
-.eh-map-tab { min-height: 44px; padding: 4px 2px; border: 0; border-radius: var(--eh-r-in); background: none; color: var(--eh-ink-2); font: 600 13px/1.2 var(--ff-font-ui); overflow-wrap: anywhere; cursor: pointer; }
-.eh-map-tab[aria-selected='true'] { background: var(--eh-soft); color: var(--eh-accent-ink); font-weight: 700; }
+.eh-map-tab { min-height: 44px; padding: 4px 2px; border: 0; border-radius: var(--eh-r-in); background: none; color: var(--eh-ink-2); font: 600 14px/1.2 var(--ff-font-ui); overflow-wrap: anywhere; cursor: pointer; }
+.eh-map-tab[aria-selected='true'] { background: var(--eh-soft); color: var(--eh-accent-ink); font-weight: 600; }
 .eh-map-tab:focus-visible { outline: 3px solid var(--eh-accent); outline-offset: 2px; }
 .eh-map-main, .eh-map-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; align-content: start; }
 .eh-map-tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
 .eh-map-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
 .eh-map-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; padding: 16px; border: 1px solid var(--eh-line); border-radius: var(--eh-r); background: var(--eh-card); }
-.eh-map-panel h3 { margin: 6px 0 0; font: 800 15px/1.3 var(--ff-font-ui); color: var(--eh-ink); }
+.eh-map-panel h3 { margin: 6px 0 0; font: 700 16px/1.3 var(--ff-font-ui); color: var(--eh-ink); }
 .eh-map-clock { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .eh-map-zoom { position: absolute; z-index: 5; inset-block-start: 10px; inset-inline-end: 10px; display: grid; justify-items: center; gap: 6px; }
 .eh-select { min-height: 46px; margin: 0 0 12px; padding: 8px 14px; border: 1px solid var(--eh-field); border-radius: var(--eh-r-in); background: var(--eh-well); color: var(--eh-ink); font: 700 16px/1.2 var(--ff-font-ui); }
@@ -242,15 +242,17 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
   #edenMapRoot :is(.eden-map-header, .eden-map-body) :is(.eden-tool-btn, .eden-layer-btn, .eden-quick-btn, .eden-mission-team-btn).active { border-color: var(--eh-accent) !important; background: var(--eh-soft) !important; color: var(--eh-accent-ink) !important; }
   #edenMapRoot .eden-map-body .eden-tool-btn:disabled { opacity: 0.45 !important; }
   #edenMapRoot .eden-map-body .eden-tool-danger { color: var(--ff-danger, #fb7185) !important; }
-  #edenMapRoot :is(.eden-dataset-select, .eden-sector-select, .eden-view-select, .eden-plan-select, .eden-mission-select, .eden-mission-input, .eden-path-color-select, .eden-path-label-input, .eden-filter-select, .eden-coord-input) { width: 100% !important; min-width: 0 !important; max-width: none !important; min-height: 44px !important; height: auto !important; margin: 0 !important; padding: 8px 12px !important; border: 1px solid var(--eh-field) !important; border-radius: var(--eh-r-in) !important; background: var(--eh-well) !important; box-shadow: none !important; color: var(--eh-ink) !important; font: 600 15px/1.2 var(--ff-font-ui) !important; }
+  #edenMapRoot :is(.eden-dataset-select, .eden-sector-select, .eden-view-select, .eden-plan-select, .eden-mission-select, .eden-mission-input, .eden-path-color-select, .eden-path-label-input, .eden-filter-select, .eden-coord-input) { width: 100% !important; min-width: 0 !important; max-width: none !important; min-height: 44px !important; height: auto !important; margin: 0 !important; padding: 8px 12px !important; border: 1px solid var(--eh-field) !important; border-radius: var(--eh-r-in) !important; background: var(--eh-well) !important; box-shadow: none !important; color: var(--eh-ink) !important; font: 600 16px/1.2 var(--ff-font-ui) !important; }
   #edenMapRoot :is(.eden-mode-label, .eden-mission-field, .eden-ref-opacity) { display: grid !important; gap: 6px !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; }
-  #edenMapRoot :is(.eden-mode-label, .eden-mission-field, .eden-ref-opacity) > span:first-child, #edenMapRoot .eden-coord-search-label { font: 600 13px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink-2) !important; }
+  #edenMapRoot :is(.eden-mode-label, .eden-mission-field, .eden-ref-opacity) > span:first-child, #edenMapRoot .eden-coord-search-label { font: 600 14px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink-2) !important; }
   #edenMapRoot .eh-map-side input[type='range'] { width: 100% !important; min-height: 32px !important; accent-color: var(--eh-accent) !important; }
 
   /* Tools and the bar under the map */
   #edenMapRoot .eden-tool-segment { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 4px !important; width: auto !important; padding: 4px !important; border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r) !important; background: var(--eh-card) !important; overflow: visible !important; }
-  #edenMapRoot .eden-tool-segment .eden-tool-btn { padding: 4px 2px !important; border: 0 !important; background: none !important; color: var(--eh-ink-2) !important; font-size: 13px !important; }
-  #edenMapRoot .eden-tool-segment .eden-tool-btn.active { background: var(--eh-soft) !important; color: var(--eh-accent-ink) !important; font-weight: 700 !important; }
+  #edenMapRoot .eden-tool-segment .eden-tool-btn { padding: 4px 2px !important; border: 0 !important; background: none !important; color: var(--eh-ink-2) !important; font-size: 14px !important; }
+  /* The Russian names are longer than their buttons at 14px. */
+  @media (max-width: 640px) { #edenMapRoot:lang(ru) .eden-tool-segment .eden-tool-btn { padding-inline: 0 !important; font-size: 12px !important; letter-spacing: -0.02em !important; } }
+  #edenMapRoot .eden-tool-segment .eden-tool-btn.active { background: var(--eh-soft) !important; color: var(--eh-accent-ink) !important; font-weight: 600 !important; }
   #edenMapRoot .eden-path-tools { display: none !important; flex-wrap: wrap !important; gap: 8px !important; width: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; overflow: visible !important; }
   #edenMapRoot .eden-path-tools.eden-path-tools--visible { display: flex !important; height: auto !important; max-height: none !important; }
   #edenMapRoot .eden-path-tools > * { flex: 1 1 auto !important; }
@@ -263,7 +265,7 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
   #edenMapRoot #edenMapCanvas { min-height: 0 !important; }
   #edenMapRoot .eh-map-zoom .eden-tool-btn { width: 44px !important; padding: 0 !important; border-color: rgb(248 250 252 / 0.25) !important; background: rgb(15 23 42 / 0.86) !important; color: #f8fafc !important; }
   #edenMapRoot .eh-map-zoom .eden-tool-btn > span { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; }
-  #edenMapRoot .eh-map-zoom svg { width: 18px !important; height: 18px !important; }
+  #edenMapRoot .eh-map-zoom svg { width: 20px !important; height: 20px !important; }
   #edenMapRoot .eden-zoom-level { padding: 2px 6px !important; border: 0 !important; border-radius: 6px !important; background: rgb(15 23 42 / 0.86) !important; color: #f8fafc !important; font: 600 12px/1.4 var(--ff-font-ui) !important; }
   #edenMapRoot .eden-map-legend { max-width: calc(100% - 120px) !important; flex-wrap: wrap !important; overflow: visible !important; white-space: normal !important; font: 600 12px/1.4 var(--ff-font-ui) !important; }
 
@@ -278,7 +280,7 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
   #edenMapRoot .eh-map-panel.eden-layer-bar { gap: 10px !important; margin: 0 !important; padding: 16px !important; overflow: visible !important; }
   #edenMapRoot .eden-selected-actions { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; }
   #edenMapRoot .eden-selected-actions > button { flex: 1 1 30% !important; }
-  #edenMapRoot :is(.eden-game-clock, .eden-mission-preview) { font: 600 13px/1.4 var(--ff-font-ui) !important; letter-spacing: 0 !important; }
+  #edenMapRoot :is(.eden-game-clock, .eden-mission-preview) { font: 600 14px/1.4 var(--ff-font-ui) !important; letter-spacing: 0 !important; }
 
   #edenMapRoot .eden-sidebar { background: var(--eh-card) !important; border: 1px solid var(--eh-line) !important; box-shadow: none !important; }
   #edenMapRoot .eden-sidebar:not(.eden-sidebar-open) { position: static !important; display: flex !important; width: auto !important; max-height: none !important; padding: 16px !important; border-radius: var(--eh-r) !important; transform: none !important; }
@@ -293,20 +295,19 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
   #edenMapRoot .eden-team-panel { order: 4 !important; padding: 12px !important; border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r-in) !important; background: var(--eh-well) !important; }
   #edenMapRoot .eden-selected-panel { min-height: 0 !important; max-height: none !important; padding: 0 !important; border: 0 !important; background: none !important; font-size: 14px !important; }
   #edenMapRoot .eden-struct-list { max-height: 320px !important; overflow-y: auto !important; }
-  #edenMapRoot .eden-struct-row .eden-struct-info strong { color: var(--eh-ink) !important; font-size: 13px !important; }
+  #edenMapRoot .eden-struct-row .eden-struct-info strong { color: var(--eh-ink) !important; font-size: 14px !important; }
   #edenMapRoot .eden-struct-row { min-height: 48px !important; border: 0 !important; border-bottom: 1px solid var(--eh-line) !important; border-radius: 0 !important; background: none !important; }
 
-  #edenMapRoot :is(.eden-hint, .eden-selected-meta, .eden-struct-info small, .eden-struct-info span) { font-size: 13px !important; font-style: normal !important; color: var(--eh-ink-2) !important; opacity: 1 !important; }
+  #edenMapRoot :is(.eden-hint, .eden-selected-meta, .eden-struct-info small, .eden-struct-info span) { font-size: 14px !important; font-style: normal !important; color: var(--eh-ink-2) !important; opacity: 1 !important; }
   #edenMapRoot .eden-hint { padding: 0 !important; border: 0 !important; background: none !important; font-size: 14px !important; }
-  #edenMapRoot :is(.eden-struct-list, .eden-search-wrap input, .eden-selected-panel) { font-family: var(--ff-font-ui) !important; }
-  #edenMapRoot .eden-guild-label { display: grid !important; gap: 6px !important; margin: 12px 0 0 !important; font: 600 13px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink-2) !important; }
+  #edenMapRoot .eden-guild-label { display: grid !important; gap: 6px !important; margin: 12px 0 0 !important; font: 600 14px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink-2) !important; }
   #edenMapRoot .eden-layer-scroll { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   #edenMapRoot .eden-layer-scroll > button { padding-inline: 4px !important; overflow-wrap: anywhere !important; }
 
   /* Guide */
   #edenMapRoot .eden-help-panel { margin: 14px 0 0 !important; padding: 0 16px !important; border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r) !important; background: var(--eh-card) !important; }
   #edenMapRoot .eden-help-panel[open] { padding-bottom: 16px !important; }
-  #edenMapRoot .eden-help-summary { min-height: 52px !important; padding: 16px 0 !important; font: 700 15px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink) !important; }
+  #edenMapRoot .eden-help-summary { min-height: 52px !important; padding: 16px 0 !important; font: 700 16px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink) !important; }
 
   /* Full screen keeps the tools, the map and, where it fits, the side panel. */
   #edenMapRoot:is(.eden-map-fullscreen, :fullscreen) > :is(.eh-nav, [data-eden-subtab-panel]:not([data-eden-subtab-panel='map'])), #edenMapRoot:is(.eden-map-fullscreen, :fullscreen) :is(.eden-map-header, .eden-help-panel, .eh-map-side > :not([data-eden-side-panel='structures']), .eden-sidebar:not(.eden-sidebar-open)) { display: none !important; }
@@ -344,8 +345,7 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
 
 /* Playbook: the day's tasks beside its pictures, and one row of days. */
 @layer panelo {
-  .eden-map-root .thunder-playbook { --tp-bg: var(--eh-well) !important; --tp-panel: var(--eh-card) !important; --tp-text: var(--eh-ink) !important; --tp-muted: var(--eh-ink-2) !important; --tp-line: var(--eh-line) !important; font-family: var(--ff-font-ui) !important; }
-  .eden-map-root .thunder-playbook button { font-family: var(--ff-font-ui) !important; }
+  .eden-map-root .thunder-playbook { --tp-bg: var(--eh-well) !important; --tp-panel: var(--eh-card) !important; --tp-text: var(--eh-ink) !important; --tp-muted: var(--eh-ink-2) !important; --tp-line: var(--eh-line) !important; }
   .eden-map-root .thunder-hero::after { display: none !important; }
   .eden-map-root .thunder-credit { margin: 14px 0 !important; }
   .eden-map-root .thunder-view-nav { gap: 4px !important; margin: 0 0 14px !important; padding: 4px !important; border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r) !important; background: var(--eh-card) !important; }
@@ -357,10 +357,10 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
   .eden-map-root .thunder-week-nav button[aria-pressed='true'] small { background: var(--eh-card) !important; color: inherit !important; }
   .eden-map-root .thunder-focus { padding: 0 !important; border: 0 !important; background: none !important; }
   .eden-map-root .thunder-focus article { padding: 16px !important; border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r) !important; background: var(--eh-card) !important; box-shadow: none !important; }
-  .eden-map-root .thunder-focus article > p:first-child { margin: 0 !important; font: 600 13px/1.4 var(--ff-font-ui) !important; letter-spacing: 0 !important; color: var(--eh-ink-2) !important; }
-  .eden-map-root .thunder-focus h3 { margin: 2px 0 12px !important; font: 800 20px/1.3 var(--ff-font-ui) !important; color: var(--eh-ink) !important; }
+  .eden-map-root .thunder-focus article > p:first-child { margin: 0 !important; font: 600 14px/1.4 var(--ff-font-ui) !important; letter-spacing: 0 !important; color: var(--eh-ink-2) !important; }
+  .eden-map-root .thunder-focus h3 { margin: 2px 0 12px !important; font: 700 20px/1.3 var(--ff-font-ui) !important; color: var(--eh-ink) !important; }
   .eden-map-root .thunder-explain > div { border: 0 !important; border-radius: var(--eh-r-in) !important; background: var(--eh-well) !important; }
-  .eden-map-root .thunder-focus li button { font: 500 15px/1.45 var(--ff-font-ui) !important; }
+  .eden-map-root .thunder-focus li button { font: 400 16px/1.45 var(--ff-font-ui) !important; }
   .eden-map-root .thunder-progress-go { background: var(--eh-accent) !important; color: var(--pn-accent-fg, var(--ff-on-accent)) !important; border-radius: var(--eh-r-in) !important; }
   .eden-map-root :is(.thunder-guide-intro, .thunder-role-guides article) { border-radius: var(--eh-r) !important; background: var(--eh-card) !important; }
 }
@@ -377,7 +377,7 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
 
 /* Route Planner */
 @layer panelo {
-  .eden-map-root .eden-path-head p { font-size: 15px !important; }
+  .eden-map-root .eden-path-head p { font-size: 16px !important; }
 }
 
 /* Season frame: the room between the tool row and the site's dock. */
@@ -400,7 +400,7 @@ html:has(.vts-eden-subtab-panel.active:is(.eh-season-track, :has(.eh-season-trac
   .eden-map-root .thunder-view-nav { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   .eden-map-root .thunder-hero { grid-template-columns: minmax(0, 1fr) !important; gap: 14px !important; }
   .eden-map-root .thunder-progress { display: grid !important; grid-template-columns: auto minmax(0, 1fr) !important; justify-items: start !important; align-items: center !important; gap: 4px 16px !important; padding: 14px 16px !important; text-align: start !important; }
-  .eden-map-root .thunder-progress-title { font: 700 15px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink) !important; }
+  .eden-map-root .thunder-progress-title { font: 700 16px/1.3 var(--ff-font-ui) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--eh-ink) !important; }
   .eden-map-root .thunder-progress-ring { grid-column: 1 !important; grid-row: 1 / span 4 !important; width: 72px !important; height: 72px !important; background: radial-gradient(closest-side, var(--eh-card) 78%, transparent 80%), conic-gradient(var(--eh-accent) calc(var(--pct, 0) * 1%), var(--eh-line) 0) !important; }
   .eden-map-root .thunder-progress > :not(.thunder-progress-ring) { grid-column: 2 !important; }
 }

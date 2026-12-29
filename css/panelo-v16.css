@@ -184,7 +184,6 @@
   }
 
   :root[data-ui-style='panelo'] #ocrDashboardRoot .dash-kpi-value {
-    font-family: var(--ff-font-ui) !important;
     font-weight: 600 !important;
     letter-spacing: -0.02em !important;
   }
@@ -225,7 +224,6 @@
   :root[data-ui-style='panelo'] h3,
   :root[data-ui-style='panelo'] .section-heading,
   :root[data-ui-style='panelo'] .sub-section-heading {
-    font-family: var(--ff-font-ui) !important;
     letter-spacing: -0.01em !important;
     text-shadow: none !important;
   }
@@ -265,7 +263,7 @@
   :root[data-ui-style='panelo'] .skin-meta-kicker {
     clip-path: none !important;
     border: 1px solid var(--pn-border) !important;
-    border-radius: 9999px !important;
+    border-radius: 999px !important;
     background: var(--pn-muted) !important;
     color: var(--pn-fg-2) !important;
     box-shadow: none !important;
@@ -356,7 +354,7 @@
   :root[data-ui-style='panelo'] .skin-count-badge {
     clip-path: none !important;
     border: 1px solid var(--pn-border) !important;
-    border-radius: 9999px !important;
+    border-radius: 999px !important;
     background: var(--pn-card) !important;
     color: var(--pn-fg-2) !important;
     box-shadow: none !important;
@@ -368,6 +366,11 @@
     border-color: var(--pn-accent-line) !important;
     background: var(--pn-accent-soft) !important;
     color: var(--pn-accent-ink) !important;
+  }
+
+  :root[data-ui-style='panelo'] #tabNavScroll .tab-badge-new {
+    border: 0 !important;
+    background: var(--pn-accent-ink) !important;
   }
 
   :root[data-ui-style='panelo'] .tab-scroll-btn {
@@ -394,7 +397,7 @@
     background: transparent !important;
     color: var(--pn-fg-muted) !important;
     box-shadow: none !important;
-    font-weight: 500 !important;
+    font-weight: 400 !important;
   }
 
   :root[data-ui-style='panelo'] .vts-hub-subtab:hover {
@@ -496,7 +499,7 @@
   :root[data-ui-style='panelo'] .tool-filter-block .filter-label,
   :root[data-ui-style='panelo'] .arcade-card-tag {
     color: var(--pn-fg-muted) !important;
-    font-weight: 500 !important;
+    font-weight: 400 !important;
     letter-spacing: 0 !important;
     text-transform: none !important;
   }
@@ -723,7 +726,7 @@
     border-bottom: 1px solid var(--pn-border) !important;
     background: var(--pn-bg-2) !important;
     color: var(--pn-fg-muted) !important;
-    font-weight: 500 !important;
+    font-weight: 400 !important;
     text-shadow: none !important;
   }
 
@@ -759,7 +762,7 @@
 
   :root[data-ui-style='panelo'] .vts-loader__stage {
     position: relative !important;
-    gap: 0.6rem !important;
+    gap: 0.625rem !important;
   }
 
   :root[data-ui-style='panelo'] .vts-loader__identity:not(.vts-loader__visual--velo) {
@@ -825,7 +828,7 @@
   :root[data-ui-style='panelo'] .vts-loader__title,
   :root[data-ui-style='panelo'] .vts-loader .dash-connecting-title {
     color: var(--pn-fg) !important;
-    font-size: clamp(1rem, 3vw, 1.2rem) !important;
+    font-size: clamp(1rem, 3vw, 1.25rem) !important;
     font-weight: 600 !important;
     letter-spacing: -0.01em !important;
   }
@@ -836,7 +839,7 @@
 
   :root[data-ui-style='panelo'] .vts-loader--compact .vts-loader__title,
   :root[data-ui-style='panelo'] .vts-loader--compact .dash-connecting-title {
-    font-size: 0.9rem !important;
+    font-size: 0.875rem !important;
   }
 
   :root[data-ui-style='panelo'] .vts-loader__status,
@@ -844,7 +847,7 @@
   :root[data-ui-style='panelo'] .vts-loader__percent,
   :root[data-ui-style='panelo'] .vts-loader .dash-connecting-bar-pct {
     color: var(--pn-fg-muted) !important;
-    font-weight: 500 !important;
+    font-weight: 400 !important;
   }
 
   :root[data-ui-style='panelo'] .vts-loader__trail,
@@ -949,7 +952,7 @@
   /* ---------- Icons, 16.7.12 ----------
      The outline icons come from several sets with strokes between 1.7 and
      3.5. In this look every outline icon inside a control is drawn with one
-     1.6 stroke and round ends, like the Panelo / Lucide line style. Filled
+     1.75 stroke and round ends, like the Panelo / Lucide line style. Filled
      artwork (crests, hero portraits) is never touched. */
   :root[data-ui-style='panelo']
     :is(button, a, summary, label, .tab-pill, .dash-btn)
@@ -957,15 +960,15 @@
   :root[data-ui-style='panelo']
     :is(button, a, summary, label, .tab-pill, .dash-btn)
     svg[fill='none']
-    :is(path, line, polyline, polygon, circle, rect, ellipse):not([fill]:not([fill='none'])) {
-    stroke-width: 1.6 !important;
+    :is(path, line, polyline, polygon, circle, rect, ellipse):not([fill]:not([fill='none']), [stroke-width='3']) {
+    stroke-width: 1.75 !important;
     stroke-linecap: round !important;
     stroke-linejoin: round !important;
   }
 
   :root[data-ui-style='panelo'] .tab-pill svg {
-    width: 1.05rem !important;
-    height: 1.05rem !important;
+    width: 1.25rem !important;
+    height: 1.25rem !important;
   }
 
   :root[data-ui-style='panelo'] .tab-pill-active svg,
@@ -1052,8 +1055,7 @@
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.3),
     0 18px 48px -12px rgba(0, 0, 0, 0.6);
-  font-family: var(--ff-font-ui);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 
 [data-theme='light'] .ui-appearance-panel {
@@ -1079,11 +1081,11 @@
   width: max-content;
   max-width: min(320px, calc(100vw - 24px));
   padding: 10px 10px 10px 14px;
-  border-radius: 12px;
+  border-radius: 10px;
   background: #e7ecf3;
   color: #0f172a;
   box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.6);
-  font: 500 0.85rem/1.4 var(--ff-font-ui);
+  font: 400 0.875rem/1.4 var(--ff-font-ui);
 }
 
 [dir='rtl'] .ui-appearance-hint {
@@ -1141,14 +1143,14 @@
 
 .ui-appearance-title {
   margin: 0 0 2px;
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 600;
 }
 
 .ui-appearance-subtitle {
   margin: 0 0 14px;
   color: #8f9bb0;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
 }
 
 [data-theme='light'] .ui-appearance-subtitle,
@@ -1165,7 +1167,7 @@
   margin-bottom: 6px;
   color: #8f9bb0;
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .ui-appearance-segment {
@@ -1192,7 +1194,7 @@
   background: transparent;
   color: inherit;
   font: inherit;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   cursor: pointer;
   opacity: 0.72;
 }
@@ -1222,7 +1224,7 @@
   height: 28px;
   padding: 0;
   border: 2px solid transparent;
-  border-radius: 9999px;
+  border-radius: 999px;
   background: var(--swatch);
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
   cursor: pointer;
@@ -1263,7 +1265,7 @@
 .ui-appearance-note {
   margin: 14px 0 0;
   color: #8f9bb0;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .ui-appearance-panel button:focus-visible,

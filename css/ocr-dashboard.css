@@ -10,11 +10,9 @@
    Shared _tokens.css is NOT edited; these override admin-only. ----
 */
 #ocrDashboardRoot {
-  --ff-font-ui: 'Sora', system-ui, sans-serif;
-  --ff-font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --ff-r-chip: 10px;
-  --ff-r-card: 20px;
-  --ff-r-hero: 24px;
+  --ff-r-card: 14px;
+  --ff-r-hero: 14px;
   --ff-r-pill: 999px;
   --ff-blur: 14px;
   --ff-pad-card: 16px;
@@ -23,8 +21,6 @@
   --ff-t-tap: 120ms ease-out;
   --ff-t-expand: 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
   --ff-t-hover: 180ms;
-
-  font-family: var(--ff-font-ui);
   color: var(--ff-text);
   min-width: 0;
 }
@@ -125,27 +121,6 @@
   flex-shrink: 0;
 }
 
-/* ---- Data typography: JetBrains Mono for all numeric/rank/timestamp displays ---- */
-#ocrDashboardRoot .dash-kpi-value,
-#ocrDashboardRoot .dash-kpi-value-compact,
-#ocrDashboardRoot .dash-metric-value,
-#ocrDashboardRoot .dash-top-val,
-#ocrDashboardRoot .dash-top-score,
-#ocrDashboardRoot .dash-top-rank,
-#ocrDashboardRoot .dash-leader-value,
-#ocrDashboardRoot .dash-distrib-count,
-#ocrDashboardRoot .dash-attack-demo,
-#ocrDashboardRoot .dash-attack-level,
-#ocrDashboardRoot .dash-roster-row-vb,
-#ocrDashboardRoot .dash-table td[data-col],
-#ocrDashboardRoot .dash-table .dash-th-right,
-#ocrDashboardRoot .dash-table .dash-th-center,
-#ocrDashboardRoot .dash-connecting-bar-pct,
-#ocrDashboardRoot .log-time,
-#ocrDashboardRoot .dash-terminal-count {
-  font-family: var(--ff-font-mono);
-}
-
 @keyframes dash-login-nudge {
   0% {
     transform: translateX(0);
@@ -165,13 +140,13 @@
 }
 #ocrDashboardRoot .dash-input {
   width: 100%;
-  padding: 0.7rem 1rem;
+  padding: 0.75rem 1rem;
   margin-bottom: 0.75rem;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--surface);
   color: var(--ff-dash-ink-1e293b-1);
-  font-size: 0.95rem;
+  font-size: 1rem;
   outline: none;
   transition: var(--t-fast);
 }
@@ -422,7 +397,7 @@
   left: 50%;
   width: 10px;
   height: 14px;
-  margin: -7px 0 0 -5px;
+  margin: -6px 0 0 -4px;
   background: #67e8f9;
   clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
   box-shadow:
@@ -562,24 +537,22 @@
   padding: 6px 12px;
   color: #081020;
   background: var(--ff-grad-primary);
-  font-size: 0.62rem;
-  font-weight: 950;
-  font-family: var(--ff-font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
 }
 #ocrDashboardRoot .dash-connecting-title {
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  margin: 0 0 0.35rem;
-  font-family: var(--ff-font-ui);
+  margin: 0 0 0.375rem;
   color: var(--ff-text);
   text-shadow: 0 0 22px rgba(125, 211, 252, 0.22);
 }
 #ocrDashboardRoot .dash-connecting-sub {
   color: var(--ff-text-dim);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   margin: 0 0 0.5rem;
 }
 #ocrDashboardRoot .dash-connecting-bar-wrap {
@@ -623,20 +596,18 @@
 }
 #ocrDashboardRoot .dash-connecting-bar-pct {
   color: var(--ff-text-dim);
-  font-size: 0.68rem;
-  font-weight: 700;
-  font-family: var(--ff-font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   min-width: 28px;
   text-align: right;
 }
 #ocrDashboardRoot .dash-connecting-status {
   color: var(--ff-text-dim);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   margin: 0;
   min-height: 1rem;
-  font-weight: 500;
-  font-family: var(--ff-font-ui);
+  font-weight: 400;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -763,14 +734,13 @@
   align-items: center;
   gap: 0.5rem;
   min-height: 44px;
-  padding: 0.55rem 1.1rem;
+  padding: 0.5rem 1.125rem;
   border-radius: var(--ff-r-pill);
   border: 1px solid var(--ff-hairline);
   background: var(--ff-glass);
   color: var(--ff-text);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  font-family: var(--ff-font-ui);
   cursor: pointer;
   transition:
     border-color var(--ff-t-hover),
@@ -789,7 +759,7 @@
   background: var(--ff-grad-primary);
   border-color: transparent;
   color: #081020;
-  font-weight: 700;
+  font-weight: 600;
 }
 #ocrDashboardRoot .dash-btn-primary:hover {
   background: linear-gradient(90deg, #8de0fd, #fca86d);
@@ -801,7 +771,7 @@
   align-items: center;
   gap: 4px;
   min-height: 0;
-  padding: 0.35rem 0.75rem;
+  padding: 0.375rem 0.75rem;
   border-color: rgba(16, 185, 129, 0.3);
   background: rgba(16, 185, 129, 0.15);
   color: var(--ff-dash-ink-15803d-2);
@@ -897,9 +867,8 @@
   color: var(--ff-fire);
 }
 #ocrDashboardRoot .dash-kpi-value {
-  font-size: 1.75rem;
+  font-size: 2rem;
   font-weight: 700;
-  font-family: var(--ff-font-mono);
   line-height: 1.2;
   color: var(--ff-text);
 }
@@ -915,11 +884,11 @@
   position: relative;
   display: grid;
   grid-template-columns: minmax(220px, 0.72fr) minmax(0, 2fr);
-  gap: 0.85rem;
-  margin: 0.85rem 0 1.35rem;
-  padding: 0.85rem;
+  gap: 0.875rem;
+  margin: 0.875rem 0 1.25rem;
+  padding: 0.875rem;
   border: 1px solid rgba(45, 212, 191, 0.22);
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
   background:
     radial-gradient(circle at 12% 10%, rgba(45, 212, 191, 0.18), transparent 34%),
@@ -938,57 +907,58 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
   min-height: 132px;
-  padding: 0.95rem;
+  padding: 1rem;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
+  border-radius: 10px;
   background: rgba(0, 0, 0, 0.16);
 }
 #ocrDashboardRoot .dash-ops-kicker,
 #ocrDashboardRoot .dash-ops-label {
   color: var(--ff-dash-ink-0e7490-1);
-  font-size: 0.64rem;
-  font-weight: 900;
-  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 #ocrDashboardRoot .dash-ops-analytics-btn {
   align-self: flex-start;
   min-height: 0;
-  margin-top: 0.35rem;
-  padding: 0.45rem 0.75rem;
+  margin-top: 0.375rem;
+  padding: 0.5rem 0.75rem;
   border-color: rgba(45, 212, 191, 0.45);
   background: linear-gradient(135deg, #2dd4bf, #60a5fa);
   color: #06111f;
-  font-size: 0.76rem;
-  font-weight: 900;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 #ocrDashboardRoot .dash-ops-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.65rem;
+  gap: 0.625rem;
 }
 #ocrDashboardRoot .dash-ops-card {
   min-height: 132px;
-  padding: 0.85rem;
+  padding: 0.75rem;
   border: 1px solid rgba(148, 163, 184, 0.18);
-  border-radius: 12px;
+  border-radius: 10px;
   background: rgba(15, 23, 42, 0.58);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 #ocrDashboardRoot .dash-ops-card strong {
   display: block;
-  margin-top: 0.45rem;
+  margin-top: 0.5rem;
   color: var(--text-primary);
-  font-size: clamp(1.06rem, 1.05vw, 1.24rem);
+  font-size: clamp(1rem, 1.05vw, 1.25rem);
   line-height: 1.12;
+  letter-spacing: -0.02em;
 }
 #ocrDashboardRoot .dash-ops-card p {
-  margin: 0.45rem 0 0;
+  margin: 0.5rem 0 0;
   color: var(--text-muted);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1.45;
 }
 @media (max-width: 1080px) {
@@ -1004,8 +974,8 @@
 }
 @media (max-width: 640px) {
   #ocrDashboardRoot .dash-ops-overview {
-    margin: 0.65rem 0 1rem;
-    padding: 0.65rem;
+    margin: 0.625rem 0 1rem;
+    padding: 0.625rem;
     border-radius: 14px;
   }
   #ocrDashboardRoot .dash-ops-grid {
@@ -1025,7 +995,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.75rem 0.6rem;
+  padding: 0.75rem 0.625rem;
   border-radius: 8px;
   cursor: pointer;
   transition: var(--t-fast);
@@ -1075,7 +1045,7 @@
   display: flex;
   flex: 0 0 36px;
   align-items: center;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 0.75rem;
   color: var(--text-dim);
   min-width: 28px;
@@ -1099,7 +1069,7 @@
   overflow-wrap: normal;
   text-overflow: ellipsis;
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   word-break: normal;
   white-space: nowrap;
   line-height: 1.15;
@@ -1108,8 +1078,8 @@
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  font-weight: 700;
-  font-size: 0.85rem;
+  font-weight: 600;
+  font-size: 0.875rem;
   color: var(--ff-dash-ink-15803d-2);
   text-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
 }
@@ -1125,8 +1095,8 @@
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.06);
   color: var(--ff-dash-ink-475569-1);
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1;
   text-align: right;
   white-space: normal;
@@ -1143,7 +1113,7 @@
   color: rgba(248, 113, 113, 0.8);
 }
 #ocrDashboardRoot .dash-top-pct {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--text-dim);
   min-width: 35px;
   text-align: right;
@@ -1210,7 +1180,7 @@
 }
 #ocrDashboardRoot .log-file {
   color: #8b5cf6;
-  font-weight: 700;
+  font-weight: 600;
 }
 @media print {
   body * {
@@ -1258,7 +1228,6 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--ff-font-ui);
   color: var(--ff-text);
 }
 
@@ -1309,7 +1278,7 @@
   background: rgba(255, 255, 255, 0.06);
   color: var(--ff-dash-ink-475569-1);
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -1329,8 +1298,8 @@
   background: var(--surface-3);
 }
 #ocrDashboardRoot .dash-attack-name {
-  font-weight: 700;
-  font-size: 0.9rem;
+  font-weight: 600;
+  font-size: 0.875rem;
 }
 #ocrDashboardRoot .dash-attack-time {
   display: flex;
@@ -1338,10 +1307,10 @@
   gap: 0.5rem;
   font-size: 0.75rem;
   color: var(--text-muted);
-  margin-top: 0.15rem;
+  margin-top: 0.125rem;
 }
 #ocrDashboardRoot .dash-attack-val {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 1rem;
   color: var(--green);
 }
@@ -1358,13 +1327,13 @@
 #ocrDashboardRoot .dash-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 #ocrDashboardRoot .dash-table th {
   text-align: left;
-  padding: 0.6rem 0.75rem;
-  font-size: 0.7rem;
-  font-weight: 700;
+  padding: 0.625rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--text-muted);
@@ -1372,7 +1341,7 @@
   user-select: none;
 }
 #ocrDashboardRoot .dash-sort-glyph {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   user-select: none;
 }
 #ocrDashboardRoot .dash-table .dash-th-right {
@@ -1382,7 +1351,7 @@
   color: var(--ff-action-text, var(--brand));
 }
 #ocrDashboardRoot .dash-table td {
-  padding: 0.6rem 0.75rem;
+  padding: 0.625rem 0.75rem;
   border-bottom: 1px solid rgba(51, 65, 85, 0.3);
   cursor: pointer;
   transition: var(--t-fast);
@@ -1445,9 +1414,8 @@
   border-radius: var(--ff-r-chip);
   background: var(--ff-glass);
   color: var(--ff-text);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   outline: none;
-  font-family: var(--ff-font-ui);
 }
 #ocrDashboardRoot .dash-search-input:focus {
   border-color: var(--ff-cyan);
@@ -1462,7 +1430,7 @@
   text-align: center;
   padding: 2rem 1rem;
   color: var(--ff-text-dim);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 /* Modal */
@@ -1519,11 +1487,10 @@
   font-size: 1.25rem;
   font-weight: 600;
   margin: 0;
-  font-family: var(--ff-font-ui);
   color: var(--ff-text);
 }
 #ocrDashboardRoot .dash-modal-sub {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--ff-text-dim);
   margin-top: 0.25rem;
 }
@@ -1539,13 +1506,13 @@
 #ocrDashboardRoot .dash-modal-stat {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   padding: 0.75rem 1rem;
   text-align: center;
   min-width: 0;
 }
 #ocrDashboardRoot .dash-modal-stat > div:first-child {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -1553,7 +1520,7 @@
 }
 #ocrDashboardRoot .dash-modal-stat-value {
   color: var(--text-primary);
-  font-weight: 800;
+  font-weight: 700;
   overflow-wrap: anywhere;
 }
 #ocrDashboardRoot .dash-modal-stat-value--teal {
@@ -1567,13 +1534,13 @@
 }
 #ocrDashboardRoot .dash-modal-stat-value--purple {
   color: #8b5cf6;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 #ocrDashboardRoot .dash-modal-section-label {
   margin-bottom: 0.5rem;
   color: var(--text-muted);
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -1682,29 +1649,29 @@
 /* Mobile Overrides for VTS Admin Dashboard */
 @media (max-width: 640px) {
   #ocrDashboardRoot {
-    font-size: 15px;
+    font-size: 16px;
   }
   #ocrDashboardRoot .dash-input {
-    padding: 0.8rem 1rem;
+    padding: 0.75rem 1rem;
     font-size: 16px;
   }
   #ocrDashboardRoot .dash-btn {
     padding: 0.75rem 1rem;
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     min-height: 44px;
   }
   #ocrDashboardRoot .dash-container {
     padding: 0.75rem;
-    gap: 0.85rem;
+    gap: 0.875rem;
   }
   #ocrDashboardRoot :is(.dash-roster-api-status, .dash-save-api-btn) {
     min-height: 48px;
     justify-content: center;
     margin: 0;
-    padding: 0.65rem 0.6rem;
-    border-radius: 12px;
-    font-size: 0.8rem;
-    font-weight: 800;
+    padding: 0.625rem;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
     text-align: center;
   }
   #ocrDashboardRoot #dashSignOutBtn {
@@ -1715,7 +1682,7 @@
     gap: 0.5rem;
   }
   #ocrDashboardRoot .dash-card {
-    padding: 0.65rem;
+    padding: 0.625rem;
   }
   #ocrDashboardRoot .dash-kpi {
     gap: 0.5rem;
@@ -1730,33 +1697,33 @@
     height: 18px;
   }
   #ocrDashboardRoot .dash-kpi-value {
-    font-size: 1.2rem;
+    font-size: 1.25rem;
   }
   #ocrDashboardRoot .dash-kpi-label {
-    font-size: 0.65rem;
+    font-size: 0.75rem;
   }
   #ocrDashboardRoot .dash-top-item {
-    padding: 0.5rem 0.45rem;
+    padding: 0.5rem;
   }
   #ocrDashboardRoot .dash-top-rank {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     min-width: 24px;
   }
   #ocrDashboardRoot .dash-top-name {
-    font-size: 0.8rem;
+    font-size: 0.75rem;
   }
   #ocrDashboardRoot .dash-top-val {
     font-size: 0.75rem;
   }
   #ocrDashboardRoot .dash-top-pct {
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     min-width: 30px;
   }
   #ocrDashboardRoot .dash-attack-list {
     max-height: none;
   }
   #ocrDashboardRoot .dash-attack-item {
-    padding: 0.7rem 0.75rem;
+    padding: 0.75rem;
     flex-wrap: wrap;
     gap: 6px;
   }
@@ -1769,19 +1736,19 @@
     margin-top: 4px;
   }
   #ocrDashboardRoot .dash-attack-name {
-    font-size: 0.85rem;
+    font-size: 0.875rem;
     white-space: normal;
     word-break: break-word;
   }
   #ocrDashboardRoot .dash-attack-val {
-    font-size: 0.9rem;
+    font-size: 0.875rem;
   }
   #ocrDashboardRoot .dash-table {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
   }
   #ocrDashboardRoot .dash-table th,
   #ocrDashboardRoot .dash-table td {
-    padding: 0.4rem 0.4rem;
+    padding: 0.375rem;
   }
   #ocrDashboardRoot .dash-table-wrap {
     margin: 0;
@@ -1798,7 +1765,7 @@
     flex-wrap: wrap;
   }
   #ocrDashboardRoot .dash-card-title {
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     margin-bottom: 0;
   }
   #ocrDashboardRoot .dash-btn-xs {
@@ -1812,7 +1779,7 @@
   }
   #ocrDashboardRoot .dash-search-input {
     font-size: 0.75rem;
-    padding: 0.45rem 0.6rem 0.45rem 1.75rem;
+    padding: 0.5rem 0.625rem 0.5rem 1.75rem;
   }
   #ocrDashboardRoot .dash-search-icon {
     left: 8px;
@@ -1823,8 +1790,8 @@
   }
   #ocrDashboardRoot .dash-modal-content {
     max-height: min(86svh, 720px);
-    border-radius: 1rem 1rem 0.85rem 0.85rem;
-    padding: 1.1rem;
+    border-radius: 0.875rem;
+    padding: 1.125rem;
     width: 100%;
   }
   #ocrDashboardRoot .dash-modal-grid {
@@ -1832,10 +1799,10 @@
     gap: 0.5rem;
   }
   #ocrDashboardRoot .dash-modal-stat {
-    padding: 0.5rem 0.6rem;
+    padding: 0.5rem 0.625rem;
   }
   #ocrDashboardRoot .dash-modal-stat > div:first-child {
-    font-size: 0.6rem;
+    font-size: 0.75rem;
   }
 }
 
@@ -1866,7 +1833,7 @@ body[style*='overflow: hidden'] .tab-panel {
 #ocrDashboardRoot .dash-analytics-body {
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 0.75rem;
   margin-top: 0.75rem;
   min-width: 0;
 }
@@ -1890,9 +1857,9 @@ body[style*='overflow: hidden'] .tab-panel {
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 1rem;
   width: 100%;
-  padding: 0.85rem;
+  padding: 0.875rem;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
   background: rgba(255, 255, 255, 0.025);
   color: var(--text-primary);
@@ -1925,17 +1892,17 @@ body[style*='overflow: hidden'] .tab-panel {
 #ocrDashboardRoot .dash-structure-main strong,
 #ocrDashboardRoot .dash-structure-side strong {
   display: block;
-  font-size: 0.92rem;
+  font-size: 0.875rem;
   overflow-wrap: anywhere;
   white-space: normal;
 }
 #ocrDashboardRoot .dash-structure-main span,
 #ocrDashboardRoot .dash-structure-side span {
   display: block;
-  margin-top: 0.2rem;
+  margin-top: 0.25rem;
   color: var(--text-muted);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 #ocrDashboardRoot .dash-structure-side {
   text-align: right;
@@ -1952,7 +1919,7 @@ body[style*='overflow: hidden'] .tab-panel {
   grid-template-columns: minmax(120px, 1fr) minmax(120px, 150px) 72px;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.65rem;
+  padding: 0.625rem;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.025);
@@ -1961,12 +1928,12 @@ body[style*='overflow: hidden'] .tab-panel {
 #ocrDashboardRoot .dash-trend-person strong {
   display: block;
   color: var(--text-primary);
-  font-size: 0.86rem;
+  font-size: 0.875rem;
 }
 #ocrDashboardRoot .dash-trend-person span {
   color: var(--text-muted);
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 #ocrDashboardRoot .dash-sparkline {
   display: block;
@@ -1976,10 +1943,10 @@ body[style*='overflow: hidden'] .tab-panel {
 }
 #ocrDashboardRoot .dash-trend-delta {
   justify-self: end;
-  padding: 0.22rem 0.5rem;
+  padding: 0.25rem 0.5rem;
   border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 900;
+  font-size: 0.75rem;
+  font-weight: 600;
   background: rgba(148, 163, 184, 0.12);
   color: var(--text-muted);
 }
@@ -2001,15 +1968,15 @@ body[style*='overflow: hidden'] .tab-panel {
 }
 #ocrDashboardRoot #dashHeatmap {
   overflow-x: auto;
-  padding-bottom: 0.2rem;
+  padding-bottom: 0.25rem;
   scrollbar-width: thin;
 }
 #ocrDashboardRoot .dash-heatmap-label,
 #ocrDashboardRoot .dash-heatmap-day {
   align-self: center;
   color: var(--text-muted);
-  font-size: 0.68rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
   text-transform: uppercase;
 }
 #ocrDashboardRoot .dash-heatmap-day {
@@ -2019,7 +1986,7 @@ body[style*='overflow: hidden'] .tab-panel {
 #ocrDashboardRoot .dash-heatmap-cell {
   min-height: 42px;
   border: 1px solid rgba(96, 165, 250, 0.12);
-  border-radius: 9px;
+  border-radius: 8px;
   background: rgba(59, 130, 246, calc(var(--heat, 0) * 0.42));
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
   display: flex;
@@ -2029,25 +1996,25 @@ body[style*='overflow: hidden'] .tab-panel {
   color: var(--text-primary);
 }
 #ocrDashboardRoot .dash-heatmap-cell strong {
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   line-height: 1;
 }
 #ocrDashboardRoot .dash-heatmap-cell small {
-  margin-top: 0.18rem;
+  margin-top: 0.125rem;
   color: var(--text-muted);
-  font-size: 0.54rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 #ocrDashboardRoot .dash-dist-row {
   display: grid;
   grid-template-columns: 92px minmax(0, 1fr) 68px;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.625rem;
 }
 #ocrDashboardRoot .dash-dist-label {
   color: var(--text-primary);
-  font-size: 0.76rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 #ocrDashboardRoot .dash-dist-track {
   height: 12px;
@@ -2070,35 +2037,35 @@ body[style*='overflow: hidden'] .tab-panel {
 #ocrDashboardRoot .dash-dist-value {
   text-align: right;
   color: var(--text-primary);
-  font-size: 0.76rem;
-  font-weight: 900;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 #ocrDashboardRoot .dash-dist-value small {
   color: var(--text-muted);
-  font-weight: 800;
+  font-weight: 700;
 }
 #ocrDashboardRoot .dash-insight-list {
   display: flex;
   flex-direction: column;
-  gap: 0.42rem;
-  padding: 0.65rem;
+  gap: 0.375rem;
+  padding: 0.625rem;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.025);
 }
 #ocrDashboardRoot .dash-insight-list > strong {
   color: var(--text-muted);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 #ocrDashboardRoot .dash-insight-list span {
   display: flex;
   justify-content: space-between;
-  gap: 0.7rem;
+  gap: 0.75rem;
   align-items: center;
   color: var(--text-primary);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   min-width: 0;
 }
 #ocrDashboardRoot .dash-insight-list span.muted {
@@ -2113,20 +2080,20 @@ body[style*='overflow: hidden'] .tab-panel {
 }
 #ocrDashboardRoot .dash-insight-list b {
   flex-shrink: 0;
-  padding: 0.16rem 0.42rem;
+  padding: 0.125rem 0.375rem;
   border-radius: 999px;
   color: var(--text-muted);
   background: rgba(148, 163, 184, 0.12);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
 }
 #ocrDashboardRoot .dash-streak-columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.7rem;
+  gap: 0.75rem;
 }
 #ocrDashboardRoot .dash-analytics-hint {
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   line-height: 1.45;
 }
 @media (max-width: 900px) {
@@ -2147,22 +2114,22 @@ body[style*='overflow: hidden'] .tab-panel {
   }
   #ocrDashboardRoot .dash-heatmap-grid {
     grid-template-columns: 28px repeat(12, minmax(20px, 1fr));
-    gap: 0.16rem;
+    gap: 0.125rem;
     min-width: 0;
   }
   #ocrDashboardRoot .dash-heatmap-label,
   #ocrDashboardRoot .dash-heatmap-day {
-    font-size: 0.52rem;
+    font-size: 0.75rem;
   }
   #ocrDashboardRoot .dash-heatmap-cell {
     min-height: 34px;
-    border-radius: 7px;
+    border-radius: 6px;
   }
   #ocrDashboardRoot .dash-heatmap-cell strong {
-    font-size: 0.62rem;
+    font-size: 0.75rem;
   }
   #ocrDashboardRoot .dash-heatmap-cell small {
-    font-size: 0.46rem;
+    font-size: 0.75rem;
   }
   #ocrDashboardRoot .dash-sparkline {
     height: 38px;
@@ -2173,28 +2140,28 @@ body[style*='overflow: hidden'] .tab-panel {
 #ocrDashboardRoot .dash-banner-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
 }
 #ocrDashboardRoot .dash-banner-table th {
   text-align: left;
-  padding: 0.5rem 0.6rem;
-  font-size: 0.65rem;
-  font-weight: 700;
+  padding: 0.5rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--text-muted);
   border-bottom: 1px solid var(--border);
 }
 #ocrDashboardRoot .dash-banner-table td {
-  padding: 0.45rem 0.6rem;
+  padding: 0.5rem 0.625rem;
   border-bottom: 1px solid rgba(51, 65, 85, 0.25);
   color: var(--text-primary);
 }
 
 #ocrDashboardRoot .dash-card-subtitle {
-  margin: 0.35rem 0 0;
+  margin: 0.375rem 0 0;
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.35;
 }
@@ -2249,7 +2216,7 @@ body[style*='overflow: hidden'] .tab-panel {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 0.6rem;
+  gap: 0.625rem;
   flex-wrap: wrap;
   min-width: 0;
 }
@@ -2287,15 +2254,15 @@ body[style*='overflow: hidden'] .tab-panel {
 }
 #ocrDashboardRoot .dash-weighted-contribution-meta {
   color: var(--text-muted);
-  font-size: 0.74rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 #ocrDashboardRoot .dash-player-rank-name,
 .eden-x1-page #edenX1PublicDashboard .dash-player-rank-name {
   display: inline-flex;
   align-items: center;
-  gap: 0.34rem;
+  gap: 0.375rem;
   max-width: 100%;
   min-width: 0;
   flex-wrap: wrap;
@@ -2324,16 +2291,16 @@ body[style*='overflow: hidden'] .tab-panel {
   justify-content: center;
   min-width: 1.55rem;
   min-height: 1.05rem;
-  padding: 0.12rem 0.34rem;
+  padding: 0.125rem 0.375rem;
   border: 1px solid rgba(148, 163, 184, 0.38);
   border-radius: 999px;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
     0 5px 14px rgba(15, 23, 42, 0.2);
   flex: 0 0 auto;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-style: normal;
-  font-weight: 950;
+  font-weight: 600;
   letter-spacing: 0;
   line-height: 1;
   text-decoration: none;
@@ -2363,14 +2330,14 @@ body[style*='overflow: hidden'] .tab-panel {
   justify-content: flex-end;
   min-width: 7.5rem;
   min-height: 1.7rem;
-  padding: 0.05rem 0.18rem;
+  padding: 0.0625rem 0.125rem;
   border: 0;
   border-radius: 8px;
   background: transparent;
   color: var(--brand-light);
   cursor: help;
   font: inherit;
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1.2;
   text-align: right;
 }
@@ -2384,7 +2351,7 @@ body[style*='overflow: hidden'] .tab-panel {
   justify-content: center;
   min-width: 2.1rem;
   min-height: 1.35rem;
-  padding: 0.08rem 0.4rem;
+  padding: 0.0625rem 0.375rem;
   border: 1px solid rgba(103, 232, 249, 0.28);
   border-radius: 999px;
   background: rgba(8, 13, 24, 0.7);
@@ -2392,8 +2359,8 @@ body[style*='overflow: hidden'] .tab-panel {
   box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.42);
   cursor: help;
   font: inherit;
-  font-size: 0.72rem;
-  font-weight: 900;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1.1;
   text-align: center;
 }
@@ -2412,7 +2379,7 @@ body[style*='overflow: hidden'] .tab-panel {
   justify-content: flex-start;
   min-width: 0;
   color: inherit;
-  font-weight: 700;
+  font-weight: 600;
   text-align: left;
 }
 #ocrDashboardRoot .dash-weighted-score-popover {
@@ -2421,14 +2388,14 @@ body[style*='overflow: hidden'] .tab-panel {
   right: 0;
   z-index: 80;
   width: min(310px, calc(100vw - 2rem));
-  padding: 0.78rem;
+  padding: 0.75rem;
   border: 1px solid rgba(103, 232, 249, 0.34);
   border-radius: 8px;
   background: rgba(8, 13, 24, 0.96);
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.36);
   color: var(--text-primary);
-  font-size: 0.76rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1.35;
   opacity: 0;
   pointer-events: none;
@@ -2474,18 +2441,18 @@ body[style*='overflow: hidden'] .tab-panel {
 }
 #ocrDashboardRoot .dash-weighted-score-popover strong {
   display: block;
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.5rem;
   color: var(--brand-light);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 #ocrDashboardRoot .dash-weighted-score-popover > span {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.7rem;
+  gap: 0.75rem;
   align-items: start;
-  padding: 0.34rem 0;
+  padding: 0.375rem 0;
   border-top: 1px solid rgba(148, 163, 184, 0.14);
 }
 #ocrDashboardRoot .dash-weighted-score-popover > span > span {
@@ -2494,18 +2461,18 @@ body[style*='overflow: hidden'] .tab-panel {
 }
 #ocrDashboardRoot .dash-weighted-score-popover small {
   display: block;
-  margin-top: 0.12rem;
+  margin-top: 0.125rem;
   color: var(--text-dim);
-  font-size: 0.66rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 #ocrDashboardRoot .dash-weighted-score-popover b {
   color: var(--text-primary);
-  font-weight: 900;
+  font-weight: 700;
   white-space: nowrap;
 }
 #ocrDashboardRoot .dash-weighted-score-popover-total {
-  margin-top: 0.3rem;
+  margin-top: 0.25rem;
   border-top-color: rgba(103, 232, 249, 0.32) !important;
 }
 #ocrDashboardRoot .dash-weighted-score-popover-total b {
@@ -2513,16 +2480,16 @@ body[style*='overflow: hidden'] .tab-panel {
 }
 #ocrDashboardRoot .dash-contribution-compare-table small {
   display: block;
-  margin-top: 0.12rem;
+  margin-top: 0.125rem;
   color: var(--text-muted);
-  font-size: 0.68rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 #ocrDashboardRoot .dash-contribution-compare-table em {
   display: inline-block;
-  margin-left: 0.35rem;
+  margin-left: 0.375rem;
   font-style: normal;
-  font-weight: 900;
+  font-weight: 600;
 }
 #ocrDashboardRoot .dash-contribution-compare-table em.up,
 #ocrDashboardRoot .dash-positive {
@@ -2537,8 +2504,8 @@ body[style*='overflow: hidden'] .tab-panel {
   flex: 1 1 180px;
   min-width: 120px;
   max-width: 260px;
-  font-size: 0.8rem;
-  padding: 0.35rem 0.5rem;
+  font-size: 0.75rem;
+  padding: 0.375rem 0.5rem;
 }
 
 @media (max-width: 768px) {
@@ -2727,21 +2694,21 @@ body[style*='overflow: hidden'] .tab-panel {
 
   #ocrDashboardRoot .dash-table--stack tr {
     max-width: 100%;
-    margin-bottom: 0.65rem;
-    padding: 0.65rem;
+    margin-bottom: 0.625rem;
+    padding: 0.625rem;
     overflow: hidden;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 10px;
     background: rgba(15, 23, 42, 0.58);
   }
 
   #ocrDashboardRoot .dash-table--stack td {
     display: grid;
     grid-template-columns: minmax(74px, 0.36fr) minmax(0, 1fr);
-    gap: 0.55rem;
+    gap: 0.5rem;
     align-items: start;
     min-height: 34px;
-    padding: 0.38rem 0;
+    padding: 0.375rem 0;
     border-bottom: 1px solid rgba(148, 163, 184, 0.13);
     white-space: normal;
     overflow-wrap: anywhere;
@@ -2755,8 +2722,8 @@ body[style*='overflow: hidden'] .tab-panel {
   #ocrDashboardRoot .dash-table--stack td::before {
     content: attr(data-label);
     color: var(--text-dim);
-    font-size: 0.62rem;
-    font-weight: 900;
+    font-size: 0.75rem;
+    font-weight: 600;
     letter-spacing: 0.07em;
     text-transform: uppercase;
   }
@@ -2819,8 +2786,8 @@ body[style*='overflow: hidden'] .tab-panel {
 
   #ocrDashboardRoot .dash-weighted-mobile-header-cell {
     display: block;
-    margin: -0.65rem -0.65rem 0.48rem;
-    padding: 0.72rem 0.78rem;
+    margin: -0.625rem -0.625rem 0.5rem;
+    padding: 0.75rem;
     border-bottom: 1px solid rgba(103, 232, 249, 0.2);
   }
 
@@ -2835,7 +2802,7 @@ body[style*='overflow: hidden'] .tab-panel {
 
   #ocrDashboardRoot .dash-weighted-mobile-header {
     display: flex;
-    gap: 0.68rem;
+    gap: 0.625rem;
   }
 
   #ocrDashboardRoot .dash-weighted-mobile-rank::before {
@@ -2932,7 +2899,7 @@ body[style*='overflow: hidden'] .tab-panel {
 
   #ocrDashboardRoot .dash-contribution-weighted-table td {
     grid-template-columns: minmax(6.75rem, 0.45fr) minmax(0, 0.55fr);
-    column-gap: 0.65rem;
+    column-gap: 0.625rem;
     box-sizing: border-box;
   }
 
@@ -3012,7 +2979,7 @@ body[style*='overflow: hidden'] .tab-panel {
   }
 
   #ocrDashboardRoot .dash-contribution-weighted-table td::before {
-    font-size: 0.58rem;
+    font-size: 0.75rem;
     letter-spacing: 0.045em;
   }
 
@@ -3020,13 +2987,13 @@ body[style*='overflow: hidden'] .tab-panel {
   #ocrDashboardRoot .dash-contribution-weighted-table td > strong,
   #ocrDashboardRoot .dash-contribution-weighted-table td .dash-weighted-score-trigger,
   #ocrDashboardRoot .dash-contribution-weighted-table td .dash-weighted-reward-trigger {
-    font-size: clamp(0.88rem, 4.8vw, 1.08rem);
+    font-size: clamp(0.875rem, 4.8vw, 1rem);
   }
 }
 @media (max-width: 768px) {
   #ocrDashboardRoot .dash-trend-row {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.45rem;
+    gap: 0.5rem;
   }
 
   #ocrDashboardRoot .dash-trend-delta {
@@ -3034,18 +3001,18 @@ body[style*='overflow: hidden'] .tab-panel {
   }
 
   #ocrDashboardRoot .dash-insight-list {
-    gap: 0.55rem;
+    gap: 0.5rem;
   }
 
   #ocrDashboardRoot .dash-insight-list span {
     align-items: flex-start;
-    gap: 0.8rem;
-    padding-bottom: 0.18rem;
+    gap: 0.75rem;
+    padding-bottom: 0.125rem;
   }
 
   #ocrDashboardRoot .dash-insight-list span + span {
     border-top: 1px solid rgba(148, 163, 184, 0.1);
-    padding-top: 0.42rem;
+    padding-top: 0.375rem;
   }
 
   #ocrDashboardRoot .dash-insight-list b {
@@ -3075,7 +3042,7 @@ body[style*='overflow: hidden'] .tab-panel {
 }
 
 #ocrDashboardRoot #dashSubtabDashboard .dash-attack-item {
-  gap: 0.7rem;
+  gap: 0.75rem;
 }
 
 #ocrDashboardRoot #dashSubtabDashboard .dash-attack-item > div:first-child {
@@ -3098,7 +3065,7 @@ body[style*='overflow: hidden'] .tab-panel {
 
 #ocrDashboardRoot #dashSubtabDashboard .dash-top-main {
   flex-wrap: wrap;
-  row-gap: 0.18rem;
+  row-gap: 0.125rem;
 }
 
 #ocrDashboardRoot #dashSubtabDashboard .dash-top-name {
@@ -3109,7 +3076,7 @@ body[style*='overflow: hidden'] .tab-panel {
 }
 
 #ocrDashboardRoot #dashSubtabDashboard .dash-top-meta {
-  margin-left: 0.45rem;
+  margin-left: 0.5rem;
 }
 
 #ocrDashboardRoot #dashSubtabDashboard .dash-top-val {
@@ -3128,12 +3095,12 @@ body[style*='overflow: hidden'] .tab-panel {
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-card {
-    border-radius: 12px;
+    border-radius: 10px;
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-ops-overview {
     grid-template-columns: 1fr;
-    gap: 0.7rem;
+    gap: 0.75rem;
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-ops-grid {
@@ -3141,7 +3108,7 @@ body[style*='overflow: hidden'] .tab-panel {
     max-height: min(36svh, 300px);
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding-right: 0.2rem;
+    padding-right: 0.25rem;
     scrollbar-width: thin;
     scrollbar-color: rgba(103, 232, 249, 0.42) transparent;
   }
@@ -3171,7 +3138,7 @@ body[style*='overflow: hidden'] .tab-panel {
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-top-item {
-    padding: 0.58rem 0.55rem;
+    padding: 0.625rem 0.5rem;
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-top-main {
@@ -3186,38 +3153,38 @@ body[style*='overflow: hidden'] .tab-panel {
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.55rem;
+    gap: 0.5rem;
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-kpi {
     min-height: 74px;
-    padding: 0.62rem;
+    padding: 0.625rem;
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-kpi-icon {
     width: 34px;
     height: 34px;
-    border-radius: 9px;
+    border-radius: 8px;
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-kpi-value {
-    font-size: clamp(1rem, 5.2vw, 1.22rem);
+    font-size: clamp(1rem, 5.2vw, 1.25rem);
     line-height: 1.05;
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-kpi-value-compact {
-    font-size: clamp(0.82rem, 4vw, 1.05rem);
+    font-size: clamp(0.875rem, 4vw, 1rem);
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-kpi-label {
-    margin-top: 0.15rem;
-    font-size: 0.62rem;
+    margin-top: 0.125rem;
+    font-size: 0.75rem;
     line-height: 1.15;
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-ops-overview {
-    margin-block: 0.65rem 0.9rem;
-    padding: 0.58rem;
+    margin-block: 0.625rem 0.875rem;
+    padding: 0.625rem;
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-ops-grid {
@@ -3226,39 +3193,39 @@ body[style*='overflow: hidden'] .tab-panel {
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-ops-lead {
     min-height: 0;
-    padding: 0.68rem;
+    padding: 0.625rem;
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-ops-card {
     min-height: 92px;
-    padding: 0.62rem;
+    padding: 0.625rem;
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-ops-card strong {
-    font-size: 0.88rem;
+    font-size: 0.875rem;
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-ops-card p {
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     line-height: 1.3;
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-card-hdr {
-    margin-bottom: 0.55rem;
+    margin-bottom: 0.5rem;
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-card-title {
-    font-size: 0.88rem;
+    font-size: 0.875rem;
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-chart {
-    gap: 0.45rem;
-    margin-top: 0.35rem;
+    gap: 0.5rem;
+    margin-top: 0.375rem;
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-top-item {
     min-height: 48px;
-    padding: 0.45rem 0.42rem;
+    padding: 0.5rem 0.375rem;
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-top-rank {
@@ -3267,13 +3234,13 @@ body[style*='overflow: hidden'] .tab-panel {
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-top-name {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     line-height: 1.2;
     flex-basis: 100%;
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-top-meta {
-    font-size: 0.62rem;
+    font-size: 0.75rem;
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-attack-list {
@@ -3293,12 +3260,12 @@ body[style*='overflow: hidden'] .tab-panel {
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-attack-item {
-    padding: 0.55rem 0.62rem;
+    padding: 0.5rem 0.625rem;
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-attack-time {
-    gap: 0.35rem;
-    font-size: 0.66rem;
+    gap: 0.375rem;
+    font-size: 0.75rem;
   }
 }
 
@@ -3308,12 +3275,12 @@ body[style*='overflow: hidden'] .tab-panel {
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-kpi-grid {
-    gap: 0.45rem;
+    gap: 0.5rem;
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-kpi {
     align-items: flex-start;
-    gap: 0.42rem;
+    gap: 0.375rem;
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-kpi-icon {
@@ -3349,7 +3316,7 @@ body[style*='overflow: hidden'] .tab-panel {
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-card {
-    padding: 0.58rem;
+    padding: 0.625rem;
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-card-title svg {
@@ -3460,11 +3427,11 @@ body[style*='overflow: hidden'] .tab-panel {
 @media (max-width: 768px) {
 
   #ocrDashboardRoot #dashSubtabAnalytics .dash-analytics-grid {
-    gap: 0.72rem;
+    gap: 0.75rem;
   }
 
   #ocrDashboardRoot #dashSubtabAnalytics .dash-analytics-card {
-    border-radius: 12px;
+    border-radius: 10px;
   }
 
   #ocrDashboardRoot #dashSubtabAnalytics .dash-structure-item {
@@ -3480,12 +3447,12 @@ body[style*='overflow: hidden'] .tab-panel {
 
   #ocrDashboardRoot #dashSubtabAnalytics .dash-dist-row {
     grid-template-columns: minmax(4.9rem, 0.34fr) minmax(0, 1fr) minmax(3.4rem, 0.26fr);
-    gap: 0.42rem;
+    gap: 0.375rem;
   }
 
   #ocrDashboardRoot #dashSubtabAnalytics .dash-dist-label,
   #ocrDashboardRoot #dashSubtabAnalytics .dash-dist-value {
-    font-size: 0.68rem;
+    font-size: 0.75rem;
   }
 }
 
@@ -3598,8 +3565,8 @@ body[style*='overflow: hidden'] .tab-panel {
   }
 }
 #ocrDashboardRoot #dashTerminalTitle {
-  font-size: 0.76rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.075em;
   text-transform: uppercase;
 }
@@ -3620,7 +3587,7 @@ body[style*='overflow: hidden'] .tab-panel {
   align-items: baseline;
   gap: 0.5rem;
   margin: 0;
-  padding: 0.38rem 0.45rem;
+  padding: 0.375rem 0.5rem;
   border-bottom: 1px solid color-mix(in srgb, var(--border) 64%, transparent);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   white-space: normal;
@@ -3629,8 +3596,8 @@ body[style*='overflow: hidden'] .tab-panel {
 #ocrDashboardRoot .log-entry::before {
   grid-column: 1;
   color: var(--terminal-info);
-  font-size: 0.65rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.055em;
   content: attr(data-severity-label);
 }
@@ -3653,7 +3620,7 @@ body[style*='overflow: hidden'] .tab-panel {
   grid-column: 3;
   overflow: hidden;
   color: #c4b5fd;
-  font-weight: 700;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -3683,7 +3650,7 @@ body[style*='overflow: hidden'] .tab-panel {
   #ocrDashboardRoot .log-entry {
     grid-template-columns: 4.5rem minmax(0, 1fr);
     gap: 0.25rem 0.5rem;
-    padding: 0.5rem 0.4rem;
+    padding: 0.5rem 0.375rem;
   }
   #ocrDashboardRoot .log-entry::before {
     grid-column: 1;
@@ -3743,14 +3710,14 @@ body[style*='overflow: hidden'] .tab-panel {
   min-height: clamp(15rem, 46svh, 26rem);
   padding: clamp(1.25rem, 4vw, 2.2rem) 1rem;
   border: 1px solid color-mix(in srgb, var(--border) 84%, transparent);
-  border-radius: 16px;
+  border-radius: 14px;
   background:
     radial-gradient(circle at 20% 12%, rgba(34, 211, 238, 0.12), transparent 38%),
     radial-gradient(circle at 82% 86%, rgba(250, 204, 21, 0.1), transparent 34%), var(--surface-2);
 }
 
 #ocrDashboardRoot .dash-connecting-stage {
-  gap: 0.72rem;
+  gap: 0.75rem;
 }
 
 #ocrDashboardRoot .dash-connecting-sigil,
@@ -3760,7 +3727,7 @@ body[style*='overflow: hidden'] .tab-panel {
 }
 
 #ocrDashboardRoot .dash-connecting-sigil {
-  margin: 0 auto 0.45rem;
+  margin: 0 auto 0.5rem;
 }
 
 #ocrDashboardRoot .dash-sigil-body {
@@ -3807,19 +3774,19 @@ body[style*='overflow: hidden'] .tab-panel {
 
 #ocrDashboardRoot .dash-connecting-title {
   margin: 0;
-  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-size: clamp(1rem, 2vw, 1.25rem);
 }
 
 #ocrDashboardRoot .dash-connecting-bar-wrap {
   width: min(19rem, 100%);
-  margin: 0.15rem auto 0;
+  margin: 0.125rem auto 0;
 }
 
 #ocrDashboardRoot .dash-connecting-bar--indeterminate {
   display: block;
   width: min(15rem, 100%);
   height: 5px;
-  margin: 0.15rem auto 0;
+  margin: 0.125rem auto 0;
   overflow: hidden;
   border-radius: 999px;
   background: color-mix(in srgb, var(--text-dim) 18%, transparent);
@@ -3904,7 +3871,7 @@ body[style*='overflow: hidden'] .tab-panel {
 @media (max-width: 640px) {
   #ocrDashboardRoot .dash-container {
     max-width: 100%;
-    padding: 0.58rem;
+    padding: 0.625rem;
   }
 
   #ocrDashboardRoot #dashSubtabDashboard .dash-table-wrap {
@@ -4024,7 +3991,7 @@ body[style*='overflow: hidden'] .tab-panel {
 }
 
 [dir='rtl'] #ocrDashboardRoot .dash-sigil-crystal {
-  margin-right: -5px;
+  margin-right: -4px;
 }
 
 [dir='rtl'] #ocrDashboardRoot .dash-sigil-ember {
@@ -4048,7 +4015,7 @@ body[style*='overflow: hidden'] .tab-panel {
 }
 
 [dir='rtl'] #dashSubtabDashboard .dash-top-meta {
-  margin-right: 0.45rem;
+  margin-right: 0.5rem;
   margin-left: 0;
 }
 
@@ -4069,7 +4036,7 @@ body[style*='overflow: hidden'] .tab-panel {
 
 [dir='rtl'] #ocrDashboardRoot .dash-contribution-compare-table em {
   margin-left: 0;
-  margin-right: 0.35rem;
+  margin-right: 0.375rem;
 }
 
 [dir='rtl'] #ocrDashboardRoot :is(.dash-select-sm, .dash-select-lg) {
@@ -4084,7 +4051,7 @@ body[style*='overflow: hidden'] .tab-panel {
 
 [dir='rtl'] #ocrDashboardRoot #dashSubtabDashboard .dash-ops-grid {
   padding-right: 0;
-  padding-left: 0.2rem;
+  padding-left: 0.25rem;
 }
 
 [dir='rtl'] #ocrDashboardRoot .dash-contribution-weighted-table.dash-table--stack td > * {
@@ -4168,7 +4135,7 @@ body[style*='overflow: hidden'] .tab-panel {
 }
 
 #ocrDashboardRoot .dash-alliance-table :is(th, td) {
-  padding: 0.62rem 0.55rem;
+  padding: 0.625rem 0.5rem;
   border-bottom: 1px solid rgba(148, 163, 184, 0.13);
   text-align: start;
   vertical-align: middle;
@@ -4180,17 +4147,17 @@ body[style*='overflow: hidden'] .tab-panel {
     display: grid;
     grid-template-columns: minmax(7rem, 0.42fr) minmax(0, 0.58fr);
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.625rem;
     width: auto;
-    padding: 0.52rem 0;
+    padding: 0.5rem 0;
     text-align: end;
   }
 
   #ocrDashboardRoot .dash-alliance-row :is(td, th)::before {
     content: attr(data-label);
     color: var(--ff-text-dim);
-    font-size: 0.6rem;
-    font-weight: 800;
+    font-size: 0.75rem;
+    font-weight: 600;
     letter-spacing: 0.025em;
     text-align: start;
     text-transform: uppercase;
@@ -4235,11 +4202,11 @@ body[style*='overflow: hidden'] .tab-panel {
 #ocrDashboardRoot .score-breakdown-sub {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.7rem;
+  gap: 0.75rem;
   align-items: start;
 }
 #ocrDashboardRoot .score-breakdown-line {
-  padding: 0.34rem 0;
+  padding: 0.375rem 0;
   border-top: 1px solid rgba(148, 163, 184, 0.14);
 }
 #ocrDashboardRoot .score-breakdown-line:first-child {
@@ -4250,10 +4217,10 @@ body[style*='overflow: hidden'] .tab-panel {
   color: var(--text-muted);
 }
 #ocrDashboardRoot .score-breakdown-sub {
-  padding: 0.14rem 0 0.14rem 0.75rem;
+  padding: 0.125rem 0 0.125rem 0.75rem;
   border-left: 2px solid rgba(103, 232, 249, 0.22);
-  margin-left: 0.2rem;
-  font-size: 0.92em;
+  margin-left: 0.25rem;
+  font-size: 0.75rem;
 }
 #ocrDashboardRoot .score-breakdown-sub > span {
   min-width: 0;
@@ -4267,22 +4234,22 @@ body[style*='overflow: hidden'] .tab-panel {
 }
 #ocrDashboardRoot .score-breakdown b {
   color: var(--text-primary);
-  font-weight: 900;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 #ocrDashboardRoot .score-breakdown small {
   display: block;
-  margin-top: 0.12rem;
+  margin-top: 0.125rem;
   color: var(--text-dim);
-  font-size: 0.68rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 #ocrDashboardRoot .score-breakdown-note {
-  padding: 0.2rem 0 0.1rem;
+  padding: 0.25rem 0 0.125rem;
 }
 #ocrDashboardRoot .score-breakdown-total {
-  margin-top: 0.3rem;
+  margin-top: 0.25rem;
   border-top-color: rgba(103, 232, 249, 0.32);
 }
 #ocrDashboardRoot .score-breakdown-total b {
@@ -4310,8 +4277,8 @@ body[style*='overflow: hidden'] .tab-panel {
 }
 #ocrDashboardRoot .duty-count-alt {
   color: #fbbf24;
-  font-size: 0.66rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
   white-space: nowrap;
 }
 /* The count is a disclosure: opening it shows the main / alt split and what
@@ -4325,9 +4292,9 @@ body[style*='overflow: hidden'] .tab-panel {
 }
 #ocrDashboardRoot .duty-count-panel {
   display: grid;
-  gap: 0.15rem;
-  margin-top: 0.3rem;
-  padding: 0.35rem 0.45rem;
+  gap: 0.125rem;
+  margin-top: 0.25rem;
+  padding: 0.375rem 0.5rem;
   border: 1px solid var(--ff-border);
   border-radius: 8px;
   background: rgba(15, 23, 42, 0.55);
@@ -4337,7 +4304,7 @@ body[style*='overflow: hidden'] .tab-panel {
   display: flex;
   justify-content: space-between;
   gap: 0.75rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   white-space: nowrap;
 }
 #ocrDashboardRoot .duty-count-line > span {

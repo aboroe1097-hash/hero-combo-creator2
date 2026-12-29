@@ -511,7 +511,7 @@ const es = {
   introEnterToolkit: 'Entrar al kit de herramientas',
   introFeaturedTools: 'Herramientas destacadas',
   introFootnote: 'Creado por la comunidad · Optimizado para móviles · No requiere instalación',
-  betaNote: 'v{version} - Herramienta de la Comunidad VTS s1097',
+  betaNote: 'v{version} - Herramienta de la Comunidad',
   tabManual: 'Constructor Manual',
   tabGenerator: 'Generador de Combos',
   tabCodex: 'Tablas de héroes',

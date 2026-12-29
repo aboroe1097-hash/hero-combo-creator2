@@ -36,8 +36,7 @@ html[data-theme='light'] {
       transparent 33rem
     ),
     var(--ff-bg);
-  font-family: var(--ff-font-ui);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.5;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -95,11 +94,11 @@ html[data-theme='light'] {
   inset-block-start: max(8px, var(--ff-safe-top));
   inset-inline-start: max(8px, var(--ff-safe-left));
   min-height: 44px;
-  padding: 11px 16px;
+  padding: 10px 16px;
   border-radius: var(--ff-radius-control);
   color: var(--ff-on-accent);
   background: var(--ff-action);
-  font-weight: 750;
+  font-weight: 600;
   text-decoration: none;
   transform: translateY(calc(-100% - 20px));
   transition: transform var(--ff-t-expand);
@@ -192,11 +191,11 @@ html[data-theme='light'] {
   flex: 0 0 36px;
   place-items: center;
   border: 1px solid var(--ff-border);
-  border-radius: 9px;
+  border-radius: 8px;
   color: var(--ff-text-supporting);
   background: var(--ff-surface-raised);
-  font-size: 11px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 0.08em;
 }
 
@@ -239,7 +238,7 @@ html[data-theme='light'] {
   min-width: 0;
   gap: var(--ff-space-2);
   color: var(--ff-text-dim);
-  font-size: 13px;
+  font-size: 14px;
   text-decoration: none;
 }
 
@@ -266,7 +265,7 @@ html[data-theme='light'] {
 .specialization-breadcrumbs [aria-current='page'] {
   overflow: hidden;
   color: var(--ff-text);
-  font-weight: 700;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -296,8 +295,8 @@ html[data-theme='light'] {
   border-radius: var(--ff-radius-control);
   color: var(--ff-text-supporting);
   background: var(--ff-control);
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
   line-height: 1;
   text-decoration: none;
   transition:
@@ -347,7 +346,7 @@ html[data-theme='light'] {
   width: 17px;
   height: 17px;
   flex: 0 0 auto;
-  stroke-width: 1.8;
+  stroke-width: 1.75;
 }
 
 .specialization-language-control {
@@ -357,13 +356,13 @@ html[data-theme='light'] {
 [data-specialization-language-select],
 .specialization-language-select {
   min-width: 88px;
-  padding: 0 34px 0 12px;
+  padding: 0 32px 0 12px;
   border: 1px solid var(--ff-border);
   border-radius: var(--ff-radius-control);
   color: var(--ff-text-supporting);
   background: var(--ff-control);
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .specialization-main {
@@ -386,17 +385,17 @@ html[data-theme='light'] {
 
 .specialization-title-block h1 {
   margin: 0;
-  font-size: clamp(23px, 2vw, 31px);
-  font-weight: 800;
+  font-size: clamp(24px, 2vw, 32px);
+  font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.14;
 }
 
 .specialization-title-block p {
   max-width: 46ch;
-  margin: 7px 0 0;
+  margin: 6px 0 0;
   color: var(--ff-text-dim);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -417,7 +416,7 @@ html[data-theme='light'] {
   min-width: 0;
   align-content: center;
   gap: 2px;
-  padding: 10px 15px;
+  padding: 10px 14px;
 }
 
 .specialization-summary-item + .specialization-summary-item::before {
@@ -432,18 +431,17 @@ html[data-theme='light'] {
 .specialization-summary-label {
   overflow: hidden;
   color: var(--ff-text-dim);
-  font-size: 11px;
-  font-weight: 650;
+  font-size: 12px;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .specialization-summary-value {
   color: var(--ff-text);
-  font-family: var(--ff-font-data);
-  font-size: clamp(17px, 1.35vw, 21px);
+  font-size: clamp(16px, 1.35vw, 20px);
   font-variant-numeric: tabular-nums;
-  font-weight: 750;
+  font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.2;
   unicode-bidi: isolate;
@@ -576,7 +574,7 @@ html[data-theme='light'] {
   border-radius: 50%;
   color: var(--tower-accent, var(--ff-text));
   background: color-mix(in srgb, var(--tower-accent, var(--ff-action)) 10%, var(--ff-surface));
-  font-size: 23px;
+  font-size: 24px;
 }
 
 .specialization-tower-tab-copy {
@@ -589,15 +587,14 @@ html[data-theme='light'] {
   overflow: hidden;
   color: var(--ff-text);
   font-size: 14px;
-  font-weight: 750;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .specialization-tower-tab-progress {
   color: var(--tower-accent, var(--ff-text-dim));
-  font-family: var(--ff-font-data);
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   unicode-bidi: isolate;
 }
@@ -643,16 +640,15 @@ html[data-theme='light'] {
   border-block-start: 1px solid var(--ff-border-subtle);
   color: var(--ff-text);
   background: color-mix(in srgb, var(--ff-panel-strong) 92%, transparent);
-  font-family: var(--ff-font-data);
-  font-size: 11px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 600;
   unicode-bidi: isolate;
 }
 
 .specialization-column-position-dots {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 
 .specialization-column-position-dot {
@@ -715,7 +711,7 @@ html[data-theme='light'] {
   min-height: 100%;
   align-items: stretch;
   gap: clamp(14px, 1.35vw, 22px);
-  padding: 25px clamp(26px, 3.2vw, 50px) 18px;
+  padding: 24px clamp(26px, 3.2vw, 50px) 18px;
   direction: ltr;
 }
 
@@ -728,10 +724,10 @@ html[data-theme='light'] {
   width: var(--specialization-column-width);
   min-width: var(--specialization-column-width);
   grid-template-rows: auto minmax(0, 1fr) auto;
-  padding: 18px 10px 26px;
+  padding: 18px 10px 24px;
   border: 1px solid color-mix(in srgb, var(--column-accent) 32%, var(--ff-border));
   border-block-start-width: 3px;
-  border-radius: 4px 4px 18px 18px;
+  border-radius: 4px 4px 14px 14px;
   color: var(--ff-text);
   background:
     linear-gradient(
@@ -806,7 +802,7 @@ html[data-theme='light'] {
   display: grid;
   grid-template-columns: 30px minmax(0, 1fr);
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   margin-block-end: 8px;
   text-align: start;
 }
@@ -817,18 +813,17 @@ html[data-theme='light'] {
   height: 30px;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--column-accent) 48%, var(--ff-border));
-  border-radius: 7px;
+  border-radius: 6px;
   color: var(--ff-text);
   background: color-mix(in srgb, var(--ff-panel-strong) 80%, transparent);
-  font-family: var(--ff-font-data);
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .specialization-column-title {
   overflow: hidden;
   font-size: 12px;
-  font-weight: 750;
+  font-weight: 600;
   line-height: 1.25;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -845,9 +840,8 @@ html[data-theme='light'] {
   border-radius: 6px;
   color: color-mix(in srgb, var(--column-accent) 72%, var(--ff-text));
   background: color-mix(in srgb, var(--column-accent) 10%, var(--ff-panel-strong));
-  font-family: var(--ff-font-data);
-  font-size: 9px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 0.035em;
   line-height: 1;
   text-transform: uppercase;
@@ -860,10 +854,9 @@ html[data-theme='light'] {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   color: var(--ff-text-dim);
-  font-family: var(--ff-font-data);
-  font-size: 10px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   unicode-bidi: isolate;
 }
@@ -898,7 +891,7 @@ html[data-theme='light'] {
   align-items: center;
   justify-content: space-around;
   gap: 12px;
-  padding: 7px 0 10px;
+  padding: 6px 0 10px;
 }
 
 .specialization-node-list::before {
@@ -972,7 +965,7 @@ html[data-theme='light'] {
   z-index: 1;
   display: grid;
   justify-items: center;
-  gap: 3px;
+  gap: 2px;
 }
 
 /* Suggested route: a small step number on every research the route covers, and a clear
@@ -991,8 +984,8 @@ html[data-theme='light'] {
   border-radius: 999px;
   background: rgba(15, 23, 42, 0.92);
   color: rgba(226, 232, 240, 0.9);
-  font-size: 0.6rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1;
   pointer-events: none;
 }
@@ -1008,13 +1001,13 @@ html[data-theme='light'] {
   top: -22px;
   left: 50%;
   z-index: 3;
-  padding: 2px 7px;
+  padding: 2px 6px;
   transform: translateX(-50%);
   border-radius: 999px;
   background: rgb(251, 191, 36);
   color: rgb(23, 20, 8);
-  font-size: 0.58rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -1034,13 +1027,13 @@ html[data-theme='light'] {
 }
 
 .specialization-medal-quickfill button {
-  padding: 5px 10px;
+  padding: 4px 10px;
   border: 1px solid rgba(148, 163, 184, 0.4);
   border-radius: 999px;
   background: rgba(148, 163, 184, 0.1);
   color: inherit;
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -1061,8 +1054,8 @@ html[data-theme='light'] {
 }
 
 .specialization-route-control-label {
-  font-size: 0.68rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   opacity: 0.75;
@@ -1194,7 +1187,7 @@ html[data-theme='light'] {
   place-items: center;
   border-radius: 50%;
   color: inherit;
-  font-size: 23px;
+  font-size: 24px;
   line-height: 1;
 }
 
@@ -1238,18 +1231,17 @@ html[data-theme='light'] {
   position: absolute;
   z-index: 1;
   inset-inline-start: 50%;
-  inset-block-end: -9px;
-  min-width: 42px;
-  padding: 2px 6px;
+  inset-block-end: -4px;
+  min-width: 40px;
+  padding: 0 6px;
   border: 1px solid
     color-mix(in srgb, var(--node-color, var(--specialization-locked)) 42%, var(--ff-border));
   border-radius: var(--ff-radius-pill);
   color: var(--ff-text);
   background: var(--ff-panel-strong);
-  font-family: var(--ff-font-data);
-  font-size: 10px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
-  font-weight: 750;
+  font-weight: 600;
   line-height: 1.25;
   transform: translateX(-50%);
   unicode-bidi: isolate;
@@ -1262,8 +1254,7 @@ html[data-theme='light'] {
   gap: 4px;
   margin-block-start: 6px;
   color: var(--specialization-gold-strong);
-  font-family: var(--ff-font-data);
-  font-size: 10px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   unicode-bidi: isolate;
 }
@@ -1298,7 +1289,7 @@ html[data-theme='light'] {
   width: 84px;
   height: 84px;
   min-height: 84px;
-  padding: 9px;
+  padding: 8px;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--skill-color) 74%, white);
   border-radius: 50%;
@@ -1362,15 +1353,15 @@ html[data-theme='light'] {
 .specialization-skill-name {
   max-width: 16ch;
   color: var(--ff-text);
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   line-height: 1.25;
   text-align: center;
 }
 
 .specialization-skill-status {
   color: var(--ff-text-dim);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .specialization-graph-footer {
@@ -1395,7 +1386,7 @@ html[data-theme='light'] {
   min-width: 0;
   gap: 10px;
   color: var(--ff-text-dim);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .specialization-legend-items {
@@ -1414,7 +1405,7 @@ html[data-theme='light'] {
   width: 21px;
   height: 14px;
   border: 2px solid var(--legend-color, var(--ff-border-strong));
-  border-radius: 5px;
+  border-radius: 4px;
   background: color-mix(in srgb, var(--legend-color, var(--ff-border-strong)) 10%, transparent);
 }
 
@@ -1438,12 +1429,11 @@ html[data-theme='light'] {
   flex: 0 0 auto;
   gap: 10px;
   color: var(--ff-text-dim);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .specialization-medal-balance strong {
   color: var(--specialization-gold-strong);
-  font-family: var(--ff-font-data);
   font-variant-numeric: tabular-nums;
   unicode-bidi: isolate;
 }
@@ -1468,7 +1458,7 @@ html[data-theme='light'] {
 .specialization-inspector-inner {
   display: grid;
   gap: var(--ff-space-4);
-  padding: 17px 16px 20px;
+  padding: 16px 16px 20px;
 }
 
 .specialization-inspector-header {
@@ -1482,8 +1472,8 @@ html[data-theme='light'] {
 .specialization-inspector-header h2,
 .specialization-inspector-header h3 {
   margin: 0;
-  font-size: 15px;
-  font-weight: 800;
+  font-size: 16px;
+  font-weight: 700;
   letter-spacing: -0.015em;
 }
 
@@ -1526,7 +1516,7 @@ html[data-theme='light'] {
   color: var(--specialization-gold-strong);
   background: var(--ff-surface);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--ff-warning) 11%, transparent);
-  font-size: 30px;
+  font-size: 32px;
 }
 
 .specialization-selection-image {
@@ -1546,8 +1536,8 @@ html[data-theme='light'] {
   margin: 0;
   overflow: hidden;
   color: var(--ff-text);
-  font-size: 15px;
-  font-weight: 800;
+  font-size: 16px;
+  font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1555,14 +1545,14 @@ html[data-theme='light'] {
 .specialization-selection-copy p {
   margin: 2px 0 0;
   color: var(--ff-text-dim);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .specialization-selection-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
-  margin-block-start: 5px;
+  gap: 4px;
+  margin-block-start: 4px;
 }
 
 .specialization-selection-meta span,
@@ -1575,17 +1565,17 @@ html[data-theme='light'] {
   border-radius: var(--ff-radius-pill);
   color: var(--ff-action-text, var(--ff-action-hover));
   background: color-mix(in srgb, var(--ff-action) 8%, transparent);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.2;
 }
 
 .specialization-field-label,
 .specialization-section-label {
   display: block;
-  margin: 0 0 7px;
+  margin: 0 0 6px;
   color: var(--ff-text-dim);
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .specialization-progress-control {
@@ -1598,6 +1588,8 @@ html[data-theme='light'] {
 }
 
 .specialization-progress-control > output {
+  align-self: center;
+  text-align: center;
   grid-column: 2 / span 2;
 }
 
@@ -1614,10 +1606,9 @@ html[data-theme='light'] {
   border-radius: 8px;
   color: var(--ff-text-supporting);
   background: var(--ff-control);
-  font-family: var(--ff-font-data);
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
+  font-weight: 600;
   text-align: center;
 }
 
@@ -1655,7 +1646,7 @@ html[data-theme='light'] {
   justify-content: space-between;
   gap: 12px;
   color: var(--ff-text-dim);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .specialization-cost-row + .specialization-cost-row {
@@ -1664,7 +1655,6 @@ html[data-theme='light'] {
 
 .specialization-cost-row strong {
   color: var(--ff-text);
-  font-family: var(--ff-font-data);
   font-variant-numeric: tabular-nums;
   unicode-bidi: isolate;
 }
@@ -1685,16 +1675,15 @@ html[data-theme='light'] {
   min-height: 50px;
   align-content: center;
   gap: 1px;
-  padding: 5px 3px;
+  padding: 4px 2px;
 }
 
 .specialization-attribute-grid button span,
 [data-specialization-attribute-node] span {
   display: block;
   color: var(--ff-text-dim);
-  font-family: var(--ff-font-ui);
-  font-size: 9px;
-  font-weight: 650;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .specialization-attribute-grid button[aria-pressed='true'],
@@ -1706,7 +1695,7 @@ html[data-theme='light'] {
 
 .specialization-milestone-panel {
   position: relative;
-  padding: 12px 10px 10px 15px;
+  padding: 12px 10px 10px 14px;
   border: 1px solid var(--ff-border);
   border-radius: var(--ff-radius-control);
   background: color-mix(in srgb, var(--ff-surface-subtle) 62%, transparent);
@@ -1715,13 +1704,13 @@ html[data-theme='light'] {
 .specialization-milestone-panel > h3,
 .specialization-milestone-panel > h4 {
   margin: -20px 0 8px;
-  padding: 0 7px;
+  padding: 0 6px;
   width: max-content;
   max-width: 100%;
   color: var(--ff-action-text, var(--ff-action-hover));
   background: var(--ff-panel-strong);
-  font-size: 11px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .specialization-milestone-list {
@@ -1754,13 +1743,13 @@ html[data-theme='light'] {
   min-height: 36px;
   grid-template-columns: 30px 42px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 7px;
-  padding: 4px 7px 4px 0;
+  gap: 6px;
+  padding: 4px 6px 4px 0;
   border: 1px solid var(--ff-border-subtle);
   border-radius: 8px;
   color: var(--ff-text-dim);
   background: color-mix(in srgb, var(--ff-control) 62%, transparent);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .specialization-milestone::before,
@@ -1793,15 +1782,14 @@ html[data-theme='light'] {
 
 .specialization-milestone-threshold,
 .specialization-milestone-value {
-  font-family: var(--ff-font-data);
   font-variant-numeric: tabular-nums;
-  font-weight: 750;
+  font-weight: 600;
   unicode-bidi: isolate;
 }
 
 .specialization-milestone-threshold {
   color: var(--ff-text-dim);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .specialization-milestone-value {
@@ -1825,7 +1813,7 @@ html[data-theme='light'] {
 .specialization-scope-list {
   display: grid;
   align-content: start;
-  gap: 7px;
+  gap: 6px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1842,13 +1830,12 @@ html[data-theme='light'] {
   align-items: center;
   gap: 8px;
   color: var(--ff-text-supporting);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.25;
 }
 
 .specialization-effect-row strong {
   color: var(--ff-text);
-  font-family: var(--ff-font-data);
   font-variant-numeric: tabular-nums;
   unicode-bidi: isolate;
 }
@@ -1870,7 +1857,6 @@ html[data-theme='light'] {
   border-radius: var(--ff-radius-control);
   color: var(--ff-text);
   background: var(--ff-control);
-  font-family: var(--ff-font-data);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1898,8 +1884,8 @@ html[data-theme='light'] {
   border-radius: var(--ff-radius-control);
   color: var(--ff-text-supporting);
   background: var(--ff-control);
-  font-size: 11px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 600;
   text-align: start;
 }
 
@@ -1922,7 +1908,7 @@ html[data-theme='light'] {
 
 .specialization-empty-state strong {
   color: var(--ff-text);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .specialization-empty-state p {
@@ -1999,14 +1985,14 @@ dialog[data-specialization-dialog][open] {
 .specialization-dialog-header > button svg {
   width: 20px;
   height: 20px;
-  stroke-width: 1.8;
+  stroke-width: 1.75;
 }
 
 .specialization-dialog-header h2,
 .specialization-dialog-header h3 {
   margin: 0;
-  font-size: 17px;
-  font-weight: 800;
+  font-size: 16px;
+  font-weight: 700;
 }
 
 .specialization-dialog-body {
@@ -2037,17 +2023,16 @@ dialog[data-specialization-dialog][open] {
 
 .specialization-breakdown-table th {
   color: var(--ff-text-dim);
-  font-size: 10px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .specialization-breakdown-table td:last-child {
   color: var(--ff-text);
-  font-family: var(--ff-font-data);
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
+  font-weight: 600;
   text-align: end;
   unicode-bidi: isolate;
 }
@@ -2069,7 +2054,7 @@ dialog[data-specialization-dialog][open] {
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
-  padding: 11px 12px;
+  padding: 10px 12px;
   border: 1px solid var(--ff-border-strong);
   border-inline-start: 3px solid var(--toast-color, var(--ff-action));
   border-radius: var(--ff-radius-control);
@@ -2115,19 +2100,18 @@ dialog[data-specialization-dialog][open] {
   padding: 28px;
   color: var(--ff-text-dim);
   background: var(--ff-bg);
-  font-family: var(--ff-font-ui);
   text-align: center;
 }
 
 .specialization-boot-message img {
-  border-radius: 20px;
+  border-radius: 14px;
   box-shadow: var(--ff-shadow-card);
 }
 
 .specialization-boot-message h1 {
   margin: 4px 0 0;
   color: var(--ff-text);
-  font-size: clamp(22px, 5vw, 30px);
+  font-size: clamp(24px, 5vw, 32px);
 }
 
 .specialization-boot-message p {
@@ -2153,7 +2137,7 @@ dialog[data-specialization-dialog][open] {
   border-radius: var(--ff-radius-control);
   color: var(--ff-text);
   background: var(--ff-control);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
 }
 
@@ -2261,7 +2245,7 @@ dialog[data-specialization-dialog][open] {
 
 [dir='rtl'] .specialization-language-select,
 [dir='rtl'] [data-specialization-language-select] {
-  padding: 0 12px 0 34px;
+  padding: 0 12px 0 32px;
 }
 
 [dir='rtl'] .specialization-summary-value,
@@ -2327,11 +2311,11 @@ dialog[data-specialization-dialog][open] {
   }
 
   .specialization-summary-item {
-    padding-inline: 11px;
+    padding-inline: 10px;
   }
 
   .specialization-summary-label {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .specialization-workspace {
@@ -2520,7 +2504,7 @@ dialog[data-specialization-dialog][open] {
   .specialization-tower-tab-icon {
     width: 36px;
     height: 36px;
-    font-size: 19px;
+    font-size: 20px;
   }
 
   .specialization-workspace {
@@ -2662,8 +2646,8 @@ dialog[data-specialization-dialog][open] {
   }
 
   .specialization-columns {
-    gap: 17px;
-    padding: 24px 22px 18px;
+    gap: 16px;
+    padding: 24px 20px 18px;
   }
 
   .specialization-node-list {
@@ -2725,7 +2709,7 @@ dialog[data-specialization-dialog][open] {
   }
 
   .specialization-breakdown-table {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .specialization-breakdown-table th:nth-child(2),
@@ -2810,11 +2794,12 @@ dialog[data-specialization-dialog][open] {
   max-width: 100%;
   flex-wrap: wrap;
   color: var(--ff-text-dim);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .specialization-header__meta > span {
-  white-space: nowrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .specialization-summary__card {
@@ -2823,7 +2808,7 @@ dialog[data-specialization-dialog][open] {
   min-width: 0;
   align-content: center;
   gap: 2px;
-  padding: 10px 15px;
+  padding: 10px 14px;
 }
 
 .specialization-summary__card + .specialization-summary__card::before {
@@ -2854,7 +2839,7 @@ dialog[data-specialization-dialog][open] {
   grid-template-rows: repeat(5, 48px);
   align-items: center;
   justify-items: center;
-  gap: 5px 2px;
+  gap: 4px 2px;
   padding: 10px 4px;
   isolation: isolate;
   direction: ltr;
@@ -2862,14 +2847,14 @@ dialog[data-specialization-dialog][open] {
 
 .specialization-path-evidence {
   display: grid;
-  gap: 3px;
+  gap: 2px;
   margin-block-end: 10px;
   padding: 10px 12px;
   border: 1px solid color-mix(in srgb, var(--ff-action) 34%, var(--ff-border));
   border-radius: var(--ff-radius-control);
   color: var(--ff-text-supporting);
   background: color-mix(in srgb, var(--ff-action) 7%, var(--ff-surface-subtle));
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .specialization-path-evidence strong {
@@ -2936,8 +2921,8 @@ dialog[data-specialization-dialog][open] {
   display: grid;
   place-items: center;
   color: var(--specialization-gold-strong);
-  font-size: 11px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   line-height: 1.15;
   text-align: center;
 }
@@ -2950,7 +2935,7 @@ dialog[data-specialization-dialog][open] {
   min-width: 48px;
   height: 48px;
   min-height: 48px;
-  padding: 3px;
+  padding: 2px;
   border-radius: 50%;
   direction: var(--specialization-text-direction, ltr);
   box-shadow:
@@ -3005,13 +2990,13 @@ dialog[data-specialization-dialog][open] {
   inset-block-end: -4px;
   width: max-content;
   max-width: calc(100% - 24px);
-  padding: 4px 9px;
+  padding: 4px 8px;
   border: 1px solid color-mix(in srgb, var(--specialization-gold) 35%, var(--ff-border));
   border-radius: var(--ff-radius-pill);
   color: var(--specialization-gold-strong);
   background: var(--ff-panel-strong);
-  font-size: 9px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 600;
   line-height: 1.25;
   text-align: center;
   transform: translateX(-50%);
@@ -3037,7 +3022,7 @@ dialog[data-specialization-dialog][open] {
 .specialization-inline-notice {
   margin: 8px 0 0;
   color: var(--ff-text-dim);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .specialization-hidden-node-count {
@@ -3077,8 +3062,8 @@ dialog[data-specialization-dialog][open] {
   height: 30px;
   color: var(--ff-action-text, var(--ff-action-hover));
   background: color-mix(in srgb, var(--ff-action) 10%, transparent);
-  font-size: 11px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .specialization-node-path-dialog .specialization-effect-row small {
@@ -3112,7 +3097,7 @@ dialog[data-specialization-dialog][open] {
 
 .specialization-community small {
   display: block;
-  margin-block-start: 5px;
+  margin-block-start: 4px;
   color: var(--ff-text-dim);
 }
 
@@ -3123,7 +3108,7 @@ dialog[data-specialization-dialog][open] {
   gap: 8px 16px;
   margin-block-start: var(--ff-space-3);
   color: var(--ff-text-dim);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .specialization-source-notes > span {
@@ -3155,8 +3140,8 @@ dialog[data-specialization-dialog][open] {
   grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
   grid-template-rows: none;
   align-items: center;
-  gap: 12px 9px;
-  padding: 13px 8px 10px;
+  gap: 12px 8px;
+  padding: 12px 8px 10px;
 }
 
 .specialization-node-path.is-long::before,
@@ -3223,15 +3208,14 @@ dialog[data-specialization-dialog][open] {
   min-height: 50px;
   align-content: center;
   gap: 1px;
-  padding: 5px 3px;
+  padding: 4px 2px;
   border: 1px solid var(--ff-border);
   border-radius: 8px;
   color: var(--ff-text-supporting);
   background: var(--ff-control);
-  font-family: var(--ff-font-data);
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
+  font-weight: 600;
   text-align: center;
 }
 
@@ -3297,14 +3281,13 @@ dialog[data-specialization-dialog][open] {
   border-radius: var(--ff-radius-control);
   color: var(--ff-text);
   background: var(--ff-control);
-  font-family: var(--ff-font-data);
   font-variant-numeric: tabular-nums;
 }
 
 .specialization-breakdown,
 .specialization-breakdown-list {
   display: grid;
-  gap: 7px;
+  gap: 6px;
 }
 
 .specialization-breakdown-list {
@@ -3319,17 +3302,16 @@ dialog[data-specialization-dialog][open] {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
-  padding: 7px 9px;
+  padding: 6px 8px;
   border: 1px solid var(--ff-border-subtle);
   border-radius: 8px;
   color: var(--ff-text-supporting);
   background: color-mix(in srgb, var(--ff-control) 62%, transparent);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .specialization-breakdown-row strong {
   color: var(--ff-text);
-  font-family: var(--ff-font-data);
   font-variant-numeric: tabular-nums;
   unicode-bidi: isolate;
 }
@@ -3413,23 +3395,23 @@ dialog[data-specialization-dialog][open] {
   border: 1px solid rgba(251, 191, 36, 0.45);
   border-radius: 10px;
   background: rgba(251, 191, 36, 0.1);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
 }
 
 .spec-contrib-signin-link {
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: underline;
 }
 
 .spec-contrib-identity {
   margin: 0 0 10px;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   opacity: 0.8;
 }
 
 .spec-contrib-credit {
   margin: 4px 0 0;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   opacity: 0.7;
 }
 

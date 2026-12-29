@@ -7,16 +7,6 @@ html.admin-standalone-root {
   scroll-behavior: auto;
 }
 
-/* =============================================================
-   v14 Frost & Flame — Eden X1 page typography and token mapping.
-   Sora carries all UI/display; JetBrains Mono is data-only
-   (ranks, scores, totals, timers, dates, percentages). Scoped
-   under .eden-x1-page so the main site and Admin are untouched.
-   ============================================================= */
-.eden-x1-page {
-  font-family: var(--font-ui);
-}
-
 /* Dark-theme frost color authority. Mirrors the dashboard token split in
    ocr-dashboard.css: dark under :root:not([data-theme='light']), light in
    the counterpart below (equal specificity, source order decides). */
@@ -61,54 +51,7 @@ html.admin-standalone-root {
   color: #0f172a;
 }
 
-.eden-x1-page body,
-body.eden-x1-page {
-  font-family: var(--font-ui);
-}
-
-.eden-x1-page
-  :is(
-    .admin-shell-title,
-    .admin-shell-kicker,
-    .admin-shell-team,
-    .admin-shell-copy,
-    .eden-x1-notice,
-    .eden-x1-reward-heading h2,
-    .eden-x1-reward-heading p,
-    .eden-x1-reward-eyebrow,
-    .eden-x1-flow-label,
-    .eden-x1-flow-copy,
-    .eden-x1-flow-action,
-    .eden-x1-quicknav-chip,
-    .dash-card-title,
-    .dash-card-subtitle,
-    .dash-empty,
-    .eden-x1-vote-panel .dash-card-title,
-    .eden-x1-vote-field > span,
-    .eden-x1-vote-saved,
-    .eden-x1-vote-status,
-    .eden-x1-vote-suggestion,
-    .eden-x1-vote-confirm-chip,
-    .eden-x1-vote-countdown,
-    .eden-x1-vote-help-link,
-    .dash-connecting-title,
-    .dash-connecting-status,
-    .dash-connecting-kicker,
-    .eden-x1-public-card .dash-card-title,
-    .eden-x1-marquee-title,
-    .eden-x1-marquee-kicker,
-    .eden-x1-marquee-status,
-    .eden-x1-podium-name,
-    .eden-x1-podium-rank,
-    .eden-x1-podium-label,
-    .eden-x1-progression-label,
-    .eden-x1-progression-now,
-    .eden-x1-reward-slot-num
-  ) {
-  font-family: var(--font-ui);
-}
-
-/* JetBrains Mono for data-only text: ranks, scores, totals,
+/* Data-only text: ranks, scores, totals,
    timers, dates, percentages, and compact uppercase eyebrows. */
 .eden-x1-page
   :is(
@@ -126,7 +69,6 @@ body.eden-x1-page {
     .dash-connecting-bar-pct,
     .global-game-clock
   ) {
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -146,7 +88,7 @@ body.eden-x1-page {
   gap: 0.75rem;
   padding: 1rem clamp(0.85rem, 2.5vw, 1.25rem);
   border: 1px solid rgba(125, 211, 252, 0.22);
-  border-radius: 20px;
+  border-radius: 14px;
   background:
     radial-gradient(circle at 88% 12%, rgba(167, 139, 250, 0.1), transparent 38%),
     radial-gradient(circle at 12% 88%, rgba(251, 146, 60, 0.08), transparent 36%),
@@ -171,7 +113,7 @@ body.eden-x1-page {
 
 .eden-x1-page .eden-x1-marquee-title {
   margin: 0;
-  font-size: clamp(1.15rem, 4vw, 1.6rem);
+  font-size: clamp(1.25rem, 4vw, 1.5rem);
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--frost-text);
@@ -180,8 +122,8 @@ body.eden-x1-page {
 
 .eden-x1-page .eden-x1-marquee-kicker {
   display: inline-block;
-  margin: 0 0 0.15rem;
-  font-size: 0.62rem;
+  margin: 0 0 0.125rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.24em;
   text-transform: uppercase;
@@ -191,14 +133,14 @@ body.eden-x1-page {
 .eden-x1-page .eden-x1-marquee-status {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.375rem;
   min-height: 1.5rem;
-  padding: 0.25rem 0.7rem;
+  padding: 0.25rem 0.75rem;
   border: 1px solid rgba(125, 211, 252, 0.4);
   border-radius: 999px;
   background: rgba(125, 211, 252, 0.12);
   color: var(--fr-cyan);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1;
   text-transform: uppercase;
@@ -227,8 +169,8 @@ body.eden-x1-page {
 }
 
 .eden-x1-page .eden-x1-marquee-countdown {
-  font-size: 0.92rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
   color: var(--frost-text);
   letter-spacing: 0.04em;
 }
@@ -242,16 +184,16 @@ body.eden-x1-page {
 .eden-x1-page .eden-x1-marquee-stat {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
-  padding: 0.55rem 0.65rem;
+  gap: 0.125rem;
+  padding: 0.5rem 0.625rem;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.04);
   min-width: 0;
 }
 
 .eden-x1-page .eden-x1-marquee-stat-label {
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -262,7 +204,7 @@ body.eden-x1-page {
 }
 
 .eden-x1-page .eden-x1-marquee-stat-value {
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--frost-text);
   line-height: 1.15;
@@ -293,7 +235,7 @@ body.eden-x1-page {
 }
 
 .eden-x1-page .eden-x1-marquee-top-label {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -302,7 +244,7 @@ body.eden-x1-page {
 }
 
 .eden-x1-page .eden-x1-marquee-top-name {
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--fr-gold);
   overflow: hidden;
@@ -313,8 +255,8 @@ body.eden-x1-page {
 
 .eden-x1-page .eden-x1-marquee-top-score {
   flex: 0 0 auto;
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
   color: var(--frost-text);
 }
 
@@ -326,9 +268,9 @@ body.eden-x1-page {
 .eden-x1-page .eden-x1-podium {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.6rem;
+  gap: 0.625rem;
   align-items: end;
-  padding: 0.75rem 0.35rem 0.35rem;
+  padding: 0.75rem 0.375rem 0.375rem;
 }
 
 .eden-x1-page .eden-x1-podium[hidden] {
@@ -343,7 +285,7 @@ body.eden-x1-page {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.375rem;
   min-width: 0;
   text-align: center;
 }
@@ -357,8 +299,8 @@ body.eden-x1-page {
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(255, 255, 255, 0.06);
   color: var(--frost-text);
-  font-weight: 700;
-  font-size: 0.85rem;
+  font-weight: 600;
+  font-size: 0.875rem;
   line-height: 1;
   overflow: hidden;
 }
@@ -390,7 +332,7 @@ body.eden-x1-page {
 }
 
 .eden-x1-page .eden-x1-podium-name {
-  font-size: clamp(0.72rem, 2.8vw, 0.85rem);
+  font-size: clamp(0.75rem, 2.8vw, 0.875rem);
   font-weight: 600;
   color: var(--frost-text);
   line-height: 1.15;
@@ -401,13 +343,13 @@ body.eden-x1-page {
 }
 
 .eden-x1-page .eden-x1-podium-card[data-rank='1'] .eden-x1-podium-name {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--fr-gold);
 }
 
 .eden-x1-page .eden-x1-podium-score {
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   color: var(--frost-text-dim);
   line-height: 1.1;
 }
@@ -441,7 +383,7 @@ body.eden-x1-page {
 }
 
 .eden-x1-page .eden-x1-podium-rank-num {
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--frost-text-dim);
   line-height: 1;
@@ -449,15 +391,15 @@ body.eden-x1-page {
 
 .eden-x1-page .eden-x1-podium-card[data-rank='1'] .eden-x1-podium-rank-num {
   color: var(--fr-gold);
-  font-size: 1.15rem;
+  font-size: 1.25rem;
 }
 
 /* ---- Celestial progression route ---- */
 .eden-x1-page .eden-x1-progression {
   position: relative;
-  padding: 0.85rem 1rem 0.6rem;
+  padding: 0.875rem 1rem 0.625rem;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
+  border-radius: 14px;
   background: rgba(255, 255, 255, 0.03);
 }
 
@@ -473,8 +415,8 @@ body.eden-x1-page {
   position: relative;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr));
-  gap: 0.4rem;
-  margin-bottom: 0.4rem;
+  gap: 0.375rem;
+  margin-bottom: 0.375rem;
 }
 
 .eden-x1-page .eden-x1-progression-line {
@@ -508,14 +450,14 @@ body.eden-x1-page {
   z-index: 2;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr));
-  gap: 0.4rem;
+  gap: 0.375rem;
 }
 
 .eden-x1-page .eden-x1-progression-milestone {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.25rem;
   min-width: 0;
   text-align: center;
 }
@@ -550,7 +492,7 @@ body.eden-x1-page {
 }
 
 .eden-x1-page .eden-x1-progression-label {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--frost-text-dim);
@@ -563,7 +505,7 @@ body.eden-x1-page {
 
 .eden-x1-page .eden-x1-progression-milestone[data-state='now'] .eden-x1-progression-label {
   color: var(--fr-violet);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .eden-x1-page .eden-x1-progression-milestone[data-state='done'] .eden-x1-progression-label {
@@ -575,17 +517,17 @@ body.eden-x1-page {
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
-  margin-top: 0.15rem;
+  margin-top: 0.125rem;
 }
 
 .eden-x1-page .eden-x1-progression-pct {
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   color: var(--fr-violet);
 }
 
 .eden-x1-page .eden-x1-progression-now {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--frost-text-dim);
   text-transform: uppercase;
@@ -627,13 +569,13 @@ body.eden-x1-page {
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 8px 22px;
-  border-radius: 10px;
+  padding: 8px 20px;
+  border-radius: 8px;
   border: 1px solid rgba(103, 232, 249, 0.42);
   background: rgba(103, 232, 249, 0.12);
   color: var(--text-primary, #e2e8f0);
-  font-weight: 800;
-  font-size: 0.78rem;
+  font-weight: 600;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   cursor: pointer;
@@ -663,7 +605,7 @@ body.eden-x1-page {
 
 .eden-x1-page #dashWeightedContributionPanel {
   width: 100%;
-  margin-top: 0.95rem;
+  margin-top: 1rem;
 }
 
 .eden-x1-quicknav {
@@ -672,15 +614,15 @@ body.eden-x1-page {
   z-index: 80;
   display: grid;
   grid-template-columns: repeat(6, minmax(7.25rem, 1fr));
-  gap: 0.36rem;
+  gap: 0.375rem;
   align-items: center;
   justify-content: center;
   width: 100%;
   max-width: 74rem;
-  margin: 0.1rem auto 0;
-  padding: 0.34rem;
+  margin: 0.125rem auto 0;
+  padding: 0.375rem;
   border: 1px solid rgba(103, 232, 249, 0.2);
-  border-radius: 14px;
+  border-radius: 10px;
   background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(17, 24, 39, 0.82));
   box-shadow: 0 12px 24px rgba(2, 8, 23, 0.22);
 }
@@ -698,14 +640,14 @@ body.eden-x1-page {
   width: 100%;
   max-width: none;
   min-height: 2.22rem;
-  padding: 0.42rem 0.56rem;
+  padding: 0.375rem 0.5rem;
   border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: 11px;
+  border-radius: 10px;
   background: rgba(15, 23, 42, 0.82);
   color: var(--text-primary);
   font: inherit;
-  font-size: 0.76rem;
-  font-weight: 950;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0;
   line-height: 1.05;
   white-space: normal;
@@ -779,9 +721,9 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
 .eden-x1-nav-loader .vts-loader__stage {
   width: min(100%, 24rem);
-  padding: 1.1rem;
+  padding: 1.125rem;
   border: 1px solid rgba(103, 232, 249, 0.24);
-  border-radius: 20px;
+  border-radius: 14px;
   background: linear-gradient(155deg, rgba(17, 37, 58, 0.98), rgba(5, 15, 28, 0.98));
   box-shadow: 0 22px 64px rgba(1, 7, 18, 0.5);
 }
@@ -819,7 +761,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
 .eden-x1-page .eden-x1-panel--loading .dash-connecting {
   min-height: clamp(260px, 42svh, 420px) !important;
-  border-radius: 16px !important;
+  border-radius: 14px !important;
 }
 
 /* A repeat visit already has enough cached context to show the four stable
@@ -841,7 +783,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 }
 
 .eden-x1-page .eden-x1-table-loading .dash-connecting-stage {
-  gap: 0.65rem;
+  gap: 0.625rem;
 }
 
 .eden-x1-reward-theme-default,
@@ -913,8 +855,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   max-width: 100%;
   min-width: 0;
   align-items: center;
-  gap: 0.36rem;
-  padding: 0.18rem 0.52rem;
+  gap: 0.375rem;
+  padding: 0.125rem 0.5rem;
   border: 1px solid rgba(250, 204, 21, 0.68);
   border-radius: 999px;
   background: linear-gradient(135deg, rgba(250, 204, 21, 0.22), rgba(34, 211, 238, 0.12));
@@ -933,12 +875,12 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   justify-content: center;
   min-width: 1.42rem;
   min-height: 1.05rem;
-  padding: 0.08rem 0.3rem;
+  padding: 0.0625rem 0.25rem;
   border-radius: 999px;
   background: linear-gradient(135deg, #facc15, #67e8f9);
   color: #06111f;
-  font-size: 0.62rem;
-  font-weight: 950;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1;
   text-shadow: none;
 }
@@ -978,11 +920,11 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 }
 
 .eden-x1-announcement-chip {
-  padding: 0.14rem 0.58rem;
+  padding: 0.125rem 0.625rem;
   border-radius: 999px;
   background: rgba(var(--eden-chip-rgb, 148, 163, 184), 0.14);
   color: rgb(var(--eden-chip-rgb, 148, 163, 184));
-  font-weight: 800;
+  font-weight: 600;
 }
 
 /* Pastel chip inks need a darker mix on light surfaces to stay readable. */
@@ -1008,7 +950,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 }
 
 .eden-x1-announcement-footer {
-  margin-top: 0.9rem;
+  margin-top: 0.875rem;
 }
 
 .eden-x1-announcement-remaining-grid {
@@ -1089,8 +1031,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   border-radius: 999px;
   background: rgba(8, 13, 23, 0.72);
   color: rgb(var(--eden-flow-rgb));
-  font-size: 0.72rem;
-  font-weight: 950;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1;
   box-shadow: 0 0 18px rgba(var(--eden-flow-rgb), 0.14);
 }
@@ -1163,7 +1105,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   gap: 0.25rem;
   width: 330px;
   max-width: 100%;
-  padding: 0.22rem;
+  padding: 0.25rem;
   border: 1px solid rgba(var(--eden-flow-rgb), 0.24);
   border-radius: 10px;
   background: rgba(5, 10, 20, 0.46);
@@ -1173,16 +1115,16 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.375rem;
   min-height: 40px;
-  padding: 0.48rem 0.58rem;
+  padding: 0.5rem 0.625rem;
   border: 1px solid transparent;
   border-radius: 8px;
   color: var(--text-muted);
   background: transparent;
   font: inherit;
-  font-size: 0.72rem;
-  font-weight: 900;
+  font-size: 0.75rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -1198,11 +1140,11 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 }
 
 #ocrDashboardRoot .eden-x1-contribution-mode-badge {
-  padding: 0.18rem 0.38rem;
+  padding: 0.125rem 0.375rem;
   border-radius: 999px;
   color: #061018;
   background: rgb(var(--eden-flow-rgb));
-  font-size: 0.56rem;
+  font-size: 0.75rem;
   line-height: 1;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -1261,7 +1203,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 #ocrDashboardRoot .eden-x1-public-modal .dash-modal-body {
   clear: both;
   display: grid;
-  gap: 0.9rem;
+  gap: 0.875rem;
 }
 
 #ocrDashboardRoot .eden-x1-public-modal .dash-table-wrap {
@@ -1282,7 +1224,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
 #ocrDashboardRoot .eden-x1-public-modal .eden-x1-structure-detail {
   display: grid;
-  gap: 0.9rem;
+  gap: 0.875rem;
 }
 
 #ocrDashboardRoot .eden-x1-public-modal .eden-x1-structure-stat-grid {
@@ -1299,7 +1241,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
 #ocrDashboardRoot .eden-x1-public-modal .eden-x1-structure-player-list {
   display: grid;
-  gap: 0.42rem;
+  gap: 0.375rem;
   width: 100%;
 }
 
@@ -1309,10 +1251,10 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   grid-template-areas: 'rank name score hits';
   grid-template-columns: 2.35rem minmax(0, 1fr) max-content max-content;
   align-items: center;
-  gap: 0.35rem 0.55rem;
+  gap: 0.375rem 0.5rem;
   width: 100%;
   min-height: 44px;
-  padding: 0.48rem 0.58rem;
+  padding: 0.5rem 0.625rem;
   overflow: hidden;
   border: 1px solid rgba(148, 163, 184, 0.16);
   border-radius: 10px;
@@ -1353,7 +1295,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.22rem 0.32rem;
+  gap: 0.25rem 0.375rem;
 }
 
 #ocrDashboardRoot .eden-x1-public-modal .eden-x1-structure-player-name .dash-player-rank-label {
@@ -1391,9 +1333,9 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
       'rank score hits';
     grid-template-columns: 2.1rem minmax(0, 1fr) max-content;
     align-items: center;
-    gap: 0.16rem 0.45rem;
+    gap: 0.125rem 0.5rem;
     min-height: 56px;
-    padding: 0.44rem 0.5rem;
+    padding: 0.5rem;
   }
 
   #ocrDashboardRoot .eden-x1-public-modal .eden-x1-structure-player-rank {
@@ -1402,20 +1344,20 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
   #ocrDashboardRoot .eden-x1-public-modal .eden-x1-structure-player-name {
     align-self: end;
-    font-size: 0.83rem !important;
+    font-size: 0.875rem !important;
     line-height: 1.14;
   }
 
   #ocrDashboardRoot .eden-x1-public-modal .eden-x1-structure-player-score {
     justify-self: start;
     align-self: start;
-    font-size: 0.78rem !important;
+    font-size: 0.75rem !important;
     line-height: 1.15;
   }
 
   #ocrDashboardRoot .eden-x1-public-modal .eden-x1-structure-player-hits {
     align-self: start;
-    font-size: 0.66rem !important;
+    font-size: 0.75rem !important;
     line-height: 1.15;
   }
 }
@@ -1426,14 +1368,14 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   justify-content: center;
   max-width: 100%;
   min-height: 1.58rem;
-  margin-top: 0.65rem;
-  padding: 0.22rem 0.58rem;
+  margin-top: 0.625rem;
+  padding: 0.25rem 0.625rem;
   border: 1px solid rgba(52, 211, 153, 0.42);
   border-radius: 999px;
   background: rgba(16, 185, 129, 0.14);
   color: #5eead4;
-  font-size: 0.68rem;
-  font-weight: 950;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1.12;
   text-align: center;
   text-wrap: balance;
@@ -1444,8 +1386,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 0.6rem;
-  margin: 0.75rem 0 0.8rem;
+  gap: 0.625rem;
+  margin: 0.75rem 0;
 }
 
 #ocrDashboardRoot .eden-x1-public-search {
@@ -1460,8 +1402,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 #ocrDashboardRoot .eden-x1-public-root {
   --eden-public-gap: 0.9rem;
   --eden-public-card-pad: 1rem;
-  --eden-public-section-radius: 12px;
-  gap: 1.05rem !important;
+  --eden-public-section-radius: 14px;
+  gap: 1rem !important;
 }
 
 #ocrDashboardRoot .eden-x1-public-grid {
@@ -1489,7 +1431,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
 #ocrDashboardRoot .eden-x1-my-stats-shell {
   display: grid;
-  gap: 0.85rem;
+  gap: 0.875rem;
   min-width: 0;
 }
 
@@ -1498,15 +1440,15 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 }
 
 #ocrDashboardRoot .eden-x1-my-stats-helper {
-  margin: -0.35rem 0 0;
+  margin: -0.375rem 0 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 #ocrDashboardRoot .eden-x1-my-stats-suggestions {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   width: min(100%, 44rem);
-  margin-top: -0.45rem;
+  margin-top: -0.5rem;
 }
 
 #ocrDashboardRoot .eden-x1-my-stats-empty {
@@ -1571,12 +1513,12 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 #ocrDashboardRoot .eden-x1-public-kpis .dash-kpi-icon {
   width: 2.8rem;
   height: 2.8rem;
-  border-radius: 0.75rem;
+  border-radius: 0.625rem;
 }
 
 #ocrDashboardRoot .eden-x1-public-kpi-copy {
   display: grid;
-  gap: 0.12rem;
+  gap: 0.125rem;
   min-width: 0;
 }
 
@@ -1589,7 +1531,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   display: flex;
   align-items: center;
   min-width: 0;
-  font-size: clamp(1rem, 1.1vw, 1.18rem);
+  font-size: clamp(1rem, 1.1vw, 1.25rem);
   line-height: 1.05;
   white-space: normal;
 }
@@ -1632,7 +1574,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   overflow-x: auto;
   overscroll-behavior-inline: contain;
   scrollbar-width: thin;
-  padding-block-end: 0.35rem;
+  padding-block-end: 0.375rem;
   box-sizing: border-box;
 }
 
@@ -1689,16 +1631,16 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   display: grid;
   grid-template-columns: 2.35rem minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.75rem;
   min-height: 2.7rem;
-  padding: 0.48rem 0.5rem;
+  padding: 0.5rem;
 }
 
 #ocrDashboardRoot .eden-x1-public-top-card .dash-top-main {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
   min-width: 0;
   padding: 0;
 }
@@ -1709,7 +1651,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 }
 
 #ocrDashboardRoot .eden-x1-public-top-card .dash-top-name {
-  margin-left: 0.55rem;
+  margin-left: 0.5rem;
   padding-right: 0;
 }
 
@@ -1738,17 +1680,17 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   display: grid;
   align-content: start;
   min-height: 7.4rem;
-  padding: 0.86rem;
+  padding: 0.875rem;
 }
 
 #ocrDashboardRoot .eden-x1-public-mini-list {
-  margin-top: 0.68rem;
-  padding: 0.75rem 0.85rem;
+  margin-top: 0.625rem;
+  padding: 0.75rem 0.875rem;
 }
 
 #ocrDashboardRoot .eden-x1-public-mini-list > strong {
   display: block;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.5rem;
 }
 
 #ocrDashboardRoot .eden-x1-public-mini-list > span {
@@ -1762,23 +1704,23 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 #ocrDashboardRoot .eden-x1-vote-form {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: 0.85rem;
+  gap: 0.875rem;
   align-items: start;
-  margin-top: 0.8rem;
+  margin-top: 0.75rem;
 }
 
 #ocrDashboardRoot .eden-x1-vote-help-link {
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  margin-top: 0.38rem;
-  padding: 0.22rem 0.52rem;
+  margin-top: 0.375rem;
+  padding: 0.25rem 0.5rem;
   border: 1px solid rgba(94, 234, 212, 0.34);
   border-radius: 999px;
   background: rgba(20, 184, 166, 0.1);
   color: var(--ff-dash-ink-0f766e-2);
-  font-size: 0.74rem;
-  font-weight: 900;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1.25;
   text-decoration: none;
 }
@@ -1793,19 +1735,19 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 #ocrDashboardRoot .eden-x1-vote-countdown {
   display: inline-flex;
   align-items: center;
-  gap: 0.42rem;
+  gap: 0.375rem;
   min-height: 2.25rem;
   max-width: 100%;
-  padding: 0.42rem 0.7rem;
+  padding: 0.375rem 0.75rem;
   border: 1px solid rgba(94, 234, 212, 0.42);
   border-radius: 999px;
   background:
     radial-gradient(circle at 12% 10%, rgba(103, 232, 249, 0.15), transparent 45%),
     rgba(8, 13, 23, 0.68);
   color: #ccfbf1;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
-  font-weight: 950;
+  font-weight: 600;
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
@@ -1841,27 +1783,27 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 #ocrDashboardRoot .eden-x1-vote-field {
   display: grid;
   align-content: start;
-  gap: 0.28rem;
+  gap: 0.25rem;
   min-width: 0;
 }
 
 #ocrDashboardRoot .eden-x1-vote-name-stack {
   display: grid;
-  gap: 0.24rem;
+  gap: 0.25rem;
   min-width: 0;
 }
 
 #ocrDashboardRoot .eden-x1-vote-field span {
   color: var(--text-muted);
-  font-size: 0.74rem;
-  font-weight: 900;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 #ocrDashboardRoot .eden-x1-vote-suggestions {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.375rem;
   min-height: 0;
 }
 
@@ -1873,10 +1815,10 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.55rem;
+  gap: 0.5rem;
   min-width: 0;
   min-height: 2.15rem;
-  padding: 0.36rem 0.48rem;
+  padding: 0.375rem 0.5rem;
   border: 1px solid rgba(103, 232, 249, 0.18);
   border-radius: 8px;
   background: rgba(15, 23, 42, 0.36);
@@ -1895,8 +1837,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 #ocrDashboardRoot .eden-x1-vote-suggestion > span {
   min-width: 0;
   color: inherit;
-  font-size: 0.84rem;
-  font-weight: 900;
+  font-size: 0.875rem;
+  font-weight: 600;
   letter-spacing: 0;
   overflow-wrap: anywhere;
   text-transform: none;
@@ -1906,9 +1848,9 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 #ocrDashboardRoot .eden-x1-vote-suggestion-empty {
   flex: 0 0 auto;
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-style: normal;
-  font-weight: 900;
+  font-weight: 600;
 }
 
 #ocrDashboardRoot .eden-x1-vote-confirm {
@@ -1926,15 +1868,15 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 #ocrDashboardRoot .eden-x1-vote-confirm .eden-x1-vote-confirm-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.34rem;
+  gap: 0.375rem;
   max-width: 100%;
-  padding: 0.16rem 0.48rem;
+  padding: 0.125rem 0.5rem;
   border: 1px solid rgba(94, 234, 212, 0.36);
   border-radius: 999px;
   background: rgba(20, 184, 166, 0.12);
   color: var(--ff-dash-ink-0f766e-2);
-  font-size: 0.68rem;
-  font-weight: 900;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0;
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -1947,15 +1889,15 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   width: 1rem;
   height: 1rem;
   flex: 0 0 auto;
-  margin-right: -0.2rem;
+  margin-right: -0.25rem;
   border: 1px solid rgba(167, 243, 208, 0.28);
   border-radius: 999px;
   background: rgba(15, 23, 42, 0.42);
   color: #ecfeff;
   cursor: pointer;
   font: inherit;
-  font-size: 0.68rem;
-  font-weight: 950;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1;
 }
 
@@ -1968,15 +1910,15 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
 #ocrDashboardRoot .eden-x1-vote-self-pick {
   min-height: 1.25rem;
-  padding: 0.08rem 0.38rem;
+  padding: 0.0625rem 0.375rem;
   border: 1px solid rgba(103, 232, 249, 0.32);
   border-radius: 999px;
   background: rgba(8, 13, 23, 0.46);
   color: #bfdbfe;
   cursor: pointer;
   font: inherit;
-  font-size: 0.66rem;
-  font-weight: 950;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1.1;
 }
 
@@ -2001,9 +1943,9 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.625rem;
   grid-column: 1 / -1;
-  margin-top: 0.1rem;
+  margin-top: 0.125rem;
 }
 
 #ocrDashboardRoot .eden-x1-vote-inspect-btn {
@@ -2059,7 +2001,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   grid-column: 1 / -1;
   min-height: 1.35rem;
   color: var(--text-muted);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 #ocrDashboardRoot .eden-x1-vote-status:empty {
@@ -2089,7 +2031,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 #ocrDashboardRoot .eden-x1-vote-player-detail-card {
   display: grid;
   gap: 1rem;
-  margin-top: 0.2rem;
+  margin-top: 0.25rem;
   padding: 1rem;
   border: 1px solid rgba(103, 232, 249, 0.28);
   border-radius: 8px;
@@ -2106,7 +2048,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
 #ocrDashboardRoot .eden-x1-vote-player-detail-head div {
   display: grid;
-  gap: 0.2rem;
+  gap: 0.25rem;
   min-width: 0;
 }
 
@@ -2117,13 +2059,13 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 #ocrDashboardRoot .eden-x1-vote-player-detail-head span,
 #ocrDashboardRoot .eden-x1-vote-trend span {
   color: var(--text-muted);
-  font-size: 0.82rem;
-  font-weight: 800;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 #ocrDashboardRoot .eden-x1-vote-stat-grid {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 176px), 1fr));
-  gap: 0.68rem;
+  gap: 0.625rem;
   margin-bottom: 0;
 }
 
@@ -2139,13 +2081,13 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   justify-items: center;
   min-height: 5.3rem;
   overflow: visible;
-  padding: 0.72rem 0.8rem;
+  padding: 0.75rem;
   text-align: center;
 }
 
 #ocrDashboardRoot .eden-x1-vote-stat-grid .dash-modal-stat > div:first-child {
   max-width: 100%;
-  margin-bottom: 0.32rem;
+  margin-bottom: 0.375rem;
   line-height: 1.15;
   text-align: center;
   text-wrap: balance;
@@ -2155,12 +2097,12 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.32rem;
+  gap: 0.375rem;
   max-width: 100%;
   min-width: 0;
   color: var(--text-muted);
-  font-size: 0.74rem;
-  font-weight: 900;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1.15;
   text-wrap: balance;
 }
@@ -2182,8 +2124,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   background: rgba(14, 165, 233, 0.12);
   color: #67e8f9;
   cursor: pointer;
-  font-size: 0.66rem;
-  font-weight: 950;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1;
 }
 
@@ -2193,13 +2135,13 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   left: 50%;
   z-index: 2400;
   width: min(17rem, calc(100vw - 2rem));
-  padding: 0.62rem 0.72rem;
+  padding: 0.625rem 0.75rem;
   border: 1px solid rgba(103, 232, 249, 0.34);
   border-radius: 8px;
   background: rgba(8, 13, 24, 0.98);
   color: rgba(226, 232, 240, 0.96);
-  font-size: 0.72rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1.35;
   opacity: 0;
   overflow-wrap: anywhere;
@@ -2227,7 +2169,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
 #ocrDashboardRoot .eden-x1-vote-stat-grid .dash-modal-stat-value {
   width: 100%;
-  font-size: clamp(1.05rem, 1.7vw, 1.38rem);
+  font-size: clamp(1rem, 1.7vw, 1.5rem);
   line-height: 1.05;
   text-align: center;
   font-variant-numeric: tabular-nums;
@@ -2242,9 +2184,9 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   display: grid;
   align-content: center;
   justify-items: center;
-  gap: 0.34rem;
+  gap: 0.375rem;
   min-height: 100%;
-  padding: 0.7rem;
+  padding: 0.75rem;
   text-align: center;
   cursor: pointer;
   list-style: none;
@@ -2256,13 +2198,13 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
 #ocrDashboardRoot .eden-x1-vote-breakdown-tile summary > .eden-x1-vote-stat-label {
   color: var(--text-muted);
-  font-size: 0.74rem;
-  font-weight: 900;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 #ocrDashboardRoot .eden-x1-vote-breakdown-tile summary b {
   color: var(--text-primary);
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   line-height: 1.08;
   text-align: center;
 }
@@ -2274,25 +2216,25 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
 #ocrDashboardRoot .eden-x1-vote-breakdown-tile > div {
   display: grid;
-  gap: 0.34rem;
-  padding: 0.62rem 0.7rem 0.7rem;
+  gap: 0.375rem;
+  padding: 0.625rem 0.75rem 0.75rem;
 }
 
 #ocrDashboardRoot .eden-x1-vote-breakdown-tile > div > span {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.55rem;
+  gap: 0.5rem;
   color: rgba(226, 232, 240, 0.94);
-  font-size: 0.78rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 #ocrDashboardRoot .eden-x1-vote-breakdown-tile small {
   display: block;
-  margin-top: 0.12rem;
+  margin-top: 0.125rem;
   color: var(--text-muted);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   line-height: 1.25;
 }
 
@@ -2320,13 +2262,13 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
 #ocrDashboardRoot .eden-x1-vote-trend {
   display: grid;
-  gap: 0.55rem;
+  gap: 0.5rem;
 }
 
 #ocrDashboardRoot .eden-x1-structure-trend-card {
   display: grid;
-  gap: 0.68rem;
-  padding: 0.82rem;
+  gap: 0.625rem;
+  padding: 0.875rem;
   border: 1px solid rgba(94, 234, 212, 0.24);
   border-radius: 8px;
   background:
@@ -2344,19 +2286,19 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
 #ocrDashboardRoot .eden-x1-structure-trend-head > div {
   display: grid;
-  gap: 0.18rem;
+  gap: 0.125rem;
   min-width: 0;
 }
 
 #ocrDashboardRoot .eden-x1-structure-trend-head strong {
   color: var(--text-primary);
-  font-size: 0.92rem;
+  font-size: 0.875rem;
 }
 
 #ocrDashboardRoot .eden-x1-structure-trend-head span {
   color: var(--text-muted);
-  font-size: 0.78rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 #ocrDashboardRoot .eden-x1-structure-trend-pills {
@@ -2364,14 +2306,14 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   flex: 0 0 auto;
   align-items: center;
   justify-content: flex-end;
-  gap: 0.45rem;
+  gap: 0.5rem;
 }
 
 #ocrDashboardRoot .eden-x1-structure-trend-average-pill {
   display: grid;
   justify-items: end;
-  gap: 0.02rem;
-  padding: 0.22rem 0.52rem;
+  gap: 0;
+  padding: 0.25rem 0.5rem;
   border: 1px solid rgba(250, 204, 21, 0.24);
   border-radius: 999px;
   background: rgba(250, 204, 21, 0.08);
@@ -2381,28 +2323,28 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
 #ocrDashboardRoot .eden-x1-structure-trend-average-pill small {
   color: rgba(253, 230, 138, 0.78);
-  font-size: 0.54rem;
-  font-weight: 950;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 #ocrDashboardRoot .eden-x1-structure-trend-average-pill b {
   color: #fde68a;
-  font-size: 0.78rem;
-  font-weight: 950;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 #ocrDashboardRoot .eden-x1-structure-trend-head em {
   flex: 0 0 auto;
-  padding: 0.24rem 0.55rem;
+  padding: 0.25rem 0.5rem;
   border: 1px solid rgba(148, 163, 184, 0.18);
   border-radius: 999px;
   background: rgba(148, 163, 184, 0.12);
   color: var(--text-muted);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-style: normal;
-  font-weight: 950;
+  font-weight: 600;
 }
 
 #ocrDashboardRoot .eden-x1-structure-trend-head em.is-up {
@@ -2420,16 +2362,16 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 #ocrDashboardRoot .eden-x1-structure-trend-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.42rem;
+  gap: 0.375rem;
 }
 
 #ocrDashboardRoot .eden-x1-structure-trend-stats span {
   display: grid;
   align-content: center;
   justify-items: center;
-  gap: 0.12rem;
+  gap: 0.125rem;
   min-width: 0;
-  padding: 0.42rem 0.56rem;
+  padding: 0.375rem 0.5rem;
   border: 1px solid rgba(148, 163, 184, 0.16);
   border-radius: 8px;
   background: rgba(15, 23, 42, 0.46);
@@ -2437,7 +2379,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
 #ocrDashboardRoot .eden-x1-structure-trend-stats b {
   color: #67e8f9;
-  font-size: clamp(0.92rem, 1.8vw, 1.25rem);
+  font-size: clamp(0.875rem, 1.8vw, 1.25rem);
   line-height: 1.05;
   text-align: center;
   overflow-wrap: anywhere;
@@ -2445,8 +2387,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
 #ocrDashboardRoot .eden-x1-structure-trend-stats small {
   color: var(--text-muted);
-  font-size: 0.62rem;
-  font-weight: 900;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.05em;
   line-height: 1.12;
   text-align: center;
@@ -2456,7 +2398,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 #ocrDashboardRoot .eden-x1-structure-chart {
   position: relative;
   min-width: 0;
-  padding: 0.05rem 0.48rem 0 2.65rem;
+  padding: 0.0625rem 0.5rem 0 2.75rem;
 }
 
 #ocrDashboardRoot .eden-x1-structure-axis-title {
@@ -2465,8 +2407,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   left: 0;
   width: 2.3rem;
   color: var(--text-muted);
-  font-size: 0.6rem;
-  font-weight: 950;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1.05;
   text-align: right;
   text-transform: uppercase;
@@ -2481,8 +2423,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
 #ocrDashboardRoot .eden-x1-trend-axis-label {
   fill: var(--text-muted);
-  font-size: 0.62rem;
-  font-weight: 950;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 #ocrDashboardRoot .eden-x1-trend-grid-line {
@@ -2531,8 +2473,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 }
 
 #ocrDashboardRoot .eden-x1-trend-point-label {
-  font-size: 0.62rem;
-  font-weight: 950;
+  font-size: 0.75rem;
+  font-weight: 600;
   paint-order: stroke;
   stroke: rgba(8, 13, 23, 0.9);
   stroke-width: 4px;
@@ -2577,8 +2519,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
 #ocrDashboardRoot .eden-x1-trend-tooltip text {
   fill: #e5f3ff;
-  font-size: 0.56rem;
-  font-weight: 850;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 #ocrDashboardRoot .eden-x1-trend-hit:hover .eden-x1-trend-crosshair,
@@ -2593,8 +2535,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   left: 0;
   width: 2.3rem;
   color: var(--text-muted);
-  font-size: 0.66rem;
-  font-weight: 950;
+  font-size: 0.75rem;
+  font-weight: 600;
   text-align: right;
 }
 
@@ -2609,7 +2551,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 #ocrDashboardRoot .eden-x1-structure-x-axis {
   position: relative;
   min-height: 2.85rem;
-  margin-top: 0.18rem;
+  margin-top: 0.125rem;
   border-top: 1px solid rgba(148, 163, 184, 0.13);
 }
 
@@ -2618,12 +2560,12 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   top: 0.42rem;
   left: var(--tick-x, 0%);
   display: grid;
-  gap: 0.1rem;
+  gap: 0.125rem;
   width: min(14rem, 32%);
   min-width: 0;
   color: var(--text-muted);
-  font-size: 0.66rem;
-  font-weight: 850;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1.14;
 }
 
@@ -2653,13 +2595,13 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
 #ocrDashboardRoot .eden-x1-structure-x-tick b {
   color: #c7d2fe;
-  font-weight: 950;
+  font-weight: 600;
 }
 
 #ocrDashboardRoot .eden-x1-structure-x-tick small {
   color: var(--text-muted);
-  font-size: 0.61rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 @media (max-width: 700px) {
@@ -2703,15 +2645,15 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
 #ocrDashboardRoot .eden-x1-vote-guidance {
   display: grid;
-  gap: 0.72rem;
+  gap: 0.75rem;
   margin-top: 1rem;
-  padding-top: 0.95rem;
+  padding-top: 1rem;
   border-top: 1px solid rgba(148, 163, 184, 0.18);
 }
 
 #ocrDashboardRoot .eden-x1-vote-guidance--dashboard {
   margin-top: 0;
-  padding: 0.85rem;
+  padding: 0.875rem;
   border: 1px solid rgba(103, 232, 249, 0.2);
   border-radius: 8px;
   background: rgba(8, 13, 23, 0.24);
@@ -2722,7 +2664,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.55rem;
+  gap: 0.5rem;
 }
 
 #ocrDashboardRoot .eden-x1-vote-guidance-head strong {
@@ -2733,8 +2675,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   flex: 1 1 22rem;
   min-width: 0;
   color: var(--text-muted);
-  font-size: 0.84rem;
-  font-weight: 800;
+  font-size: 0.875rem;
+  font-weight: 600;
   line-height: 1.35;
   overflow-wrap: anywhere;
   text-align: right;
@@ -2743,7 +2685,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 #ocrDashboardRoot .eden-x1-vote-helper-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-  gap: 0.7rem;
+  gap: 0.75rem;
 }
 
 /* Six lists: three across on wide screens keeps two even rows. */
@@ -2758,7 +2700,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   align-content: start;
   gap: 0.5rem;
   min-width: 0;
-  padding: 0.7rem;
+  padding: 0.75rem;
   border: 1px solid rgba(148, 163, 184, 0.2);
   border-radius: 8px;
   background: rgba(15, 23, 42, 0.32);
@@ -2768,7 +2710,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   display: block;
   min-height: 1.9rem;
   color: rgba(219, 234, 254, 0.95);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   line-height: 1.18;
   text-align: center;
   text-wrap: balance;
@@ -2778,8 +2720,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   display: block;
   min-height: 2.15rem;
   color: var(--text-muted);
-  font-size: 0.72rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1.25;
   text-align: center;
   text-wrap: balance;
@@ -2787,17 +2729,17 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
 #ocrDashboardRoot .eden-x1-vote-helper-card > div {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.375rem;
 }
 
 #ocrDashboardRoot .eden-x1-vote-helper-row:not([hidden]) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(2.7rem, max-content);
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
   min-width: 0;
   min-height: 2.15rem;
-  padding: 0.4rem 0.48rem;
+  padding: 0.375rem 0.5rem;
   border: 1px solid rgba(103, 232, 249, 0.16);
   border-radius: 8px;
   background: rgba(15, 23, 42, 0.5);
@@ -2817,13 +2759,13 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   display: grid;
   grid-template-columns: 2.05rem minmax(0, 1fr);
   align-items: center;
-  gap: 0.32rem;
+  gap: 0.375rem;
   min-width: 0;
 }
 
 #ocrDashboardRoot .eden-x1-vote-helper-player {
   min-width: 0;
-  font-size: clamp(0.84rem, 0.78vw, 0.98rem);
+  font-size: clamp(0.875rem, 0.78vw, 1rem);
   line-height: 1.15;
   overflow-wrap: anywhere;
   word-break: normal;
@@ -2838,9 +2780,9 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 #ocrDashboardRoot .eden-x1-vote-helper-row em,
 #ocrDashboardRoot .eden-x1-vote-helper-empty {
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-style: normal;
-  font-weight: 900;
+  font-weight: 600;
   justify-self: end;
   text-align: end;
   white-space: nowrap;
@@ -2884,7 +2826,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
 #ocrDashboardRoot .eden-x1-slots-card .dash-card-hdr {
   align-items: flex-start;
-  gap: 0.85rem;
+  gap: 0.875rem;
 }
 
 #ocrDashboardRoot .eden-x1-slots-card .dash-weighted-contribution-meta {
@@ -2935,7 +2877,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   justify-content: center;
   max-width: 100%;
   min-height: 2rem;
-  padding: 0.38rem 0.72rem;
+  padding: 0.375rem 0.75rem;
   border: 1px solid rgba(167, 139, 250, 0.34);
   border-radius: 999px;
   background:
@@ -2944,8 +2886,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   color: #f8fbff;
   cursor: pointer;
   font: inherit;
-  font-size: 0.78rem;
-  font-weight: 950;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1.1;
   overflow: visible;
   text-align: center;
@@ -3075,7 +3017,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   }
 
   .eden-x1-page .admin-page-panel {
-    gap: 0.85rem;
+    gap: 0.875rem;
   }
 
   #ocrDashboardRoot .eden-x1-public-columns {
@@ -3093,8 +3035,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     width: auto !important;
     max-width: none !important;
     margin: 0 !important;
-    padding: 0.38rem !important;
-    border-radius: 16px !important;
+    padding: 0.375rem !important;
+    border-radius: 10px !important;
     box-shadow: 0 18px 34px rgba(2, 8, 23, 0.38) !important;
   }
 
@@ -3102,10 +3044,10 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     flex: none !important;
     min-height: var(--tap-min) !important; /* 44px */
     height: min(44px, 2.65rem) !important;
-    padding: 0.34rem 0.28rem !important;
+    padding: 0.375rem 0.25rem !important;
     line-height: 1.06 !important;
     max-width: none !important;
-    font-size: clamp(0.64rem, 3vw, 0.76rem) !important;
+    font-size: 0.75rem !important;
     white-space: normal !important;
   }
 
@@ -3114,24 +3056,24 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   }
 
   .eden-x1-notice {
-    padding: 0.72rem 0.82rem;
-    border-radius: 12px;
+    padding: 0.75rem 0.875rem;
+    border-radius: 10px;
     text-align: left;
   }
 
   .eden-x1-notice strong {
-    font-size: clamp(0.95rem, 4.2vw, 1.35rem);
+    font-size: clamp(1rem, 4.2vw, 1.25rem);
     letter-spacing: 0.05em;
     line-height: 1.1;
   }
 
   .eden-x1-notice span {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     line-height: 1.45;
   }
 
   .eden-x1-reward-heading {
-    padding: 0.82rem 0.9rem 0.35rem;
+    padding: 0.875rem 0.875rem 0.375rem;
   }
 
   .eden-x1-reward-heading h2 {
@@ -3139,13 +3081,13 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   }
 
   .eden-x1-reward-heading p {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     line-height: 1.45;
   }
 
   .eden-x1-reward-flow {
-    padding: 0.72rem 0.9rem 0.9rem;
-    gap: 0.62rem;
+    padding: 0.75rem 0.875rem 0.875rem;
+    gap: 0.625rem;
   }
 
   #ocrDashboardRoot .eden-x1-vote-form {
@@ -3166,7 +3108,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   }
 
   #ocrDashboardRoot .eden-x1-structure-trend-card {
-    padding: 0.72rem;
+    padding: 0.75rem;
   }
 
   #ocrDashboardRoot .eden-x1-structure-trend-head em {
@@ -3178,12 +3120,12 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   }
 
   #ocrDashboardRoot .eden-x1-structure-chart {
-    padding-left: 1.38rem;
+    padding-left: 1.5rem;
   }
 
   #ocrDashboardRoot .eden-x1-structure-axis {
     width: 1.18rem;
-    font-size: 0.56rem;
+    font-size: 0.75rem;
   }
 
   #ocrDashboardRoot .eden-x1-structure-chart-svg {
@@ -3197,7 +3139,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   #ocrDashboardRoot .eden-x1-structure-x-tick {
     top: 0.36rem;
     width: min(9.6rem, 42%);
-    font-size: 0.58rem;
+    font-size: 0.75rem;
   }
 
   #ocrDashboardRoot .eden-x1-structure-x-tick--center {
@@ -3209,8 +3151,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   }
 
   #ocrDashboardRoot .eden-x1-vote-player-detail-card {
-    padding: 0.72rem;
-    gap: 0.76rem;
+    padding: 0.75rem;
+    gap: 0.75rem;
   }
 
   #ocrDashboardRoot .eden-x1-vote-player-detail-head {
@@ -3224,11 +3166,11 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
   #ocrDashboardRoot .eden-x1-vote-stat-grid .dash-modal-stat {
     min-height: 4.8rem;
-    padding: 0.62rem 0.5rem;
+    padding: 0.625rem 0.5rem;
   }
 
   #ocrDashboardRoot .eden-x1-vote-stat-grid .dash-modal-stat-value {
-    font-size: 1.06rem;
+    font-size: 1rem;
   }
 
   #ocrDashboardRoot .eden-x1-vote-info-popover {
@@ -3277,7 +3219,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   #ocrDashboardRoot .eden-x1-slots-table.dash-table--stack td {
     grid-template-columns: 6.25rem minmax(0, 1fr) !important;
     min-height: 2.58rem;
-    padding-inline: 0.72rem !important;
+    padding-inline: 0.75rem !important;
     overflow-wrap: anywhere;
   }
 
@@ -3294,7 +3236,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 0;
     overflow: hidden;
-    border-radius: 12px;
+    border-radius: 10px;
   }
 
   #ocrDashboardRoot .eden-x1-slots-table.dash-table--stack td::before {
@@ -3311,36 +3253,36 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     width: 100% !important;
     max-width: 100% !important;
     max-height: min(86svh, 720px) !important;
-    padding: 0.95rem !important;
+    padding: 1rem !important;
     border-radius: 14px 14px 10px 10px !important;
   }
 
   #ocrDashboardRoot .eden-x1-public-modal .dash-modal-title {
-    padding-right: 2.4rem;
-    font-size: 1.06rem;
+    padding-right: 2.5rem;
+    font-size: 1rem;
     line-height: 1.12;
   }
 
   #ocrDashboardRoot .eden-x1-public-modal .dash-modal-sub {
-    padding-right: 2.4rem;
-    font-size: 0.76rem;
+    padding-right: 2.5rem;
+    font-size: 0.75rem;
     line-height: 1.3;
   }
 
   #ocrDashboardRoot .eden-x1-public-modal .dash-modal-grid {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr)) !important;
-    gap: 0.55rem !important;
+    gap: 0.5rem !important;
   }
 
   #ocrDashboardRoot .eden-x1-public-modal .dash-modal-stat {
     display: grid;
     align-content: center;
     min-height: 4.25rem;
-    padding: 0.56rem 0.62rem !important;
+    padding: 0.5rem 0.625rem !important;
   }
 
   #ocrDashboardRoot .eden-x1-public-modal .dash-modal-stat-value {
-    font-size: clamp(0.96rem, 4.2vw, 1.18rem);
+    font-size: clamp(1rem, 4.2vw, 1.25rem);
     line-height: 1.05;
   }
 
@@ -3363,7 +3305,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scrollbar-width: thin;
-    padding-bottom: 0.35rem;
+    padding-bottom: 0.375rem;
   }
 
   #ocrDashboardRoot .eden-x1-vote-helper-grid > .eden-x1-vote-helper-card {
@@ -3377,18 +3319,18 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   }
 
   .eden-x1-page .app-shell {
-    gap: 0.85rem !important;
-    padding: 0.55rem !important;
+    gap: 0.875rem !important;
+    padding: 0.5rem !important;
   }
 
   .eden-x1-page .admin-command-header {
-    gap: 0.58rem !important;
-    margin-bottom: 0.78rem !important;
-    padding: 0.72rem !important;
+    gap: 0.625rem !important;
+    margin-bottom: 0.75rem !important;
+    padding: 0.75rem !important;
   }
 
   .eden-x1-page .admin-command-brand {
-    gap: 0.58rem !important;
+    gap: 0.625rem !important;
     padding: 0 !important;
   }
 
@@ -3396,8 +3338,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     justify-self: start !important;
     max-width: 100% !important;
     min-height: 0 !important;
-    padding: 0.34rem 0.58rem !important;
-    font-size: 0.68rem !important;
+    padding: 0.375rem 0.625rem !important;
+    font-size: 0.75rem !important;
     line-height: 1.08 !important;
     letter-spacing: 0 !important;
   }
@@ -3416,7 +3358,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   .eden-x1-page .admin-shell-title {
     max-width: 100%;
     overflow-wrap: anywhere !important;
-    font-size: clamp(2rem, 11vw, 3.25rem) !important;
+    font-size: 2rem !important;
     line-height: 0.94 !important;
     text-wrap: balance !important;
     white-space: normal !important;
@@ -3424,17 +3366,17 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
   .eden-x1-page .admin-shell-kicker,
   .eden-x1-page .admin-shell-team {
-    font-size: 0.74rem !important;
+    font-size: 0.75rem !important;
     line-height: 1.12 !important;
     letter-spacing: 0 !important;
   }
 
   .eden-x1-page .admin-shell-kicker {
-    margin-top: 0.2rem !important;
+    margin-top: 0.25rem !important;
   }
 
   .eden-x1-page .admin-shell-team {
-    margin-top: 0.18rem !important;
+    margin-top: 0.125rem !important;
   }
 
   .eden-x1-page .admin-shell-copy {
@@ -3442,15 +3384,15 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   }
 
   .eden-x1-page .admin-command-actions {
-    gap: 0.45rem !important;
-    padding: 0.58rem !important;
+    gap: 0.5rem !important;
+    padding: 0.625rem !important;
   }
 
   .eden-x1-page .command-kicker {
     min-height: 0 !important;
-    padding: 0.3rem 0.5rem !important;
+    padding: 0.25rem 0.5rem !important;
     color: rgba(103, 232, 249, 0.92) !important;
-    font-size: 0.62rem !important;
+    font-size: 0.75rem !important;
     line-height: 1 !important;
     letter-spacing: 0 !important;
   }
@@ -3460,7 +3402,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     grid-template-columns: minmax(7rem, 0.85fr) minmax(7.5rem, 1fr) 40px !important;
     align-items: stretch !important;
     justify-content: stretch !important;
-    gap: 0.36rem !important;
+    gap: 0.375rem !important;
     width: 100% !important;
   }
 
@@ -3475,9 +3417,9 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
   .eden-x1-page .admin-control-row .global-game-clock {
     justify-content: center !important;
-    gap: 0.28rem !important;
-    padding-inline: 0.42rem !important;
-    font-size: 0.72rem !important;
+    gap: 0.25rem !important;
+    padding-inline: 0.375rem !important;
+    font-size: 0.75rem !important;
     letter-spacing: 0 !important;
     white-space: nowrap !important;
     overflow: visible !important;
@@ -3489,18 +3431,18 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
   .eden-x1-page .admin-control-row .lang-select-icon {
     flex: 0 0 auto !important;
-    padding-inline: 0.48rem 0.1rem !important;
+    padding-inline: 0.5rem 0.125rem !important;
   }
 
   .eden-x1-page .admin-control-row .admin-language-select {
     flex: 1 1 auto !important;
     min-width: 0 !important;
-    padding: 0.45rem 1.38rem 0.45rem 0.28rem !important;
-    font-size: 0.78rem !important;
+    padding: 0.5rem 1.5rem 0.5rem 0.25rem !important;
+    font-size: 0.75rem !important;
   }
 
   .eden-x1-page .admin-control-row .lang-select-caret {
-    padding-inline-end: 0.44rem !important;
+    padding-inline-end: 0.5rem !important;
   }
 
   .eden-x1-page .admin-control-row #themeToggle {
@@ -3511,9 +3453,9 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     width: 100% !important;
     height: auto !important;
     min-height: 40px !important;
-    padding: 0.58rem 0.48rem !important;
+    padding: 0.625rem 0.5rem !important;
     border-radius: 10px !important;
-    font-size: 0.72rem !important;
+    font-size: 0.75rem !important;
     letter-spacing: 0 !important;
     line-height: 1.12 !important;
     overflow-wrap: anywhere;
@@ -3533,15 +3475,15 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
-    column-gap: 0.8rem;
+    column-gap: 0.75rem;
     min-height: 0;
-    padding: 0.88rem;
+    padding: 0.875rem;
   }
 
   .eden-x1-flow-count {
     width: 2.7rem;
     height: 2.7rem;
-    font-size: 1.26rem;
+    font-size: 1.25rem;
   }
 
   .eden-x1-flow-card > .eden-x1-flow-label:not(.eden-x1-flow-action) {
@@ -3561,7 +3503,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   }
 
   .eden-x1-flow-copy {
-    margin-top: 0.55rem;
+    margin-top: 0.5rem;
   }
 
   .eden-x1-flow-vote-tag {
@@ -3570,7 +3512,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   }
 
   .eden-x1-flow-action {
-    margin-top: 0.65rem;
+    margin-top: 0.625rem;
   }
 
   #ocrDashboardRoot,
@@ -3602,18 +3544,18 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   #ocrDashboardRoot .eden-x1-public-root {
     --eden-public-gap: 0.75rem;
     --eden-public-card-pad: 0.82rem;
-    --eden-public-section-radius: 12px;
+    --eden-public-section-radius: 14px;
     gap: 0.75rem !important;
   }
 
   #ocrDashboardRoot .eden-x1-public-card {
-    padding: 0.82rem !important;
-    border-radius: 12px !important;
+    padding: 0.875rem !important;
+    border-radius: 10px !important;
   }
 
   #ocrDashboardRoot .eden-x1-public-weighted-card .dash-card-hdr-wrap {
-    gap: 0.38rem !important;
-    margin-bottom: 0.2rem;
+    gap: 0.375rem !important;
+    margin-bottom: 0.25rem;
   }
 
   #ocrDashboardRoot .eden-x1-public-weighted-card .dash-card-title {
@@ -3622,12 +3564,12 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   }
 
   #ocrDashboardRoot .eden-x1-public-weighted-card .dash-weighted-contribution-meta {
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     line-height: 1.22;
   }
 
   #ocrDashboardRoot .eden-x1-public-table-toolbar {
-    margin: 0.62rem 0 0.72rem;
+    margin: 0.625rem 0 0.75rem;
   }
 
   #ocrDashboardRoot .eden-x1-public-search {
@@ -3644,7 +3586,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   #ocrDashboardRoot .dash-contribution-weighted-table.dash-table--stack tr {
     display: grid !important;
     grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
-    column-gap: 0.7rem;
+    column-gap: 0.75rem;
   }
 
   #ocrDashboardRoot .dash-contribution-weighted-table.dash-table--stack tbody {
@@ -3654,7 +3596,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   #ocrDashboardRoot .dash-contribution-weighted-table.dash-table--stack tbody tr {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
     gap: 0;
-    margin-bottom: 0.82rem;
+    margin-bottom: 0.875rem;
     overflow: visible;
     border: 1px solid rgba(148, 163, 184, 0.22);
     border-radius: 14px;
@@ -3676,8 +3618,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   }
 
   #ocrDashboardRoot .eden-x1-public-weighted-table.dash-table--stack tbody tr {
-    margin-bottom: 0.72rem;
-    border-radius: 12px;
+    margin-bottom: 0.75rem;
+    border-radius: 10px;
   }
 
   #ocrDashboardRoot .dash-contribution-weighted-table.dash-table--stack td {
@@ -3689,11 +3631,11 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   #ocrDashboardRoot .eden-x1-public-weighted-table.dash-table--stack td {
     grid-template-columns: minmax(6.1rem, 0.46fr) minmax(0, 0.54fr) !important;
     min-height: 31px;
-    padding: 0.32rem 0.72rem !important;
+    padding: 0.375rem 0.75rem !important;
   }
 
   #ocrDashboardRoot .eden-x1-public-weighted-table.dash-table--stack td::before {
-    font-size: 0.58rem;
+    font-size: 0.75rem;
     line-height: 1.14;
     letter-spacing: 0.045em;
     text-align: left;
@@ -3713,7 +3655,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     .dash-contribution-weighted-table.dash-table--stack
     .dash-weighted-mobile-header-cell {
     display: block !important;
-    padding: 0.84rem 0.82rem !important;
+    padding: 0.875rem !important;
     border-bottom: 1px solid rgba(148, 163, 184, 0.16);
   }
 
@@ -3721,7 +3663,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     #ocrDashboardRoot
     .eden-x1-public-weighted-table.dash-table--stack
     .dash-weighted-mobile-header-cell {
-    padding: 0.72rem !important;
+    padding: 0.75rem !important;
   }
 
   .eden-x1-page
@@ -3782,13 +3724,13 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     grid-column: 1;
     white-space: nowrap;
     color: var(--text-primary);
-    font-size: 1.16rem;
-    font-weight: 900;
+    font-size: 1.25rem;
+    font-weight: 700;
     line-height: 1;
   }
 
   #ocrDashboardRoot .eden-x1-public-weighted-table .dash-weighted-mobile-rank {
-    font-size: 1.08rem;
+    font-size: 1rem;
   }
 
   #ocrDashboardRoot .dash-weighted-mobile-player-name {
@@ -3796,8 +3738,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     min-width: 0;
     overflow: visible;
     color: var(--text-primary);
-    font-size: 1.08rem;
-    font-weight: 950;
+    font-size: 1rem;
+    font-weight: 700;
     line-height: 1.08;
     text-align: center;
     overflow-wrap: anywhere;
@@ -3827,7 +3769,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
       .dash-weighted-final-reward-cell
     ) {
     min-height: 3.25rem;
-    padding-block: 0.68rem !important;
+    padding-block: 0.625rem !important;
     border-bottom-color: rgba(148, 163, 184, 0.14);
   }
 
@@ -3870,7 +3812,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     .dash-contribution-weighted-table.dash-table--stack
     .dash-weighted-conduct-col::before {
     max-width: min(14rem, 100%);
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     line-height: 1.12;
     text-wrap: balance;
   }
@@ -3880,7 +3822,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     .eden-x1-public-weighted-table.dash-table--stack
     .dash-weighted-conduct-col::before {
     max-width: min(12.5rem, 100%);
-    font-size: 0.58rem;
+    font-size: 0.75rem;
   }
 
   .eden-x1-page
@@ -3913,7 +3855,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
       .dash-weighted-final-reward-cell
     )
     .dash-weighted-score-value {
-    font-size: 1.42rem;
+    font-size: 1.5rem;
     line-height: 1;
     text-align: center;
   }
@@ -3930,7 +3872,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
       .dash-weighted-final-reward-cell
     )
     .dash-weighted-score-value {
-    font-size: 1.28rem;
+    font-size: 1.25rem;
   }
 
   .eden-x1-page
@@ -3947,7 +3889,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     align-items: center;
     justify-items: center;
     min-height: 0;
-    padding: 0.82rem !important;
+    padding: 0.875rem !important;
     vertical-align: top;
     border-bottom: 0;
     background: rgba(15, 23, 42, 0.78);
@@ -3961,7 +3903,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     #ocrDashboardRoot
     .eden-x1-public-weighted-table.dash-table--stack
     .dash-weighted-final-reward-cell {
-    padding: 0.66rem 0.55rem !important;
+    padding: 0.625rem 0.5rem !important;
   }
 
   .eden-x1-page
@@ -4004,7 +3946,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     width: 100%;
     min-height: 3.4rem;
     border: 1px solid rgba(var(--eden-reward-accent-rgb, 103, 232, 249), 0.46);
-    border-radius: 12px;
+    border-radius: 8px;
     background: rgba(8, 13, 24, 0.42);
     text-align: center !important;
   }
@@ -4018,7 +3960,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     .eden-x1-public-weighted-table.dash-table--stack
     .dash-weighted-reward-trigger {
     min-height: 3rem;
-    border-radius: 12px;
+    border-radius: 8px;
   }
 
   .eden-x1-page
@@ -4026,7 +3968,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     .dash-contribution-weighted-table.dash-table--stack
     .dash-weighted-rank-trigger
     .dash-weighted-score-value {
-    font-size: 1.28rem;
+    font-size: 1.25rem;
   }
 
   .eden-x1-page
@@ -4034,8 +3976,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     .dash-contribution-weighted-table.dash-table--stack
     .dash-weighted-reward-value {
     color: var(--text-primary);
-    font-size: 1.24rem;
-    font-weight: 950;
+    font-size: 1.25rem;
+    font-weight: 700;
     line-height: 1.08;
     text-align: center;
   }
@@ -4044,7 +3986,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     #ocrDashboardRoot
     .eden-x1-public-weighted-table.dash-table--stack
     .dash-weighted-reward-value {
-    font-size: 1.08rem;
+    font-size: 1rem;
   }
 
   #ocrDashboardRoot .eden-x1-popover-trigger .dash-weighted-score-popover {
@@ -4054,7 +3996,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     width: min(330px, calc(100vw - 2rem)) !important;
     max-width: calc(100vw - 2rem) !important;
     max-height: min(44svh, 350px) !important;
-    padding: 1.05rem 0.86rem 0.82rem !important;
+    padding: 1rem 0.875rem 0.875rem !important;
     overflow-y: auto !important;
     border-radius: 14px !important;
     transform: translate(-50%, 10px) !important;
@@ -4069,7 +4011,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     display: block;
     width: 2.8rem;
     height: 3px;
-    border-radius: 1rem;
+    border-radius: 0.875rem;
     background: #64748b99;
     transform: translateX(-50%);
   }
@@ -4089,9 +4031,9 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     display: grid !important;
     grid-template-columns: 2rem minmax(0, 1fr);
     align-items: center !important;
-    gap: 0.28rem 0.5rem !important;
+    gap: 0.25rem 0.5rem !important;
     min-width: 0;
-    padding: 0.36rem 0 !important;
+    padding: 0.375rem 0 !important;
   }
 
   #ocrDashboardRoot .dash-top-main {
@@ -4099,7 +4041,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     min-height: 2.22rem;
-    padding: 0.34rem 0.42rem !important;
+    padding: 0.375rem !important;
     overflow: hidden;
     border-radius: 8px;
   }
@@ -4113,23 +4055,23 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   }
 
   #ocrDashboardRoot .dash-top-name {
-    padding-right: 0.42rem !important;
-    font-size: 0.82rem !important;
+    padding-right: 0.375rem !important;
+    font-size: 0.875rem !important;
     line-height: 1.12;
     white-space: normal;
   }
 
   #ocrDashboardRoot .dash-top-val {
     justify-self: end;
-    font-size: 0.78rem !important;
+    font-size: 0.75rem !important;
     white-space: nowrap;
   }
 
   #ocrDashboardRoot .dash-top-meta {
     grid-column: 2;
     justify-self: end;
-    margin: 0.1rem 0.1rem 0 0;
-    font-size: 0.66rem !important;
+    margin: 0.125rem 0.125rem 0 0;
+    font-size: 0.75rem !important;
   }
 
   #ocrDashboardRoot .dash-structure-item,
@@ -4146,8 +4088,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   }
 
   #ocrDashboardRoot .dash-structure-item {
-    gap: 0.55rem;
-    padding-block: 0.78rem;
+    gap: 0.5rem;
+    padding-block: 0.75rem;
   }
 
   #ocrDashboardRoot .dash-structure-side {
@@ -4156,14 +4098,14 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   }
 
   #ocrDashboardRoot .dash-structure-side strong {
-    font-size: 0.9rem !important;
+    font-size: 0.875rem !important;
     white-space: nowrap;
   }
 
   #ocrDashboardRoot .eden-x1-structure-title-row {
     display: inline-flex;
     align-items: baseline;
-    gap: 0.45rem;
+    gap: 0.5rem;
     max-width: 100%;
   }
 
@@ -4175,7 +4117,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     flex: 0 0 auto;
     color: var(--text-muted);
     font-style: normal;
-    font-weight: 900;
+    font-weight: 700;
   }
 
   #ocrDashboardRoot .dash-analytics-body {
@@ -4185,17 +4127,17 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
   #ocrDashboardRoot .dash-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 0.55rem !important;
+    gap: 0.5rem !important;
   }
 
   #ocrDashboardRoot .dash-kpi {
     display: grid !important;
     grid-template-columns: 2.05rem minmax(0, 1fr);
     align-items: center !important;
-    gap: 0.62rem !important;
+    gap: 0.625rem !important;
     min-width: 0;
     min-height: 4.72rem;
-    padding: 0.56rem !important;
+    padding: 0.5rem !important;
     overflow: hidden;
   }
 
@@ -4203,7 +4145,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     width: 2.05rem !important;
     height: 2.05rem !important;
     border-radius: 10px !important;
-    font-size: 0.82rem !important;
+    font-size: 0.875rem !important;
   }
 
   #ocrDashboardRoot .eden-x1-public-kpi-copy {
@@ -4213,19 +4155,19 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   #ocrDashboardRoot .dash-kpi-value {
     max-width: 100%;
     overflow: hidden;
-    font-size: clamp(0.78rem, 3.55vw, 1.1rem) !important;
+    font-size: clamp(0.75rem, 3.55vw, 1rem) !important;
     line-height: 1.04 !important;
     white-space: nowrap;
   }
 
   #ocrDashboardRoot .dash-kpi-value-compact .eden-x1-clickable-name {
     max-width: 100%;
-    font-size: clamp(0.86rem, 3.9vw, 1.05rem);
+    font-size: clamp(0.875rem, 3.9vw, 1rem);
     line-height: 1.05;
   }
 
   #ocrDashboardRoot .dash-kpi-label {
-    font-size: 0.62rem !important;
+    font-size: 0.75rem !important;
     line-height: 1.2 !important;
   }
 
@@ -4243,7 +4185,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   }
 
   .eden-x1-page .roc-footer .footer-content {
-    gap: 0.85rem;
+    gap: 0.875rem;
   }
 
   [data-theme='light']
@@ -4282,7 +4224,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     justify-content: center;
     width: 2rem;
     height: 2rem;
-    margin: 0.2rem 0 0 auto;
+    margin: 0.25rem 0 0 auto;
     padding: 0;
     border: 1px solid rgba(148, 163, 184, 0.2);
     border-radius: 8px;
@@ -4385,19 +4327,19 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-auto-rows: 2.42rem;
-    gap: 0.35rem;
+    gap: 0.375rem;
     align-items: stretch;
-    padding: 0.4rem;
-    border-radius: 15px;
+    padding: 0.375rem;
+    border-radius: 10px;
   }
 
   .eden-x1-quicknav-chip {
     flex: none;
     height: 100%;
     min-height: 0;
-    padding: 0.34rem 0.26rem;
+    padding: 0.375rem 0.25rem;
     border-radius: 10px;
-    font-size: clamp(0.68rem, 3.4vw, 0.78rem);
+    font-size: 0.75rem;
     line-height: 1.02;
   }
 }
@@ -4413,17 +4355,17 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   }
 
   .eden-x1-page .admin-shell-title {
-    font-size: clamp(1.7rem, 7vw, 2.65rem) !important;
+    font-size: clamp(1.5rem, 7vw, 2rem) !important;
   }
 
   .eden-x1-quicknav {
-    padding: 0.28rem;
-    gap: 0.32rem;
+    padding: 0.25rem;
+    gap: 0.375rem;
   }
 
   .eden-x1-quicknav-chip {
     min-height: 2.1rem;
-    font-size: 0.66rem;
+    font-size: 0.75rem;
   }
 
   .eden-x1-page .dash-connecting-sigil {
@@ -4474,7 +4416,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     grid-template-columns: minmax(7rem, 0.85fr) minmax(7.5rem, 1fr) 40px !important;
   }
   .eden-x1-page .admin-control-row .admin-language-select {
-    font-size: 0.82rem !important;
+    font-size: 0.875rem !important;
     text-overflow: ellipsis;
   }
 }
@@ -4513,7 +4455,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
    content scrolling under it stays readable. */
 @media (max-width: 768px) {
   .eden-x1-page .eden-x1-flow-card {
-    padding-right: 2.6rem;
+    padding-right: 2.5rem;
   }
   .eden-x1-quicknav {
     -webkit-backdrop-filter: blur(10px);
@@ -4540,8 +4482,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   width: 30px;
   height: 30px;
   padding: 0;
-  border-radius: 9px;
-  font-size: 1.4rem;
+  border-radius: 8px;
+  font-size: 1.5rem;
   line-height: 1;
   font-weight: 700;
   color: var(--text-muted);
@@ -4563,7 +4505,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
    drag handle don't overlap the first line of content. */
 @media (max-width: 768px) {
   #ocrDashboardRoot .eden-x1-popover-trigger .dash-weighted-score-popover {
-    padding-top: 1.95rem !important;
+    padding-top: 2rem !important;
   }
   #ocrDashboardRoot .eden-x1-popover-close {
     top: 8px;
@@ -4579,16 +4521,15 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.7rem 1rem;
-  padding: 0.75rem 0.8rem 0.4rem;
+  gap: 0.75rem 1rem;
+  padding: 0.75rem 0.75rem 0.375rem;
   border-top: 1px solid var(--border-subtle);
 }
 .eden-x1-page .eden-x1-table-pagination-status {
   color: var(--text-muted);
-  font-family: var(--font-mono);
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
-  font-weight: 750;
+  font-weight: 600;
 }
 .eden-x1-page .eden-x1-table-pagination-actions {
   display: flex;
@@ -4599,8 +4540,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 }
 .eden-x1-page .eden-x1-table-page-btn {
   min-height: 44px;
-  padding-inline: 0.9rem;
-  font-weight: 800;
+  padding-inline: 0.875rem;
+  font-weight: 600;
 }
 
 @media (max-width: 640px) {
@@ -4634,11 +4575,11 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   justify-content: center;
   gap: 0.5rem;
   min-height: 1.75rem;
-  padding: 0.38rem 0.75rem 0;
+  padding: 0.375rem 0.75rem 0;
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
-  font-weight: 750;
+  font-weight: 600;
 }
 
 .eden-x1-page .eden-x1-progressive-status[hidden] {
@@ -4820,8 +4761,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     display: flex !important;
     grid-template-columns: none !important;
     grid-auto-rows: none !important;
-    gap: 0.38rem !important;
-    padding: 0.38rem !important;
+    gap: 0.375rem !important;
+    padding: 0.375rem !important;
     overflow-x: auto !important;
     overflow-y: hidden !important;
     scroll-padding-inline: 0.38rem;
@@ -4834,7 +4775,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     width: auto !important;
     height: 44px !important;
     min-height: 44px !important;
-    padding: 0.42rem 0.5rem !important;
+    padding: 0.375rem 0.5rem !important;
     scroll-snap-align: start;
   }
 
@@ -4932,11 +4873,11 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   .eden-x1-page #ocrDashboardRoot > .app-shell {
     display: grid;
     gap: 0.75rem;
-    padding: 0.35rem !important;
+    padding: 0.375rem !important;
   }
 
   .eden-x1-page #adminPageRoot.admin-page-main {
-    padding: 0 0 0.45rem !important;
+    padding: 0 0 0.5rem !important;
   }
 
   .eden-x1-page .admin-command-header {
@@ -4947,12 +4888,12 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     overflow-wrap: normal !important;
     word-break: normal !important;
     hyphens: none !important;
-    font-size: clamp(1.8rem, 8.8vw, 2.65rem) !important;
+    font-size: 2rem !important;
     line-height: 0.98 !important;
   }
 
   .eden-x1-page .admin-page-panel {
-    gap: 0.72rem;
+    gap: 0.75rem;
   }
 
   .eden-x1-page .eden-x1-notice,
@@ -4966,7 +4907,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   }
 
   .eden-x1-page .eden-x1-reward-heading {
-    padding: 0.8rem 0.8rem 0.3rem;
+    padding: 0.75rem 0.75rem 0.25rem;
   }
 
   .eden-x1-page .eden-x1-reward-heading h2,
@@ -4987,17 +4928,17 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   .eden-x1-page .eden-x1-reward-flow {
     width: 100%;
     max-width: 100%;
-    padding: 0.62rem 0.8rem 0.82rem;
+    padding: 0.625rem 0.75rem 0.875rem;
   }
 
   .eden-x1-page .eden-x1-flow-card {
     grid-template-columns: 2.8rem minmax(0, 1fr);
-    gap: 0.5rem 0.72rem;
+    gap: 0.5rem 0.75rem;
     width: 100%;
     max-width: 100%;
     min-width: 0;
     min-height: 0;
-    padding: 0.78rem 2.65rem 0.78rem 0.78rem;
+    padding: 0.75rem 2.75rem 0.75rem 0.75rem;
     overflow: clip;
   }
 
@@ -5026,7 +4967,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
   .eden-x1-page .eden-x1-flow-copy {
     display: block;
-    margin: 0.1rem 0 0;
+    margin: 0.125rem 0 0;
     overflow: visible;
     line-height: 1.42;
     -webkit-line-clamp: unset;
@@ -5034,13 +4975,13 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
   .eden-x1-page .eden-x1-flow-vote-tag {
     justify-self: start;
-    margin: 0.08rem 0 0;
+    margin: 0.0625rem 0 0;
   }
 
   .eden-x1-page .eden-x1-flow-action {
     min-height: 2.5rem;
-    margin: 0.05rem 0 0;
-    padding-block: 0.3rem;
+    margin: 0.0625rem 0 0;
+    padding-block: 0.25rem;
   }
 
   .eden-x1-page .eden-x1-quicknav {
@@ -5056,8 +4997,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     ) !important;
     min-width: 0;
     margin: 0 !important;
-    padding: 0.36rem !important;
-    gap: 0.36rem !important;
+    padding: 0.375rem !important;
+    gap: 0.375rem !important;
     overflow-x: auto !important;
     overflow-y: hidden !important;
     overscroll-behavior-inline: contain;
@@ -5079,7 +5020,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     max-width: none !important;
     height: 44px !important;
     min-height: 44px !important;
-    padding: 0.4rem 0.52rem !important;
+    padding: 0.375rem 0.5rem !important;
     overflow-wrap: normal !important;
     word-break: normal !important;
     hyphens: none !important;
@@ -5108,35 +5049,35 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 
 @media (max-width: 420px) {
   .eden-x1-page #ocrDashboardRoot > .app-shell {
-    gap: 0.58rem;
-    padding: 0.15rem !important;
+    gap: 0.625rem;
+    padding: 0.125rem !important;
   }
 
   .eden-x1-page .admin-command-header {
-    padding: 0.62rem !important;
+    padding: 0.625rem !important;
   }
 
   .eden-x1-page .admin-shell-title {
-    font-size: clamp(1.7rem, 9.4vw, 2.15rem) !important;
+    font-size: clamp(1.5rem, 9.4vw, 2rem) !important;
   }
 
   .eden-x1-page .eden-x1-notice,
   .eden-x1-page .eden-x1-reward-panel {
-    border-radius: 13px;
+    border-radius: 14px;
   }
 
   .eden-x1-page .eden-x1-reward-heading {
-    padding-inline: 0.68rem;
+    padding-inline: 0.625rem;
   }
 
   .eden-x1-page .eden-x1-reward-flow {
-    padding: 0.56rem 0.68rem 0.72rem;
+    padding: 0.5rem 0.625rem 0.75rem;
   }
 
   .eden-x1-page .eden-x1-flow-card {
-    gap: 0.45rem 0.62rem;
-    padding: 0.7rem 2.55rem 0.7rem 0.7rem;
-    border-radius: 13px;
+    gap: 0.5rem 0.625rem;
+    padding: 0.75rem 2.5rem 0.75rem 0.75rem;
+    border-radius: 14px;
   }
 }
 
@@ -5239,7 +5180,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;
-    padding: 1.05rem 1.1rem 0.95rem;
+    padding: 1rem 1.125rem;
   }
   .eden-x1-page #edenX1TeamVotePanel .eden-x1-vote-hdr-meta {
     display: flex;
@@ -5249,9 +5190,9 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   }
   .eden-x1-page #edenX1TeamVotePanel .eden-x1-vote-form {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.85rem 0.7rem;
-    padding: 0 1.1rem 1.1rem;
-    margin-top: 0.9rem;
+    gap: 0.875rem 0.75rem;
+    padding: 0 1.125rem 1.125rem;
+    margin-top: 0.875rem;
   }
   .eden-x1-page #edenX1TeamVotePanel .eden-x1-vote-eligibility,
   .eden-x1-page #edenX1TeamVotePanel .eden-x1-vote-name-stack {
@@ -5293,7 +5234,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 /* ---- Ballot module: selection count, eligibility, submit state ---- */
 .eden-x1-page .eden-x1-vote-panel {
   border: 1px solid rgba(125, 211, 252, 0.22);
-  border-radius: 20px;
+  border-radius: 14px;
   background:
     radial-gradient(circle at 88% 8%, rgba(167, 139, 250, 0.08), transparent 40%),
     linear-gradient(160deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.72));
@@ -5307,14 +5248,14 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 .eden-x1-page .eden-x1-vote-count {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.25rem 0.6rem;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
   border: 1px solid rgba(125, 211, 252, 0.38);
   border-radius: 999px;
   background: rgba(125, 211, 252, 0.12);
   color: var(--fr-cyan);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1;
 }
 
@@ -5334,13 +5275,13 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 .eden-x1-page .eden-x1-vote-confirm-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.22rem 0.55rem 0.22rem 0.4rem;
+  gap: 0.375rem;
+  padding: 0.25rem 0.5rem 0.25rem 0.375rem;
   border: 1px solid rgba(125, 211, 252, 0.44);
   border-radius: 999px;
   background: rgba(125, 211, 252, 0.12);
   color: var(--fr-cyan);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.25;
 }
@@ -5354,8 +5295,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   border-radius: 50%;
   background: var(--fr-cyan);
   color: #06111f;
-  font-size: 0.68rem;
-  font-weight: 900;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1;
   flex: 0 0 auto;
 }
@@ -5365,13 +5306,13 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   place-items: center;
   width: 1.3rem;
   height: 1.3rem;
-  margin-inline-start: 0.2rem;
+  margin-inline-start: 0.25rem;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
   color: var(--frost-text-dim);
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
   line-height: 1;
   cursor: pointer;
   transition:
@@ -5392,13 +5333,13 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.45rem 0.6rem;
+  gap: 0.375rem;
+  padding: 0.5rem 0.625rem;
   border: 1px solid rgba(251, 146, 60, 0.3);
-  border-radius: 12px;
+  border-radius: 10px;
   background: rgba(251, 146, 60, 0.08);
   color: var(--fr-fire);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.35;
 }
@@ -5418,18 +5359,18 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 .eden-x1-page .eden-x1-vote-friday {
   flex: 1 1 100%;
   color: var(--text-primary);
-  font-weight: 850;
+  font-weight: 600;
 }
 
 .eden-x1-page .eden-x1-vote-start {
   min-height: 44px;
-  padding: 0.45rem 0.8rem;
+  padding: 0.5rem 0.75rem;
   border: 1px solid rgba(103, 232, 249, 0.5);
-  border-radius: 10px;
+  border-radius: 8px;
   background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(52, 211, 153, 0.2));
   color: var(--text-primary);
   font: inherit;
-  font-weight: 900;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -5449,7 +5390,7 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 .eden-x1-page .eden-x1-vote-panel .dash-btn-primary[data-state='loading']::after {
   content: '';
   display: inline-block;
-  margin-inline-start: 0.45rem;
+  margin-inline-start: 0.5rem;
   width: 0.85rem;
   height: 0.85rem;
   border: 2px solid currentColor;
@@ -5468,16 +5409,16 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
   border: 1px solid rgba(251, 113, 133, 0.36);
   background: rgba(251, 113, 133, 0.1);
   color: var(--fr-rose);
-  border-radius: 12px;
-  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
 }
 
 .eden-x1-page .eden-x1-vote-status[data-state='success'] {
   border: 1px solid rgba(52, 211, 153, 0.36);
   background: rgba(52, 211, 153, 0.1);
   color: var(--fr-mint);
-  border-radius: 12px;
-  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
 }
 
 /* RTL: flip chevrons and connector direction */
@@ -5547,37 +5488,37 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
 /* Mobile: marquee/podium/progression tighten at narrow widths */
 @media (max-width: 420px) {
   .eden-x1-page .eden-x1-marquee {
-    padding: 0.78rem 0.72rem;
-    gap: 0.6rem;
-    border-radius: 16px;
+    padding: 0.75rem;
+    gap: 0.625rem;
+    border-radius: 14px;
   }
   .eden-x1-page .eden-x1-marquee-stats {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.4rem;
+    gap: 0.375rem;
   }
   .eden-x1-page .eden-x1-marquee-stat {
-    padding: 0.4rem 0.45rem;
+    padding: 0.375rem 0.5rem;
     border-radius: 10px;
   }
   .eden-x1-page .eden-x1-marquee-stat-value {
-    font-size: 0.95rem;
+    font-size: 1rem;
   }
   .eden-x1-page .eden-x1-marquee-stat-label {
-    font-size: 0.52rem;
+    font-size: 0.75rem;
   }
   .eden-x1-page .eden-x1-podium {
-    gap: 0.4rem;
-    padding: 0.55rem 0.2rem 0.25rem;
+    gap: 0.375rem;
+    padding: 0.5rem 0.25rem 0.25rem;
   }
   .eden-x1-page .eden-x1-podium-card[data-rank='1'] .eden-x1-podium-avatar {
     width: 2.6rem;
     height: 2.6rem;
-    font-size: 0.82rem;
+    font-size: 0.875rem;
   }
   .eden-x1-page .eden-x1-podium-avatar {
     width: 2.2rem;
     height: 2.2rem;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
   }
   .eden-x1-page .eden-x1-podium-card[data-rank='1'] .eden-x1-podium-bar {
     height: 2.6rem;
@@ -5589,8 +5530,8 @@ body.eden-x1-page[data-eden-season-state='archive'] #edenX1PublicOverview {
     height: 1.4rem;
   }
   .eden-x1-page .eden-x1-progression {
-    padding: 0.65rem 0.7rem 0.45rem;
-    border-radius: 13px;
+    padding: 0.625rem 0.75rem 0.5rem;
+    border-radius: 14px;
   }
   .eden-x1-page .eden-x1-progression-milestones {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 4rem), 1fr));
@@ -5880,8 +5821,8 @@ body.eden-x1-page.eden-x1-overlay-open {
 }
 
 [dir='rtl'] .eden-x1-page #ocrDashboardRoot :is(.dash-search-input, input[type='search']) {
-  padding-right: 2.35rem;
-  padding-left: 0.85rem;
+  padding-right: 2.25rem;
+  padding-left: 0.875rem;
   text-align: start;
 }
 
@@ -5969,7 +5910,7 @@ body.eden-x1-page.eden-x1-overlay-open {
 
 [dir='rtl'] #ocrDashboardRoot .eden-x1-vote-confirm-clear {
   margin-right: 0;
-  margin-left: -0.2rem;
+  margin-left: -0.25rem;
 }
 
 [dir='rtl'] #ocrDashboardRoot .eden-x1-vote-info-popover {
@@ -6017,7 +5958,7 @@ body.eden-x1-page.eden-x1-overlay-open {
 
 [dir='rtl'] #ocrDashboardRoot .eden-x1-structure-chart {
   padding-left: 0;
-  padding-right: 1.38rem;
+  padding-right: 1.5rem;
 }
 
 [dir='rtl'] #ocrDashboardRoot .eden-x1-popover-close {
@@ -6027,7 +5968,7 @@ body.eden-x1-page.eden-x1-overlay-open {
 
 [dir='rtl'] #ocrDashboardRoot .eden-x1-public-top-card .dash-top-name {
   margin-left: 0;
-  margin-right: 0.55rem;
+  margin-right: 0.5rem;
   padding-right: 0;
   padding-left: 0;
 }
@@ -6035,12 +5976,12 @@ body.eden-x1-page.eden-x1-overlay-open {
 [dir='rtl'] #ocrDashboardRoot .eden-x1-public-modal .dash-modal-title,
 [dir='rtl'] #ocrDashboardRoot .eden-x1-public-modal .dash-modal-sub {
   padding-right: 0;
-  padding-left: 2.4rem;
+  padding-left: 2.5rem;
 }
 
 [dir='rtl'] #ocrDashboardRoot .dash-top-name {
   padding-right: 0;
-  padding-left: 0.42rem !important;
+  padding-left: 0.375rem !important;
 }
 
 [dir='rtl'] .eden-x1-page .eden-x1-notice {
@@ -6048,7 +5989,7 @@ body.eden-x1-page.eden-x1-overlay-open {
 }
 
 [dir='rtl'] .eden-x1-page .eden-x1-flow-card {
-  padding-right: 2.6rem;
+  padding-right: 2.5rem;
   padding-left: 0;
 }
 
@@ -6174,7 +6115,7 @@ body.eden-x1-page.eden-x1-overlay-open {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     grid-auto-rows: minmax(44px, auto) !important;
-    gap: 0.35rem !important;
+    gap: 0.375rem !important;
     overflow: hidden !important;
     scroll-snap-type: none;
     touch-action: pan-y;
@@ -6186,12 +6127,12 @@ body.eden-x1-page.eden-x1-overlay-open {
     max-width: 100% !important;
     height: auto !important;
     min-height: 44px !important;
-    padding: 0.34rem 0.26rem !important;
-    font-size: clamp(0.66rem, 3.15vw, 0.76rem) !important;
+    padding: 0.375rem 0.25rem !important;
+    font-size: 0.75rem !important;
   }
 
   .eden-x1-page .eden-x1-flow-card {
-    padding-inline: 0.7rem 2.55rem;
+    padding-inline: 0.75rem 2.5rem;
   }
 
   .eden-x1-page
@@ -6248,7 +6189,7 @@ body.eden-x1-page.eden-x1-overlay-open {
     :is(.dash-contribution-weighted-table, .eden-x1-public-weighted-table).dash-table--stack
     tbody
     tr {
-    margin-inline: 0.2rem !important;
+    margin-inline: 0.25rem !important;
   }
 }
 
@@ -6304,14 +6245,14 @@ html.is-embedded .app-shell {
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0.55rem 1.15rem;
+  padding: 0.5rem 1.125rem;
   border: 1px solid rgba(250, 204, 21, 0.75);
   border-radius: 999px;
   background: linear-gradient(135deg, #67e8f9 0%, #34d399 50%, #facc15 100%);
   color: #06111f;
   font: inherit;
-  font-size: 0.9rem;
-  font-weight: 800;
+  font-size: 0.875rem;
+  font-weight: 600;
   letter-spacing: 0.02em;
   cursor: pointer;
   box-shadow: 0 10px 24px rgba(34, 211, 238, 0.25);
@@ -6359,7 +6300,7 @@ html.is-embedded .app-shell {
     flex-wrap: nowrap !important;
     /* Centred content that overflows cannot be scrolled back to its start. */
     justify-content: flex-start !important;
-    gap: 0.35rem !important;
+    gap: 0.375rem !important;
     overflow-x: auto !important;
     overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
@@ -6375,7 +6316,7 @@ html.is-embedded .app-shell {
     flex: 0 0 auto !important;
     width: auto !important;
     min-width: max-content !important;
-    padding: 0.34rem 0.85rem !important;
+    padding: 0.375rem 0.875rem !important;
     white-space: nowrap !important;
     scroll-snap-align: start;
   }
@@ -6386,7 +6327,7 @@ html.is-embedded .app-shell {
     border-color: rgba(250, 204, 21, 0.75) !important;
     background: linear-gradient(135deg, #67e8f9 0%, #34d399 50%, #facc15 100%) !important;
     color: #06111f !important;
-    font-weight: 800 !important;
+    font-weight: 600 !important;
   }
 
   body.eden-x1-page {
@@ -6405,8 +6346,8 @@ html.is-embedded .app-shell {
   .eden-x1-page #ocrDashboardRoot .eden-x1-flow-card,
   .eden-x1-page .eden-x1-flow-card {
     min-height: 0 !important;
-    padding: 0.7rem 0.75rem !important;
-    gap: 0.35rem !important;
+    padding: 0.75rem !important;
+    gap: 0.375rem !important;
   }
 
   .eden-x1-page .eden-x1-flow-card .eden-x1-flow-copy,
@@ -6446,7 +6387,7 @@ html.is-embedded .app-shell {
     grid-column: 1 / -1 !important;
     grid-row: 2 !important;
     padding: 0 !important;
-    font-size: 0.86rem !important;
+    font-size: 0.875rem !important;
     line-height: 1.2 !important;
     overflow-wrap: normal !important;
     word-break: normal !important;
@@ -6486,12 +6427,12 @@ html.is-embedded .ai-drawer-launcher-shell {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 0.6rem;
+  gap: 0.5rem 0.625rem;
   grid-column: 1 / -1;
-  margin: 0.35rem 0 -0.2rem;
+  margin: 0.375rem 0 -0.25rem;
   color: var(--text-primary);
-  font-size: 0.95rem;
-  font-weight: 800;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .eden-x1-page #edenX1TeamVotePanel .eden-x1-vote-step-num {
@@ -6502,13 +6443,13 @@ html.is-embedded .ai-drawer-launcher-shell {
   border-radius: 50%;
   background: linear-gradient(135deg, #67e8f9, #34d399);
   color: #06111f;
-  font-size: 0.82rem;
-  font-weight: 900;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 .eden-x1-page #edenX1TeamVotePanel .eden-x1-vote-step .eden-x1-vote-help-link {
   margin: 0 0 0 auto;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 /* Status strip: rule, deadline and the Friday reminder on one wrapped line. */
@@ -6516,10 +6457,10 @@ html.is-embedded .ai-drawer-launcher-shell {
   display: flex !important;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.2rem 0.6rem;
+  gap: 0.25rem 0.625rem;
   grid-column: 1 / -1;
-  padding: 0.55rem 0.75rem !important;
-  font-size: 0.8rem !important;
+  padding: 0.5rem 0.75rem !important;
+  font-size: 0.75rem !important;
   line-height: 1.35;
 }
 
@@ -6549,29 +6490,29 @@ html.is-embedded .ai-drawer-launcher-shell {
     'label'
     'input'
     'suggest';
-  gap: 0.3rem;
+  gap: 0.25rem;
 }
 
 .eden-x1-page #edenX1TeamVotePanel .eden-x1-vote-field > span {
   grid-area: label;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
 }
 
 .eden-x1-page #edenX1TeamVotePanel .eden-x1-vote-field > input {
   grid-area: input;
   min-height: 46px;
-  padding-inline: 0.85rem 2.6rem;
+  padding-inline: 0.875rem 2.5rem;
   font-size: 16px;
 }
 
 .eden-x1-page #edenX1TeamVotePanel .eden-x1-vote-field > input.is-picked {
-  padding-inline-start: 2.3rem;
+  padding-inline-start: 2.25rem;
   border-color: rgba(52, 211, 153, 0.75);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: 0.8rem center;
   background-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .eden-x1-page #edenX1TeamVotePanel .eden-x1-vote-field > .eden-x1-vote-suggestions {
@@ -6605,7 +6546,7 @@ html.is-embedded .ai-drawer-launcher-shell {
   width: 1.9rem;
   height: 1.9rem;
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 1rem;
   pointer-events: auto;
 }
 
@@ -6640,8 +6581,8 @@ html.is-embedded .ai-drawer-launcher-shell {
 .eden-x1-page #edenX1TeamVotePanel .eden-x1-vote-self-pick {
   justify-self: start;
   min-height: 34px;
-  padding: 0.3rem 0.75rem;
-  font-size: 0.74rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
 }
 
 .eden-x1-page #edenX1TeamVotePanel .eden-x1-vote-actions {
@@ -6685,20 +6626,20 @@ html.is-embedded .ai-drawer-launcher-shell {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.9rem;
-  margin-bottom: 0.85rem;
+  gap: 0.875rem;
+  margin-bottom: 0.875rem;
   border: 1px solid rgba(103, 232, 249, 0.28);
 }
 #ocrDashboardRoot .eden-x1-signup-prompt__kicker {
   display: block;
   color: var(--fr-cyan);
-  font-size: 0.68rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
 }
 #ocrDashboardRoot .eden-x1-signup-prompt h2 {
-  margin: 0.2rem 0 0.35rem;
-  font-size: 1.05rem;
+  margin: 0.25rem 0 0.375rem;
+  font-size: 1rem;
 }
 #ocrDashboardRoot .eden-x1-signup-prompt p {
   margin: 0;
@@ -6706,9 +6647,9 @@ html.is-embedded .ai-drawer-launcher-shell {
   color: var(--text-muted);
 }
 #ocrDashboardRoot .eden-x1-signup-prompt__linked {
-  margin-top: 0.35rem;
+  margin-top: 0.375rem;
   color: var(--fr-cyan);
-  font-weight: 700;
+  font-weight: 600;
 }
 #ocrDashboardRoot .eden-x1-signup-prompt__cta {
   flex: 0 0 auto;
@@ -6727,14 +6668,14 @@ html.is-embedded .ai-drawer-launcher-shell {
 }
 
 .eden-x1-complaint-hdr h2 {
-  margin: 0 0 0.35rem;
-  font-size: 1.05rem;
+  margin: 0 0 0.375rem;
+  font-size: 1rem;
 }
 
 .eden-x1-complaint-hdr p {
   margin: 0 0 0.75rem;
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: 0.875rem;
 }
 
 .eden-x1-complaint-open {
@@ -6745,14 +6686,14 @@ html.is-embedded .ai-drawer-launcher-shell {
 .eden-x1-complaint-field,
 .eden-x1-complaint-identity {
   display: grid;
-  gap: 0.85rem;
+  gap: 0.875rem;
 }
 
 .eden-x1-complaint-field,
 .eden-x1-complaint-identity {
-  gap: 0.35rem;
+  gap: 0.375rem;
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
 }
 
 .eden-x1-complaint-field textarea {
@@ -6762,13 +6703,13 @@ html.is-embedded .ai-drawer-launcher-shell {
 
 .eden-x1-complaint-file {
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
 }
 
 .eden-x1-complaint-field small,
 .eden-x1-complaint-identity small {
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .eden-x1-complaint-images {
@@ -6811,7 +6752,7 @@ html.is-embedded .ai-drawer-launcher-shell {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 
 .eden-x1-complaint-toggle input {
@@ -6832,7 +6773,7 @@ html.is-embedded .ai-drawer-launcher-shell {
 
 .eden-x1-complaint-status {
   min-height: 1.1rem;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
 }
 
 .eden-x1-complaint-status[data-state='sent'] {
@@ -6885,7 +6826,7 @@ html.is-embedded .ai-drawer-launcher-shell {
   html.is-embedded body.eden-x1-page #ocrDashboardRoot .eden-x1-notice {
     padding: 14px 16px !important;
     border: 1px solid var(--ff-border) !important;
-    border-radius: 16px !important;
+    border-radius: 14px !important;
     background: var(--ff-surface) !important;
     text-align: start !important;
   }

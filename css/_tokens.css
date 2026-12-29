@@ -4,6 +4,77 @@
    root/light theme and motion token source.
    ============================================================= */
 
+/* The site serves its own lettering (OFL, see fonts/). Sora is the only typeface;
+   it has no Arabic letters, so Arabic pages add IBM Plex Sans Arabic below, and no
+   Cyrillic ones, so Onest covers those wherever they appear. */
+@font-face {
+  font-family: 'Sora';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/sora-latin-ext-400.woff2');
+  unicode-range: U+100-2BA, U+2BD-2FF, U+1E00-1EFF, U+20A0-20C0;
+}
+@font-face {
+  font-family: 'Sora';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/sora-latin-ext-600.woff2');
+  unicode-range: U+100-2BA, U+2BD-2FF, U+1E00-1EFF, U+20A0-20C0;
+}
+@font-face {
+  font-family: 'Sora';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/sora-latin-ext-700.woff2');
+  unicode-range: U+100-2BA, U+2BD-2FF, U+1E00-1EFF, U+20A0-20C0;
+}
+@font-face {
+  font-family: 'Sora';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/sora-latin-400.woff2');
+}
+@font-face {
+  font-family: 'Sora';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/sora-latin-600.woff2');
+}
+@font-face {
+  font-family: 'Sora';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/sora-latin-700.woff2');
+}
+@font-face {
+  font-family: 'Onest';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/onest-cyrillic.woff2');
+  unicode-range: U+400-4FF, U+2116;
+}
+@font-face {
+  font-family: 'Plex Arabic';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/plex-arabic-400.woff2');
+  unicode-range: U+600-8FF, U+FB50-FEFC;
+}
+@font-face {
+  font-family: 'Plex Arabic';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/plex-arabic-600.woff2');
+  unicode-range: U+600-8FF, U+FB50-FEFC;
+}
+@font-face {
+  font-family: 'Plex Arabic';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/plex-arabic-700.woff2');
+  unicode-range: U+600-8FF, U+FB50-FEFC;
+}
+
 :root {
   color-scheme: dark;
   /* V14 Frost & Flame contract. --ff-* is the canonical public namespace;
@@ -65,9 +136,12 @@
   --ff-grad-primary: var(--ff-gradient-primary);
   --ff-grad-celestial: var(--ff-gradient-celestial);
 
-  --ff-font-ui: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --ff-font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-  --ff-font-data: var(--ff-font-mono);
+  --ff-font-ui: 'Sora', 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ff-font-mono: var(--ff-font-ui);
+  --ff-font-data: var(--ff-font-ui);
+  /* Digits of equal width, so numbers line up in lists and tables. */
+  font-variant-numeric: tabular-nums;
+  font-family: var(--ff-font-ui);
 
   /* Compatibility aliases. Keep these additive until all tool lanes migrate. */
   --brand: var(--ff-action);
@@ -174,9 +248,9 @@
   --footer-h: 4rem;
 
   --ff-radius-control: 10px;
-  --ff-radius-card: 16px;
-  --ff-radius-sheet: 24px;
-  --ff-radius-pill: 9999px;
+  --ff-radius-card: 14px;
+  --ff-radius-sheet: 14px;
+  --ff-radius-pill: 999px;
   --ff-r-chip: var(--ff-radius-control);
   --ff-r-card: var(--ff-radius-card);
   --ff-r-hero: var(--ff-radius-sheet);
@@ -185,7 +259,7 @@
   --radius-control: var(--ff-radius-control);
   --radius-md: var(--ff-radius-card);
   --radius-card: var(--ff-radius-card);
-  --radius-panel: 20px;
+  --radius-panel: 14px;
   --radius-xl: var(--ff-radius-sheet);
   --radius-pill: var(--ff-radius-pill);
   --r-chip: var(--ff-radius-control);
@@ -282,6 +356,26 @@
   --blur-raised: var(--ff-blur-raised);
   --v12-line: var(--ff-gradient-celestial);
   --v12-control: var(--ff-control);
+}
+
+/* Browser defaults that would fall outside the type scale: form controls (13.3px Arial),
+   h3 (18.7px) and small (0.83em). */
+:where(button, input, select, textarea) {
+  font-family: inherit;
+  font-size: 0.875rem;
+}
+:where(h3) {
+  font-size: 1.25rem;
+}
+:where(b, strong) {
+  font-weight: 700; /* "bolder" inside 600 text resolves to 900, which is not on the scale */
+}
+:where(small) {
+  font-size: 0.75rem;
+}
+
+:root:lang(ar) {
+  --ff-font-ui: 'Sora', 'Plex Arabic', 'Onest', system-ui, sans-serif;
 }
 
 [data-theme='light'] {

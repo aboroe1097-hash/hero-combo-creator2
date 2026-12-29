@@ -14,7 +14,6 @@
     radial-gradient(ellipse at 85% 10%, rgba(251, 146, 60, 0.08), transparent 50%),
     var(--bg-solid, #060b13);
   color: var(--text-primary, #eef4ff);
-  font-family: 'Sora', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 [data-theme='light'] .siege-page {
@@ -56,21 +55,34 @@
 }
 
 .siege-brand img {
-  border-radius: 12px;
+  border-radius: 10px;
 }
 
 .siege-brand strong {
   display: block;
-  font-size: 18px;
+  font-size: 20px;
   letter-spacing: 0.02em;
 }
 
 .siege-brand small {
   display: block;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--text-muted, #9fb0cc);
+}
+
+@media (max-width: 480px) {
+  .siege-header {
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .siege-brand strong {
+    font-size: 16px;
+  }
+
+  .siege-brand small {
+    display: none;
+  }
 }
 
 .siege-header-actions {
@@ -87,7 +99,7 @@
   border-radius: 999px;
   border: 1px solid rgba(125, 211, 252, 0.32);
   color: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
 }
@@ -105,7 +117,7 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border-radius: 12px;
+  border-radius: 8px;
   border: 1px solid rgba(148, 163, 184, 0.28);
   background: rgba(15, 23, 42, 0.6);
   color: inherit;
@@ -134,7 +146,7 @@
   position: relative;
   flex: 1;
   min-height: min(74vh, 760px);
-  border-radius: 18px;
+  border-radius: 14px;
   overflow: hidden;
   border: 1px solid rgba(125, 211, 252, 0.2);
   box-shadow: 0 24px 60px rgba(2, 6, 14, 0.55);
@@ -158,7 +170,6 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  font-family: 'JetBrains Mono', 'Sora', monospace;
 }
 
 .siege-hud button,
@@ -181,8 +192,8 @@
   display: flex;
   align-items: baseline;
   gap: 8px;
-  padding: 7px 12px;
-  border-radius: 12px;
+  padding: 6px 12px;
+  border-radius: 10px;
   background: rgba(6, 12, 22, 0.72);
   border: 1px solid rgba(148, 163, 184, 0.22);
   backdrop-filter: blur(6px);
@@ -198,20 +209,20 @@
 }
 
 .siege-stat span {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--text-muted, #9fb0cc);
 }
 
 .siege-stat strong {
-  font-size: 17px;
+  font-size: 16px;
   letter-spacing: 0.02em;
 }
 
 .siege-stat--score strong {
   color: var(--accent-gold, #f5c451);
-  font-size: 19px;
+  font-size: 20px;
 }
 
 .siege-stat--gold img {
@@ -240,7 +251,7 @@
 }
 
 .siege-core-label {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--text-muted, #9fb0cc);
@@ -276,11 +287,11 @@
   top: 32%;
   left: 50%;
   transform: translate(-50%, -50%);
-  padding: 12px 26px;
-  border-radius: 16px;
+  padding: 12px 24px;
+  border-radius: 14px;
   background: rgba(6, 12, 22, 0.78);
   border: 1px solid rgba(125, 211, 252, 0.4);
-  font-size: 22px;
+  font-size: 24px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -296,7 +307,7 @@
   position: absolute;
   left: 14px;
   top: 46%;
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 700;
   color: var(--accent-gold, #f5c451);
   text-shadow: 0 0 18px rgba(245, 196, 81, 0.45);
@@ -308,7 +319,7 @@
 
 .siege-combo[data-state='hot'] {
   color: #f87171;
-  font-size: 30px;
+  font-size: 32px;
 }
 
 .siege-wings {
@@ -368,10 +379,10 @@
 
 .siege-hero {
   padding: 8px 12px;
-  border-radius: 12px;
+  border-radius: 10px;
   background: rgba(6, 12, 22, 0.7);
   border: 1px solid rgba(148, 163, 184, 0.22);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted, #9fb0cc);
@@ -382,7 +393,7 @@
   align-items: center;
   gap: 8px;
   padding: 8px;
-  border-radius: 16px;
+  border-radius: 14px;
   background: rgba(6, 12, 22, 0.72);
   border: 1px solid rgba(148, 163, 184, 0.22);
 }
@@ -395,12 +406,12 @@
   width: 60px;
   min-height: 56px;
   padding: 6px 4px;
-  border-radius: 12px;
+  border-radius: 8px;
   border: 1px solid rgba(148, 163, 184, 0.25);
   background: rgba(15, 23, 42, 0.55);
   color: inherit;
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
@@ -420,12 +431,12 @@
   position: relative;
   width: 72px;
   min-height: 56px;
-  border-radius: 12px;
+  border-radius: 8px;
   border: 1px solid rgba(245, 196, 81, 0.35);
   background: rgba(15, 23, 42, 0.55);
   color: inherit;
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   overflow: hidden;
@@ -455,7 +466,7 @@
   display: flex;
   gap: 8px;
   padding: 8px;
-  border-radius: 16px;
+  border-radius: 14px;
   background: rgba(6, 12, 22, 0.72);
   border: 1px solid rgba(148, 163, 184, 0.22);
 }
@@ -468,12 +479,12 @@
   min-width: 108px;
   min-height: 56px;
   padding: 6px;
-  border-radius: 12px;
+  border-radius: 8px;
   border: 1px solid rgba(148, 163, 184, 0.25);
   background: rgba(15, 23, 42, 0.55);
   color: inherit;
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -496,7 +507,7 @@
   border-color: rgba(245, 196, 81, 0.55);
   background: linear-gradient(135deg, rgba(125, 211, 252, 0.22), rgba(251, 146, 60, 0.26));
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .siege-hint {
@@ -508,7 +519,7 @@
   padding: 6px 12px;
   border-radius: 999px;
   background: rgba(6, 12, 22, 0.66);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted, #9fb0cc);
   white-space: nowrap;
 }
@@ -552,7 +563,7 @@
   top: 50%;
   width: 52px;
   height: 52px;
-  margin: -26px 0 0 -26px;
+  margin: -24px 0 0 -24px;
   border-radius: 50%;
   background: rgba(125, 211, 252, 0.32);
   border: 1px solid rgba(125, 211, 252, 0.6);
@@ -598,8 +609,8 @@
 
 .siege-overlay-card {
   width: min(520px, 100%);
-  padding: 22px;
-  border-radius: 18px;
+  padding: 20px;
+  border-radius: 14px;
   background: rgba(9, 15, 26, 0.92);
   border: 1px solid rgba(125, 211, 252, 0.28);
   text-align: center;
@@ -621,7 +632,7 @@
 .siege-overlay-card p {
   margin: 0 0 16px;
   color: var(--text-muted, #9fb0cc);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .siege-overlay-stats {
@@ -633,21 +644,22 @@
 
 .siege-overlay-stat {
   padding: 10px;
-  border-radius: 12px;
+  border-radius: 10px;
   background: rgba(15, 23, 42, 0.6);
   border: 1px solid rgba(148, 163, 184, 0.2);
 }
 
 .siege-overlay-stat span {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-muted, #9fb0cc);
 }
 
 .siege-overlay-stat strong {
-  font-size: 18px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
 }
 
 .siege-overlay-actions {
@@ -665,7 +677,7 @@
   background: rgba(15, 23, 42, 0.6);
   color: inherit;
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -704,7 +716,7 @@
 .siege-status-card p {
   margin: 0 0 16px;
   color: var(--text-muted, #9fb0cc);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .siege-status-sigil {
@@ -730,10 +742,10 @@
   align-items: center;
   gap: 10px;
   padding: 6px 12px;
-  border-radius: 12px;
+  border-radius: 10px;
   background: rgba(40, 8, 8, 0.78);
   border: 1px solid rgba(239, 68, 68, 0.55);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #fecaca;
@@ -765,9 +777,8 @@
   top: 42%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-family: 'Sora', 'Inter', sans-serif;
-  font-size: clamp(22px, 4.4vw, 44px);
-  font-weight: 800;
+  font-size: clamp(24px, 4.4vw, 32px);
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -804,8 +815,7 @@
 .siege-floater {
   position: absolute;
   transform: translate(-50%, -50%);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   color: #e0f2fe;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
@@ -823,7 +833,7 @@
 
 .siege-floater.is-crit {
   color: #fff1c1;
-  font-size: 21px;
+  font-size: 20px;
   text-shadow:
     0 0 10px rgba(245, 196, 81, 0.9),
     0 1px 2px rgba(0, 0, 0, 0.85);
@@ -831,13 +841,13 @@
 
 .siege-floater.is-gold {
   color: #f5c451;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .siege-floater.is-dodge,
 .siege-floater.is-shield {
   color: #d9f99d;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -874,12 +884,12 @@
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 5px;
+  gap: 4px;
 }
 
 .siege-tutorial li {
   position: relative;
-  padding-left: 22px;
+  padding-left: 20px;
   color: var(--text-muted, #9fb0cc);
 }
 
@@ -938,7 +948,7 @@
   background: radial-gradient(circle, rgba(125, 211, 252, 0.3), rgba(15, 23, 42, 0.55));
   color: inherit;
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   overflow: hidden;
@@ -971,8 +981,8 @@
   border-radius: 999px;
   background: linear-gradient(90deg, var(--accent-gold, #f5c451), var(--accent-fire, #fb923c));
   color: #1a1204 !important;
-  font-size: 11px !important;
-  font-weight: 700;
+  font-size: 12px !important;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -1019,7 +1029,7 @@
 }
 
 .siege-chip-row > span {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-muted, #9fb0cc);
@@ -1055,7 +1065,7 @@
   list-style: none;
   display: grid;
   gap: 4px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted, #9fb0cc);
 }
 
@@ -1133,7 +1143,7 @@
 
   .siege-tutorial {
     top: 112px;
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 
@@ -1150,7 +1160,9 @@
   }
 }
 
-[hidden] {
+[hidden],
+.theme-icon-light.hidden,
+.theme-icon-dark.hidden {
   display: none !important;
 }
 
@@ -1193,7 +1205,7 @@
   }
 
   .siege-stat strong {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .siege-hero {
@@ -1231,7 +1243,7 @@
   }
 
   .siege-banner {
-    font-size: 17px;
+    font-size: 16px;
     padding: 10px 16px;
   }
 
@@ -1307,11 +1319,11 @@
     width: calc(100% - 24px);
     transform: translateX(-50%);
     padding: 8px 12px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .siege-tutorial ol {
-    gap: 3px;
+    gap: 2px;
     margin-bottom: 8px;
   }
 
@@ -1340,7 +1352,7 @@
   .siege-nova span {
     display: block;
     padding: 0 2px;
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: 0;
     line-height: 1.15;
     overflow-wrap: break-word;
@@ -1353,7 +1365,7 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  font-size: clamp(2rem, 7vw, 3rem);
+  font-size: 2rem;
 }
 
 /* ── wave omen chooser ──────────────────────────────────────────────────────
@@ -1373,7 +1385,7 @@
   display: grid;
   gap: 8px;
   padding: 8px 10px;
-  border-radius: 16px;
+  border-radius: 14px;
   background: rgba(6, 12, 22, 0.84);
   border: 1px solid rgba(125, 211, 252, 0.28);
   backdrop-filter: blur(6px);
@@ -1386,14 +1398,14 @@
 }
 
 .siege-omen-head strong {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent-gold, #f5c451);
 }
 
 .siege-omen-head span {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted, #9fb0cc);
 }
 
@@ -1414,7 +1426,7 @@
   max-width: 200px;
   min-height: 44px;
   padding: 6px 10px;
-  border-radius: 12px;
+  border-radius: 8px;
   border: 1px solid rgba(148, 163, 184, 0.25);
   background: rgba(15, 23, 42, 0.55);
   color: inherit;
@@ -1428,7 +1440,7 @@
 }
 
 .siege-omen-btn span {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.3;
   color: var(--text-muted, #9fb0cc);
   overflow-wrap: break-word;
@@ -1495,13 +1507,13 @@
   }
 
   .siege-omen-options {
-    gap: 5px;
+    gap: 4px;
   }
 
   .siege-omen-btn {
     flex-basis: 44%;
     max-width: none;
-    padding: 5px 9px;
+    padding: 4px 8px;
   }
 }
 
@@ -1523,14 +1535,14 @@
 }
 
 .siege-feats-label {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-muted, #9fb0cc);
 }
 
 .siege-feats-progress {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.04em;
   color: var(--accent-gold, #f5c451);
 }
@@ -1552,7 +1564,7 @@
   grid-template-columns: 14px 1fr;
   align-items: baseline;
   column-gap: 8px;
-  padding: 5px 10px;
+  padding: 4px 10px;
   border-radius: 10px;
   border: 1px solid rgba(148, 163, 184, 0.16);
   background: rgba(15, 23, 42, 0.5);
@@ -1575,7 +1587,7 @@
 
 .siege-feat-desc {
   grid-column: 2;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.35;
   color: var(--text-muted, #9fb0cc);
   overflow-wrap: break-word;

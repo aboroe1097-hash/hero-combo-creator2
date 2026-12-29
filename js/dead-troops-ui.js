@@ -27,11 +27,11 @@ const VARIANT_LABELS = Object.freeze({
 });
 const CLASS_GLYPHS = Object.freeze({
   cavalry:
-    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v15a8 8 0 0 0 16 0V5l-4 2v13a4 4 0 0 1-8 0V7z"/><path d="M8 11h4m8 0h4M8 17h4m8 0h4"/></svg>',
+    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v15a8 8 0 0 0 16 0V5l-4 2v13a4 4 0 0 1-8 0V7z"/><path d="M8 11h4m8 0h4M8 17h4m8 0h4"/></svg>',
   footmen:
-    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3l3 4-1 13-2 3-2-3-1-13zM8 21h16M16 23v6m-3 0h6"/></svg>',
+    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3l3 4-1 13-2 3-2-3-1-13zM8 21h16M16 23v6m-3 0h6"/></svg>',
   archers:
-    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.5"/><path d="M16 2v5m0 18v5M2 16h5m18 0h5"/></svg>',
+    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.5"/><path d="M16 2v5m0 18v5M2 16h5m18 0h5"/></svg>',
 });
 
 function element(documentRef, tag, className = '', text) {

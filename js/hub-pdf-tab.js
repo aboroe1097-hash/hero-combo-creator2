@@ -41,7 +41,7 @@ export function createHubTabButton({
   if (controls) button.setAttribute('aria-controls', controls);
   const path = ICONS[name];
   if (path) {
-    button.innerHTML = `<svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="${path}"/></svg>`;
+    button.innerHTML = `<svg fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="${path}"/></svg>`;
   }
   const label = document.createElement('span');
   label.dataset.i18n = i18nKey;

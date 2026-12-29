@@ -86,7 +86,7 @@
       }
       .dash-connecting-kicker {
         margin: 0;
-        font-size: 11px;
+        font-size: 12px;
         letter-spacing: 0.18em;
         color: var(--text-muted);
       }
@@ -96,7 +96,7 @@
       }
       .dash-connecting-status {
         margin: 0;
-        font-size: 13px;
+        font-size: 14px;
         color: var(--text-muted);
       }
       .dash-connecting-bar-wrap {
@@ -512,23 +512,22 @@
         padding: 6px 12px;
         color: #06121d;
         background: linear-gradient(90deg, #67e8f9, #fbbf24);
-        font-size: 0.62rem;
-        font-weight: 950;
+        font-size: 0.75rem;
+        font-weight: 700;
         letter-spacing: 0.16em;
         text-transform: uppercase;
         clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
       }
       .dash-connecting-title {
-        font-size: 1.35rem;
-        font-weight: 800;
+        font-size: 1.25rem;
+        font-weight: 700;
         margin: 0 0 0.35rem;
-        font-family: Outfit, Inter, sans-serif;
         color: #f8fdff;
         text-shadow: 0 0 22px rgba(34, 211, 238, 0.22);
       }
       .dash-connecting-sub {
         color: var(--text-muted);
-        font-size: 0.85rem;
+        font-size: 0.875rem;
         margin: 0 0 0.5rem;
       }
       .dash-connecting-bar-wrap {
@@ -572,15 +571,15 @@
       }
       .dash-connecting-bar-pct {
         color: #a8b3c7;
-        font-size: 0.68rem;
-        font-weight: 800;
+        font-size: 0.75rem;
+        font-weight: 700;
         font-variant-numeric: tabular-nums;
         min-width: 28px;
         text-align: right;
       }
       .dash-connecting-status {
         color: var(--text-dim);
-        font-size: 0.72rem;
+        font-size: 0.75rem;
         margin: 0;
         min-height: 1rem;
         font-weight: 600;
@@ -764,14 +763,7 @@
         }
       }
     </style>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;600;700;900&display=swap"
-    />
     <link rel="preload" as="style" href="css/_tokens.css?v=20261216_062445" />
     <link rel="stylesheet" href="ai-launcher-critical.css?v=20261216_062445" />
     <link rel="preload" as="style" href="css/app.css?v=20261216_062445" />
@@ -783,10 +775,6 @@
     <link rel="preload" as="style" href="css/loader-v14.css?v=20261216_062445" />
     <link rel="preload" as="style" href="css/standalone-language-v14.css?v=20261216_062445" />
     <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;600;700;900&display=swap"
-      />
       <link rel="stylesheet" href="css/_tokens.css?v=20261216_062445" />
       <link rel="stylesheet" href="css/app.css?v=20261216_062445" />
       <link rel="stylesheet" href="css/ocr-dashboard.css?v=20261216_062445" />
@@ -884,7 +872,7 @@
                       xmlns="http://www.w3.org/2000/svg"
                       fill="none"
                       viewBox="0 0 24 24"
-                      stroke-width="2"
+                      stroke-width="1.75"
                       stroke="currentColor"
                     >
                       <path
@@ -915,11 +903,7 @@
                     <option value="it">Italiano</option>
                   </select>
                   <div class="lang-select-caret">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                      <path
-                        d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                      />
-                    </svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
                   </div>
                 </div>
               </div>
@@ -938,7 +922,7 @@
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="2"
+                    stroke-width="1.75"
                     aria-hidden="true"
                   >
                     <circle cx="12" cy="8" r="4" />
@@ -962,7 +946,7 @@
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
-                    stroke-width="2.25"
+                    stroke-width="1.75"
                   >
                     <path
                       stroke-linecap="round"
@@ -977,7 +961,7 @@
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
-                    stroke-width="2.25"
+                    stroke-width="1.75"
                   >
                     <path
                       stroke-linecap="round"
@@ -1481,7 +1465,7 @@
             </p>
             <p>
               &copy; <span id="edenX1FooterYear">2026</span> VTS 1097
-              <span aria-hidden="true">&middot;</span> v17.1.0
+              <span aria-hidden="true">&middot;</span> v17.1.1
             </p>
           </div>
         </footer>
@@ -1491,10 +1475,6 @@
     <div id="toastContainer"></div>
     <!-- Full stylesheets applied here (fetched via head preloads) so they do not
        block first paint; the inline critical CSS covers the loading state. -->
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;600;700;900&display=swap"
-    />
     <link rel="stylesheet" href="css/_tokens.css?v=20261216_062445" />
     <link rel="stylesheet" href="css/app.css?v=20261216_062445" />
     <link rel="stylesheet" href="css/ocr-dashboard.css?v=20261216_062445" />

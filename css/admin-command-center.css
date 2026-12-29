@@ -17,7 +17,7 @@
 
 #ocrDashboardRoot .dash-command-intro h2 {
   margin: 6px 0;
-  font-size: clamp(22px, 2vw, 28px);
+  font-size: clamp(24px, 2vw, 32px);
   line-height: 1.2;
   letter-spacing: -0.025em;
 }
@@ -25,8 +25,8 @@
 #ocrDashboardRoot .dash-command-eyebrow,
 #ocrDashboardRoot .dash-context-label {
   margin: 0;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--ff-text-dim);
@@ -44,7 +44,7 @@
   border: 1px solid var(--ff-hairline);
   border-radius: var(--ff-r-pill, 999px);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ff-action-text, var(--ff-cyan));
   background: var(--ff-glass);
 }
@@ -58,7 +58,7 @@
 #ocrDashboardRoot .dash-command-season strong,
 #ocrDashboardRoot .dash-command-hint {
   display: block;
-  margin-block-start: 5px;
+  margin-block-start: 4px;
   overflow-wrap: anywhere;
 }
 
@@ -80,12 +80,12 @@
 
 #ocrDashboardRoot .dash-command-shortcuts button {
   display: grid;
-  gap: 7px;
+  gap: 6px;
   min-height: 84px;
   min-width: 0;
   padding: 12px;
   border: 1px solid var(--ff-hairline);
-  border-radius: 14px;
+  border-radius: 8px;
   background: var(--ff-glass);
   color: var(--ff-text);
   font: inherit;
@@ -115,7 +115,7 @@
 }
 
 #ocrDashboardRoot .dash-command-step {
-  font: 11px var(--ff-font-mono, monospace);
+  font: 12px var(--ff-font-ui);
   color: var(--ff-action-text, var(--ff-cyan));
 }
 
@@ -172,7 +172,7 @@
   border-inline-start: 3px solid var(--ff-cyan);
   background: var(--ff-glass);
   color: var(--ff-text-dim);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -261,7 +261,7 @@
 
 #ocrDashboardRoot .dash-form-check input {
   flex: none;
-  margin-block-start: 5px;
+  margin-block-start: 4px;
   accent-color: var(--ff-cyan);
 }
 
@@ -287,7 +287,7 @@
   gap: 8px 16px;
   padding: 16px;
   border: 1px solid var(--ff-hairline);
-  border-radius: 12px;
+  border-radius: 10px;
 }
 
 #ocrDashboardRoot .dash-operations-form textarea {
@@ -303,7 +303,7 @@
 #ocrDashboardRoot .dash-operations-errors article {
   padding: 16px;
   border: 1px solid var(--ff-hairline);
-  border-radius: 12px;
+  border-radius: 10px;
   overflow-wrap: anywhere;
 }
 
