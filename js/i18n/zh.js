@@ -492,7 +492,7 @@ const zh = {
   introEnterToolkit: '进入工具箱',
   introFeaturedTools: '精选工具',
   introFootnote: '社区共建 · 适配移动端 · 无需安装',
-  betaNote: 'v{version} - VTS s1097 社区工具',
+  betaNote: 'v{version} - 社区工具',
   tabManual: '手动模式',
   tabGenerator: '组合生成器',
   tabCodex: '英雄表格',

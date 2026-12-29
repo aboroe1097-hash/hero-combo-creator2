@@ -27,34 +27,34 @@
 
 #strifeSection .strife-control-row {
   grid-template-columns: 5.5rem minmax(0, 1fr);
-  gap: 0.7rem;
+  gap: 0.75rem;
 }
 
 #strifeSection .strife-stage-grid {
-  gap: 0.45rem;
+  gap: 0.5rem;
 }
 
 #strifeSection .strife-stage-btn {
   min-width: 3.5rem;
-  padding-inline: 0.8rem;
+  padding-inline: 0.75rem;
 }
 
 #strifeSection .strife-metrics {
   display: grid;
   grid-template-columns: minmax(8rem, auto) minmax(9rem, auto) minmax(17rem, 1fr);
-  gap: 0.45rem;
+  gap: 0.5rem;
   margin: 0;
   padding: 0;
 }
 
 #strifeSection .strife-metrics > .strife-metric {
   min-height: var(--tap-min);
-  padding: 0.55rem 0.7rem;
+  padding: 0.5rem 0.75rem;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-control);
   background: var(--surface-soft);
   color: var(--text-muted);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   line-height: 1.35;
 }
 
@@ -65,9 +65,9 @@
 }
 
 #strifeSection .strife-metric--heroes strong {
-  margin-inline-end: 0.15rem;
+  margin-inline-end: 0.125rem;
   color: var(--text-primary);
-  font-size: 0.82rem;
+  font-size: 0.875rem;
 }
 
 #strifeSection .strife-monster-summary {
@@ -117,8 +117,8 @@
 #strifeSection .strife-monster-kicker {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
-  margin-bottom: 0.18rem;
+  gap: 0.5rem;
+  margin-bottom: 0.125rem;
 }
 
 #strifeSection .strife-monster-kicker .strife-eyebrow {
@@ -130,25 +130,24 @@
   place-items: center;
   min-width: 2.4rem;
   min-height: 1.45rem;
-  padding-inline: 0.45rem;
+  padding-inline: 0.5rem;
   border: 1px solid color-mix(in srgb, var(--monster-accent) 48%, var(--border));
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--monster-accent) 12%, var(--control-bg));
   color: color-mix(in srgb, var(--monster-accent) 78%, var(--text-primary));
-  font-family: var(--font-mono, var(--ff-font-data, 'JetBrains Mono', ui-monospace, monospace));
-  font-size: 0.62rem;
-  font-weight: 900;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 #strifeSection .strife-monster-summary h3 {
-  margin-bottom: 0.2rem;
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  margin-bottom: 0.25rem;
+  font-size: clamp(1.25rem, 2vw, 2rem);
 }
 
 #strifeSection .strife-monster-summary-copy > span {
   max-width: 74rem;
   margin-top: 0;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   line-height: 1.55;
 }
 
@@ -189,30 +188,30 @@
 
 #strifeSection .strife-results-band > .strife-section-title {
   align-items: center;
-  margin-bottom: 0.8rem;
-  padding-bottom: 0.65rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.625rem;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 #strifeSection .strife-results-band > .strife-section-title h3 {
   color: var(--text-primary);
-  font-size: 0.92rem;
+  font-size: 0.875rem;
 }
 
 #strifeSection .strife-results-band > .strife-section-title > span {
   max-width: 68%;
   color: var(--text-dim);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
 }
 
 #strifeSection .strife-ranked-list {
-  gap: 0.72rem;
+  gap: 0.75rem;
 }
 
 #strifeSection .strife-combo-card {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.68rem;
+  gap: 0.625rem;
   padding: 0.75rem;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--lane-accent) 26%, var(--border-subtle));
@@ -230,8 +229,8 @@
   min-height: 2.4rem;
   align-items: center;
   justify-content: space-between;
-  gap: 0.65rem;
-  padding: 0.48rem 0.6rem;
+  gap: 0.625rem;
+  padding: 0.5rem 0.625rem;
   border: 1px solid var(--border-subtle);
   border-radius: calc(var(--radius-control) - 2px);
   background: color-mix(in srgb, var(--lane-accent) 7%, var(--control-bg));
@@ -240,27 +239,27 @@
 
 #strifeSection .strife-card-rank strong {
   color: color-mix(in srgb, var(--lane-accent) 80%, var(--text-primary));
-  font-size: 0.73rem;
+  font-size: 0.75rem;
 }
 
 #strifeSection .strife-card-rank span {
   color: var(--brand-light);
-  font-size: 0.63rem;
+  font-size: 0.75rem;
 }
 
 #strifeSection .strife-card-main {
-  gap: 0.62rem;
+  gap: 0.625rem;
   padding: 0;
 }
 
 #strifeSection .strife-card-heroes {
-  gap: 0.45rem;
+  gap: 0.5rem;
 }
 
 #strifeSection .strife-hero-slot {
   align-content: start;
   min-height: 7.65rem;
-  padding: 0.5rem 0.35rem 0.45rem;
+  padding: 0.5rem 0.375rem;
   border: 1px solid var(--border-subtle);
   border-radius: calc(var(--radius-control) - 2px);
   background: color-mix(in srgb, var(--lane-accent) 4%, var(--control-bg));
@@ -269,7 +268,7 @@
 #strifeSection .strife-slot-role {
   min-height: 0.8rem;
   color: var(--text-dim);
-  font-size: 0.51rem;
+  font-size: 0.75rem;
 }
 
 #strifeSection .strife-hero-frame {
@@ -292,7 +291,7 @@
   display: -webkit-box;
   min-height: 1.45rem;
   overflow: hidden;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   line-height: 1.15;
   white-space: normal;
   -webkit-box-orient: vertical;
@@ -300,28 +299,28 @@
 }
 
 #strifeSection .strife-hero-meta {
-  font-size: 0.5rem;
+  font-size: 0.75rem;
   line-height: 1.15;
 }
 
 #strifeSection .strife-combo-note {
-  padding: 0.52rem 0.62rem;
+  padding: 0.5rem 0.625rem;
   border-color: var(--border-subtle);
   background: var(--control-bg);
   color: var(--text-muted);
-  font-size: 0.67rem;
+  font-size: 0.75rem;
 }
 
 #strifeSection .strife-card-foot {
-  gap: 0.35rem;
+  gap: 0.375rem;
 }
 
 #strifeSection .strife-card-foot :is(.strife-troop-chip, .strife-tags span) {
   min-height: 1.55rem;
-  padding: 0.2rem 0.5rem;
+  padding: 0.25rem 0.5rem;
   border-color: var(--border-subtle);
   background: var(--control-bg);
-  font-size: 0.58rem;
+  font-size: 0.75rem;
 }
 
 #strifeSection .strife-combo-card:hover {
@@ -341,27 +340,27 @@
 
 @media (max-width: 768px) {
   #strifeSection {
-    padding: 0.55rem !important;
+    padding: 0.5rem !important;
   }
 
   #strifeSection .strife-tool-root {
-    gap: 0.55rem;
+    gap: 0.5rem;
   }
 
   #strifeSection .strife-control-deck--stage {
-    gap: 0.55rem;
+    gap: 0.5rem;
   }
 
   #strifeSection .strife-control-row {
     grid-template-columns: 1fr;
-    gap: 0.35rem;
+    gap: 0.375rem;
   }
 
   #strifeSection .strife-stage-grid {
     display: flex !important;
     flex-wrap: nowrap;
-    margin-inline: -0.7rem;
-    padding: 0 0.7rem 0.3rem;
+    margin-inline: -0.75rem;
+    padding: 0 0.75rem 0.25rem;
     overflow-x: auto;
     scroll-padding-inline: 0.7rem;
     scroll-snap-type: x proximity;
@@ -381,7 +380,7 @@
 
   #strifeSection .strife-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.35rem;
+    gap: 0.375rem;
   }
 
   #strifeSection .strife-metric--stages {
@@ -395,19 +394,19 @@
 
   #strifeSection .strife-metrics > .strife-metric {
     min-height: 2.55rem;
-    padding: 0.45rem 0.5rem;
-    font-size: 0.6rem;
+    padding: 0.5rem;
+    font-size: 0.75rem;
   }
 
   #strifeSection .strife-monster-summary {
     min-height: 0;
     grid-template-columns: 4.25rem minmax(0, 1fr);
-    gap: 0.7rem;
-    padding: 0.7rem;
+    gap: 0.75rem;
+    padding: 0.75rem;
   }
 
   #strifeSection .strife-monster-summary-copy > span {
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     line-height: 1.42;
   }
 
@@ -417,27 +416,27 @@
 
   #strifeSection .strife-lane-grid {
     grid-template-columns: 1fr;
-    gap: 0.55rem;
+    gap: 0.5rem;
   }
 
   #strifeSection .strife-results-band > .strife-section-title {
     align-items: flex-start;
-    gap: 0.45rem;
+    gap: 0.5rem;
   }
 
   #strifeSection .strife-results-band > .strife-section-title > span {
     max-width: 62%;
-    font-size: 0.57rem;
+    font-size: 0.75rem;
   }
 
   #strifeSection .strife-combo-card {
     grid-template-columns: 1fr;
-    padding: 0.62rem;
+    padding: 0.625rem;
   }
 
   #strifeSection .strife-card-rank {
     flex-direction: row;
-    padding: 0.45rem 0.55rem;
+    padding: 0.5rem;
     border: 1px solid var(--border-subtle);
     box-shadow: none !important;
   }
@@ -448,12 +447,12 @@
 
   #strifeSection .strife-card-heroes {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.32rem;
+    gap: 0.375rem;
   }
 
   #strifeSection .strife-hero-slot {
     min-height: 7.2rem;
-    padding-inline: 0.22rem;
+    padding-inline: 0.25rem;
   }
 
   #strifeSection .strife-hero-frame {
@@ -468,11 +467,11 @@
   }
 
   #strifeSection .strife-hero-name {
-    font-size: 0.58rem;
+    font-size: 0.75rem;
   }
 
   #strifeSection .strife-hero-meta {
-    font-size: 0.47rem;
+    font-size: 0.75rem;
   }
 }
 

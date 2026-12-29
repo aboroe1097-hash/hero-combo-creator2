@@ -421,7 +421,7 @@ function renderShell(state) {
             tr('adminAllianceViewKicker', 'MERGE PLANNING · LIVE EDEN DATA')
           )}</div>
           <h2 id="dashAllianceViewTitle" class="dash-card-title">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
               <circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/>
               <path d="M2.5 20c.5-4 2.5-6 5.5-6s5 2 5.5 6M10.5 20c.5-4 2.5-6 5.5-6s5 2 5.5 6"/>
             </svg>

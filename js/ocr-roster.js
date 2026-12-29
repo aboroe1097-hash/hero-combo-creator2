@@ -449,7 +449,7 @@ function showRosterModal() {
   $id('dashModalTitle').textContent = adminT('adminRosterModalTitle');
   $id('dashModalSub').textContent = adminT('adminRosterModalHint');
   const rosterText = esc(localStorage.getItem(ROSTER_KEY) || '');
-  body.innerHTML = `<textarea id="dashRosterInput" class="dash-input" style="height:300px;font-family:monospace;font-size:0.85rem">${rosterText}</textarea>
+  body.innerHTML = `<textarea id="dashRosterInput" class="dash-input" style="height:300px;font-family:monospace;font-size:0.875rem">${rosterText}</textarea>
     <div style="margin-top:1rem;display:flex;gap:0.5rem"><button id="dashRosterSaveBtn" class="dash-btn dash-btn-primary" style="flex:1">${esc(adminT('adminRosterSave'))}</button><button id="dashRosterCancelBtn" class="dash-btn" style="flex:1">${esc(adminT('adminCancel'))}</button></div>`;
   $id('dashRosterSaveBtn').onclick = () => {
     saveRoster($id('dashRosterInput').value);
@@ -814,7 +814,7 @@ function configureAlliances() {
   let inputsHtml = '';
   state.allianceList.forEach(function (a, i) {
     inputsHtml +=
-      '<label style="display:flex;align-items:center;gap:8px;font-size:0.85rem"><span style="width:24px;font-weight:700;color:var(--text-muted)">' +
+      '<label style="display:flex;align-items:center;gap:8px;font-size:0.875rem"><span style="width:24px;font-weight:700;color:var(--text-muted)">' +
       (i + 1) +
       '</span><input id="dashAllianceInput' +
       i +
@@ -903,9 +903,9 @@ function renderRoster() {
   });
   var isLoggedIn = !!state._rosterLoggedUser;
   var lockOpenIcon =
-    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>';
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>';
   var lockClosedIcon =
-    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
   var loginHtml = isLoggedIn
     ? '<div class="dash-roster-login-bar logged"><span class="dash-roster-login-user">' +
       lockOpenIcon +
@@ -927,7 +927,7 @@ function renderRoster() {
       })
       .join('');
     bulkHtml =
-      '<div class="dash-roster-bulk-actions"><span style="font-size:0.8rem;font-weight:bold;color:var(--brand)">' +
+      '<div class="dash-roster-bulk-actions"><span style="font-size:0.75rem;font-weight:700;color:var(--brand)">' +
       state._rosterSelectedIndices.size +
       ` ${esc(adminT('adminRosterSelected'))}:</span><button type="button" class="dash-btn dash-btn-sm" data-admin-action="apply-bulk-status" data-status="trusted">${esc(adminT('adminRosterMarkTrusted'))}</button><button type="button" class="dash-btn dash-btn-sm" data-admin-action="apply-bulk-status" data-status="spy">${esc(adminT('adminRosterMarkSpy'))}</button><button type="button" class="dash-btn dash-btn-sm" data-admin-action="apply-bulk-status" data-status="unknown">${esc(adminT('adminRosterClearStatus'))}</button><select class="dash-input dash-roster-bulk-select" style="width:100px" aria-label="${esc(adminT('adminRosterAssignTo'))}" data-admin-action="apply-bulk-alliance"><option value="">${esc(adminT('adminRosterAssignTo'))}</option><option value="-1">— ${esc(adminT('adminRosterUnassign'))} —</option>` +
       allyOpts +
@@ -979,10 +979,10 @@ function renderRoster() {
       rowCls += ' left';
     var disabledAttr = isLoggedIn ? '' : 'disabled';
     var swordIcon =
-      '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:2px" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/></svg>';
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:2px" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/></svg>';
     var pStats = ocrMap[name.toLowerCase()];
     var ocrHtml = pStats
-      ? '<span style="margin-left:6px;font-size:0.7rem;color:var(--brand-light)" title="' +
+      ? '<span style="margin-left:6px;font-size:0.75rem;color:var(--brand-light)" title="' +
         pStats.total_demolition +
         ` ${esc(adminT('adminModalThDemolition'))} / ` +
         pStats.participation_count +
@@ -991,7 +991,7 @@ function renderRoster() {
         ' ' +
         pStats.total_demolition +
         '</span>'
-      : `<span style="margin-left:6px;font-size:0.7rem;opacity:0.25" title="${esc(adminT('adminRosterNoOcrData'))}">` +
+      : `<span style="margin-left:6px;font-size:0.75rem;opacity:0.25" title="${esc(adminT('adminRosterNoOcrData'))}">` +
         swordIcon +
         ' —</span>';
     var auditHtml = '';
@@ -1055,10 +1055,10 @@ function renderRoster() {
       d
         ? `<span class="dash-roster-history-diff">+${d.joined.length}/-${d.left.length}</span>`
         : '<span class="dash-roster-history-diff" style="opacity:0.4">—</span>'
-    }<button type="button" class="dash-btn" style="padding:2px 8px;font-size:0.7rem" data-admin-action="show-roster-snapshot" data-snapshot-index="${i}">${esc(adminT('adminRosterView'))}</button><button type="button" class="dash-banner-del-btn" data-admin-action="delete-roster-snapshot" data-snapshot-index="${i}" title="${esc(adminT('adminDelete'))}">✕</button></div>`;
+    }<button type="button" class="dash-btn" style="padding:2px 8px;font-size:0.75rem" data-admin-action="show-roster-snapshot" data-snapshot-index="${i}">${esc(adminT('adminRosterView'))}</button><button type="button" class="dash-banner-del-btn" data-admin-action="delete-roster-snapshot" data-snapshot-index="${i}" title="${esc(adminT('adminDelete'))}">✕</button></div>`;
   }
   if (!historyHtml)
-    historyHtml = `<div style="padding:8px;font-size:0.8rem;color:var(--text-muted)">${esc(adminT('adminRosterNoOlderSnapshots'))}</div>`;
+    historyHtml = `<div style="padding:8px;font-size:0.75rem;color:var(--text-muted)">${esc(adminT('adminRosterNoOlderSnapshots'))}</div>`;
   const allSelected =
     state._rosterSelectedIndices.size > 0 && state._rosterSelectedIndices.size === filtered.length;
   body.innerHTML = `${loginHtml}
@@ -1080,7 +1080,7 @@ function renderRoster() {
       <div class="dash-roster-toolbar-actions">${bulkHtml}<button type="button" class="dash-btn dash-btn-sm" data-admin-action="configure-alliances" title="${esc(adminT('adminRosterEditAllianceNames'))}">⚙️</button><button type="button" class="dash-btn dash-btn-sm" data-admin-action="copy-roster-names" data-roster-type="unassigned" title="${esc(adminT('adminRosterCopyUnassigned'))}">📋 ${esc(adminT('adminRosterUnassigned'))}</button><button type="button" class="dash-btn dash-btn-sm" data-admin-action="copy-roster-names" data-roster-type="spy" title="${esc(adminT('adminRosterCopySpies'))}">📋 ${esc(adminT('adminRosterSpies'))}</button></div>
     </div>
     <div class="dash-roster-checklist">
-      <div style="padding:4px 12px;border-bottom:1px solid var(--border);margin-bottom:4px;display:flex;align-items:center"><input type="checkbox" title="${esc(adminT('adminRosterSelectAllVisible'))}" data-admin-action="toggle-bulk-select-all" data-indices="${indicesJson}"${allSelected ? ' checked' : ''} style="margin-right:12px"><span style="font-size:0.75rem;color:var(--text-muted);font-weight:bold">${esc(adminT('adminRosterSelectAllVisible'))}</span></div>
+      <div style="padding:4px 12px;border-bottom:1px solid var(--border);margin-bottom:4px;display:flex;align-items:center"><input type="checkbox" title="${esc(adminT('adminRosterSelectAllVisible'))}" data-admin-action="toggle-bulk-select-all" data-indices="${indicesJson}"${allSelected ? ' checked' : ''} style="margin-right:12px"><span style="font-size:0.75rem;color:var(--text-muted);font-weight:700">${esc(adminT('adminRosterSelectAllVisible'))}</span></div>
       ${rowsHtml}${filtered.length === 0 ? `<div class="dash-roster-empty">${esc(adminT('adminRosterNoFilterMatches'))}</div>` : ''}
     </div>
     <div class="dash-roster-total-rows">${esc(adminT('adminRosterShowingMembers', { shown: filtered.length, total }))}</div>
@@ -1156,7 +1156,7 @@ function showBannerForm(existingIndex = null) {
       </div>`
               )
               .join('')
-          : `<div style="color:var(--text-dim);font-size:0.85rem;text-align:center;padding:1rem">${esc(adminT('adminBannerNoTeams'))}</div>`
+          : `<div style="color:var(--text-dim);font-size:0.875rem;text-align:center;padding:1rem">${esc(adminT('adminBannerNoTeams'))}</div>`
       }
     </div>
     <button id="dashBannerAddTeamBtn" class="dash-btn" style="margin-top:0.5rem;width:100%">+ ${esc(adminT('adminBannerAddTeam'))}</button>
@@ -1255,7 +1255,7 @@ function renderBanners() {
           <span class="dash-banner-count">${esc(adminT('adminBannerTeamPlayerCount', { teams: teamEntries.length, players: totalMembers }))}</span>
         </div>
         <div style="display:flex;gap:6px">
-          <button type="button" class="dash-btn" style="padding:4px 10px;font-size:0.72rem;min-height:0" data-admin-action="edit-banner" data-index="${i}">${esc(adminT('adminEdit'))}</button>
+          <button type="button" class="dash-btn" style="padding:4px 10px;font-size:0.75rem;min-height:0" data-admin-action="edit-banner" data-index="${i}">${esc(adminT('adminEdit'))}</button>
           <button type="button" class="dash-banner-del-btn" data-admin-action="delete-banner" data-index="${i}" title="${esc(adminT('adminDelete'))}">✕</button>
         </div>
       </div>
@@ -2699,8 +2699,8 @@ function renderDutyType(type) {
           <span class="dash-banner-count">${esc(adminT('adminDutyMatchedCount', { confirmed, total: entries.length }))}${weak ? `, ${esc(adminT('adminDutyReviewCount', { count: weak }))}` : ''}</span>
         </div>
         <div style="display:flex;gap:6px">
-          <button type="button" class="dash-btn" style="padding:4px 10px;font-size:0.72rem;min-height:0" data-admin-action="rename-duty" data-record-id="${esc(record.id)}">${esc(adminT('adminDutyRename'))}</button>
-          <button type="button" class="dash-btn" style="padding:4px 10px;font-size:0.72rem;min-height:0" data-admin-action="edit-duty" data-record-id="${esc(record.id)}">${esc(adminT('adminEdit'))}</button>
+          <button type="button" class="dash-btn" style="padding:4px 10px;font-size:0.75rem;min-height:0" data-admin-action="rename-duty" data-record-id="${esc(record.id)}">${esc(adminT('adminDutyRename'))}</button>
+          <button type="button" class="dash-btn" style="padding:4px 10px;font-size:0.75rem;min-height:0" data-admin-action="edit-duty" data-record-id="${esc(record.id)}">${esc(adminT('adminEdit'))}</button>
           <button type="button" class="dash-banner-del-btn" data-admin-action="delete-duty" data-record-id="${esc(record.id)}" title="${esc(adminT('adminDelete'))}">x</button>
         </div>
       </div>
@@ -5348,10 +5348,7 @@ function renderWeightedContributionTable(options = {}) {
       </div>
       <div class="dash-weighted-table-controls">
         <label class="dash-search-wrap dash-weighted-search" for="dashContributionWeightedSearch">
-          <svg class="dash-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="8" />
-            <path d="M21 21l-4.35-4.35" />
-          </svg>
+          <svg class="dash-search-icon" width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
           <input id="dashContributionWeightedSearch" name="weightedContributionSearch" class="dash-search-input" type="search" value="${esc(state._contributionWeightedSearchQ || '')}" placeholder="${esc(adminT('adminSearchPh'))}" aria-label="${esc(adminT('adminSearchPh'))}" autocomplete="off" spellcheck="false" />
         </label>
         ${renderWeightedContributionViewToggle(compactView)}
@@ -5461,7 +5458,7 @@ function renderContributions() {
               <td class="dash-contribution-rank">${entry.rank ? `#${esc(entry.rank)}` : '--'}</td>
               <td><strong>${esc(stripGuildTagsFromPlayerName(entry.name || ''))}</strong></td>
               <td>${entry.guild ? esc(entry.guild) : '<span style="color:var(--text-dim)">--</span>'}</td>
-              <td style="text-align:right;font-weight:800;color:var(--brand-light)">${formatContributionValue(entry.contribution)}</td>
+              <td style="text-align:right;font-weight:700;color:var(--brand-light)">${formatContributionValue(entry.contribution)}</td>
               <td>${entry.position ? esc(entry.position) : '<span style="color:var(--text-dim)">--</span>'}</td>
               <td>
                 <select class="dash-contribution-reward-select dash-contribution-reward-${reward}" name="contributionRewardOverride" aria-label="${esc(adminT('adminContributionReward'))}" data-admin-action="set-contribution-reward" data-record-id="${esc(record.id)}" data-entry-index="${index}">
@@ -5605,8 +5602,8 @@ function renderExGuildTable() {
         : `<span class="dash-badge">${esc(adminT('adminExGuildUnmatched'))}</span>`;
       return `<tr>
         <td><strong>${esc(cleanName)}</strong></td>
-        <td style="text-align:right;font-weight:800">${formatContributionValue(entry.contribution)}</td>
-        <td style="font-size:0.72rem;color:var(--text-dim)">${esc(entry.sourceNote || '')}</td>
+        <td style="text-align:right;font-weight:700">${formatContributionValue(entry.contribution)}</td>
+        <td style="font-size:0.75rem;color:var(--text-dim)">${esc(entry.sourceNote || '')}</td>
         <td>${statusBadge}</td>
         <td>
           <div class="dash-xg-box" data-exguild-match>

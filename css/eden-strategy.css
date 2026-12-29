@@ -10,7 +10,7 @@
 .eden-strategy-finder {
   min-width: 0;
   border: 1px solid var(--tp-line);
-  border-radius: 18px;
+  border-radius: 14px;
   background: var(--tp-panel);
   padding: clamp(16px, 2.6vw, 26px);
 }
@@ -23,11 +23,11 @@
 
 .eden-strategy h3 {
   margin: 0 0 6px;
-  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
 }
 
 .eden-strategy-hero h3 {
-  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-size: clamp(1.5rem, 3vw, 2rem);
 }
 
 .eden-strategy-hero p:last-child,
@@ -47,8 +47,8 @@
 
 .eden-strategy-jump > span {
   color: var(--tp-muted);
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -60,7 +60,7 @@
   background: var(--tp-bg);
   color: var(--tp-text);
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   padding: 6px 14px;
   cursor: pointer;
 }
@@ -84,24 +84,24 @@
   display: grid;
   gap: 6px;
   max-width: 260px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .eden-strategy-input input {
   min-height: 48px;
   border: 1px solid var(--tp-line);
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--tp-bg);
   color: var(--tp-text);
   font: inherit;
-  font-size: 1.35rem;
-  font-weight: 800;
+  font-size: 1.25rem;
+  font-weight: 700;
   padding: 6px 14px;
 }
 
 .eden-strategy-hint {
   margin-top: 8px;
-  font-size: 0.88rem;
+  font-size: 0.875rem;
 }
 
 .eden-strategy-milestones {
@@ -113,7 +113,7 @@
 .eden-strategy-milestones button {
   display: grid;
   gap: 2px;
-  border-radius: 12px;
+  border-radius: 8px;
   text-align: start;
   padding: 8px 12px;
 }
@@ -124,7 +124,7 @@
 
 .eden-strategy-milestones button span {
   color: var(--tp-muted);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
 }
 
 .eden-strategy-milestones button[aria-pressed='true'] {
@@ -149,11 +149,11 @@
 
 .eden-strategy-finder-out small {
   color: var(--tp-muted);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .eden-strategy-finder-out b {
-  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  font-size: clamp(1.25rem, 3vw, 2rem);
 }
 
 .eden-strategy-finder-out .is-clean {
@@ -168,7 +168,7 @@
 
 .eden-strategy-next {
   margin: 10px 0 0;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* Cards and grids */
@@ -280,7 +280,7 @@
   border: 1px solid var(--rung, var(--tp-line));
   color: var(--rung, var(--tp-muted));
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.04em;
   padding: 2px 10px;
   text-transform: uppercase;
@@ -289,7 +289,7 @@
 .eden-strategy-production {
   margin: 4px 0 8px;
   color: var(--tp-muted);
-  font-size: 0.88rem;
+  font-size: 0.875rem;
 }
 
 /* Playstyles */
@@ -316,12 +316,12 @@
 }
 
 .eden-strategy-style-tabs button > span {
-  font-size: 1.3rem;
+  font-size: 1.25rem;
 }
 
 .eden-strategy-style-tabs small {
   color: var(--tp-muted);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
 }
 
 .eden-strategy-style-tabs button[aria-selected='true'] {
@@ -340,7 +340,7 @@
 .eden-strategy-target {
   margin: 0 0 8px;
   color: #c4b5fd;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 /* Tile table */
@@ -370,7 +370,7 @@
   top: 0;
   background: var(--tp-bg);
   color: var(--tp-muted);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   text-align: end;
 }
 
@@ -381,7 +381,7 @@
 .eden-strategy-table-wrap tr.is-jump th,
 .eden-strategy-table-wrap tr.is-jump td:nth-of-type(5) {
   color: #facc15;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .eden-strategy-table-wrap tr.is-clean td:nth-of-type(6) {
@@ -408,7 +408,7 @@
 .eden-strategy-note {
   margin: 10px 0 0;
   color: var(--tp-muted);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 
 .eden-strategy-note {
@@ -442,7 +442,7 @@
 }
 
 .eden-strategy-tool > span:first-child {
-  font-size: 1.3rem;
+  font-size: 1.25rem;
 }
 
 .eden-strategy-tool > span:last-child {

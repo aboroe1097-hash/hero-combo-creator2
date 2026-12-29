@@ -42,7 +42,7 @@
 .ai-drawer__content {
   height: 100%;
   overflow: auto;
-  padding: 0.2rem 0.15rem;
+  padding: 0.25rem 0.125rem;
 }
 
 .ai-drawer .ai-assistant {
@@ -59,12 +59,12 @@
 .ai-drawer-retry {
   min-height: 44px;
   margin-inline: 1rem;
-  padding: 0.6rem 1rem;
+  padding: 0.625rem 1rem;
   border: 1px solid currentcolor;
-  border-radius: 0.6rem;
+  border-radius: 8px;
   color: #f8fafc;
   background: #1d4ed8;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 body.ai-drawer-modal-open {

@@ -244,17 +244,17 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 937 since 17.0.19: the Research & Towers Hub's stylesheet.
   assert.match(sizeCheck, /deployFileCount: 952/);
   // 16.7.12: the six standalone pages load the Panelo layer and its page rules.
-  assert.match(sizeCheck, /'profile\.html': \{ desktop: 68 \* 1024, mobile: 68 \* 1024 \}/);
+  assert.match(sizeCheck, /'profile\.html': \{ desktop: 70 \* 1024, mobile: 70 \* 1024 \}/);
   assert.match(sizeCheck, /'arcade\.html': \{ desktop: 491 \* 1024, mobile: 587 \* 1024 \}/);
   assert.match(
     sizeCheck,
-    /'battle-simulator\.html': \{ desktop: 110 \* 1024, mobile: 110 \* 1024 \}/
+    /'battle-simulator\.html': \{ desktop: 111 \* 1024, mobile: 111 \* 1024 \}/
   );
   assert.match(
     sizeCheck,
-    /'specialization-towers\.html': \{ desktop: 129 \* 1024, mobile: 129 \* 1024 \}/
+    /'specialization-towers\.html': \{ desktop: 131 \* 1024, mobile: 131 \* 1024 \}/
   );
   // The member registration route now has a measured line of its own: it hosts
   // the signup form, so its stylesheet can no longer grow unmeasured.
-  assert.match(sizeCheck, /'vtsscore\.html': \{ desktop: 77 \* 1024, mobile: 77 \* 1024 \}/);
+  assert.match(sizeCheck, /'vtsscore\.html': \{ desktop: 78\.5 \* 1024, mobile: 78\.5 \* 1024 \}/);
 });

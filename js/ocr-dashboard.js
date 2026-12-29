@@ -9752,7 +9752,7 @@ async function exportChartPng() {
 
   const titleH2 = clone.querySelector('h2.dash-card-title');
   if (titleH2) {
-    titleH2.innerHTML = `<svg class="dash-export-title-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> <span class="dash-export-title-text">${esc(dashT('adminChartTop'))}</span>`;
+    titleH2.innerHTML = `<svg class="dash-export-title-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> <span class="dash-export-title-text">${esc(dashT('adminChartTop'))}</span>`;
     const subDiv = document.createElement('div');
     subDiv.className = 'dash-export-subtitle';
     subDiv.textContent = subTitle;
@@ -9827,7 +9827,7 @@ window.shareChartImage = async function () {
   const subTitle = currentTopPerformersSubtitle();
   const titleH2 = clone.querySelector('h2.dash-card-title');
   if (titleH2) {
-    titleH2.innerHTML = `<svg class="dash-export-title-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> <span class="dash-export-title-text">${esc(dashT('adminChartTop'))}</span>`;
+    titleH2.innerHTML = `<svg class="dash-export-title-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> <span class="dash-export-title-text">${esc(dashT('adminChartTop'))}</span>`;
     const subDiv = document.createElement('div');
     subDiv.className = 'dash-export-subtitle';
     subDiv.textContent = subTitle;
@@ -10330,7 +10330,7 @@ export async function bootOcrDashboard() {
         statusEl.removeAttribute('title');
         statusEl.setAttribute('aria-label', dashT('adminOcrServiceReady'));
         delete statusEl.dataset.errorDetail;
-        statusEl.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> ${esc(dashT('adminOcrServiceReady'))}`;
+        statusEl.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7" /></svg> ${esc(dashT('adminOcrServiceReady'))}`;
         if (dropEl) {
           dropEl.style.opacity = '1';
           dropEl.style.pointerEvents = '';
@@ -10342,7 +10342,7 @@ export async function bootOcrDashboard() {
         statusEl.removeAttribute('title');
         statusEl.setAttribute('aria-label', `${dashT('adminOcrUnavailable')}: ${reason}`);
         statusEl.dataset.errorDetail = reason;
-        statusEl.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> <b>${esc(dashT('adminOcrUnavailable'))}</b><span class="dash-api-reason">${esc(summarizeOcrStatusReason(reason))}</span>`;
+        statusEl.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> <b>${esc(dashT('adminOcrUnavailable'))}</b><span class="dash-api-reason">${esc(summarizeOcrStatusReason(reason))}</span>`;
         if (dropEl) {
           dropEl.style.opacity = '0.5';
           dropEl.style.pointerEvents = 'none';

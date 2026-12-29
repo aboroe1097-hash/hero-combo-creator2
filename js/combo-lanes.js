@@ -40,7 +40,7 @@ export function troopIcon(troop, size = 17) {
     size +
     '" height="' +
     size +
-    '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+    '" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
     body +
     '</svg>'
   );

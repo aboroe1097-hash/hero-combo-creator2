@@ -4,13 +4,13 @@
   margin: 18px 0 0;
   padding: 16px;
   border: 1px solid var(--vts-border);
-  border-radius: 16px;
+  border-radius: 14px;
   background: var(--vts-surface-soft);
 }
 .vts-score-dead-troops__box legend {
   padding: 0 6px;
   color: var(--vts-text);
-  font-weight: 800;
+  font-weight: 700;
 }
 .vts-score-dead-troops__toggle {
   display: flex;
@@ -54,17 +54,17 @@
 .vts-score-dead-troops__unit-label {
   width: 100%;
   color: var(--vts-muted);
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 .vts-score-dead-troops__unit-option {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   min-height: 38px;
   padding: 6px 10px;
   border: 1px solid var(--vts-border);
-  border-radius: 9px;
+  border-radius: 8px;
   cursor: pointer;
 }
 .vts-score-signup .vts-score-dead-troops__unit-option {
@@ -82,23 +82,23 @@
 .vts-score-dead-troops__tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 7px;
+  gap: 6px;
 }
 .vts-score-dead-troops__tab {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 4px 7px;
+  gap: 4px 6px;
   min-width: 0;
   min-height: 58px;
-  padding: 8px 5px;
+  padding: 8px 4px;
   border: 1px solid var(--vts-border);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--vts-surface-solid);
   color: var(--vts-muted);
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
   cursor: pointer;
 }
 .vts-score-dead-troops__tab[aria-pressed='true'] {
@@ -121,12 +121,12 @@
 .vts-score-dead-troops__tab-count {
   flex-basis: 100%;
   color: var(--vts-subtle);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
 }
 .vts-score-dead-troops__panel {
   display: grid;
-  gap: 7px;
+  gap: 6px;
 }
 .vts-score-dead-troops__cell {
   display: grid;
@@ -134,7 +134,7 @@
   align-items: center;
   gap: 2px 8px;
   min-width: 0;
-  padding: 9px 10px;
+  padding: 8px 10px;
   border: 1px solid var(--vts-border);
   border-radius: 10px;
   background: var(--vts-surface-solid);
@@ -159,12 +159,12 @@
   flex: 0 0 auto;
   justify-content: center;
   min-width: 34px;
-  padding: 3px 5px;
-  border-radius: 5px;
+  padding: 2px 4px;
+  border-radius: 4px;
   background: #cbd5e1;
   color: #263242;
-  font-size: 0.7rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 .vts-score-dead-troops__badge.is-enhanced {
   background: #f2c869;
@@ -173,14 +173,14 @@
 .vts-score-dead-troops__variant {
   min-width: 0;
   color: var(--vts-text);
-  font-size: 0.82rem;
-  font-weight: 650;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 .vts-score-dead-troops__multiplier {
   margin-inline-start: auto;
   color: var(--vts-subtle);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .vts-score-dead-troops__entry {
@@ -191,8 +191,8 @@
   width: 100%;
   min-width: 0;
   height: 42px;
-  padding: 7px 9px;
-  padding-inline-end: 27px;
+  padding: 6px 8px;
+  padding-inline-end: 28px;
   border: 1px solid var(--vts-border-strong);
   border-radius: 8px;
   background: var(--vts-surface-soft);
@@ -202,7 +202,7 @@
   text-align: end;
 }
 .vts-score-dead-troops__entry:has(.vts-score-dead-troops__suffix:empty) input {
-  padding-inline-end: 9px;
+  padding-inline-end: 8px;
 }
 .vts-score-dead-troops__entry input:focus-visible,
 .vts-score-dead-troops__tab:focus-visible,
@@ -217,14 +217,14 @@
   top: 50%;
   color: var(--vts-subtle);
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 600;
   pointer-events: none;
   transform: translateY(-50%);
 }
 .vts-score-dead-troops__row-power {
   grid-column: 1 / -1;
   color: var(--vts-subtle);
-  font-size: 0.73rem;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   text-align: end;
 }
@@ -244,14 +244,14 @@
 }
 .vts-score-dead-troops__total {
   color: var(--vts-accent);
-  font-size: 1.18rem;
+  font-size: 1.25rem;
   font-variant-numeric: tabular-nums;
 }
 .vts-score-dead-troops__explanation,
 .vts-score-dead-troops__preview {
   margin: 0;
   color: var(--vts-muted);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   line-height: 1.45;
   font-variant-numeric: tabular-nums;
 }
@@ -260,6 +260,6 @@
     padding: 12px;
   }
   .vts-score-dead-troops__tab {
-    font-size: 0.76rem;
+    font-size: 0.75rem;
   }
 }

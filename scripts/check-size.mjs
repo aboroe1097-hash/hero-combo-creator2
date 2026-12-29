@@ -586,13 +586,16 @@ const LIMITS = {
   // 17.1.0 adds a picture of page one for each of the 14 PDFs, and a chunk shared by
   // the downloads page and the hub PDFs tab: 952.
   deployFileCount: 952,
+  // 17.1.1 serves Sora and the Arabic font from this site. The @font-face rules in
+  // _tokens.css (about 1.5 KiB) replace a Google stylesheet that this check never
+  // counted, so the six light pages below rise to their measured size plus ~1 KiB.
   routeCssBytes: {
     'index.html': { desktop: 530 * 1024, mobile: 625 * 1024 },
     // The audited v14.2.15 profile route links 24,013 bytes of responsive
     // Account/Profile CSS; keep a focused 25 KiB ceiling.
     // 16.7.12: the shared Panelo layer, its page rules and the Appearance
     // panel styles (~41 KiB minified) measure 65.7 KiB; retain ~1.3 KiB.
-    'profile.html': { desktop: 68 * 1024, mobile: 68 * 1024 },
+    'profile.html': { desktop: 70 * 1024, mobile: 70 * 1024 },
     // Alliance View reuses the Admin/Eden design system. The shared Strife
     // Hall of Honor and the phone node inspector expand shared app.css. Admin
     // measures 630.8/723.7 KiB and Eden 747.3/840.1 KiB after minification.
@@ -688,7 +691,7 @@ const LIMITS = {
     // bring the route to 65.1 KiB; retain roughly 1.5 KiB.
     // 16.7.12: the shared Panelo layer and page rules measure 107.5 KiB;
     // retain ~1.5 KiB.
-    'battle-simulator.html': { desktop: 110 * 1024, mobile: 110 * 1024 },
+    'battle-simulator.html': { desktop: 111 * 1024, mobile: 111 * 1024 },
     // Specialization Towers is route-isolated and loads only shared tokens plus
     // its responsive progression workspace. Keep a focused per-route ceiling;
     // aggregate artifact budgets are recalibrated from the production build.
@@ -696,7 +699,7 @@ const LIMITS = {
     // wrapping desktop header measure 87.8 KiB; retain roughly 1 KiB.
     // 16.7.12: the shared Panelo layer and page rules measure 127.2 KiB;
     // retain ~1.8 KiB.
-    'specialization-towers.html': { desktop: 129 * 1024, mobile: 129 * 1024 },
+    'specialization-towers.html': { desktop: 131 * 1024, mobile: 131 * 1024 },
     // VtsScore now hosts the member season registration as well as the score
     // upload, so it gets a budget line of its own: tokens, account chip and
     // css/vts-score.css measure 21.5 KiB on both viewports. The registration
@@ -709,13 +712,13 @@ const LIMITS = {
     // measured minimum.
     // 16.7.12: the shared Panelo layer and page rules measure 74.6 KiB;
     // retain ~1.4 KiB.
-    'vtsscore.html': { desktop: 77 * 1024, mobile: 77 * 1024 },
+    'vtsscore.html': { desktop: 78.5 * 1024, mobile: 78.5 * 1024 },
     // Community Downloads is a static list page: shared tokens plus the download
     // grid stylesheet, and no game data is loaded. Keep the same focused shape.
     // 16.7.12: the shared Panelo layer and page rules measure 68.9 KiB;
     // retain ~1.1 KiB.
     // 17.1.0: the three views and the cards with a page picture measure 71.1 KiB.
-    'downloads.html': { desktop: 71.5 * 1024, mobile: 71.5 * 1024 },
+    'downloads.html': { desktop: 73.5 * 1024, mobile: 73.5 * 1024 },
     // Measured from the 16.5.0 production build: 26,810 bytes desktop and
     // 125,788 bytes mobile, including the responsive mobile stylesheet.
     // 16.5.4 fun pass (tower tiers, modes, results screen): 33.5 KiB desktop
@@ -724,7 +727,7 @@ const LIMITS = {
     // fix): 37.1 KiB desktop and 133.8 KiB mobile; retain about 1 KiB.
     // 16.7.12: the shared Panelo layer and page rules measure 79.3 / 175.4 KiB;
     // retain ~1.7 KiB.
-    'eden-siege.html': { desktop: 81 * 1024, mobile: 177 * 1024 },
+    'eden-siege.html': { desktop: 83.5 * 1024, mobile: 177 * 1024 },
   },
   // Measured from the same build, including the route entry and both initial
   // three.js / siege chunks and the two standalone scripts: 698,236 bytes.

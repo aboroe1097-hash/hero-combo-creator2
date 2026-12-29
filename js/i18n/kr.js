@@ -426,7 +426,7 @@ const kr = {
   introEnterToolkit: '도구 모음 열기',
   introFeaturedTools: '주요 도구',
   introFootnote: '커뮤니티 제작 · 모바일 최적화 · 설치 불필요',
-  betaNote: 'v{version} - VTS s1097 커뮤니티 도구',
+  betaNote: 'v{version} - 커뮤니티 도구',
   tabManual: '수동 빌더',
   tabGenerator: '조합 생성기',
   tabCodex: '영웅 표',

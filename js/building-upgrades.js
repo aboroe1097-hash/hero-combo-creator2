@@ -58,18 +58,18 @@ function buildingIcon() {
 function genericBuildingIcon(name) {
   const normalized = name.toLowerCase();
   if (/barrack|archery|stable|fortress|sentry|military|war/.test(normalized)) {
-    return '<svg class="building-row-generic-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3 27 7v8c0 7-5 11-11 14C10 26 5 22 5 15V7l11-4Z"/><path d="m11 16 3 3 7-8"/></svg>';
+    return '<svg class="building-row-generic-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3 27 7v8c0 7-5 11-11 14C10 26 5 22 5 15V7l11-4Z"/><path d="m11 16 3 3 7-8"/></svg>';
   }
   if (/storage|warehouse/.test(normalized)) {
-    return '<svg class="building-row-generic-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 12-7 12 7v17H4V11Z"/><path d="M4 15h24M9 15v13m7-13v13m7-13v13M9 9h14"/></svg>';
+    return '<svg class="building-row-generic-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 12-7 12 7v17H4V11Z"/><path d="M4 15h24M9 15v13m7-13v13m7-13v13M9 9h14"/></svg>';
   }
   if (/farm|food|mint|gather|resource/.test(normalized)) {
-    return '<svg class="building-row-generic-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28V7m0 12c-5 0-8-3-8-7 5 0 8 3 8 7Zm0 3c5 0 8-3 8-7-5 0-8 3-8 7Zm-8 6 8-4 8 4"/></svg>';
+    return '<svg class="building-row-generic-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28V7m0 12c-5 0-8-3-8-7 5 0 8 3 8 7Zm0 3c5 0 8-3 8-7-5 0-8 3-8 7Zm-8 6 8-4 8 4"/></svg>';
   }
   if (/guild|institute|academy|workshop|university|research|laboratory/.test(normalized)) {
-    return '<svg class="building-row-generic-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 27h24M6 13 16 5l10 8v14H6V13Z"/><path d="M12 16h3v4h-3zm7 0h3v4h-3zm-4 11v-6h3v6"/></svg>';
+    return '<svg class="building-row-generic-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 27h24M6 13 16 5l10 8v14H6V13Z"/><path d="M12 16h3v4h-3zm7 0h3v4h-3zm-4 11v-6h3v6"/></svg>';
   }
-  return '<svg class="building-row-generic-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 27h24M7 27V14l9-7 9 7v13M12 17h3v3h-3zm6 0h3v3h-3zm-4 10v-5h4v5"/><path d="m4 14 12-9 12 9"/></svg>';
+  return '<svg class="building-row-generic-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 27h24M7 27V14l9-7 9 7v13M12 17h3v3h-3zm6 0h3v3h-3zm-4 10v-5h4v5"/><path d="m4 14 12-9 12 9"/></svg>';
 }
 
 function renderResourceCard([key, icon], amount, copy, { compact = false } = {}) {

@@ -16,7 +16,6 @@
   min-width: 0;
   margin-top: clamp(12px, 2vw, 22px) !important;
   padding: 0 0 clamp(18px, 3vw, 34px) !important;
-  font-family: var(--font-ui, var(--ff-font-ui, 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif));
 }
 
 #youtubeSection.youtube-library[data-youtube-ambience='journey'] {
@@ -42,7 +41,7 @@
   position: absolute;
   inset: -18px -10px 0;
   z-index: 0;
-  border-radius: 28px;
+  border-radius: 14px;
   background:
     radial-gradient(circle at 12% 16%, color-mix(in srgb, var(--youtube-ambient-primary) 15%, transparent), transparent 34%),
     radial-gradient(circle at 88% 42%, color-mix(in srgb, var(--youtube-ambient-secondary) 13%, transparent), transparent 36%),
@@ -105,7 +104,7 @@
   height: 52px;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--youtube-red) 40%, var(--youtube-line));
-  border-radius: 17px;
+  border-radius: 14px;
   background:
     linear-gradient(145deg, color-mix(in srgb, var(--youtube-red) 22%, transparent), transparent 70%),
     var(--youtube-glass);
@@ -138,8 +137,8 @@
   margin: 0 !important;
   color: var(--text-primary) !important;
   font-family: inherit;
-  font-size: clamp(1.35rem, 2.6vw, 2rem) !important;
-  font-weight: 900;
+  font-size: clamp(1.25rem, 2.6vw, 2rem) !important;
+  font-weight: 700;
   line-height: 1.05 !important;
   letter-spacing: -0.035em !important;
   text-align: start;
@@ -148,9 +147,9 @@
 
 #youtubeSection.youtube-library .youtube-library-header p {
   max-width: 62ch;
-  margin: 5px 0 0;
+  margin: 4px 0 0;
   color: var(--text-muted);
-  font-size: clamp(0.82rem, 1.35vw, 0.96rem);
+  font-size: clamp(0.875rem, 1.35vw, 1rem);
   line-height: 1.45;
 }
 
@@ -175,7 +174,7 @@
 
 #youtubeSection.youtube-library .youtube-featured {
   padding: clamp(11px, 1.5vw, 18px);
-  border-radius: 22px;
+  border-radius: 14px;
 }
 
 #youtubeSection.youtube-library .youtube-featured-head {
@@ -196,8 +195,8 @@
   display: block;
   margin-bottom: 2px;
   color: var(--youtube-ambient-primary);
-  font-size: 0.68rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.09em;
   line-height: 1.2;
   text-transform: uppercase;
@@ -206,8 +205,8 @@
 #youtubeSection.youtube-library .youtube-featured-head h3 {
   margin: 0;
   color: var(--text-primary);
-  font-size: clamp(1rem, 1.55vw, 1.22rem);
-  font-weight: 800;
+  font-size: clamp(1rem, 1.55vw, 1.25rem);
+  font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.018em;
 }
@@ -217,15 +216,15 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 6px;
   min-height: 44px;
-  padding: 0 13px !important;
+  padding: 0 12px !important;
   border: 1px solid color-mix(in srgb, var(--youtube-red) 36%, var(--youtube-line));
-  border-radius: 13px;
+  border-radius: 8px;
   background: color-mix(in srgb, var(--youtube-red) 10%, transparent);
   color: color-mix(in srgb, var(--youtube-red) 86%, var(--text-primary));
-  font-size: 0.76rem !important;
-  font-weight: 800;
+  font-size: 0.75rem !important;
+  font-weight: 600;
   line-height: 1;
   text-decoration: none;
   transition: border-color var(--t-fast), background-color var(--t-fast), color var(--t-fast), transform var(--t-fast);
@@ -258,7 +257,7 @@
   overflow: hidden;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--youtube-line-strong) 70%, var(--youtube-line));
-  border-radius: 17px;
+  border-radius: 14px;
   background: var(--youtube-glass-strong);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 0 80px rgba(0, 0, 0, 0.22);
 }
@@ -284,7 +283,7 @@
   z-index: 2;
   display: none;
   width: min(100%, 430px);
-  padding: 22px;
+  padding: 20px;
   place-items: center;
   text-align: center;
 }
@@ -302,7 +301,7 @@
   margin-bottom: 10px;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--youtube-red) 45%, transparent);
-  border-radius: 17px;
+  border-radius: 14px;
   background: color-mix(in srgb, var(--youtube-red) 13%, transparent);
   color: var(--youtube-red);
   box-shadow: 0 0 30px color-mix(in srgb, var(--youtube-red) 13%, transparent);
@@ -317,12 +316,12 @@
 #youtubeSection.youtube-library .youtube-player-loading,
 #youtubeSection.youtube-library .youtube-player-error {
   color: var(--text-muted);
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   line-height: 1.4;
 }
 
 #youtubeSection.youtube-library .youtube-player-idle p {
-  margin: 0 0 13px;
+  margin: 0 0 12px;
 }
 
 #youtubeSection.youtube-library .youtube-load-button,
@@ -330,16 +329,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 6px;
   min-height: 46px;
   padding: 0 18px;
   border: 1px solid color-mix(in srgb, var(--youtube-ambient-primary) 42%, transparent);
-  border-radius: 14px;
+  border-radius: 8px;
   background: linear-gradient(110deg, var(--youtube-ambient-primary), var(--youtube-ambient-highlight), var(--youtube-ambient-secondary));
   color: #041514;
   font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: 900;
+  font-size: 0.875rem;
+  font-weight: 600;
   line-height: 1;
   cursor: pointer;
   box-shadow: 0 10px 28px color-mix(in srgb, var(--brand) 18%, transparent);
@@ -406,14 +405,14 @@
 
 #youtubeSection.youtube-library .youtube-playlist-rail {
   padding: clamp(11px, 1.3vw, 16px);
-  border-radius: 22px;
+  border-radius: 14px;
 }
 
 #youtubeSection.youtube-library .youtube-playlist-rail > h3 {
   margin: 2px 2px 12px;
   color: var(--text-primary);
-  font-size: 0.84rem;
-  font-weight: 850;
+  font-size: 0.875rem;
+  font-weight: 600;
   line-height: 1.25;
   letter-spacing: 0.055em;
   text-transform: uppercase;
@@ -421,7 +420,7 @@
 
 #youtubeSection.youtube-library .youtube-playlist-list {
   display: grid;
-  gap: 9px;
+  gap: 8px;
 }
 
 #youtubeSection.youtube-library .youtube-playlist-card {
@@ -436,7 +435,7 @@
   padding: 10px 12px;
   overflow: hidden;
   border: 1px solid var(--youtube-line);
-  border-radius: 15px;
+  border-radius: 14px;
   background: color-mix(in srgb, var(--surface-3) 64%, transparent);
   color: var(--text-primary);
   font-family: inherit;
@@ -494,7 +493,7 @@
   height: 44px;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--youtube-card-accent) 35%, transparent);
-  border-radius: 13px;
+  border-radius: 14px;
   background: color-mix(in srgb, var(--youtube-card-accent) 10%, transparent);
   color: var(--youtube-card-accent);
 }
@@ -513,16 +512,16 @@
 #youtubeSection.youtube-library .youtube-playlist-copy strong {
   display: block;
   color: var(--text-primary);
-  font-size: 0.83rem;
-  font-weight: 800;
+  font-size: 0.875rem;
+  font-weight: 600;
   line-height: 1.22;
 }
 
 #youtubeSection.youtube-library .youtube-select-copy,
 #youtubeSection.youtube-library .youtube-selected-copy {
   color: var(--text-dim);
-  font-size: 0.68rem;
-  font-weight: 750;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1.2;
 }
 
@@ -566,7 +565,7 @@
   #youtubeSection.youtube-library .youtube-playlist-card {
     grid-template-columns: 38px minmax(0, 1fr);
     min-height: 72px;
-    padding: 9px;
+    padding: 8px;
   }
 
   #youtubeSection.youtube-library .youtube-playlist-icon {
@@ -601,14 +600,14 @@
 
   #youtubeSection.youtube-library .youtube-library-header h2 {
     width: auto;
-    font-size: clamp(1.05rem, 5.2vw, 1.34rem) !important;
+    font-size: clamp(1rem, 5.2vw, 1.25rem) !important;
     line-height: 1.08 !important;
     text-align: start;
   }
 
   #youtubeSection.youtube-library .youtube-library-header p {
-    margin-top: 3px;
-    font-size: 0.73rem;
+    margin-top: 2px;
+    font-size: 0.75rem;
     line-height: 1.35;
   }
 
@@ -618,11 +617,11 @@
 
   #youtubeSection.youtube-library .youtube-featured,
   #youtubeSection.youtube-library .youtube-playlist-rail {
-    border-radius: 17px;
+    border-radius: 14px;
   }
 
   #youtubeSection.youtube-library .youtube-featured {
-    padding: 9px;
+    padding: 8px;
   }
 
   #youtubeSection.youtube-library .youtube-featured-head {
@@ -633,13 +632,13 @@
   }
 
   #youtubeSection.youtube-library .youtube-section-label {
-    font-size: 0.59rem;
+    font-size: 0.75rem;
   }
 
   #youtubeSection.youtube-library .youtube-featured-head h3 {
     display: -webkit-box;
     overflow: hidden;
-    font-size: 0.88rem;
+    font-size: 0.875rem;
     line-height: 1.2;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -648,8 +647,8 @@
   #youtubeSection.youtube-library .youtube-external-link {
     min-width: 44px;
     min-height: 44px;
-    padding: 0 11px !important;
-    font-size: 0.66rem !important;
+    padding: 0 10px !important;
+    font-size: 0.75rem !important;
   }
 
   #youtubeSection.youtube-library .youtube-external-link span {
@@ -665,7 +664,7 @@
 
   #youtubeSection.youtube-library .youtube-player-shell {
     min-height: 0;
-    border-radius: 13px;
+    border-radius: 14px;
   }
 
   #youtubeSection.youtube-library .youtube-player-idle,
@@ -677,8 +676,8 @@
   #youtubeSection.youtube-library .youtube-player-icon {
     width: 36px;
     height: 36px;
-    margin-bottom: 5px;
-    border-radius: 12px;
+    margin-bottom: 4px;
+    border-radius: 10px;
   }
 
   #youtubeSection.youtube-library .youtube-player-icon svg {
@@ -688,8 +687,8 @@
 
   #youtubeSection.youtube-library .youtube-player-idle p {
     max-width: 31ch;
-    margin-bottom: 7px;
-    font-size: 0.68rem;
+    margin-bottom: 6px;
+    font-size: 0.75rem;
     line-height: 1.3;
   }
 
@@ -697,13 +696,13 @@
   #youtubeSection.youtube-library .youtube-player-error button {
     min-height: 44px;
     padding-inline: 14px;
-    font-size: 0.73rem;
+    font-size: 0.75rem;
   }
 
   #youtubeSection.youtube-library .youtube-player-loading,
   #youtubeSection.youtube-library .youtube-player-error {
     gap: 8px;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
   }
 
   #youtubeSection.youtube-library .youtube-loading-ring {
@@ -712,12 +711,12 @@
   }
 
   #youtubeSection.youtube-library .youtube-playlist-rail {
-    padding: 9px;
+    padding: 8px;
   }
 
   #youtubeSection.youtube-library .youtube-playlist-rail > h3 {
     margin: 2px 2px 8px;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
   }
 
   #youtubeSection.youtube-library .youtube-playlist-list {
@@ -726,7 +725,7 @@
     grid-auto-flow: column;
     grid-template-columns: none;
     gap: 8px;
-    padding: 1px 1px 7px;
+    padding: 1px 1px 6px;
     overflow-x: auto;
     overscroll-behavior-inline: contain;
     scroll-snap-type: inline mandatory;
@@ -740,12 +739,12 @@
   }
 
   #youtubeSection.youtube-library .youtube-playlist-copy strong {
-    font-size: 0.76rem;
+    font-size: 0.75rem;
   }
 
   #youtubeSection.youtube-library .youtube-select-copy,
   #youtubeSection.youtube-library .youtube-selected-copy {
-    font-size: 0.62rem;
+    font-size: 0.75rem;
   }
 }
 

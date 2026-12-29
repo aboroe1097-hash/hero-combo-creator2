@@ -10,15 +10,15 @@
   --ps-pathers: #2dd4bf;
   --ps-shieldWalls: #818cf8;
   display: grid;
-  gap: 0.85rem;
-  margin-bottom: 1.1rem;
+  gap: 0.875rem;
+  margin-bottom: 1.125rem;
 }
 #ocrDashboardRoot .player-season-hero {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 1rem;
   align-items: center;
-  padding: 0.9rem 1.05rem;
+  padding: 0.875rem 1rem;
   border: 1px solid rgba(103, 232, 249, 0.22);
   border-radius: 14px;
   background:
@@ -27,28 +27,28 @@
 }
 #ocrDashboardRoot .player-season-hero > div {
   display: grid;
-  gap: 0.15rem;
+  gap: 0.125rem;
   min-width: 0;
 }
 #ocrDashboardRoot .player-season-hero span {
   color: var(--text-dim);
-  font-size: 0.68rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 #ocrDashboardRoot .player-season-hero b {
   color: var(--text-primary);
-  font-weight: 900;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
 }
 #ocrDashboardRoot .player-season-rank b {
-  font-size: 1.9rem;
+  font-size: 2rem;
   color: #5eead4;
 }
 #ocrDashboardRoot .player-season-score b {
-  font-size: 1.55rem;
+  font-size: 1.5rem;
   color: #7dd3fc;
 }
 #ocrDashboardRoot .player-season-reward {
@@ -56,11 +56,11 @@
   text-align: right;
 }
 #ocrDashboardRoot .player-season-reward b {
-  padding: 0.3rem 0.7rem;
+  padding: 0.25rem 0.75rem;
   border-radius: 999px;
   background: rgba(251, 191, 36, 0.14);
   color: #fbbf24;
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   white-space: nowrap;
 }
 #ocrDashboardRoot .player-season-bar {
@@ -93,16 +93,16 @@
 #ocrDashboardRoot .player-season-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 1rem;
-  margin: -0.3rem 0 0;
+  gap: 0.375rem 1rem;
+  margin: -0.25rem 0 0;
   padding: 0;
   list-style: none;
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
 }
 #ocrDashboardRoot .player-season-legend li {
   display: inline-flex;
-  gap: 0.35rem;
+  gap: 0.375rem;
   align-items: center;
 }
 #ocrDashboardRoot .player-season-legend i {
@@ -117,17 +117,17 @@
 }
 #ocrDashboardRoot .player-season-legend small {
   color: var(--text-dim);
-  font-weight: 700;
+  font-weight: 600;
 }
 #ocrDashboardRoot .player-season-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 0.85rem;
+  gap: 0.875rem;
   align-items: start;
 }
 #ocrDashboardRoot .player-season-panel {
   min-width: 0;
-  padding: 0.8rem 0.9rem;
+  padding: 0.75rem 0.875rem;
   border: 1px solid rgba(148, 163, 184, 0.16);
   border-radius: 14px;
   background: rgba(15, 23, 42, 0.4);
@@ -135,29 +135,29 @@
 #ocrDashboardRoot .player-season-panel-title {
   margin-bottom: 0.5rem;
   color: var(--text-dim);
-  font-size: 0.7rem;
-  font-weight: 900;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
 #ocrDashboardRoot .player-season .score-breakdown-sub small {
   display: block;
-  margin-top: 0.05rem;
+  margin-top: 0.0625rem;
   color: var(--text-dim);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 #ocrDashboardRoot .score-breakdown-tag {
   display: inline-block;
-  margin-left: 0.3rem;
-  padding: 0.02rem 0.4rem;
+  margin-left: 0.25rem;
+  padding: 0 0.375rem;
   border-radius: 999px;
   background: rgba(103, 232, 249, 0.12);
   color: #67e8f9;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-style: normal;
-  font-weight: 800;
+  font-weight: 600;
   vertical-align: 0.08em;
 }
 #ocrDashboardRoot .score-breakdown-tag[data-account='banner'] {
@@ -170,22 +170,22 @@
 #ocrDashboardRoot .player-season-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-bottom: 0.6rem;
+  gap: 0.375rem;
+  margin-bottom: 0.625rem;
 }
 #ocrDashboardRoot .player-season-filter {
   display: inline-flex;
-  gap: 0.35rem;
+  gap: 0.375rem;
   align-items: center;
   min-height: 34px;
-  padding: 0.2rem 0.75rem;
+  padding: 0.25rem 0.75rem;
   border: 1px solid rgba(148, 163, 184, 0.24);
   border-radius: 999px;
   background: transparent;
   color: var(--text-muted);
   font: inherit;
-  font-size: 0.78rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
   cursor: pointer;
 }
 #ocrDashboardRoot .player-season-filter b {
@@ -202,10 +202,10 @@
 }
 #ocrDashboardRoot .player-season-duties {
   display: grid;
-  gap: 0.3rem;
+  gap: 0.25rem;
   max-height: 22rem;
   margin: 0;
-  padding: 0 0.15rem 0 0;
+  padding: 0 0.125rem 0 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   list-style: none;
@@ -227,9 +227,9 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas: 'what chip' 'when chip';
-  gap: 0.05rem 0.6rem;
+  gap: 0.0625rem 0.625rem;
   align-items: center;
-  padding: 0.42rem 0.6rem 0.42rem 0.7rem;
+  padding: 0.375rem 0.625rem 0.375rem 0.75rem;
   border-left: 3px solid var(--ps-activity);
   border-radius: 8px;
   background: rgba(148, 163, 184, 0.07);
@@ -247,18 +247,18 @@
   grid-area: what;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.1rem 0.45rem;
+  gap: 0.125rem 0.5rem;
   align-items: baseline;
   min-width: 0;
   overflow-wrap: anywhere;
 }
 #ocrDashboardRoot .player-season-duty-what strong {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 #ocrDashboardRoot .player-season-duty-what > span,
 #ocrDashboardRoot .player-season-duty-when {
   color: var(--text-dim);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
 }
 #ocrDashboardRoot .player-season-duty-when {
   grid-area: when;
@@ -268,11 +268,11 @@
   grid-area: chip;
   max-width: 10rem;
   overflow: hidden;
-  padding: 0.12rem 0.5rem;
+  padding: 0.125rem 0.5rem;
   border-radius: 999px;
   color: var(--text-dim);
-  font-size: 0.68rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
   background: rgba(148, 163, 184, 0.1);
@@ -307,7 +307,7 @@
 @media (max-width: 720px) {
   #ocrDashboardRoot .player-season-hero {
     grid-template-columns: auto minmax(0, 1fr);
-    padding: 0.8rem 0.9rem;
+    padding: 0.75rem 0.875rem;
   }
   #ocrDashboardRoot .player-season-reward {
     grid-column: 1 / -1;
@@ -315,20 +315,20 @@
     justify-content: space-between;
     align-items: center;
     justify-items: start;
-    padding-top: 0.55rem;
+    padding-top: 0.5rem;
     border-top: 1px solid rgba(148, 163, 184, 0.16);
   }
   #ocrDashboardRoot .player-season-rank b {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
   }
   #ocrDashboardRoot .player-season-score b {
-    font-size: 1.35rem;
+    font-size: 1.25rem;
   }
   #ocrDashboardRoot .player-season-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   #ocrDashboardRoot .player-season-panel {
-    padding: 0.7rem;
+    padding: 0.75rem;
   }
   #ocrDashboardRoot .player-season-duties {
     max-height: 18rem;

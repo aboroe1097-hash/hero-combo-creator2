@@ -3,6 +3,7 @@
 .standalone-footer-v14 {
   padding-bottom: clamp(3.25rem, 8vw, 4.75rem);
   position: relative;
+  box-sizing: border-box;
   width: 100%;
   margin-block: clamp(1.5rem, 4vw, 3rem) 0;
   padding: 0;
@@ -60,28 +61,27 @@
 }
 
 .standalone-footer-brand img {
-  border-radius: 13px;
+  border-radius: 14px;
   box-shadow: 0 0 24px color-mix(in srgb, var(--accent-cyan, #67e8f9) 22%, transparent);
 }
 
 .standalone-footer-brand span {
   display: grid;
   min-width: 0;
-  gap: 0.15rem;
+  gap: 0.125rem;
 }
 
 .standalone-footer-brand strong {
-  font-family: var(--font-display, 'Inter', sans-serif);
   font-size: 1rem;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.02em;
 }
 
 .standalone-footer-brand small {
   overflow: hidden;
   color: var(--text-muted, #94a3b8);
-  font-size: 0.61rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -89,8 +89,9 @@
 
 .standalone-footer-links {
   display: flex;
+  flex-wrap: wrap;
   min-width: 0;
-  gap: 0.45rem;
+  gap: 0.5rem;
   overflow-x: auto;
   scrollbar-width: none;
   overscroll-behavior-inline: contain;
@@ -106,13 +107,13 @@
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0.55rem 0.78rem;
+  padding: 0.5rem 0.75rem;
   border: 1px solid color-mix(in srgb, var(--border-strong, #334155) 72%, transparent);
   border-radius: 999px;
   color: var(--text-secondary, #cbd5e1);
   background: color-mix(in srgb, var(--surface-2, #111c2d) 72%, transparent);
   font-size: 0.75rem;
-  font-weight: 750;
+  font-weight: 600;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
@@ -141,7 +142,7 @@
 .standalone-footer-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 0.45rem;
+  gap: 0.5rem;
 }
 
 .standalone-footer-actions a:first-child {
@@ -155,7 +156,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.7rem clamp(1rem, 2.5vw, 1.5rem);
+  padding: 0.75rem clamp(1rem, 2.5vw, 1.5rem);
   border-top: 1px solid color-mix(in srgb, var(--border-subtle, #243044) 72%, transparent);
   color: var(--text-muted, #94a3b8);
   background: color-mix(in srgb, var(--surface-0, #07101c) 76%, transparent);
@@ -163,7 +164,7 @@
 
 .standalone-footer-legal p {
   margin: 0;
-  font-size: 0.67rem;
+  font-size: 0.75rem;
   line-height: 1.5;
 }
 
@@ -214,13 +215,13 @@ html[dir='rtl'] .standalone-footer-actions {
 @media (max-width: 640px) {
   .standalone-footer-v14 {
     margin-block-start: 1rem;
-    border-radius: 16px;
+    border-radius: 14px;
   }
 
   .standalone-footer-main {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.65rem;
-    padding: 0.78rem;
+    gap: 0.625rem;
+    padding: 0.75rem;
   }
 
   .standalone-footer-brand,
@@ -238,28 +239,28 @@ html[dir='rtl'] .standalone-footer-actions {
   .standalone-footer-actions a {
     min-width: 0;
     min-height: 40px;
-    padding-inline: 0.55rem;
+    padding-inline: 0.5rem;
   }
 
   .standalone-footer-links {
     grid-row: auto;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.4rem;
+    gap: 0.375rem;
     overflow: visible;
   }
 
   .standalone-footer-links a {
     min-width: 0;
     min-height: 38px;
-    padding: 0.45rem 0.5rem;
+    padding: 0.5rem;
     overflow: hidden;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     text-overflow: ellipsis;
   }
 
   .standalone-footer-brand {
-    gap: 0.6rem;
+    gap: 0.625rem;
   }
 
   .standalone-footer-brand picture,
@@ -269,27 +270,27 @@ html[dir='rtl'] .standalone-footer-actions {
   }
 
   .standalone-footer-brand img {
-    border-radius: 11px;
+    border-radius: 10px;
   }
 
   .standalone-footer-brand strong {
-    font-size: 0.9rem;
+    font-size: 0.875rem;
   }
 
   .standalone-footer-brand small {
-    font-size: 0.55rem;
+    font-size: 0.75rem;
     letter-spacing: 0.11em;
   }
 
   .standalone-footer-legal {
     align-items: flex-start;
     flex-direction: column;
-    gap: 0.35rem;
-    padding: 0.7rem 0.78rem;
+    gap: 0.375rem;
+    padding: 0.75rem;
   }
 
   .standalone-footer-legal p {
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     line-height: 1.45;
   }
 }

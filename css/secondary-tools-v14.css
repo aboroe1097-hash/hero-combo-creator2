@@ -11,13 +11,6 @@
   overflow-x: clip;
 }
 
-#strifeSection {
-  font-family: var(
-    --font-ui,
-    var(--ff-font-ui, 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif)
-  );
-}
-
 #strifeSection :is(button, a):focus-visible,
 #loyaltySection :is(button, a, input, select):focus-visible,
 #edenMapSection :is(button, a, input, select, summary):focus-visible {
@@ -81,24 +74,24 @@
   max-width: 65rem;
 }
 .strife-eyebrow {
-  margin: 0 0 0.3rem;
+  margin: 0 0 0.25rem;
   color: var(--brand-light);
-  font-size: 0.68rem;
-  font-weight: 900;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.1em;
 }
 .strife-header h2 {
   margin: 0;
   color: var(--text-primary);
-  font-size: clamp(1.65rem, 3vw, 2.5rem);
+  font-size: clamp(1.5rem, 3vw, 2rem);
   line-height: 1.04;
   letter-spacing: -0.035em;
 }
 .strife-header p:not(.strife-eyebrow) {
   max-width: 58rem;
-  margin: 0.6rem 0 0;
+  margin: 0.625rem 0 0;
   color: var(--text-muted);
-  font-size: clamp(0.8rem, 1.1vw, 0.95rem);
+  font-size: clamp(0.75rem, 1.1vw, 1rem);
   line-height: 1.55;
 }
 
@@ -119,16 +112,16 @@
 .strife-section-title {
   align-items: baseline;
   gap: 0.75rem;
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.75rem;
 }
 .strife-section-title h3 {
   color: var(--text-primary);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 .strife-section-title > span {
   min-width: 0;
   color: var(--text-dim);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   line-height: 1.35;
   text-align: end;
   overflow-wrap: anywhere;
@@ -143,7 +136,7 @@
   position: relative;
   min-width: 0;
   min-height: 8.4rem;
-  padding: 0.7rem 0.42rem 0.6rem;
+  padding: 0.75rem 0.375rem 0.625rem;
   overflow: hidden;
   border-color: var(--border);
   border-radius: var(--radius-control);
@@ -183,13 +176,13 @@
 .strife-monster-name {
   max-width: 100%;
   color: var(--text-primary);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   line-height: 1.12;
   overflow-wrap: anywhere;
 }
 .strife-monster-formation {
   color: var(--text-dim);
-  font-size: 0.57rem;
+  font-size: 0.75rem;
 }
 
 .strife-control-row {
@@ -204,7 +197,7 @@
 .strife-stage-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.5rem;
   min-width: 0;
 }
 .strife-stage-btn {
@@ -214,7 +207,6 @@
   border-radius: var(--radius-control);
   background: var(--control-bg);
   color: var(--text-muted);
-  font-family: var(--font-mono, var(--ff-font-data, 'JetBrains Mono', ui-monospace, monospace));
   font-variant-numeric: tabular-nums;
 }
 .strife-stage-btn:hover {
@@ -230,18 +222,18 @@
 
 .strife-metrics {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.45rem;
-  margin-top: 0.7rem;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
 }
 .strife-metrics > span {
   min-width: 0;
   min-height: 2.75rem;
-  padding: 0.55rem 0.65rem;
+  padding: 0.5rem 0.625rem;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-control);
   background: var(--surface-soft);
   color: var(--text-muted);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   overflow-wrap: anywhere;
 }
 .strife-metrics strong {
@@ -260,16 +252,16 @@
 }
 .strife-monster-summary h3 {
   color: var(--text-primary);
-  font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+  font-size: clamp(1rem, 1.7vw, 1.25rem);
 }
 .strife-monster-summary > div > span {
   color: var(--text-muted);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   line-height: 1.45;
 }
 
 .strife-guide-notes {
-  padding: 0.7rem 0.8rem;
+  padding: 0.75rem;
   border-inline-start: 3px solid var(--brand);
   border-radius: 0 var(--radius-control) var(--radius-control) 0;
   background: var(--surface-soft);
@@ -279,7 +271,7 @@
 }
 .strife-guide-notes p {
   color: var(--text-secondary);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   line-height: 1.45;
 }
 .strife-skill-list {
@@ -297,7 +289,7 @@
 .strife-skill-head h4 {
   min-width: 0;
   color: var(--text-primary);
-  font-size: 0.77rem;
+  font-size: 0.75rem;
   overflow-wrap: anywhere;
 }
 .strife-skill-meta span,
@@ -311,7 +303,7 @@
 }
 .strife-skill-body {
   color: var(--text-secondary);
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   line-height: 1.45;
 }
 .strife-skill-answer {
@@ -362,7 +354,6 @@
 .strife-slot-role,
 .strife-hero-meta,
 .strife-hero-paid {
-  font-family: var(--font-mono, var(--ff-font-data, 'JetBrains Mono', ui-monospace, monospace));
   font-variant-numeric: tabular-nums;
 }
 .strife-card-main,
@@ -372,7 +363,7 @@
 }
 .strife-card-heroes {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.4rem;
+  gap: 0.375rem;
 }
 .strife-hero-frame {
   width: clamp(3.4rem, 5vw, 4.2rem);
@@ -388,14 +379,14 @@
 }
 .strife-hero-name {
   max-width: 100%;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   line-height: 1.12;
   overflow-wrap: anywhere;
 }
 .strife-hero-meta {
   max-width: 100%;
   color: var(--text-dim);
-  font-size: 0.5rem;
+  font-size: 0.75rem;
   overflow-wrap: anywhere;
 }
 .strife-combo-note {
@@ -442,16 +433,16 @@
 .loyalty-title {
   margin: 0;
   color: var(--text-primary);
-  font-size: clamp(1.45rem, 2.4vw, 2.1rem);
-  font-weight: 800;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.03em;
 }
 .loyalty-desc {
   max-width: 54rem;
-  margin-top: 0.45rem;
+  margin-top: 0.5rem;
   color: var(--text-muted);
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 .loyalty-eden-link-btn,
@@ -460,7 +451,7 @@
   min-height: var(--tap-min);
   border-radius: var(--radius-control);
   font-family: inherit;
-  font-weight: 700;
+  font-weight: 600;
   transition: all var(--transition-fast, 0.15s ease);
 }
 .loyalty-eden-link-btn {
@@ -472,7 +463,7 @@
   border: 1px solid var(--border-hover);
   background: var(--surface-selected);
   color: var(--brand-light);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   cursor: pointer;
 }
 .loyalty-eden-link-btn:hover {
@@ -498,7 +489,7 @@
   flex-wrap: wrap;
   min-width: 0;
   margin-bottom: var(--panel-gap);
-  padding: 0.65rem 0.85rem;
+  padding: 0.625rem 0.875rem;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-control);
   background: var(--panel-fill-quiet);
@@ -506,19 +497,19 @@
 .loyalty-presets-label {
   flex: 0 0 auto;
   color: var(--text-dim);
-  font-size: 0.72rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 .loyalty-preset-btn {
   flex: 0 0 auto;
-  padding: 0.45rem 0.85rem;
+  padding: 0.5rem 0.875rem;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--control-bg);
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -550,12 +541,12 @@
   box-shadow: var(--shadow-low);
 }
 .loyalty-panel-title {
-  margin-bottom: 0.85rem;
-  padding-bottom: 0.6rem;
+  margin-bottom: 0.875rem;
+  padding-bottom: 0.625rem;
   border-bottom: 1px solid var(--border-subtle);
   color: var(--text-primary);
-  font-size: 0.82rem;
-  font-weight: 800;
+  font-size: 0.875rem;
+  font-weight: 600;
   letter-spacing: 0.04em;
   line-height: 1.3;
   text-transform: uppercase;
@@ -563,7 +554,7 @@
 .loyalty-media-row {
   display: grid;
   grid-template-columns: clamp(5.5rem, 34%, 10rem) minmax(0, 1fr);
-  gap: 0.85rem;
+  gap: 0.875rem;
   min-width: 0;
   align-items: stretch;
 }
@@ -571,7 +562,7 @@
    put the three boxes under it, one per source. */
 .loyalty-media-row--compact {
   grid-template-columns: minmax(0, 1fr);
-  gap: 0.6rem;
+  gap: 0.625rem;
 }
 .loyalty-camp-fields {
   display: grid;
@@ -613,7 +604,7 @@
   gap: 0.5rem;
   align-items: center;
   min-height: var(--tap-min);
-  padding: 0.3rem 0.35rem 0.3rem 0.6rem;
+  padding: 0.25rem 0.375rem 0.25rem 0.625rem;
   text-align: start;
 }
 .loyalty-level-label,
@@ -621,7 +612,7 @@
 .loyalty-source-label {
   min-width: 0;
   color: var(--text-secondary);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   overflow-wrap: break-word;
@@ -632,28 +623,28 @@
   direction: ltr;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.45rem;
+  gap: 0.5rem;
 }
 .loyalty-source-label {
   unicode-bidi: plaintext;
 }
 .loyalty-source-tile {
-  padding: 0.5rem 0.4rem;
+  padding: 0.5rem 0.375rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
   text-align: center;
 }
 .loyalty-source-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  margin-bottom: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
   color: var(--text-dim);
 }
 .loyalty-prod-note {
   margin: 0;
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   line-height: 1.45;
 }
 .loyalty-divider {
@@ -704,7 +695,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(6.5rem, 9.5rem);
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.625rem;
   text-align: start;
 }
 .loyalty-feature-body--roomy {
@@ -722,13 +713,13 @@
 }
 .loyalty-field-sub {
   color: var(--text-dim);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   line-height: 1.3;
 }
 .loyalty-time-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.45rem;
+  gap: 0.5rem;
   min-width: 0;
 }
 .loyalty-time-field {
@@ -741,8 +732,8 @@
   right: 0.6rem;
   transform: translateY(-50%);
   color: var(--text-dim);
-  font-size: 0.74rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   pointer-events: none;
 }
 
@@ -750,13 +741,13 @@
   width: 100%;
   min-width: 0;
   min-height: var(--tap-min);
-  padding: 0.5rem 0.65rem;
+  padding: 0.5rem 0.625rem;
   border: 1px solid var(--border);
-  border-radius: 0.65rem;
+  border-radius: 8px;
   background: var(--control-bg);
   color: var(--text-primary);
-  font-size: 0.95rem;
-  font-weight: 800;
+  font-size: 1rem;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   box-sizing: border-box;
 }
@@ -764,7 +755,7 @@
   padding-inline: 0.25rem;
 }
 #loyaltySection .loyalty-input--time {
-  padding-right: 1.6rem;
+  padding-right: 1.5rem;
 }
 #loyaltySection .loyalty-input:focus {
   border-color: var(--brand);
@@ -775,7 +766,7 @@
   position: sticky;
   top: 0.75rem;
   min-width: 0;
-  padding: 1.1rem;
+  padding: 1.125rem;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
@@ -784,8 +775,8 @@
 }
 .loyalty-sticky-title {
   color: var(--text-primary);
-  font-size: 0.78rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   margin-bottom: 0.75rem;
@@ -793,17 +784,17 @@
 .loyalty-sticky-stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.55rem;
-  margin-bottom: 0.85rem;
+  gap: 0.5rem;
+  margin-bottom: 0.875rem;
 }
 .loyalty-stat {
   min-width: 0;
-  padding: 0.7rem;
+  padding: 0.75rem;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-content: start;
   align-items: baseline;
-  gap: 0.3rem 0.45rem;
+  gap: 0.25rem 0.5rem;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-control);
   background: var(--surface-soft);
@@ -811,8 +802,8 @@
 .loyalty-stat-label {
   grid-column: 1 / -1;
   color: var(--text-dim);
-  font-size: 0.68rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -821,14 +812,14 @@
 .loyalty-stat-value {
   min-width: 0;
   color: var(--text-primary);
-  font-size: 1.1rem;
-  font-weight: 800;
+  font-size: 1rem;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 .loyalty-stat-sub {
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 /* Production vs Processing: whole production and supply units, one row each. */
 .loyalty-stat--compare {
@@ -841,34 +832,34 @@
   --compare: var(--status-danger, #fb7185);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.3rem 0.75rem;
+  gap: 0.25rem 0.75rem;
   align-items: baseline;
   min-width: 0;
-  padding-top: 0.55rem;
+  padding-top: 0.5rem;
   color: var(--text-primary);
 }
 .loyalty-compare-row.is-surplus {
   --compare: var(--status-success, #34d399);
 }
 .loyalty-compare-row + .loyalty-compare-row {
-  margin-top: 0.55rem;
+  margin-top: 0.5rem;
   border-top: 1px solid var(--border-subtle);
 }
 .loyalty-compare-name {
   min-width: 0;
-  font-size: 0.86rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 .loyalty-compare-sources {
   color: var(--text-dim);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 600;
   white-space: nowrap;
 }
 .loyalty-compare-verdict {
   color: var(--compare);
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   text-align: end;
 }
@@ -891,20 +882,20 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0.1rem 0.5rem;
+  gap: 0.125rem 0.5rem;
   color: var(--text-muted);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
 }
 .loyalty-calc-btn {
   width: 100%;
   min-height: 46px;
   border: 1px solid color-mix(in srgb, var(--brand) 70%, transparent);
-  border-radius: 12px;
+  border-radius: 8px;
   background: linear-gradient(135deg, var(--brand-light), var(--accent-2) 64%, var(--accent));
   color: var(--text-on-accent);
-  font-size: 0.9rem;
-  font-weight: 800;
+  font-size: 0.875rem;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   box-shadow: 0 10px 24px var(--brand-glow);
@@ -968,7 +959,7 @@
   scroll-margin-top: 0.75rem;
 }
 .loyalty-error {
-  padding: 0.8rem 1rem;
+  padding: 0.75rem 1rem;
   border-color: color-mix(in srgb, var(--status-danger) 42%, transparent);
   border-radius: var(--radius-control);
   background: color-mix(in srgb, var(--status-danger) 9%, var(--panel-strong));
@@ -1032,7 +1023,7 @@
   min-width: 0;
 }
 .eden-map-header {
-  gap: 0.7rem;
+  gap: 0.75rem;
   padding: clamp(0.8rem, 1.4vw, 1.05rem);
 }
 .eden-map-header > div:first-child {
@@ -1042,15 +1033,15 @@
 .eden-page-title {
   margin: 0;
   color: var(--text-primary);
-  font-size: clamp(1.35rem, 2.3vw, 2rem);
-  font-weight: 900;
+  font-size: clamp(1.25rem, 2.3vw, 2rem);
+  font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.025em;
   text-transform: none;
 }
 .eden-page-desc {
   max-width: 70rem;
-  margin-top: 0.3rem;
+  margin-top: 0.25rem;
   color: var(--text-muted);
   font-size: 0.75rem;
   line-height: 1.45;
@@ -1079,11 +1070,11 @@
   font-family: inherit;
 }
 .eden-tool-btn {
-  padding: 0.45rem 0.65rem;
+  padding: 0.5rem 0.625rem;
   border-color: var(--border);
   background: var(--control-bg);
   color: var(--text-muted);
-  font-size: 0.67rem;
+  font-size: 0.75rem;
 }
 .eden-tool-btn:hover {
   border-color: var(--border-hover);
@@ -1125,9 +1116,9 @@
       13rem,
       1.25fr
     ) minmax(17rem, 1.6fr);
-  gap: 0.45rem;
+  gap: 0.5rem;
   min-width: 0;
-  padding: 0.5rem 0.6rem 0.6rem;
+  padding: 0.5rem 0.625rem 0.625rem;
   border-top: 1px solid var(--border-subtle);
 }
 .eden-mission-field,
@@ -1171,11 +1162,11 @@
   border-top-color: var(--border-subtle);
 }
 .eden-layer-bar {
-  padding: 0.4rem 0.5rem;
+  padding: 0.375rem 0.5rem;
 }
 .eden-layer-scroll,
 .eden-quick-scroll {
-  gap: 0.3rem;
+  gap: 0.25rem;
 }
 .eden-layer-btn,
 .eden-quick-btn {
@@ -1285,8 +1276,8 @@
   color: var(--ff-text);
   background: color-mix(in srgb, var(--ff-surface) 92%, transparent);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   translate: -50% 0;
 }
 .eden-route-playback.hidden {
@@ -1301,7 +1292,7 @@
 .eden-route-playback__btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   min-height: 32px;
   padding: 0 10px;
   border: 1px solid var(--ff-border);
@@ -1344,7 +1335,7 @@
   width: auto;
   min-width: 0;
   max-height: clamp(31rem, 66vh, 47rem);
-  padding: 0.7rem;
+  padding: 0.75rem;
   overflow: hidden;
   border-color: var(--border);
   border-radius: var(--radius-panel);
@@ -1362,7 +1353,7 @@
 }
 .eden-stats {
   padding-inline-end: 2.5rem;
-  padding-bottom: 0.6rem;
+  padding-bottom: 0.625rem;
   border-bottom: 1px solid var(--border-subtle);
   color: var(--text-muted);
   line-height: 1.4;
@@ -1370,7 +1361,7 @@
 }
 .eden-filter-row {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.35rem;
+  gap: 0.375rem;
   margin-top: 0.5rem;
 }
 .eden-team-filter-wrap {
@@ -1385,7 +1376,7 @@
 .eden-coord-search-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.35rem;
+  gap: 0.375rem;
 }
 .eden-coord-go-btn {
   min-width: var(--tap-min);
@@ -1582,44 +1573,44 @@
 @media (max-width: 768px) {
   #strifeSection,
   #edenMapSection {
-    padding: 0.65rem !important;
+    padding: 0.625rem !important;
   }
 
   .strife-tool-root {
-    gap: 0.55rem !important;
+    gap: 0.5rem !important;
   }
   .strife-header {
-    padding: 0.9rem !important;
-    border-radius: 1rem !important;
+    padding: 0.875rem !important;
+    border-radius: 0.875rem !important;
   }
   .strife-header h2 {
-    font-size: clamp(1.45rem, 8vw, 1.85rem) !important;
+    font-size: clamp(1.5rem, 8vw, 2rem) !important;
   }
   .strife-header p:not(.strife-eyebrow) {
-    margin-top: 0.45rem !important;
+    margin-top: 0.5rem !important;
     font-size: 0.75rem !important;
     line-height: 1.45 !important;
   }
   .strife-control-deck,
   .strife-results-band {
-    padding: 0.7rem !important;
-    border-radius: 0.9rem !important;
+    padding: 0.75rem !important;
+    border-radius: 0.875rem !important;
   }
   .strife-section-title {
     margin-bottom: 0.5rem !important;
   }
   .strife-section-title h3 {
-    font-size: 0.82rem !important;
+    font-size: 0.875rem !important;
   }
   .strife-section-title > span {
-    font-size: 0.59rem !important;
+    font-size: 0.75rem !important;
   }
   .strife-monster-grid {
     display: flex !important;
     grid-template-columns: none !important;
-    gap: 0.4rem !important;
-    margin-inline: -0.7rem;
-    padding: 0 0.7rem 0.3rem !important;
+    gap: 0.375rem !important;
+    margin-inline: -0.75rem;
+    padding: 0 0.75rem 0.25rem !important;
     overflow-x: auto !important;
     scroll-padding-inline: 0.7rem;
     scroll-snap-type: x proximity;
@@ -1632,7 +1623,7 @@
   .strife-monster-card {
     flex: 0 0 5.5rem !important;
     min-height: 7.2rem !important;
-    padding: 0.5rem 0.32rem !important;
+    padding: 0.5rem 0.375rem !important;
     scroll-snap-align: center;
   }
   .strife-monster-art--card {
@@ -1640,16 +1631,16 @@
     height: 3.2rem !important;
   }
   .strife-monster-name {
-    font-size: 0.61rem !important;
+    font-size: 0.75rem !important;
   }
   .strife-control-row {
     grid-template-columns: 1fr !important;
-    gap: 0.35rem !important;
+    gap: 0.375rem !important;
   }
   .strife-stage-grid {
     flex-wrap: nowrap !important;
-    margin-inline: -0.7rem;
-    padding: 0 0.7rem 0.3rem;
+    margin-inline: -0.75rem;
+    padding: 0 0.75rem 0.25rem;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -1659,18 +1650,18 @@
   }
   .strife-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 0.35rem !important;
+    gap: 0.375rem !important;
     margin-top: 0.5rem !important;
   }
   .strife-metrics > span {
     min-height: 2.65rem !important;
-    padding: 0.45rem !important;
-    font-size: 0.59rem !important;
+    padding: 0.5rem !important;
+    font-size: 0.75rem !important;
   }
   .strife-monster-summary {
     grid-template-columns: 4.2rem minmax(0, 1fr) !important;
-    gap: 0.65rem !important;
-    padding: 0.65rem !important;
+    gap: 0.625rem !important;
+    padding: 0.625rem !important;
   }
   .strife-monster-art--hero {
     width: 4.2rem !important;
@@ -1682,12 +1673,12 @@
   .strife-monster-summary > div > span,
   .strife-guide-notes p,
   .strife-skill-body {
-    font-size: 0.65rem !important;
+    font-size: 0.75rem !important;
   }
   .strife-skill-list,
   .strife-lane-grid {
     grid-template-columns: 1fr !important;
-    gap: 0.45rem !important;
+    gap: 0.5rem !important;
   }
   .strife-combo-card {
     grid-template-columns: 1fr !important;
@@ -1696,46 +1687,46 @@
     flex-direction: row !important;
     align-items: center !important;
     justify-content: space-between !important;
-    gap: 0.45rem !important;
-    padding: 0.5rem 0.6rem !important;
+    gap: 0.5rem !important;
+    padding: 0.5rem 0.625rem !important;
     border-inline-end: 0 !important;
     border-bottom: 1px solid var(--border-subtle);
     box-shadow: inset 0 2px 0 var(--lane-accent) !important;
   }
   .strife-card-main {
-    padding: 0.6rem !important;
+    padding: 0.625rem !important;
   }
   .strife-card-heroes {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 0.3rem !important;
+    gap: 0.25rem !important;
   }
   .strife-hero-frame {
     width: clamp(3.2rem, 16vw, 4rem) !important;
     height: clamp(3.2rem, 16vw, 4rem) !important;
   }
   .strife-hero-name {
-    font-size: 0.59rem !important;
+    font-size: 0.75rem !important;
   }
 
   .loyalty-header {
     grid-template-columns: minmax(0, 1fr) auto !important;
-    gap: 0.6rem !important;
-    margin-bottom: 0.55rem !important;
-    padding: 0.85rem !important;
-    border-radius: 1rem !important;
+    gap: 0.625rem !important;
+    margin-bottom: 0.5rem !important;
+    padding: 0.875rem !important;
+    border-radius: 0.875rem !important;
   }
   .loyalty-title {
-    font-size: clamp(1.25rem, 6vw, 1.55rem) !important;
+    font-size: clamp(1.25rem, 6vw, 1.5rem) !important;
   }
   .loyalty-desc {
-    font-size: 0.8rem !important;
+    font-size: 0.75rem !important;
     line-height: 1.4 !important;
   }
   .loyalty-eden-link-btn {
     width: auto !important;
     min-height: var(--tap-min) !important;
-    padding: 0.5rem 0.6rem !important;
-    font-size: 0.8rem !important;
+    padding: 0.5rem 0.625rem !important;
+    font-size: 0.75rem !important;
   }
   .loyalty-layout {
     display: flex !important;
@@ -1748,17 +1739,17 @@
   }
   .loyalty-sticky {
     position: static !important;
-    padding: 0.6rem !important;
-    border-radius: 0.9rem !important;
+    padding: 0.625rem !important;
+    border-radius: 0.875rem !important;
   }
   .loyalty-sticky-stats {
-    gap: 0.3rem !important;
+    gap: 0.25rem !important;
   }
   .loyalty-stat {
-    padding: 0.55rem !important;
+    padding: 0.5rem !important;
   }
   .loyalty-stat-label {
-    font-size: 0.68rem !important;
+    font-size: 0.75rem !important;
     letter-spacing: 0 !important;
   }
   .loyalty-stat-value {
@@ -1766,24 +1757,24 @@
   }
   .loyalty-presets {
     margin-bottom: 0.5rem !important;
-    padding: 0.35rem !important;
-    gap: 0.3rem !important;
+    padding: 0.375rem !important;
+    gap: 0.25rem !important;
   }
   .loyalty-preset-btn {
     min-height: var(--tap-min) !important;
-    padding: 0.45rem 0.6rem !important;
-    font-size: 0.78rem !important;
+    padding: 0.5rem 0.625rem !important;
+    font-size: 0.75rem !important;
   }
   .loyalty-inputs {
     gap: 0.5rem !important;
   }
   .loyalty-inputs > .loyalty-panel {
-    padding: 0.65rem !important;
-    border-radius: 0.9rem !important;
+    padding: 0.625rem !important;
+    border-radius: 0.875rem !important;
   }
   .loyalty-panel-title {
-    margin-bottom: 0.6rem !important;
-    font-size: 0.8rem !important;
+    margin-bottom: 0.625rem !important;
+    font-size: 0.75rem !important;
   }
   .loyalty-level-row {
     min-height: var(--tap-min) !important;
@@ -1808,19 +1799,19 @@
   }
 
   .eden-map-root {
-    gap: 0.45rem !important;
+    gap: 0.5rem !important;
   }
   .eden-map-header {
-    gap: 0.45rem !important;
-    padding: 0.65rem !important;
-    border-radius: 1rem !important;
+    gap: 0.5rem !important;
+    padding: 0.625rem !important;
+    border-radius: 0.875rem !important;
   }
   .eden-map-header > div:first-child {
     margin: 0 !important;
   }
   .eden-page-title,
   .eden-map-header > div:first-child h2 {
-    font-size: 1.22rem !important;
+    font-size: 1.25rem !important;
     line-height: 1.1 !important;
     letter-spacing: -0.02em !important;
     text-transform: none !important;
@@ -1830,7 +1821,7 @@
     display: -webkit-box;
     margin-top: 0.25rem !important;
     overflow: hidden;
-    font-size: 0.67rem !important;
+    font-size: 0.75rem !important;
     line-height: 1.35 !important;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -1839,8 +1830,8 @@
   .eden-toolbar-tools,
   .eden-layer-bar {
     min-height: var(--tap-min);
-    padding: 0.3rem 0.35rem !important;
-    gap: 0.3rem !important;
+    padding: 0.25rem 0.375rem !important;
+    gap: 0.25rem !important;
     flex-wrap: nowrap !important;
     overflow-x: auto !important;
     overflow-y: hidden !important;
@@ -1865,18 +1856,18 @@
     flex: 0 0 auto;
     min-width: var(--tap-min) !important;
     min-height: var(--tap-min) !important;
-    padding: 0.45rem 0.6rem !important;
-    font-size: 0.62rem !important;
+    padding: 0.5rem 0.625rem !important;
+    font-size: 0.75rem !important;
   }
   .eden-layer-btn,
   .eden-quick-btn {
     min-height: var(--tap-min) !important;
-    padding: 0.45rem 0.6rem !important;
-    font-size: 0.59rem !important;
+    padding: 0.5rem 0.625rem !important;
+    font-size: 0.75rem !important;
   }
   .eden-mission-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 0.4rem !important;
+    gap: 0.375rem !important;
     padding: 0.5rem !important;
   }
   .eden-mission-select,
@@ -1907,7 +1898,7 @@
     min-height: clamp(25rem, 58svh, 36rem) !important;
   }
   .eden-canvas-wrap {
-    border-radius: 1rem !important;
+    border-radius: 0.875rem !important;
   }
   .eden-sidebar {
     position: fixed !important;
@@ -1916,9 +1907,9 @@
     display: flex !important;
     width: 100% !important;
     max-height: min(72dvh, calc(100dvh - 88px)) !important;
-    padding: 0.7rem !important;
+    padding: 0.75rem !important;
     transform: translateY(calc(100% + 1rem));
-    border-radius: 1.15rem 1.15rem 0 0 !important;
+    border-radius: 0.875rem 0.875rem 0 0 !important;
     box-shadow: 0 -18px 48px rgba(0, 0, 0, 0.42);
   }
   .eden-sidebar.eden-sidebar-open {
@@ -1939,7 +1930,7 @@
   }
   .eden-filter-row {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 0.35rem !important;
+    gap: 0.375rem !important;
   }
   .eden-filter-select,
   .eden-coord-input,
@@ -1950,7 +1941,7 @@
   }
   .eden-struct-row {
     min-height: 3rem !important;
-    padding: 0.45rem !important;
+    padding: 0.5rem !important;
   }
   .eden-map-legend {
     max-width: calc(100% - 0.8rem);
@@ -1965,12 +1956,12 @@
   .eden-help-panel {
     margin-top: 0 !important;
     padding: 0 !important;
-    border-radius: 0.9rem !important;
+    border-radius: 0.875rem !important;
   }
   .eden-help-summary {
     min-height: var(--tap-min) !important;
-    padding: 0.55rem 0.65rem !important;
-    font-size: 0.69rem !important;
+    padding: 0.5rem 0.625rem !important;
+    font-size: 0.75rem !important;
   }
 }
 

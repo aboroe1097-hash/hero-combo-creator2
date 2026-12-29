@@ -460,7 +460,7 @@ test('account profile CSS includes responsive, safe-area, focus, and RTL safegua
   assert.match(css, /env\(safe-area-inset-bottom\)/);
   assert.match(css, /\.account-save-bar\s*\{[\s\S]*position:\s*sticky/);
   assert.match(css, /\.account-settings-section\s*\{[\s\S]*scroll-margin-top/);
-  assert.match(css, /font:\s*500 16px/);
+  assert.match(css, /font:\s*400 16px/);
   assert.match(css, /:focus-visible/);
   assert.match(css, /@media \(max-width: 390px\)/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);

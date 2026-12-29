@@ -539,7 +539,7 @@ const fr = {
   introEnterToolkit: 'Accéder aux outils',
   introFeaturedTools: 'Outils en vedette',
   introFootnote: 'Créé par la communauté · Optimisé pour mobile · Aucune installation requise',
-  betaNote: 'v{version} - Outil Communautaire VTS s1097',
+  betaNote: 'v{version} - Outil Communautaire',
   tabManual: 'Mode Manuel',
   tabGenerator: 'Générateur de Combos',
   tabCodex: 'Tableaux des héros',

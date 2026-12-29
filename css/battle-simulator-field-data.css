@@ -11,13 +11,13 @@
 .battle-field-copy {
   margin: 0;
   color: var(--ff-text-dim);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 
 .battle-field-loading,
 .battle-field-empty {
   color: var(--ff-text-muted);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 
 .battle-field-record-list {
@@ -49,18 +49,18 @@
 
 .battle-field-record-count {
   color: var(--ff-text-dim);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
 }
 
 .codex-era-badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.1rem 0.5rem;
+  padding: 0.125rem 0.5rem;
   border-radius: var(--ff-r-pill);
   border: 1px solid var(--era-color, var(--ff-border));
   color: var(--era-color, var(--ff-text));
-  font-size: 0.7rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 .codex-era-badge--unknown {
@@ -71,12 +71,12 @@
 .codex-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.1rem 0.5rem;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
   border-radius: var(--ff-r-pill);
   border: 1px solid var(--ff-border);
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -119,7 +119,7 @@
 
 .battle-field-bar-label {
   color: var(--ff-text-dim);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
 }
 
 .battle-field-bar-track {
@@ -137,15 +137,15 @@
 }
 
 .battle-field-bar-value {
-  font-weight: 800;
-  font-size: 0.8rem;
+  font-weight: 600;
+  font-size: 0.75rem;
   color: var(--ff-text);
 }
 
 .battle-field-meta summary {
   cursor: pointer;
   color: var(--ff-text-dim);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   min-height: var(--ff-tap-min);
   display: flex;
   align-items: center;
@@ -162,7 +162,7 @@
   display: grid;
   grid-template-columns: minmax(8rem, 0.8fr) 2fr;
   gap: var(--ff-space-2);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   color: var(--ff-text-dim);
 }
 
@@ -179,12 +179,12 @@
 
 .battle-field-resembles-label {
   color: var(--ff-text-dim);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
 }
 
 .battle-field-resembles-score {
-  font-weight: 800;
-  font-size: 0.8rem;
+  font-weight: 600;
+  font-size: 0.75rem;
   color: var(--ff-text);
 }
 
@@ -195,10 +195,10 @@
 }
 
 .battle-field-dimension {
-  padding: 0.1rem 0.45rem;
+  padding: 0.125rem 0.5rem;
   border-radius: var(--ff-r-pill);
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   border: 1px solid var(--ff-border);
   color: var(--ff-text-dim);
 }
@@ -216,7 +216,7 @@
 .battle-field-unverified {
   margin: 0;
   color: var(--ff-warning);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
 }
 
 .battle-field-compare {
@@ -228,7 +228,7 @@
 
 .battle-field-compare-result {
   color: var(--ff-text-dim);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

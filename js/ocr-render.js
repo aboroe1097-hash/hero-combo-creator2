@@ -1406,7 +1406,7 @@ function renderWeightedContributionDashboard(options = {}) {
   host.innerHTML = `<div class="dash-card dash-weighted-contribution-card dash-contribution-weighted-card ${compactView ? 'dash-weighted-compact' : ''}">
     <div class="dash-card-hdr dash-card-hdr-wrap">
       <h2 class="dash-card-title">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
           <path d="M12 20V10" />
           <path d="M18 20V4" />
           <path d="M6 20v-6" />
@@ -1416,10 +1416,7 @@ function renderWeightedContributionDashboard(options = {}) {
       <div class="dash-weighted-table-controls">
         <span class="dash-weighted-contribution-meta">${esc(recordLabel || adminT('edenX1PageTitle'))} &middot; ${esc(adminT('adminContributionPremiumSlots', { count: model.premiumCutoff }))}</span>
         <label class="dash-search-wrap dash-weighted-search" for="dashWeightedSearch">
-          <svg class="dash-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="8" />
-            <path d="M21 21l-4.35-4.35" />
-          </svg>
+          <svg class="dash-search-icon" width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
           <input id="dashWeightedSearch" class="dash-search-input" type="search" value="${esc(state._weightedSearchQ || '')}" placeholder="${esc(adminT('adminSearchPh'))}" autocomplete="off" />
         </label>
         ${renderWeightedContributionViewToggle(compactView)}
@@ -1900,18 +1897,18 @@ function render() {
       const lowPct = Math.round((partSpread.low / totalP) * 100);
       $pie.innerHTML = `
         <div style="display:flex;gap:4px;height:24px;border-radius:12px;overflow:hidden;margin-bottom:12px;box-shadow:inset 0 2px 4px rgba(0,0,0,0.3)">
-           <div style="width:${highPct}%;background:linear-gradient(90deg,#10b981,#34d399);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:800;color:#022c22;transition:width 0.5s" title="${esc(adminT('adminParticipationCoreCount', { count: partSpread.high }))}">${highPct > 10 ? highPct + '%' : ''}</div>
-           <div style="width:${medPct}%;background:linear-gradient(90deg,#f59e0b,#fbbf24);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:800;color:#451a03;transition:width 0.5s" title="${esc(adminT('adminParticipationCasualCount', { count: partSpread.medium }))}">${medPct > 10 ? medPct + '%' : ''}</div>
-           <div style="width:${lowPct}%;background:linear-gradient(90deg,#ef4444,#f87171);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:800;color:#450a0a;transition:width 0.5s" title="${esc(adminT('adminParticipationMissedCount', { count: partSpread.low }))}">${lowPct > 10 ? lowPct + '%' : ''}</div>
+           <div style="width:${highPct}%;background:linear-gradient(90deg,#10b981,#34d399);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:#022c22;transition:width 0.5s" title="${esc(adminT('adminParticipationCoreCount', { count: partSpread.high }))}">${highPct > 10 ? highPct + '%' : ''}</div>
+           <div style="width:${medPct}%;background:linear-gradient(90deg,#f59e0b,#fbbf24);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:#451a03;transition:width 0.5s" title="${esc(adminT('adminParticipationCasualCount', { count: partSpread.medium }))}">${medPct > 10 ? medPct + '%' : ''}</div>
+           <div style="width:${lowPct}%;background:linear-gradient(90deg,#ef4444,#f87171);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:#450a0a;transition:width 0.5s" title="${esc(adminT('adminParticipationMissedCount', { count: partSpread.low }))}">${lowPct > 10 ? lowPct + '%' : ''}</div>
         </div>
-        <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:#cbd5e1;font-weight:700">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:#cbd5e1;font-weight:700">
            <div style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#10b981;box-shadow:0 0 6px #10b981"></span> ${esc(adminT('adminParticipationCoreCount', { count: partSpread.high }))}</div>
            <div style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#f59e0b;box-shadow:0 0 6px #f59e0b"></span> ${esc(adminT('adminParticipationCasualCount', { count: partSpread.medium }))}</div>
            <div style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#ef4444;box-shadow:0 0 6px #ef4444"></span> ${esc(adminT('adminParticipationMissedCount', { count: partSpread.low }))}</div>
         </div>
       `;
     } else {
-      $pie.innerHTML = `<div style="color:#64748b;font-size:0.8rem;text-align:center;padding:1rem 0">${esc(adminT('adminNoData'))}</div>`;
+      $pie.innerHTML = `<div style="color:#64748b;font-size:0.75rem;text-align:center;padding:1rem 0">${esc(adminT('adminNoData'))}</div>`;
     }
   }
   const $trend = $id('dashTrendChart');
@@ -1951,7 +1948,7 @@ function render() {
     const maxMembers = Math.max(...days.map((d) => d.participants.size), 1);
 
     if (days.length === 0) {
-      $trend.innerHTML = `<div style="color:#64748b;font-size:0.8rem;text-align:center;padding:2rem 0">${esc(adminT('adminNoActivityYet'))}</div>`;
+      $trend.innerHTML = `<div style="color:#64748b;font-size:0.75rem;text-align:center;padding:2rem 0">${esc(adminT('adminNoActivityYet'))}</div>`;
     } else {
       const w = 560;
       const h = 205;

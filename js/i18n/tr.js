@@ -503,7 +503,7 @@ const tr = {
   introEnterToolkit: 'Araç setine gir',
   introFeaturedTools: 'Öne çıkan araçlar',
   introFootnote: 'Topluluk tarafından geliştirildi · Mobil uyumlu · Kurulum gerekmez',
-  betaNote: 'v{version} - VTS s1097 Topluluk Aracı',
+  betaNote: 'v{version} - Topluluk Aracı',
   tabManual: 'Manuel Mod',
   tabGenerator: 'Kombo Oluşturucu',
   tabCodex: 'Kahraman Tabloları',

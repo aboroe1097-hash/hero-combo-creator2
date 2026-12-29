@@ -203,7 +203,7 @@ export function renderSidebar(state) {
             <div>
               <div class="eden-selected-title">${getEdenStructureDisplayLabel(selected.type)} <span class="eden-zone-tag">(${getStructureShort(selected.type)})</span></div>
               <div class="eden-selected-meta">${edenT('edenZoneFieldLabel')} ${selected.zone} · X:${selected.x} Y:${selected.y}</div>
-              <div class="eden-selected-ov"><svg class="eden-inline-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> ${edenT('edenOvLabel')} <strong>${meta?.points || 0}</strong></div>
+              <div class="eden-selected-ov"><svg class="eden-inline-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> ${edenT('edenOvLabel')} <strong>${meta?.points || 0}</strong></div>
             </div>
           </div>
           <label class="eden-guild-label eden-status-label">${edenT('edenStatusLabel')}

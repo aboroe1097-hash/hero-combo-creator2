@@ -138,7 +138,7 @@ test('desktop rail is a single non-overlaying row with deterministic overflow', 
   assert.match(shellCss, /grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\) !important/);
   assert.match(
     shellCss,
-    /@media \(max-width: 640px\)[\s\S]*?#app \.tool-nav-inner\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0, 3fr\) minmax\(64px, 1fr\) !important/
+    /@media \(max-width: 640px\)[\s\S]*?#app \.tool-nav-inner\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0, 1fr\) 56px !important/
   );
   assert.match(
     shellCss,

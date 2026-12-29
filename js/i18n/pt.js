@@ -523,7 +523,7 @@ const pt = {
   seoFeatureEden: 'Mapa Eden — estruturas Temporada 5, rotas, plano de equipes',
   seoFeatureLoyalty: 'Calculadora de Lealdade — caminhos de melhoria e % veneno',
   seoFeatureResearch: 'Calculadora de Pesquisa — medalhas, distintivos e árvores in-game',
-  betaNote: 'v{version} - Ferramenta da Comunidade VTS s1097',
+  betaNote: 'v{version} - Ferramenta da Comunidade',
   tabManual: 'Construtor Manual',
   tabGenerator: 'Gerador de Combos',
   tabCodex: 'Tabelas de heróis',

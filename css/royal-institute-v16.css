@@ -16,12 +16,12 @@
   --ri-accent-soft: rgba(56, 189, 248, 0.14);
   --ri-gold: #f4cb4d;
   --ri-success: #5eead4;
-  --ri-radius: 18px;
+  --ri-radius: 14px;
   /* Game stage colours, the same in every theme. */
   --ri-stage-gold: #d8b25a;
   --ri-stage-gold-soft: rgba(216, 178, 90, 0.45);
   --ri-stage-ink: #f3ead2;
-  --ri-section-radius: 16px;
+  --ri-section-radius: 14px;
   margin: 0;
   color: var(--ri-text);
 }
@@ -59,11 +59,11 @@
 .ri-host button {
   min-height: 36px;
   border: 1px solid var(--ri-border);
-  border-radius: 10px;
+  border-radius: 8px;
   color: var(--ri-text);
   background: var(--ri-surface-soft);
   padding: 4px 12px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   touch-action: manipulation;
   transition:
@@ -101,8 +101,8 @@
 }
 
 .ri-head h3 {
-  font-size: 1.1rem;
-  font-weight: 800;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .ri-head h3::before {
@@ -115,7 +115,7 @@
   max-width: 72ch;
   margin-top: 4px;
   color: var(--ri-muted);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   line-height: 1.45;
 }
 
@@ -137,7 +137,7 @@
   gap: 2px;
   min-width: 0;
   border: 1px solid var(--ri-border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--ri-surface-soft);
   padding: 8px 12px;
 }
@@ -146,11 +146,11 @@
 .ri-stat small {
   color: var(--ri-muted);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .ri-stat strong {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -172,7 +172,7 @@
 .ri-currency,
 .ri-source {
   color: var(--ri-muted);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   line-height: 1.45;
 }
 
@@ -182,13 +182,13 @@
   border-radius: 10px;
   background: var(--ri-surface-soft);
   padding: 8px 12px;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   line-height: 1.45;
 }
 
 .ri-notes summary {
   cursor: pointer;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .ri-notes summary:focus-visible {
@@ -230,8 +230,8 @@
 }
 
 .ri-section-head h4 {
-  font-size: 0.95rem;
-  font-weight: 800;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .ri-section-head p {
@@ -249,7 +249,7 @@
 .ri-host .ri-sss button {
   min-height: 32px;
   padding: 2px 10px;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
 }
 
 .ri-node {
@@ -272,8 +272,8 @@
   border: 1px solid var(--ri-border);
   border-radius: 50%;
   color: var(--ri-muted);
-  font-size: 0.72rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 .ri-node.is-progress .ri-node-number {
@@ -292,7 +292,7 @@
 }
 
 .ri-node-text strong {
-  font-size: 0.86rem;
+  font-size: 0.875rem;
 }
 
 .ri-node-text small {
@@ -327,7 +327,7 @@
 
 .ri-node-max {
   color: var(--ri-muted);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
 }
 
 .ri-node-cost {
@@ -436,8 +436,8 @@
 }
 
 .ri-sss h4 {
-  font-size: 0.98rem;
-  font-weight: 800;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .ri-sss h4::before {
@@ -449,7 +449,7 @@
 .ri-sss header p,
 .ri-tip {
   color: var(--ri-muted);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   line-height: 1.45;
 }
 
@@ -478,12 +478,12 @@
 
 .ri-sss-card-head span {
   color: var(--ri-muted);
-  font-weight: 800;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
 .ri-sss-card p {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -498,14 +498,14 @@
 .ri-sss-badge {
   display: inline-block;
   width: fit-content;
-  margin-top: 3px;
+  margin-top: 2px;
   border: 1px solid var(--ri-gold);
   border-radius: 999px;
   color: var(--ri-gold);
   padding: 0 8px;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-style: normal;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .ri-sss-badge.is-met {
@@ -525,8 +525,8 @@
   display: inline-block;
   margin-top: 4px;
   color: var(--ri-accent, inherit);
-  font-size: 0.8rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 /* ---- Game stage: the orb with the book's section cards, then the books ---- */
@@ -567,15 +567,15 @@
 
 .ri-counter span {
   color: rgba(243, 234, 210, 0.72);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
 .ri-counter strong {
   color: #fbe7a7;
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -724,14 +724,14 @@
   height: 60%;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
+  stroke-width: 1.75;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .ri-orbit-name {
-  font-size: 0.72rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1.15;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
 }
@@ -748,8 +748,8 @@
   border-radius: 50%;
   color: #fff;
   background: #1b1d24;
-  font-size: 0.66rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -778,7 +778,7 @@
   width: 128px;
   min-height: 168px;
   border: 2px solid #c9a24b;
-  border-radius: 46px 46px 8px 8px;
+  border-radius: 24px 24px 8px 8px;
   color: #fbf3dc;
   background:
     radial-gradient(1px 1px at 30% 70%, #fff 60%, transparent),
@@ -806,14 +806,14 @@
 }
 
 .ri-book-name {
-  font-size: 0.9rem;
-  font-weight: 800;
+  font-size: 0.875rem;
+  font-weight: 600;
   line-height: 1.15;
 }
 
 .ri-book-meta {
   color: rgba(251, 243, 220, 0.75);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -834,8 +834,8 @@
 }
 
 .ri-book-tab small {
-  font-size: 0.78rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -848,7 +848,7 @@
   justify-self: center;
   overflow: hidden;
   border: 1px solid rgba(140, 150, 200, 0.25);
-  border-radius: 12px;
+  border-radius: 10px;
   background:
     radial-gradient(1px 1px at 8% 12%, #fff 60%, transparent),
     radial-gradient(1px 1px at 42% 6%, #fff 60%, transparent),
@@ -951,8 +951,8 @@
 
 .ri-map-level {
   color: #f1f4fa;
-  font-size: 0.74rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   text-shadow: 0 1px 2px #000;
 }
@@ -969,7 +969,7 @@
   }
 
   .ri-orbit-name {
-    font-size: 0.64rem;
+    font-size: 0.75rem;
   }
 
   .ri-orbit-icon {

@@ -905,10 +905,10 @@ function renderTechList() {
                 <span class="research-season-line"></span>
                 <span class="research-season-actions">
                     <button type="button" class="research-season-collapse" data-research-season-action="collapse" data-season="${escapeHtml(tech.season)}" aria-expanded="${!isCollapsed}" aria-controls="${seasonGroupId}" aria-label="${escapeHtml(collapseLabel)}" title="${escapeHtml(collapseLabel)}">
-                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 9 6 6 6-6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
                     </button>
                     <button type="button" class="research-season-max${seasonComplete ? ' research-season-max--done' : ''}" data-research-season-action="max" data-season="${escapeHtml(tech.season)}" aria-pressed="${seasonComplete}" aria-label="${escapeHtml(maxSeasonLabel)}" title="${escapeHtml(maxSeasonLabel)}">
-                        ${seasonComplete ? '<svg class="research-check-icon" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>' : ''}
+                        ${seasonComplete ? '<svg class="research-check-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7" /></svg>' : ''}
                         <span>${escapeHtml(seasonComplete ? appT('researchResetAll') : appT('researchMaxAll'))}</span>
                     </button>
                 </span>`;
@@ -972,12 +972,12 @@ function renderTechList() {
             <div class="research-card-actions">
                 <button type="button" class="research-card-buffs" aria-label="${escapeHtml(appT('researchBuffSummaryOpenAria', { tech: treeName }))}">${escapeHtml(appT('researchBuffButton'))}</button>
                 <button type="button" class="research-card-max${isComplete ? ' research-card-max--done' : ''}" data-tech-id="${escapeHtml(tech.id)}" aria-pressed="${isComplete}" aria-label="${escapeHtml(maxActionLabel)}" title="${escapeHtml(isComplete ? appT('researchClearLevel') : appT('researchCompleteTree'))}">
-                    ${isComplete ? '<svg class="research-check-icon" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>' : ''}
+                    ${isComplete ? '<svg class="research-check-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7" /></svg>' : ''}
                     <span>${escapeHtml(isComplete ? appT('researchClearLevel') : appT('researchCompleteTree'))}</span>
                 </button>
                 <button type="button" class="research-card-cta">
                     <span>${escapeHtml(appT('researchOpenCalc'))}</span>
-                    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m7.5 4.5 5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6" /></svg>
                 </button>
             </div>
         `;
@@ -1707,7 +1707,7 @@ function renderGameNodeInspector(rootEl, tech, node) {
           <h4>${escapeHtml(nodeName)}</h4>
         </div>
         <button type="button" class="research-node-inspector-close" aria-label="${escapeHtml(appT('researchCloseCalculator'))}">
-          <svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18 18 6M6 6l12 12"/></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
         </button>
       </div>
       <div class="research-node-inspector-level"><strong>${level}</strong><span>/ ${node.maxLevel}</span></div>
@@ -1853,7 +1853,7 @@ function renderGameCalculator(tech, container) {
             <p class="research-calc-sub">${escapeHtml(appT('researchPrimaryCost'))}: <span class="research-calc-primary">${escapeHtml(getResearchTreeResource(tech))}</span></p>
           </div>
           <button type="button" id="closeCalcBtn" class="research-calc-close" aria-label="${escapeHtml(appT('researchCloseCalculator'))}">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
           </button>
         </div>
         <div class="research-calc-actions">
@@ -2125,7 +2125,7 @@ function renderCalculator(tech) {
                     <p class="research-calc-sub">${escapeHtml(appT('researchPrimaryCost'))}: <span class="research-calc-primary">${escapeHtml(getResearchTreeResource(tech))}</span></p>
                 </div>
                 <button type="button" id="closeCalcBtn" class="research-calc-close" aria-label="${escapeHtml(appT('researchCloseCalculator'))}">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
                 </button>
             </div>
             <div class="research-calc-actions">

@@ -8,16 +8,16 @@
   border-left: 3px solid var(--vts-accent);
   border-radius: 0 10px 10px 0;
   background: rgb(34 211 238 / 8%);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 .eden-signup-note a {
   color: var(--vts-accent);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .eden-signup-card h2 {
-  font-size: 1.15rem;
+  font-size: 1.25rem;
 }
 
 .eden-signup-optional {
@@ -58,9 +58,9 @@
 }
 
 .eden-signup-window label > span {
-  margin-bottom: 5px !important;
+  margin-bottom: 4px !important;
   color: var(--vts-subtle);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -78,7 +78,7 @@
   background: transparent !important;
   color: var(--vts-muted) !important;
   box-shadow: none !important;
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   line-height: 1;
 }
 
@@ -96,14 +96,14 @@
   display: block;
   margin-top: 6px;
   color: var(--vts-subtle);
-  font-size: 0.8rem;
-  font-weight: 500;
+  font-size: 0.75rem;
+  font-weight: 400;
 }
 
 .eden-signup-preview {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 3px;
+  gap: 2px;
   margin-top: 16px;
 }
 
@@ -114,9 +114,9 @@
   border-radius: 6px;
   background: rgb(148 163 184 / 12%);
   color: var(--vts-subtle);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .eden-signup-preview span.is-on {
@@ -128,10 +128,10 @@
   margin: 18px 0 0 !important;
   padding: 12px 14px;
   border: 1px solid rgb(248 113 113 / 45%);
-  border-radius: 12px;
+  border-radius: 10px;
   background: rgb(248 113 113 / 10%);
   color: #fecaca !important;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 :root[data-theme='light'] .eden-signup-error {
@@ -153,7 +153,7 @@
   .eden-signup-page .vts-score-hero,
   .eden-signup-page .vts-score-card {
     padding: 18px 16px;
-    border-radius: 18px;
+    border-radius: 14px;
   }
 
   .eden-signup-page .vts-score-step {
@@ -164,7 +164,7 @@
   .eden-signup-page .vts-score-step__number {
     width: 30px;
     height: 30px;
-    font-size: 0.85rem;
+    font-size: 0.875rem;
   }
 
   .eden-signup-grid {

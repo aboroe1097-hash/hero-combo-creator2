@@ -14,7 +14,7 @@
 /* ── 0. DESIGN TOKENS (mobile overrides) ──────────────────── */
 :root {
   --mobile-gap: 8px;
-  --mobile-radius: 12px;
+  --mobile-radius: 10px;
   --tap-min: 44px; /* minimum touch target */
   --nav-h: 52px; /* tab bar height */
   --footer-h: 80px; /* sticky combo footer */
@@ -140,16 +140,16 @@ select {
   margin-bottom: 8px !important;
 }
 #globalToggleRow label {
-  padding: 7px 10px !important;
-  gap: 7px !important;
+  padding: 6px 10px !important;
+  gap: 6px !important;
 }
 #globalToggleRow span {
-  font-size: 0.62rem !important;
+  font-size: 0.75rem !important;
 }
 
 /* Filter pills — scrollable row, no wrap */
 .filter-pill {
-  font-size: 0.7rem !important;
+  font-size: 0.75rem !important;
   padding: 6px 10px !important;
   min-height: var(--tap-min) !important;
   flex-shrink: 0;
@@ -173,7 +173,7 @@ select {
 }
 
 .season-catchup-card {
-  gap: 7px !important;
+  gap: 6px !important;
   padding: 8px !important;
 }
 
@@ -184,7 +184,7 @@ select {
 }
 #genSelectTitle,
 #availableHeroesTitle {
-  font-size: 0.95rem !important;
+  font-size: 1rem !important;
 }
 
 /* ── 6. HERO GRID ─────────────────────────────────────────── */
@@ -205,7 +205,7 @@ select {
 #createComboTitle {
   display: block !important;
   margin-bottom: 10px !important;
-  font-size: 0.95rem !important;
+  font-size: 1rem !important;
   line-height: 1.2 !important;
 }
 
@@ -224,7 +224,7 @@ select {
   margin-top: 8px;
 }
 #comboButtonsRow button {
-  font-size: 0.69rem !important;
+  font-size: 0.75rem !important;
   padding: 0 8px !important;
   min-height: var(--tap-min) !important;
   border-radius: 10px !important;
@@ -238,9 +238,9 @@ select {
   display: block;
   width: 100%;
   margin: 4px auto;
-  border-radius: 9999px;
-  font-size: 0.82rem;
-  font-weight: 800;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
   min-height: var(--tap-min);
   padding: 0 16px;
   letter-spacing: 0.04em;
@@ -261,8 +261,8 @@ select {
 
 /* ── 9. SAVED / GENERATED COMBOS ─────────────────────────── */
 .saved-combo-display {
-  padding: 10px 10px 10px 50px !important;
-  margin: 5px 0 !important;
+  padding: 10px 10px 10px 48px !important;
+  margin: 4px 0 !important;
   width: 100% !important;
   box-sizing: border-box !important;
   min-height: 100px !important;
@@ -271,7 +271,7 @@ select {
   left: 9px !important;
   width: 27px !important;
   height: 27px !important;
-  font-size: 0.72rem !important;
+  font-size: 0.75rem !important;
 }
 
 .generated-combo-card {
@@ -366,8 +366,8 @@ select {
   z-index: 40;
 }
 .heroes-toolbar {
-  padding: 7px 8px !important;
-  gap: 5px !important;
+  padding: 6px 8px !important;
+  gap: 4px !important;
 }
 
 /* Season + filter pill rows — horizontal scroll */
@@ -378,7 +378,7 @@ select {
   overflow-x: auto !important;
   scrollbar-width: none;
   gap: 4px !important;
-  padding: 5px 6px !important;
+  padding: 4px 6px !important;
 }
 .heroes-season-tabs::-webkit-scrollbar,
 .heroes-filter-pills::-webkit-scrollbar {
@@ -388,21 +388,21 @@ select {
 .hero-tab-season {
   flex-shrink: 0;
   padding: 6px 12px !important;
-  font-size: 0.67rem !important;
+  font-size: 0.75rem !important;
   min-height: 34px;
 }
 .heroes-filter-pill {
   flex-shrink: 0 !important;
   padding: 6px 10px !important;
-  font-size: 0.62rem !important;
+  font-size: 0.75rem !important;
   min-height: 32px;
 }
 .heroes-count-badge {
-  font-size: 0.6rem !important;
-  padding: 2px 7px !important;
+  font-size: 0.75rem !important;
+  padding: 2px 6px !important;
 }
 .heroes-clear-filters {
-  font-size: 0.58rem !important;
+  font-size: 0.75rem !important;
 }
 
 /* Detail panel: full-width bottom sheet on mobile */
@@ -427,8 +427,8 @@ select {
   max-width: 100% !important;
   max-height: 68vh !important;
   overflow-y: auto !important;
-  border-radius: 12px;
-  padding: 3px;
+  border-radius: 10px;
+  padding: 2px;
 }
 
 /* Back button visible; desktop close hidden */
@@ -453,8 +453,8 @@ select {
 
 /* Ranking rows */
 .hero-rank-row {
-  padding: 9px 10px !important;
-  gap: 7px !important;
+  padding: 8px 10px !important;
+  gap: 6px !important;
   min-height: var(--tap-min) !important;
 }
 .rank-medal {
@@ -462,19 +462,19 @@ select {
   min-width: 32px !important;
 }
 .rank-medal--num {
-  font-size: 1.05rem !important;
+  font-size: 1rem !important;
   min-width: 32px !important;
-  padding: 3px 2px !important;
+  padding: 2px !important;
 }
 .rank-img {
   width: 34px !important;
   height: 34px !important;
 }
 .rank-name {
-  font-size: 0.78rem !important;
+  font-size: 0.75rem !important;
 }
 .rank-score {
-  font-size: 0.82rem !important;
+  font-size: 0.875rem !important;
   min-width: 26px !important;
 }
 
@@ -492,18 +492,18 @@ select {
   height: 60px !important;
 }
 .detail-name {
-  font-size: 0.95rem !important;
+  font-size: 1rem !important;
   line-height: 1.25 !important;
 }
 .detail-stats-row {
   grid-template-columns: repeat(2, 1fr) !important;
-  gap: 5px !important;
+  gap: 4px !important;
 }
 .detail-stat {
-  padding: 7px 5px !important;
+  padding: 6px 4px !important;
 }
 .detail-stat-val {
-  font-size: 0.82rem !important;
+  font-size: 0.875rem !important;
 }
 
 .detail-combo-row {
@@ -511,20 +511,20 @@ select {
   gap: 6px !important;
 }
 .detail-combo-hero {
-  padding: 5px 3px 4px !important;
+  padding: 4px 2px !important;
 }
 .detail-combo-hero img {
   width: 40px !important;
   height: 40px !important;
 }
 .detail-combo-hero span {
-  font-size: 0.55rem !important;
+  font-size: 0.75rem !important;
 }
 .detail-combo-score {
-  font-size: 0.9rem !important;
+  font-size: 0.875rem !important;
 }
 .detail-combo-rank {
-  font-size: 0.65rem !important;
+  font-size: 0.75rem !important;
 }
 
 /* Combo counters in detail */
@@ -537,8 +537,8 @@ select {
 }
 .combo-counters-inline {
   margin-top: 4px;
-  padding: 0.55rem !important;
-  border-radius: 12px !important;
+  padding: 0.5rem !important;
+  border-radius: 10px !important;
 }
 .counter-inline-head {
   grid-template-columns: 1fr !important;
@@ -553,43 +553,43 @@ select {
 .counter-inline-title,
 .counter-target-preview > span,
 .counter-lineup-label {
-  font-size: 0.5rem !important;
+  font-size: 0.75rem !important;
   letter-spacing: 0.08em !important;
 }
 .counter-inline-copy strong {
-  font-size: 0.78rem !important;
+  font-size: 0.75rem !important;
 }
 .counter-inline-copy small {
-  font-size: 0.58rem !important;
+  font-size: 0.75rem !important;
 }
 .counter-target-chips {
   gap: 4px !important;
-  margin-top: 5px !important;
+  margin-top: 4px !important;
 }
 .counter-toggle-btn {
-  font-size: 0.55rem !important;
+  font-size: 0.75rem !important;
   padding: 4px 8px !important;
 }
 .counter-card {
-  padding: 0.55rem !important;
-  border-radius: 12px !important;
+  padding: 0.5rem !important;
+  border-radius: 10px !important;
 }
 .counter-card-head {
-  gap: 5px !important;
+  gap: 4px !important;
   margin-bottom: 0.5rem !important;
 }
 .counter-card-idx {
   min-height: 18px !important;
-  padding: 0.14rem 0.42rem !important;
-  font-size: 0.5rem !important;
+  padding: 0.125rem 0.375rem !important;
+  font-size: 0.75rem !important;
 }
 .counter-card-rank,
 .counter-card-score,
 .counter-card-confidence {
-  font-size: 0.5rem !important;
+  font-size: 0.75rem !important;
 }
 .counter-lineup-block {
-  padding: 0.45rem !important;
+  padding: 0.5rem !important;
   border-radius: 10px !important;
 }
 .counter-card-heroes {
@@ -597,10 +597,10 @@ select {
 }
 .counter-hero-chip {
   padding: 4px 2px !important;
-  border-radius: 9px !important;
+  border-radius: 8px !important;
 }
 .counter-hero-chip-name {
-  font-size: 0.48rem !important;
+  font-size: 0.75rem !important;
 }
 .counter-hero-chip-img {
   width: 28px !important;
@@ -614,20 +614,20 @@ select {
   flex-direction: column !important;
   align-items: stretch !important;
   gap: 6px !important;
-  margin-top: 0.55rem !important;
+  margin-top: 0.5rem !important;
 }
 .counter-card-reason {
   width: 100% !important;
-  padding: 0.48rem 0.55rem !important;
-  font-size: 0.53rem !important;
+  padding: 0.5rem !important;
+  font-size: 0.75rem !important;
 }
 .counter-use-btn {
   width: 100% !important;
   min-height: 34px !important;
-  font-size: 0.55rem !important;
+  font-size: 0.75rem !important;
 }
 .counter-summary-badge {
-  font-size: 0.48rem !important;
+  font-size: 0.75rem !important;
   padding: 2px 6px !important;
 }
 .hero-counter-section-grid {
@@ -667,23 +667,23 @@ select {
   margin-bottom: 10px !important;
 }
 .research-title {
-  font-size: 1.1rem !important;
+  font-size: 1rem !important;
 }
 .research-desc {
-  font-size: 0.72rem !important;
+  font-size: 0.75rem !important;
 }
 .research-tree-count {
   align-self: flex-start;
-  font-size: 0.58rem !important;
-  padding: 3px 9px !important;
+  font-size: 0.75rem !important;
+  padding: 2px 8px !important;
 }
 .research-control-deck {
-  gap: 5px !important;
+  gap: 4px !important;
   margin-bottom: 10px !important;
 }
 .research-deck-row {
-  padding: 7px 9px !important;
-  gap: 5px 7px !important;
+  padding: 6px 8px !important;
+  gap: 4px 6px !important;
   flex-wrap: nowrap !important;
   overflow-x: auto !important;
   scrollbar-width: none;
@@ -692,7 +692,7 @@ select {
   display: none;
 }
 .research-deck-label {
-  font-size: 0.52rem !important;
+  font-size: 0.75rem !important;
   min-width: 36px !important;
 }
 .research-season-segment {
@@ -709,7 +709,7 @@ select {
 .tech-season-btn {
   flex-shrink: 0;
   padding: 6px 10px !important;
-  font-size: 0.66rem !important;
+  font-size: 0.75rem !important;
   min-height: 32px;
 }
 .research-quick-segment {
@@ -717,8 +717,8 @@ select {
 }
 .research-quick-btn {
   flex: 1;
-  font-size: 0.62rem !important;
-  padding: 7px 9px !important;
+  font-size: 0.75rem !important;
+  padding: 6px 8px !important;
   min-height: var(--tap-min);
 }
 .research-search-wrap {
@@ -727,30 +727,30 @@ select {
   width: 100% !important;
 }
 .research-search-input {
-  font-size: 0.74rem !important;
+  font-size: 0.75rem !important;
   min-height: 38px;
 }
 .research-branch-segment {
   margin: 10px auto 16px !important;
-  padding: 3px !important;
+  padding: 2px !important;
 }
 .research-branch-btn {
   padding: 8px 4px !important;
-  font-size: 0.54rem !important;
+  font-size: 0.75rem !important;
   min-height: 36px;
 }
 .research-branch-btn span:first-child {
-  font-size: 0.95rem !important;
+  font-size: 1rem !important;
 }
 .research-calc-title {
-  font-size: 0.95rem !important;
+  font-size: 1rem !important;
 }
 .research-calc-actions {
-  gap: 5px !important;
+  gap: 4px !important;
 }
 .research-calc-btn {
-  font-size: 0.6rem !important;
-  padding: 7px 9px !important;
+  font-size: 0.75rem !important;
+  padding: 6px 8px !important;
   min-height: var(--tap-min);
 }
 
@@ -772,7 +772,7 @@ select {
   height: 20px !important;
 }
 .game-tech-level-badge {
-  font-size: 0.46rem !important;
+  font-size: 0.75rem !important;
   min-width: 30px !important;
 }
 .game-tech-stepper,
@@ -781,30 +781,30 @@ select {
   max-width: 100% !important;
 }
 .game-tech-step {
-  padding: 5px 0 !important;
-  font-size: 0.76rem !important;
+  padding: 4px 0 !important;
+  font-size: 0.75rem !important;
 }
 .game-tech-step--max {
-  font-size: 0.48rem !important;
+  font-size: 0.75rem !important;
 }
 .game-tech-buff-pill .research-buff-chip {
-  font-size: 0.43rem !important;
-  padding: 2px 5px !important;
+  font-size: 0.75rem !important;
+  padding: 2px 4px !important;
 }
 .game-tech-name {
-  font-size: 0.5rem !important;
+  font-size: 0.75rem !important;
   max-width: 78px !important;
 }
 .game-tree-tier {
-  gap: 7px !important;
+  gap: 6px !important;
 }
 .research-page-tab {
-  font-size: 0.54rem !important;
-  padding: 5px 8px !important;
+  font-size: 0.75rem !important;
+  padding: 4px 8px !important;
   min-height: 30px;
 }
 .research-game-title {
-  font-size: 0.85rem !important;
+  font-size: 0.875rem !important;
 }
 
 /* Research card grid — 3 cols on mobile */
@@ -817,20 +817,20 @@ select {
   border-radius: 8px !important;
 }
 .research-card-title {
-  font-size: 0.65rem !important;
+  font-size: 0.75rem !important;
 }
 .research-card-unlock {
-  font-size: 0.5rem !important;
+  font-size: 0.75rem !important;
 }
 .research-card-buff-preview {
-  gap: 3px !important;
+  gap: 2px !important;
   margin-bottom: 6px !important;
 }
 .research-card-buff-pill,
 .research-card-buff-more,
 .research-card-buff-preview--missing,
 .research-card-buff-preview--unlock {
-  font-size: 0.46rem !important;
+  font-size: 0.75rem !important;
   padding: 2px 4px !important;
 }
 .research-card-actions {
@@ -839,12 +839,12 @@ select {
 }
 .research-card-buffs,
 .research-card-cta {
-  font-size: 0.5rem !important;
-  padding: 5px 4px !important;
+  font-size: 0.75rem !important;
+  padding: 4px !important;
   min-height: 28px !important;
 }
 .research-card-resource {
-  font-size: 0.65rem !important;
+  font-size: 0.75rem !important;
   margin-right: 4px !important;
 }
 .research-card-icon {
@@ -860,7 +860,7 @@ select {
 }
 .research-card-max {
   padding: 2px 4px !important;
-  font-size: 0.5rem !important;
+  font-size: 0.75rem !important;
 }
 
 /* Summary / totals */
@@ -871,10 +871,10 @@ select {
   font-size: 0.75rem !important;
 }
 .research-summary-pct {
-  font-size: 0.92rem !important;
+  font-size: 0.875rem !important;
 }
 .research-summary-stat-value {
-  font-size: 0.96rem !important;
+  font-size: 1rem !important;
 }
 .research-medal-icon {
   width: 14px !important;
@@ -893,10 +893,10 @@ select {
   gap: 10px !important;
 }
 .research-buff-summary-head h3 {
-  font-size: 0.92rem !important;
+  font-size: 0.875rem !important;
 }
 .research-buff-summary-head p {
-  font-size: 0.58rem !important;
+  font-size: 0.75rem !important;
 }
 .research-buff-summary-grid {
   grid-template-columns: 1fr !important;
@@ -906,7 +906,7 @@ select {
   max-width: 26ch !important;
   margin-inline: auto !important;
   padding: 14px 10px !important;
-  font-size: 0.78rem !important;
+  font-size: 0.75rem !important;
   line-height: 1.4 !important;
 }
 .research-buff-summary-section {
@@ -920,14 +920,14 @@ select {
 }
 .research-calculator {
   padding: 10px !important;
-  border-radius: 12px !important;
+  border-radius: 10px !important;
   margin-top: 10px !important;
 }
 
 /* Legacy tech calculator IDs */
 #techCalculatorContainer {
   padding: 10px !important;
-  border-radius: 12px !important;
+  border-radius: 10px !important;
 }
 #techCalculatorContainer #closeCalcBtn {
   padding: 8px !important;
@@ -936,8 +936,8 @@ select {
 }
 #techCalculatorContainer #resetAllTechBtn,
 #techCalculatorContainer #maxAllTechBtn {
-  font-size: 0.62rem !important;
-  padding: 7px 5px !important;
+  font-size: 0.75rem !important;
+  padding: 6px 4px !important;
   min-height: var(--tap-min);
 }
 #techCalculatorContainer .overflow-x-hidden {
@@ -954,29 +954,29 @@ select {
 }
 .tech-node-input {
   width: 34px !important;
-  font-size: 0.73rem !important;
+  font-size: 0.75rem !important;
   padding: 2px 0 !important;
 }
 .tech-node-container .flex.justify-between.gap-1 {
-  gap: 3px !important;
+  gap: 2px !important;
   flex-wrap: wrap !important;
 }
 .quick-set-btn {
-  padding: 4px 5px !important;
-  font-size: 0.6rem !important;
+  padding: 4px !important;
+  font-size: 0.75rem !important;
   flex: 1 !important;
   min-width: 26px !important;
-  border-radius: 5px !important;
+  border-radius: 4px !important;
   min-height: 30px;
 }
 .branch-tab-btn {
-  font-size: 0.6rem !important;
-  padding: 7px 4px !important;
+  font-size: 0.75rem !important;
+  padding: 6px 4px !important;
   border-radius: 8px !important;
   min-height: var(--tap-min);
 }
 .branch-tab-btn span:first-child {
-  font-size: 0.95rem !important;
+  font-size: 1rem !important;
 }
 
 /* Research global summary */
@@ -985,31 +985,31 @@ select {
   border-radius: 10px !important;
 }
 #globalTechSummary h3 {
-  font-size: 0.76rem !important;
+  font-size: 0.75rem !important;
 }
 #globalTechSummary .text-base {
-  font-size: 0.82rem !important;
+  font-size: 0.875rem !important;
 }
 #globalTechSummary .text-3xl {
-  font-size: 1.05rem !important;
+  font-size: 1rem !important;
 }
 #globalTechSummary > div > div.grid {
   grid-template-columns: 1fr 1fr;
   gap: 6px;
 }
 #globalTechSummary .bg-slate-950\/60 {
-  padding: 9px !important;
-  border-radius: 7px !important;
+  padding: 8px !important;
+  border-radius: 6px !important;
 }
 #globalTechSummary .h-5 {
   height: 8px !important;
 }
 
 #totalTechCost span {
-  font-size: 0.88rem !important;
-  padding: 7px 9px !important;
-  gap: 7px !important;
-  border-radius: 7px !important;
+  font-size: 0.875rem !important;
+  padding: 6px 8px !important;
+  gap: 6px !important;
+  border-radius: 6px !important;
   width: 100% !important;
 }
 #totalTechCost span img {
@@ -1019,14 +1019,14 @@ select {
 
 /* ── 12. EDEN MAP TAB ─────────────────────────────────────── */
 .eden-map-root {
-  gap: 5px !important;
+  gap: 4px !important;
 }
 .eden-map-header > div:first-child h2 {
-  font-size: 1.1rem !important;
+  font-size: 1rem !important;
   letter-spacing: 0.07em !important;
 }
 .eden-map-header > div:first-child p {
-  font-size: 0.7rem !important;
+  font-size: 0.75rem !important;
   line-height: 1.3 !important;
 }
 .eden-map-body {
@@ -1073,7 +1073,7 @@ select {
 .eden-layer-scroll,
 .eden-quick-scroll {
   padding: 6px 8px !important;
-  gap: 5px !important;
+  gap: 4px !important;
   flex-wrap: nowrap !important;
   overflow-x: auto !important;
   scrollbar-width: none;
@@ -1097,7 +1097,7 @@ select {
 /* Touch-friendly tool buttons */
 .eden-tool-btn {
   padding: 8px 10px !important;
-  font-size: 0.62rem !important;
+  font-size: 0.75rem !important;
   min-height: var(--tap-min) !important;
   min-width: var(--tap-min) !important;
   flex-shrink: 0;
@@ -1113,7 +1113,7 @@ select {
 .eden-plan-select,
 .eden-view-select,
 .eden-path-color-select {
-  font-size: 0.62rem !important;
+  font-size: 0.75rem !important;
   min-height: 36px;
   flex-shrink: 0;
 }
@@ -1124,12 +1124,12 @@ select {
 .eden-path-label-input {
   width: 82px !important;
   min-height: 34px;
-  font-size: 0.6rem !important;
+  font-size: 0.75rem !important;
   flex-shrink: 0;
 }
 
 .eden-layer-btn {
-  font-size: 0.58rem !important;
+  font-size: 0.75rem !important;
   padding: 6px 8px !important;
   min-height: 28px;
   flex-shrink: 0;
@@ -1138,7 +1138,7 @@ select {
   width: 60px !important;
 }
 .eden-plans-body {
-  padding: 7px 9px 9px !important;
+  padding: 6px 8px 8px !important;
   flex-wrap: nowrap !important;
   overflow-x: auto !important;
 }
@@ -1185,28 +1185,28 @@ select {
   border: 1px solid rgba(71, 85, 105, 0.8);
   background: rgba(30, 41, 59, 0.9);
   color: #e2e8f0;
-  font-size: 1.1rem;
+  font-size: 1rem;
   cursor: pointer;
   z-index: 2;
 }
 
 /* HUD elements */
 .eden-coord-hud {
-  font-size: 0.56rem !important;
+  font-size: 0.75rem !important;
   max-width: calc(100% - 110px) !important;
   left: 5px !important;
   top: 5px !important;
   bottom: auto !important;
-  padding: 3px 6px !important;
+  padding: 2px 6px !important;
 }
 
 .eden-map-legend {
   display: flex !important;
   flex-wrap: nowrap !important;
   overflow-x: auto !important;
-  gap: 7px !important;
-  font-size: 0.52rem !important;
-  padding: 4px 7px !important;
+  gap: 6px !important;
+  font-size: 0.75rem !important;
+  padding: 4px 6px !important;
   scrollbar-width: none;
 }
 .eden-map-legend::-webkit-scrollbar {
@@ -1226,23 +1226,23 @@ select {
 }
 
 .global-game-clock {
-  font-size: 0.68rem !important;
-  padding: 4px 9px !important;
+  font-size: 0.75rem !important;
+  padding: 4px 8px !important;
 }
 .eden-game-clock {
-  font-size: 0.6rem !important;
-  padding: 4px 7px !important;
+  font-size: 0.75rem !important;
+  padding: 4px 6px !important;
 }
 .eden-mode-label {
-  font-size: 0.56rem !important;
+  font-size: 0.75rem !important;
   flex-shrink: 0;
-  gap: 3px !important;
+  gap: 2px !important;
 }
 .eden-mode-label input[type='range'] {
   width: 68px !important;
 }
 .eden-speed-val {
-  font-size: 0.58rem !important;
+  font-size: 0.75rem !important;
 }
 .eden-team-board {
   max-height: 150px !important;
@@ -1251,8 +1251,8 @@ select {
 /* Quick jump bar */
 .eden-quick-btn {
   flex-shrink: 0;
-  font-size: 0.58rem !important;
-  padding: 6px 9px !important;
+  font-size: 0.75rem !important;
+  padding: 6px 8px !important;
   min-height: 30px;
 }
 
@@ -1262,16 +1262,16 @@ select {
   gap: 4px !important;
 }
 .eden-filter-select {
-  font-size: 0.6rem !important;
+  font-size: 0.75rem !important;
   min-height: 34px;
   width: 100% !important;
 }
 .eden-stats {
-  font-size: 0.58rem !important;
+  font-size: 0.75rem !important;
   padding-right: 32px !important;
 }
 .eden-hover-info {
-  font-size: 0.58rem !important;
+  font-size: 0.75rem !important;
 }
 .eden-selected-actions {
   flex-wrap: wrap !important;
@@ -1280,11 +1280,11 @@ select {
 .eden-action-btn {
   min-height: 34px;
   flex: 1 1 auto;
-  font-size: 0.6rem !important;
+  font-size: 0.75rem !important;
 }
 .eden-struct-row {
   min-height: 40px !important;
-  padding: 6px 7px !important;
+  padding: 6px !important;
 }
 .eden-struct-list {
   max-height: none !important;
@@ -1301,26 +1301,26 @@ select {
   flex-wrap: nowrap;
 }
 .eden-coord-go-btn {
-  padding: 6px 9px !important;
+  padding: 6px 8px !important;
   min-height: var(--tap-min);
 }
 
 /* Help / guide panel */
 .eden-help-panel {
-  padding: 9px !important;
+  padding: 8px !important;
   margin-top: 8px !important;
 }
 .eden-help-summary {
-  font-size: 0.7rem !important;
+  font-size: 0.75rem !important;
 }
 .eden-guide-sec-label {
   max-width: 52px !important;
 }
 .eden-guide-step-title {
-  font-size: 0.74rem !important;
+  font-size: 0.75rem !important;
 }
 .eden-guide-step-desc {
-  font-size: 0.64rem !important;
+  font-size: 0.75rem !important;
 }
 .eden-guide-nav-row {
   flex-direction: column;
@@ -1334,54 +1334,54 @@ select {
 
 /* ── 13. LOYALTY / EDEN LOYALTY TAB ──────────────────────── */
 .loyalty-title {
-  font-size: 1.1rem !important;
+  font-size: 1rem !important;
 }
 .loyalty-desc {
-  font-size: 0.7rem !important;
+  font-size: 0.75rem !important;
 }
 .loyalty-header {
   gap: 8px !important;
-  margin-bottom: 0.6rem !important;
+  margin-bottom: 0.625rem !important;
 }
 .loyalty-eden-link-btn {
   width: 100%;
   text-align: center;
-  font-size: 0.66rem !important;
+  font-size: 0.75rem !important;
 }
 .loyalty-sticky {
-  padding: 9px 11px !important;
-  border-radius: 11px !important;
+  padding: 8px 10px !important;
+  border-radius: 10px !important;
 }
 .loyalty-sticky-stats {
   grid-template-columns: 1fr 1fr !important;
 }
 .loyalty-stat-value {
-  font-size: 0.85rem !important;
+  font-size: 0.875rem !important;
 }
 .loyalty-calc-btn {
-  font-size: 0.7rem !important;
+  font-size: 0.75rem !important;
   min-height: var(--tap-min);
   padding: 0 14px !important;
 }
 #loyaltySection .grid {
-  gap: 9px !important;
+  gap: 8px !important;
 }
 #loyaltySection input,
 #loyaltySection select {
-  font-size: 0.78rem !important;
+  font-size: 0.75rem !important;
   min-height: 38px;
 }
 #loyaltySection label {
-  font-size: 0.7rem !important;
+  font-size: 0.75rem !important;
 }
 .loyalty-inputs > .loyalty-panel {
   padding: 10px !important;
 }
 .loyalty-result-value {
-  font-size: 0.96rem !important;
+  font-size: 1rem !important;
 }
 .loyalty-step-card-grid {
-  gap: 5px 7px !important;
+  gap: 4px 6px !important;
 }
 
 /* ── 14. VTS ADMIN / OCR TAB ──────────────────────────────── */
@@ -1395,7 +1395,7 @@ select {
 }
 #youtubeSection h2 {
   width: 100%;
-  font-size: 0.78rem !important;
+  font-size: 0.75rem !important;
   line-height: 1.15 !important;
   letter-spacing: 0 !important;
   text-align: center;
@@ -1406,14 +1406,14 @@ select {
 #youtubeSection > div {
   padding: 10px !important;
   margin-bottom: 12px !important;
-  border-radius: 12px !important;
+  border-radius: 10px !important;
 }
 #youtubeSection a {
   align-self: center;
   max-width: 100%;
   justify-content: center;
-  font-size: 0.6rem !important;
-  padding: 5px 9px !important;
+  font-size: 0.75rem !important;
+  padding: 4px 8px !important;
   white-space: nowrap;
 }
 /* ── 17. UI UTILITIES ─────────────────────────────────────── */
@@ -1427,7 +1427,7 @@ select {
 
 /* Language select */
 #languageSelect {
-  font-size: 0.8rem !important;
+  font-size: 0.75rem !important;
   padding-top: 2px !important;
   padding-bottom: 2px !important;
   padding-right: 28px !important;
@@ -1447,7 +1447,7 @@ select {
   align-items: center !important;
 }
 .hero-search-input {
-  font-size: 0.78rem !important;
+  font-size: 0.75rem !important;
 }
 .hero-search-input:focus {
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18) !important;
@@ -1458,8 +1458,8 @@ select {
 
 /* SEO footer */
 .seo-intro {
-  font-size: 0.66rem !important;
-  padding: 0 3px !important;
+  font-size: 0.75rem !important;
+  padding: 0 2px !important;
   margin-bottom: 0.75rem !important;
 }
 /* Theme toggle */
@@ -1470,10 +1470,10 @@ select {
 
 /* Heroes tab header */
 .heroes-tab-header h2 {
-  font-size: 1.1rem !important;
+  font-size: 1rem !important;
 }
 .heroes-tab-header p {
-  font-size: 0.72rem !important;
+  font-size: 0.75rem !important;
 }
 
 /* ── 18. MICRO-INTERACTIONS ───────────────────────────────── */
@@ -1519,16 +1519,16 @@ button:not([disabled]):active,
   }
   .hero-card span.text-xs,
   .generator-card span.text-xs {
-    font-size: 0.58rem !important;
+    font-size: 0.75rem !important;
   }
 
   .tab-pill {
-    font-size: 0.63rem !important;
-    padding: 0.38rem 0.48rem !important;
+    font-size: 0.75rem !important;
+    padding: 0.375rem 0.5rem !important;
   }
   .eden-tool-btn {
-    padding: 7px 8px !important;
-    font-size: 0.57rem !important;
+    padding: 6px 8px !important;
+    font-size: 0.75rem !important;
   }
   .eden-minimap {
     width: 78px !important;
@@ -1554,11 +1554,11 @@ button:not([disabled]):active,
 @media (max-width: 360px) {
   /* Extreme small — Galaxy S22 Ultra min width */
   #appTitle {
-    font-size: 1.35rem !important;
+    font-size: 1.25rem !important;
   }
   .tab-pill {
-    font-size: 0.58rem !important;
-    padding: 0.35rem 0.42rem !important;
+    font-size: 0.75rem !important;
+    padding: 0.375rem !important;
   }
   .combo-slot {
     width: 58px !important;
@@ -1574,13 +1574,13 @@ button:not([disabled]):active,
   }
 
   #globalToggleRow {
-    margin-bottom: 9px !important;
+    margin-bottom: 8px !important;
   }
 
   #globalToggleRow label {
     width: 100% !important;
     justify-content: space-between !important;
-    border-radius: 12px !important;
+    border-radius: 10px !important;
   }
 
   #manualSection > .mb-6.p-4,
@@ -1588,26 +1588,26 @@ button:not([disabled]):active,
   .research-control-deck,
   .research-summary-card,
   .loyalty-sticky {
-    border-radius: 13px !important;
+    border-radius: 14px !important;
     padding: 10px !important;
   }
 
   #availableHeroes,
   #generatorHeroes {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 7px !important;
+    gap: 6px !important;
   }
 
   .hero-card,
   .generator-card {
     min-height: 112px !important;
-    padding: 7px !important;
-    border-radius: 12px !important;
+    padding: 6px !important;
+    border-radius: 10px !important;
   }
 
   .hero-card span.text-xs,
   .generator-card span.text-xs {
-    font-size: 0.58rem !important;
+    font-size: 0.75rem !important;
     line-height: 1.15 !important;
   }
 
@@ -1618,18 +1618,18 @@ button:not([disabled]):active,
 
   #comboButtonsRow {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 5px !important;
+    gap: 4px !important;
   }
 
   #comboButtonsRow button {
     min-height: 44px !important;
     padding: 8px 4px !important;
-    font-size: 0.65rem !important;
+    font-size: 0.75rem !important;
   }
 }
 
 .generator-selection-actions {
-  gap: 5px !important;
+  gap: 4px !important;
 }
 
 .gen-skin-nudge {
@@ -1646,11 +1646,11 @@ button:not([disabled]):active,
 #genSelectAllBtn,
 #genClearAllBtn {
   min-height: 32px !important;
-  padding: 7px 9px !important;
+  padding: 6px 8px !important;
   border-radius: 0 !important;
   clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%) !important;
   color: #eaffff !important;
-  font-size: 0.56rem !important;
+  font-size: 0.75rem !important;
   line-height: 1.05 !important;
 }
 
@@ -1671,7 +1671,7 @@ button:not([disabled]):active,
 }
 
 .detail-skin-stage {
-  padding: 7px 8px !important;
+  padding: 6px 8px !important;
 }
 
 .detail-skin-attr-grid {
@@ -1682,7 +1682,7 @@ button:not([disabled]):active,
   #availableHeroes,
   #generatorHeroes {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 7px !important;
+    gap: 6px !important;
   }
 
   .hero-card,
@@ -1710,27 +1710,27 @@ button:not([disabled]):active,
   }
 
   .research-title {
-    font-size: clamp(1.05rem, 4vw, 1.35rem) !important;
+    font-size: clamp(1rem, 4vw, 1.25rem) !important;
     line-height: 1.1 !important;
   }
 
   .research-desc {
-    font-size: 0.72rem !important;
+    font-size: 0.75rem !important;
     line-height: 1.35 !important;
   }
 
   .research-summary-card {
     padding: 12px !important;
-    border-radius: 12px !important;
+    border-radius: 10px !important;
   }
 
   .research-summary-title {
-    font-size: 0.78rem !important;
+    font-size: 0.75rem !important;
     margin-bottom: 10px !important;
   }
 
   .research-summary-progress-labels {
-    font-size: 0.66rem !important;
+    font-size: 0.75rem !important;
   }
 
   .research-summary-pct {
@@ -1748,12 +1748,12 @@ button:not([disabled]):active,
   }
 
   .research-summary-stat-value {
-    font-size: clamp(0.92rem, 3.2vw, 1.08rem) !important;
+    font-size: clamp(0.875rem, 3.2vw, 1rem) !important;
     overflow-wrap: anywhere;
   }
 
   .research-summary-stat-total {
-    font-size: 0.62rem !important;
+    font-size: 0.75rem !important;
     overflow-wrap: anywhere;
   }
 
@@ -1781,7 +1781,7 @@ button:not([disabled]):active,
 
   .research-deck-label {
     min-width: 0 !important;
-    font-size: 0.56rem !important;
+    font-size: 0.75rem !important;
     letter-spacing: 0.08em !important;
   }
 
@@ -1804,21 +1804,21 @@ button:not([disabled]):active,
   .tech-season-btn {
     min-width: 44px !important;
     min-height: 34px !important;
-    padding: 7px 8px !important;
-    font-size: 0.62rem !important;
+    padding: 6px 8px !important;
+    font-size: 0.75rem !important;
   }
 
   .research-quick-segment {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 4px !important;
-    padding: 3px !important;
+    padding: 2px !important;
   }
 
   .research-quick-btn {
     min-height: 38px !important;
     padding: 8px 10px !important;
-    font-size: 0.66rem !important;
+    font-size: 0.75rem !important;
   }
 
   .research-search-wrap {
@@ -1846,13 +1846,13 @@ button:not([disabled]):active,
   }
 
   .research-card-head {
-    padding-right: 54px !important;
+    padding-right: 52px !important;
     margin-bottom: 6px !important;
   }
 
   .research-card-title {
     min-height: 1.65rem;
-    font-size: 0.72rem !important;
+    font-size: 0.75rem !important;
     line-height: 1.15 !important;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -1863,8 +1863,8 @@ button:not([disabled]):active,
   .research-card-max {
     top: 8px !important;
     right: 8px !important;
-    padding: 2px 5px !important;
-    font-size: 0.52rem !important;
+    padding: 2px 4px !important;
+    font-size: 0.75rem !important;
   }
 
   .research-card-buffs {
@@ -1873,17 +1873,17 @@ button:not([disabled]):active,
     min-width: 58px !important;
     min-height: 25px !important;
     padding: 0 8px !important;
-    font-size: 0.5rem !important;
+    font-size: 0.75rem !important;
   }
 
   .research-card-season {
-    padding: 3px 7px !important;
-    font-size: 0.6rem !important;
+    padding: 2px 6px !important;
+    font-size: 0.75rem !important;
   }
 
   .research-card-unlock {
     min-height: 2.2em;
-    font-size: 0.55rem !important;
+    font-size: 0.75rem !important;
     line-height: 1.25 !important;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -1893,18 +1893,18 @@ button:not([disabled]):active,
 
   .research-card-resource {
     margin: 8px 0 6px !important;
-    font-size: 0.64rem !important;
+    font-size: 0.75rem !important;
   }
 
   .research-card-pct {
-    margin-bottom: 7px !important;
-    font-size: 0.6rem !important;
+    margin-bottom: 6px !important;
+    font-size: 0.75rem !important;
   }
 
   .research-card-cta {
     min-height: 32px !important;
     padding: 8px 6px !important;
-    font-size: 0.56rem !important;
+    font-size: 0.75rem !important;
   }
 
   .research-calculator {
@@ -1958,15 +1958,15 @@ button:not([disabled]):active,
   }
 
   .research-game-shell {
-    border-radius: 12px !important;
+    border-radius: 10px !important;
   }
 
   .research-game-titlebar {
-    padding: 8px 38px !important;
+    padding: 8px 36px !important;
   }
 
   .research-game-tree-viewport {
-    padding: 8px 5px 6px !important;
+    padding: 8px 4px 6px !important;
     overflow-x: auto !important;
   }
 
@@ -1999,8 +1999,8 @@ button:not([disabled]):active,
 
   .game-tech-level-badge {
     min-width: 30px !important;
-    padding: 1px 5px !important;
-    font-size: 0.44rem !important;
+    padding: 1px 4px !important;
+    font-size: 0.75rem !important;
   }
 
   .game-tech-stepper {
@@ -2011,16 +2011,16 @@ button:not([disabled]):active,
   .game-tech-step {
     min-height: 26px !important;
     padding: 4px 0 !important;
-    font-size: 0.62rem !important;
+    font-size: 0.75rem !important;
   }
 
   .game-tech-step--max {
-    font-size: 0.42rem !important;
+    font-size: 0.75rem !important;
   }
 
   .game-tech-name {
     max-width: 82px !important;
-    font-size: 0.48rem !important;
+    font-size: 0.75rem !important;
     -webkit-line-clamp: 1 !important;
   }
 }
@@ -2049,11 +2049,11 @@ button:not([disabled]):active,
   }
 
   .research-game-titlebar {
-    padding: 7px 34px !important;
+    padding: 6px 32px !important;
   }
 
   .research-game-title {
-    font-size: 0.74rem !important;
+    font-size: 0.75rem !important;
   }
 
   .research-game-tree-viewport {
@@ -2068,7 +2068,7 @@ button:not([disabled]):active,
   }
 
   .game-tree-tier {
-    gap: 3px !important;
+    gap: 2px !important;
   }
 
   .game-tree-connector {
@@ -2098,7 +2098,7 @@ button:not([disabled]):active,
   .game-tech-level-badge {
     min-width: 26px !important;
     padding: 1px 4px !important;
-    font-size: 0.38rem !important;
+    font-size: 0.75rem !important;
   }
 
   .game-tech-stepper {
@@ -2107,12 +2107,12 @@ button:not([disabled]):active,
 
   .game-tech-step {
     min-height: 23px !important;
-    padding: 3px 0 !important;
-    font-size: 0.54rem !important;
+    padding: 2px 0 !important;
+    font-size: 0.75rem !important;
   }
 
   .game-tech-step--max {
-    font-size: 0.38rem !important;
+    font-size: 0.75rem !important;
   }
 
   .game-tech-cost-pill,
@@ -2123,7 +2123,7 @@ button:not([disabled]):active,
   .game-tech-name {
     max-width: 70px !important;
     margin-top: 0 !important;
-    font-size: 0.42rem !important;
+    font-size: 0.75rem !important;
   }
 
   .research-game-footer {
@@ -2155,7 +2155,7 @@ button:not([disabled]):active,
 /* Final mobile QA overrides: keep compact control strips inside the viewport. */
 .heroes-season-tabs {
   justify-content: space-between !important;
-  gap: 3px !important;
+  gap: 2px !important;
   padding-inline: 4px !important;
 }
 
@@ -2163,7 +2163,7 @@ button:not([disabled]):active,
   flex: 1 1 0 !important;
   min-width: 0 !important;
   padding: 6px 0 !important;
-  font-size: 0.62rem !important;
+  font-size: 0.75rem !important;
   text-align: center;
 }
 
@@ -2185,7 +2185,7 @@ button:not([disabled]):active,
 
   .eden-mission-preview {
     min-height: 34px !important;
-    padding: 5px 9px !important;
+    padding: 4px 8px !important;
   }
 
   .eden-mission-grid {
@@ -2274,7 +2274,7 @@ button:not([disabled]):active,
 
   .eden-mission-field > span,
   .eden-mode-label > span:first-child {
-    font-size: 0.48rem !important;
+    font-size: 0.75rem !important;
   }
 }
 
@@ -2296,7 +2296,7 @@ button:not([disabled]):active,
 }
 
 .tool-filter-block {
-  padding: 9px !important;
+  padding: 8px !important;
   border: 1px solid rgba(103, 232, 249, 0.16) !important;
   clip-path: polygon(
     10px 0,
@@ -2313,7 +2313,7 @@ button:not([disabled]):active,
 .tool-filter-block h2,
 .tool-filter-block h3 {
   margin: 0 0 8px !important;
-  font-size: 0.78rem !important;
+  font-size: 0.75rem !important;
   line-height: 1.1 !important;
   letter-spacing: 0.03em !important;
 }
@@ -2426,8 +2426,8 @@ body.admin-standalone-page #ocrDashboardRoot .dash-container {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
   .eden-tool-btn {
-    padding: 6px 7px !important;
-    font-size: 0.54rem !important;
+    padding: 6px !important;
+    font-size: 0.75rem !important;
   }
   .eden-minimap {
     width: 70px !important;
@@ -2538,7 +2538,7 @@ body.admin-standalone-page #ocrDashboardRoot .dash-container {
 
 .boot-splash .loading-status-container {
   width: min(92vw, 390px) !important;
-  padding: 13px 14px !important;
+  padding: 12px 14px !important;
   background: rgba(2, 6, 14, 0.86) !important;
 }
 
@@ -2567,7 +2567,7 @@ body.admin-standalone-page #ocrDashboardRoot .dash-container {
     grid-template-rows: 60px 1fr !important;
     width: 100% !important;
     min-height: 134px !important;
-    padding: 34px 6px 8px !important;
+    padding: 32px 6px 8px !important;
     border-radius: 8px !important;
   }
 
@@ -2575,16 +2575,16 @@ body.admin-standalone-page #ocrDashboardRoot .dash-container {
     top: 5px !important;
     left: 5px !important;
     right: 5px !important;
-    gap: 3px !important;
+    gap: 2px !important;
     min-height: 23px !important;
   }
 
   .hero-card-badges .hero-tag {
     min-width: 28px !important;
     height: 22px !important;
-    padding: 0 5px !important;
-    border-radius: 7px !important;
-    font-size: 0.54rem !important;
+    padding: 0 4px !important;
+    border-radius: 6px !important;
+    font-size: 0.75rem !important;
   }
 
   .hero-card .hero-origin-tag {
@@ -2594,12 +2594,12 @@ body.admin-standalone-page #ocrDashboardRoot .dash-container {
 
   .hero-card-badges .paid-badge {
     height: 22px !important;
-    padding: 0 5px 0 3px !important;
-    border-radius: 7px !important;
+    padding: 0 4px 0 2px !important;
+    border-radius: 6px !important;
   }
 
   .hero-card-badges .paid-badge-text {
-    font-size: 0.45rem !important;
+    font-size: 0.75rem !important;
   }
 
   .hero-card-badges .paid-badge--card .paid-gem-svg {
@@ -2617,8 +2617,8 @@ body.admin-standalone-page #ocrDashboardRoot .dash-container {
   .hero-card-badges .generator-skin-badge:not(.generator-skin-toggle) {
     width: 22px !important;
     height: 22px !important;
-    border-radius: 7px !important;
-    font-size: 0.56rem !important;
+    border-radius: 6px !important;
+    font-size: 0.75rem !important;
   }
 
   .hero-card-badges .generator-skin-toggle {
@@ -2626,10 +2626,10 @@ body.admin-standalone-page #ocrDashboardRoot .dash-container {
     width: auto !important;
     min-height: 28px !important;
     height: auto !important;
-    padding: 3px 5px 3px 3px !important;
-    gap: 3px !important;
-    border-radius: 7px !important;
-    font-size: 0.5rem !important;
+    padding: 2px 4px 2px 2px !important;
+    gap: 2px !important;
+    border-radius: 6px !important;
+    font-size: 0.75rem !important;
   }
 
   .hero-card-badges .generator-skin-toggle:not(.is-on)::after {
@@ -2637,15 +2637,15 @@ body.admin-standalone-page #ocrDashboardRoot .dash-container {
   }
 
   .hero-card-badges .generator-skin-toggle-icon {
-    width: 15px !important;
-    height: 15px !important;
-    border-radius: 5px !important;
-    font-size: 0.46rem !important;
+    width: auto !important;
+    height: 16px !important;
+    border-radius: 4px !important;
+    font-size: 0.75rem !important;
   }
 
   .hero-card-badges .generator-skin-toggle-state {
     min-width: 24px !important;
-    font-size: 0.46rem !important;
+    font-size: 0.75rem !important;
   }
 
   .hero-card:has(.paid-badge) .info-btn,
@@ -2677,7 +2677,7 @@ body.admin-standalone-page #ocrDashboardRoot .dash-container {
     width: 58px !important;
     height: auto !important;
     aspect-ratio: 1 !important;
-    margin: 0 auto 7px !important;
+    margin: 0 auto 6px !important;
     border-radius: 14px !important;
   }
 
@@ -2697,12 +2697,12 @@ body.admin-standalone-page #ocrDashboardRoot .dash-container {
 
   .hero-card-name {
     min-height: 2.12em !important;
-    font-size: 0.62rem !important;
+    font-size: 0.75rem !important;
     line-height: 1.06 !important;
   }
 
   .hero-card-type {
-    font-size: 0.5rem !important;
+    font-size: 0.75rem !important;
   }
 }
 
@@ -2720,17 +2720,17 @@ body.admin-standalone-page #ocrDashboardRoot .dash-container {
 
   .hero-card-badges .generator-skin-toggle-state {
     min-width: 22px !important;
-    font-size: 0.44rem !important;
+    font-size: 0.75rem !important;
   }
 
   .hero-portrait-frame {
     width: 52px !important;
     height: auto !important;
-    border-radius: 13px !important;
+    border-radius: 14px !important;
   }
 
   .hero-card-name {
-    font-size: 0.58rem !important;
+    font-size: 0.75rem !important;
   }
 }
 
@@ -2796,9 +2796,9 @@ body.admin-standalone-page #ocrDashboardRoot .dash-container {
     min-height: 44px !important;
     justify-content: center !important;
     overflow: visible !important;
-    font-size: 0.78rem !important;
+    font-size: 0.75rem !important;
     white-space: nowrap !important;
-    padding-inline: 0.55rem !important;
+    padding-inline: 0.5rem !important;
   }
 
   body.admin-standalone-page .admin-command-actions #themeToggle {
@@ -2809,12 +2809,12 @@ body.admin-standalone-page #ocrDashboardRoot .dash-container {
   }
 
   body.admin-standalone-page .admin-language-select {
-    font-size: 0.78rem !important;
+    font-size: 0.75rem !important;
   }
 
   body.admin-standalone-page .admin-command-actions .admin-back-tools {
     min-height: 44px !important;
-    padding-inline: 0.55rem !important;
+    padding-inline: 0.5rem !important;
     white-space: normal !important;
     text-align: center;
     line-height: 1.06;
@@ -2856,7 +2856,7 @@ body.admin-standalone-page #ocrDashboardRoot .dash-container {
     min-width: 0 !important;
     justify-content: center !important;
     overflow: visible !important;
-    font-size: 0.78rem !important;
+    font-size: 0.75rem !important;
     white-space: nowrap !important;
   }
 
@@ -2962,7 +2962,7 @@ body.tab-strife-active #scrollTopBtn {
 .strife-control-deck,
 .strife-results-band,
 .strife-monster-summary {
-  border-radius: 12px !important;
+  border-radius: 10px !important;
 }
 
 .strife-header {
@@ -2972,18 +2972,18 @@ body.tab-strife-active #scrollTopBtn {
 }
 
 .strife-header h2 {
-  font-size: 1.42rem !important;
+  font-size: 1.5rem !important;
   line-height: 0.98 !important;
 }
 
 .strife-header p:not(.strife-eyebrow) {
   margin-top: 6px !important;
-  font-size: 0.76rem !important;
+  font-size: 0.75rem !important;
   line-height: 1.35 !important;
 }
 
 .strife-eyebrow {
-  font-size: 0.56rem !important;
+  font-size: 0.75rem !important;
   letter-spacing: 0.08em !important;
 }
 
@@ -3000,12 +3000,12 @@ body.tab-strife-active #scrollTopBtn {
 }
 
 .strife-section-title h3 {
-  font-size: 0.84rem !important;
+  font-size: 0.875rem !important;
   line-height: 1.04 !important;
 }
 
 .strife-section-title span {
-  font-size: 0.58rem !important;
+  font-size: 0.75rem !important;
   line-height: 1.14 !important;
 }
 
@@ -3017,29 +3017,29 @@ body.tab-strife-active #scrollTopBtn {
   min-height: 7.35rem !important;
   grid-template-rows: auto minmax(1.45rem, auto) auto !important;
   gap: 4px !important;
-  padding: 7px !important;
+  padding: 6px !important;
   border-radius: 10px !important;
 }
 
 .strife-monster-art--card {
   width: min(100%, 5.8rem) !important;
   aspect-ratio: 1.22 !important;
-  border-radius: 9px !important;
+  border-radius: 8px !important;
 }
 
 .strife-monster-name {
   min-height: 1.4rem !important;
-  font-size: 0.66rem !important;
+  font-size: 0.75rem !important;
   line-height: 1.1 !important;
   overflow: hidden !important;
   overflow-wrap: anywhere !important;
   display: -webkit-box !important;
   -webkit-box-orient: vertical !important;
-  -webkit-line-clamp: 2 !important;
+  -webkit-line-clamp: 3 !important;
 }
 
 .strife-monster-formation {
-  font-size: 0.5rem !important;
+  font-size: 0.75rem !important;
   line-height: 1.05 !important;
 }
 
@@ -3049,7 +3049,7 @@ body.tab-strife-active #scrollTopBtn {
 }
 
 .strife-control-label {
-  font-size: 0.58rem !important;
+  font-size: 0.75rem !important;
 }
 
 .strife-stage-grid {
@@ -3061,8 +3061,8 @@ body.tab-strife-active #scrollTopBtn {
 .strife-stage-btn {
   min-height: 40px !important;
   padding: 0 6px !important;
-  border-radius: 9px !important;
-  font-size: 0.72rem !important;
+  border-radius: 8px !important;
+  font-size: 0.75rem !important;
 }
 
 .strife-metrics {
@@ -3082,14 +3082,14 @@ body.tab-strife-active #scrollTopBtn {
   min-height: 30px !important;
   justify-content: center !important;
   padding: 4px 8px !important;
-  border-radius: 9px !important;
-  font-size: 0.62rem !important;
+  border-radius: 8px !important;
+  font-size: 0.75rem !important;
   line-height: 1.12 !important;
   text-align: center !important;
 }
 
 .strife-metrics strong {
-  font-size: 0.7rem !important;
+  font-size: 0.75rem !important;
 }
 
 .strife-monster-summary {
@@ -3106,14 +3106,14 @@ body.tab-strife-active #scrollTopBtn {
 }
 
 .strife-monster-summary h3 {
-  font-size: 1.05rem !important;
+  font-size: 1rem !important;
   line-height: 1.08 !important;
   overflow-wrap: anywhere !important;
 }
 
 .strife-monster-summary span {
   margin-top: 4px !important;
-  font-size: 0.66rem !important;
+  font-size: 0.75rem !important;
   line-height: 1.28 !important;
 }
 
@@ -3124,17 +3124,17 @@ body.tab-strife-active #scrollTopBtn {
 .strife-guide-notes {
   gap: 6px !important;
   margin-bottom: 8px !important;
-  padding: 9px !important;
+  padding: 8px !important;
 }
 
 .strife-guide-notes p {
-  font-size: 0.69rem !important;
+  font-size: 0.75rem !important;
   line-height: 1.32 !important;
 }
 
 .strife-skill-card {
-  gap: 7px !important;
-  padding: 9px !important;
+  gap: 6px !important;
+  padding: 8px !important;
   border-radius: 10px !important;
 }
 
@@ -3146,36 +3146,36 @@ body.tab-strife-active #scrollTopBtn {
 }
 
 .strife-skill-head span {
-  font-size: 0.54rem !important;
+  font-size: 0.75rem !important;
 }
 
 .strife-skill-head h4 {
-  font-size: 0.84rem !important;
+  font-size: 0.875rem !important;
   line-height: 1.08 !important;
 }
 
 .strife-skill-meta {
-  gap: 5px !important;
+  gap: 4px !important;
 }
 
 .strife-skill-meta span {
   min-height: 22px !important;
-  padding: 2px 7px !important;
-  font-size: 0.54rem !important;
+  padding: 2px 6px !important;
+  font-size: 0.75rem !important;
 }
 
 .strife-skill-body {
   gap: 6px !important;
-  font-size: 0.68rem !important;
+  font-size: 0.75rem !important;
   line-height: 1.34 !important;
 }
 
 .strife-skill-answer {
-  padding: 7px 8px !important;
+  padding: 6px 8px !important;
 }
 
 .strife-skill-answer strong {
-  font-size: 0.54rem !important;
+  font-size: 0.75rem !important;
 }
 
 .strife-lane-grid {
@@ -3183,8 +3183,8 @@ body.tab-strife-active #scrollTopBtn {
 }
 
 .strife-combo-card {
-  gap: 7px !important;
-  padding: 9px !important;
+  gap: 6px !important;
+  padding: 8px !important;
   border-radius: 10px !important;
 }
 
@@ -3195,15 +3195,15 @@ body.tab-strife-active #scrollTopBtn {
 }
 
 .strife-card-rank strong {
-  font-size: 0.66rem !important;
+  font-size: 0.75rem !important;
 }
 
 .strife-card-rank span {
-  font-size: 0.58rem !important;
+  font-size: 0.75rem !important;
 }
 
 .strife-card-main {
-  gap: 7px !important;
+  gap: 6px !important;
 }
 
 .strife-card-heroes {
@@ -3224,12 +3224,12 @@ body.tab-strife-active #scrollTopBtn {
 .strife-hero-paid {
   width: 1rem !important;
   height: 1rem !important;
-  font-size: 0.48rem !important;
+  font-size: 0.75rem !important;
 }
 
 .strife-hero-name {
   min-height: 1.28rem !important;
-  font-size: 0.57rem !important;
+  font-size: 0.75rem !important;
   line-height: 1.12 !important;
   white-space: normal !important;
   display: -webkit-box !important;
@@ -3238,13 +3238,13 @@ body.tab-strife-active #scrollTopBtn {
 }
 
 .strife-hero-meta {
-  font-size: 0.48rem !important;
+  font-size: 0.75rem !important;
   line-height: 1.08 !important;
 }
 
 .strife-combo-note {
-  padding: 7px 8px !important;
-  font-size: 0.64rem !important;
+  padding: 6px 8px !important;
+  font-size: 0.75rem !important;
   line-height: 1.28 !important;
   overflow: hidden !important;
   display: -webkit-box !important;
@@ -3255,8 +3255,8 @@ body.tab-strife-active #scrollTopBtn {
 .strife-troop-chip,
 .strife-tags span {
   min-height: 22px !important;
-  padding: 2px 7px !important;
-  font-size: 0.52rem !important;
+  padding: 2px 6px !important;
+  font-size: 0.75rem !important;
 }
 
 @media (min-width: 641px) and (max-width: 768px) {
@@ -3276,11 +3276,11 @@ body.tab-strife-active #scrollTopBtn {
 
 @media (max-width: 640px) {
   .strife-header h2 {
-    font-size: 1.24rem !important;
+    font-size: 1.25rem !important;
   }
 
   .strife-header p:not(.strife-eyebrow) {
-    font-size: 0.7rem !important;
+    font-size: 0.75rem !important;
   }
 
   .strife-monster-grid {
@@ -3373,14 +3373,14 @@ body[data-active-tab='loyalty'] .bug-report-fab {
 }
 
 .loyalty-title {
-  font-size: 1.3rem !important;
+  font-size: 1.25rem !important;
   line-height: 1.15 !important;
   margin-bottom: 4px !important;
 }
 
 .loyalty-desc {
   max-width: none !important;
-  font-size: 0.8rem !important;
+  font-size: 0.75rem !important;
   line-height: 1.4 !important;
 }
 
@@ -3388,9 +3388,9 @@ body[data-active-tab='loyalty'] .bug-report-fab {
   width: auto !important;
   min-height: 44px !important;
   padding: 0 14px !important;
-  border-radius: 10px !important;
-  font-size: 0.82rem !important;
-  font-weight: 700 !important;
+  border-radius: 8px !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
 }
 
 .loyalty-layout {
@@ -3425,7 +3425,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
 .loyalty-sticky-title {
   margin-bottom: 10px !important;
   font-size: 0.75rem !important;
-  font-weight: 800 !important;
+  font-weight: 600 !important;
   letter-spacing: 0.06em !important;
 }
 
@@ -3447,7 +3447,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
 }
 
 .loyalty-stat-label {
-  font-size: 0.68rem !important;
+  font-size: 0.75rem !important;
   line-height: 1.2 !important;
   color: var(--text-dim) !important;
   white-space: normal !important;
@@ -3455,8 +3455,8 @@ body[data-active-tab='loyalty'] .bug-report-fab {
 }
 
 .loyalty-stat-value {
-  font-size: 1.05rem !important;
-  font-weight: 800 !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
   line-height: 1.2 !important;
   color: var(--text-primary) !important;
   max-width: 100%;
@@ -3465,7 +3465,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
 }
 
 .loyalty-stat-sub {
-  font-size: 0.7rem !important;
+  font-size: 0.75rem !important;
   color: var(--text-muted) !important;
   overflow-wrap: anywhere;
 }
@@ -3473,9 +3473,9 @@ body[data-active-tab='loyalty'] .bug-report-fab {
 .loyalty-calc-btn {
   min-height: 46px !important;
   padding: 0 16px !important;
-  border-radius: 12px !important;
-  font-size: 0.88rem !important;
-  font-weight: 800 !important;
+  border-radius: 8px !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
   letter-spacing: 0.04em !important;
 }
 
@@ -3487,21 +3487,21 @@ body[data-active-tab='loyalty'] .bug-report-fab {
   margin-bottom: 12px !important;
   padding: 8px !important;
   gap: 8px !important;
-  border-radius: 12px !important;
+  border-radius: 10px !important;
 }
 
 .loyalty-presets-label {
   flex: 0 0 auto;
-  font-size: 0.72rem !important;
-  font-weight: 800 !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
   letter-spacing: 0.06em !important;
 }
 
 .loyalty-preset-btn {
   min-height: 38px !important;
   padding: 8px 12px !important;
-  font-size: 0.78rem !important;
-  font-weight: 700 !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
   border-radius: 8px !important;
 }
 
@@ -3520,8 +3520,8 @@ body[data-active-tab='loyalty'] .bug-report-fab {
 .loyalty-panel-title {
   margin-bottom: 12px !important;
   padding-bottom: 8px !important;
-  font-size: 0.8rem !important;
-  font-weight: 800 !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
   line-height: 1.25 !important;
   letter-spacing: 0.04em !important;
   border-bottom: 1px solid var(--border-subtle) !important;
@@ -3534,7 +3534,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
 
 .loyalty-level-label,
 .loyalty-field-label {
-  font-size: 0.78rem !important;
+  font-size: 0.75rem !important;
   font-weight: 600 !important;
   line-height: 1.2 !important;
   color: var(--text-secondary) !important;
@@ -3553,8 +3553,8 @@ body[data-active-tab='loyalty'] .bug-report-fab {
 
 .loyalty-source-label {
   margin-bottom: 4px !important;
-  font-size: 0.66rem !important;
-  font-weight: 700 !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
   line-height: 1.1 !important;
   color: var(--text-dim) !important;
 }
@@ -3566,7 +3566,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
 }
 
 .loyalty-field-sub {
-  font-size: 0.68rem !important;
+  font-size: 0.75rem !important;
   color: var(--text-dim) !important;
   line-height: 1.25 !important;
 }
@@ -3593,7 +3593,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
 #loyaltySection input,
 #loyaltySection select {
   min-height: 42px !important;
-  font-size: 0.95rem !important;
+  font-size: 1rem !important;
   font-weight: 700 !important;
   font-variant-numeric: tabular-nums !important;
   border-radius: 8px !important;
@@ -3609,7 +3609,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
 
 .loyalty-input--tile {
   width: 100% !important;
-  padding: 6px 6px !important;
+  padding: 6px !important;
 }
 
 .loyalty-input--full {
@@ -3627,8 +3627,8 @@ body[data-active-tab='loyalty'] .bug-report-fab {
   top: 50% !important;
   right: 8px !important;
   transform: translateY(-50%) !important;
-  font-size: 0.72rem !important;
-  font-weight: 700 !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
   color: var(--text-dim) !important;
 }
 
@@ -3648,24 +3648,24 @@ body[data-active-tab='loyalty'] .bug-report-fab {
 }
 
 .loyalty-result-card {
-  padding: 9px !important;
-  border-radius: 11px !important;
+  padding: 8px !important;
+  border-radius: 10px !important;
 }
 
 .loyalty-result-label {
-  font-size: 0.5rem !important;
+  font-size: 0.75rem !important;
   line-height: 1.1 !important;
   letter-spacing: 0 !important;
 }
 
 .loyalty-result-value {
-  font-size: 0.9rem !important;
+  font-size: 0.875rem !important;
   line-height: 1.08 !important;
   overflow-wrap: anywhere;
 }
 
 .loyalty-result-hint {
-  font-size: 0.52rem !important;
+  font-size: 0.75rem !important;
   line-height: 1.25 !important;
 }
 
@@ -3680,20 +3680,20 @@ body[data-active-tab='loyalty'] .bug-report-fab {
 }
 
 .loyalty-step-card {
-  padding: 9px !important;
-  border-radius: 11px !important;
+  padding: 8px !important;
+  border-radius: 10px !important;
 }
 
 .loyalty-step-card-head {
-  gap: 7px !important;
+  gap: 6px !important;
   margin-bottom: 8px !important;
 }
 
 .loyalty-step-card-num {
   width: 24px !important;
   height: 24px !important;
-  border-radius: 7px !important;
-  font-size: 0.64rem !important;
+  border-radius: 6px !important;
+  font-size: 0.75rem !important;
 }
 
 .loyalty-step-card-grid {
@@ -3702,12 +3702,12 @@ body[data-active-tab='loyalty'] .bug-report-fab {
 }
 
 .loyalty-step-card-grid dt {
-  font-size: 0.5rem !important;
+  font-size: 0.75rem !important;
   letter-spacing: 0 !important;
 }
 
 .loyalty-step-card-grid dd {
-  font-size: 0.66rem !important;
+  font-size: 0.75rem !important;
 }
 
 @media (max-width: 640px) {
@@ -3721,21 +3721,21 @@ body[data-active-tab='loyalty'] .bug-report-fab {
 
   .loyalty-sticky-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 5px !important;
+    gap: 4px !important;
   }
 
   .loyalty-stat {
     min-height: 52px !important;
-    padding: 5px !important;
+    padding: 4px !important;
   }
 
   .loyalty-stat-label {
-    font-size: 0.43rem !important;
+    font-size: 0.75rem !important;
     letter-spacing: 0 !important;
   }
 
   .loyalty-stat-value {
-    font-size: 0.72rem !important;
+    font-size: 0.75rem !important;
   }
 
   .loyalty-calc-btn {
@@ -3926,7 +3926,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
     width: 100% !important;
     min-height: 0 !important;
     height: auto !important;
-    padding: 11px !important;
+    padding: 10px !important;
     overflow: visible !important;
     border-radius: var(--radius-card) !important;
   }
@@ -3942,7 +3942,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
     display: flex !important;
     flex-wrap: wrap !important;
     justify-content: flex-start !important;
-    gap: 7px !important;
+    gap: 6px !important;
     width: 100%;
     min-width: 0;
     overflow: visible !important;
@@ -3954,7 +3954,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
     min-height: var(--tap-min) !important;
     padding: 8px 10px !important;
     border-radius: var(--radius-control) !important;
-    font-size: 0.72rem !important;
+    font-size: 0.75rem !important;
     line-height: 1.1 !important;
   }
 
@@ -3962,14 +3962,14 @@ body[data-active-tab='loyalty'] .bug-report-fab {
     display: flex;
     align-items: center;
     min-height: var(--tap-min);
-    gap: 9px !important;
+    gap: 8px !important;
     flex-wrap: nowrap;
   }
 
   .skin-filter-row .generator-skin-label {
     flex: 1 1 auto;
     min-width: 0;
-    font-size: 0.74rem;
+    font-size: 0.75rem;
     line-height: 1.3;
     overflow-wrap: anywhere;
   }
@@ -4001,7 +4001,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     width: 100%;
-    gap: 7px !important;
+    gap: 6px !important;
   }
 
   .selection-action-btn,
@@ -4040,7 +4040,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
     width: 100% !important;
     height: auto !important;
     min-height: 148px !important;
-    padding: 38px 7px 9px !important;
+    padding: 36px 6px 8px !important;
     border-radius: var(--radius-card) !important;
     overflow: hidden;
   }
@@ -4049,25 +4049,25 @@ body[data-active-tab='loyalty'] .bug-report-fab {
     width: clamp(58px, 17vw, 68px) !important;
     height: auto !important;
     aspect-ratio: 1;
-    margin: 0 auto 7px !important;
-    border-radius: 15px !important;
+    margin: 0 auto 6px !important;
+    border-radius: 14px !important;
   }
 
   .hero-card-copy {
     min-height: 0 !important;
     margin-top: auto;
-    gap: 3px !important;
+    gap: 2px !important;
   }
 
   .hero-card-name {
     min-height: 2.12em !important;
-    font-size: clamp(0.61rem, 2.8vw, 0.72rem) !important;
+    font-size: 0.75rem !important;
     line-height: 1.06 !important;
     overflow-wrap: anywhere;
   }
 
   .hero-card-type {
-    font-size: clamp(0.49rem, 2.2vw, 0.58rem) !important;
+    font-size: 0.75rem !important;
   }
 
   .hero-card .info-btn {
@@ -4175,7 +4175,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
   .hero-card,
   .generator-card {
     min-height: 142px !important;
-    padding-inline: 5px !important;
+    padding-inline: 4px !important;
   }
 
   .hero-portrait-frame {
@@ -4194,39 +4194,39 @@ body[data-active-tab='loyalty'] .bug-report-fab {
     max-width: 100%;
     padding: 8px;
     overflow: visible;
-    border-radius: 16px;
+    border-radius: 14px;
     box-shadow: var(--shadow-low);
   }
 
   .core-tool-header {
     margin-bottom: 8px !important;
-    padding: 3px 3px 9px;
+    padding: 2px 2px 8px;
   }
 
   .core-tool-header :is(h2, .gen-section-title, .hero-atlas-title) {
-    font-size: clamp(1.08rem, 5.6vw, 1.34rem);
+    font-size: clamp(1rem, 5.6vw, 1.25rem);
   }
 
   .core-tool-header :is(.section-intro-text, .hero-atlas-desc) {
     margin-top: 4px;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     line-height: 1.35;
   }
 
   #globalToggleRow {
     justify-content: flex-end !important;
-    margin: 0 0 7px !important;
+    margin: 0 0 6px !important;
   }
 
   #globalToggleRow .toggle-label {
     width: auto !important;
     max-width: 100%;
     margin-inline-start: auto;
-    padding: 5px 8px !important;
+    padding: 4px 8px !important;
   }
 
   #globalToggleRow .toggle-text {
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     letter-spacing: 0.06em;
     text-transform: none;
   }
@@ -4249,7 +4249,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
     ) {
     grid-column: auto !important;
     width: 100% !important;
-    padding: 9px 10px !important;
+    padding: 8px 10px !important;
     border: 0 !important;
     border-bottom: 1px solid var(--border-subtle) !important;
     border-radius: 0 !important;
@@ -4262,7 +4262,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
 
   [data-core-tool] .tool-filter-block :is(h2, h3) {
     margin-bottom: 6px !important;
-    font-size: 0.62rem !important;
+    font-size: 0.75rem !important;
   }
 
   [data-core-tool]
@@ -4301,7 +4301,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
     min-height: var(--tap-min) !important;
     padding: 8px 10px !important;
     scroll-snap-align: start;
-    font-size: 0.68rem !important;
+    font-size: 0.75rem !important;
   }
 
   [data-core-tool] .skin-filter-row {
@@ -4310,7 +4310,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
   }
 
   [data-core-tool] .skin-filter-row .generator-skin-label {
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     line-height: 1.25;
   }
 
@@ -4328,14 +4328,14 @@ body[data-active-tab='loyalty'] .bug-report-fab {
     top: 0;
     margin: -8px -8px 8px;
     padding: 8px;
-    border-radius: 13px 13px 0 0;
+    border-radius: 14px 14px 0 0;
     background: var(--panel-strong);
     box-shadow: 0 9px 18px rgba(0, 0, 0, 0.16);
   }
 
   .core-tool-commandbar :is(.filter-row, .section-row) {
     gap: 6px !important;
-    margin-bottom: 7px !important;
+    margin-bottom: 6px !important;
   }
 
   .core-tool-commandbar .section-row {
@@ -4343,45 +4343,45 @@ body[data-active-tab='loyalty'] .bug-report-fab {
   }
 
   .core-tool-commandbar :is(.section-heading, .gen-select-title) {
-    font-size: 0.86rem !important;
+    font-size: 0.875rem !important;
   }
 
   .core-tool-commandbar :is(.hero-count-badge, .selected-count-badge) {
     min-height: 26px;
-    padding: 3px 7px;
-    font-size: 0.61rem;
+    padding: 2px 6px;
+    font-size: 0.75rem;
   }
 
   .core-tool-commandbar .generator-selection-actions {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 5px !important;
+    gap: 4px !important;
   }
 
   .core-tool-commandbar .generator-selection-actions .selection-action-btn {
     grid-column: auto !important;
     min-width: 0;
     min-height: var(--tap-min) !important;
-    padding: 6px 5px;
-    font-size: clamp(0.58rem, 2.6vw, 0.68rem);
+    padding: 6px 4px;
+    font-size: 0.75rem;
     line-height: 1.1;
   }
 
   [data-core-tool] :is(#availableHeroes, #generatorHeroes) {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 7px !important;
+    gap: 6px !important;
   }
 
   [data-core-tool] :is(.hero-card, .generator-card) {
     min-height: 146px !important;
-    padding: 35px 6px 8px !important;
-    border-radius: 13px !important;
+    padding: 36px 6px 8px !important;
+    border-radius: 14px !important;
     box-shadow: none !important;
   }
 
   [data-core-tool] .hero-portrait-frame {
     width: clamp(58px, 17vw, 68px) !important;
-    border-radius: 15px !important;
+    border-radius: 14px !important;
   }
 
   :is(.last-best-section, .gen-buttons-row) {
@@ -4391,7 +4391,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
   :is(.last-best-empty, .generator-empty-state, .hero-atlas-empty, .hero-detail-empty) {
     min-height: 72px;
     padding: 10px;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
   }
 
   /* Manual selection dock: three slots beside four compact actions. */
@@ -4410,7 +4410,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
     margin: 0 auto !important;
     padding: 8px !important;
     border: 1px solid var(--border-hover) !important;
-    border-radius: 15px !important;
+    border-radius: 14px !important;
     background: var(--panel-strong) !important;
     box-shadow: 0 -12px 28px rgba(0, 0, 0, 0.28) !important;
   }
@@ -4436,15 +4436,15 @@ body[data-active-tab='loyalty'] .bug-report-fab {
   #comboFooterBar #comboButtonsRow {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 5px;
+    gap: 4px;
     margin: 0;
   }
 
   #comboFooterBar #comboButtonsRow button {
     min-width: 0;
     min-height: var(--tap-min) !important;
-    padding: 4px 5px !important;
-    font-size: clamp(0.58rem, 2.55vw, 0.68rem) !important;
+    padding: 4px !important;
+    font-size: 0.75rem !important;
     line-height: 1.05;
   }
 
@@ -4458,7 +4458,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
     z-index: 45;
     top: 0 !important;
     margin-bottom: 8px;
-    padding: 7px;
+    padding: 6px;
     border-radius: 14px;
     background: var(--panel-strong);
     box-shadow: 0 9px 18px rgba(0, 0, 0, 0.16);
@@ -4473,7 +4473,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
 
   .heroes-toolbar-actions {
     justify-content: flex-start;
-    gap: 5px;
+    gap: 4px;
     width: 100%;
     padding-bottom: 2px;
     overflow-x: auto;
@@ -4493,7 +4493,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
 
   .heroes-filter-deck {
     grid-template-columns: minmax(0, 1fr);
-    gap: 5px;
+    gap: 4px;
     padding: 6px;
   }
 
@@ -4501,7 +4501,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
     grid-column: auto;
     display: flex !important;
     flex-wrap: nowrap !important;
-    gap: 5px !important;
+    gap: 4px !important;
     padding: 0 1px 2px !important;
     overflow-x: auto !important;
     overflow-y: hidden !important;
@@ -4513,13 +4513,13 @@ body[data-active-tab='loyalty'] .bug-report-fab {
   .heroes-filter-deck .heroes-season-hint {
     grid-column: auto;
     margin: 1px;
-    font-size: 0.56rem;
+    font-size: 0.75rem;
   }
 
   :is(.heroes-filter-pill, .hero-tab-season) {
     flex: 0 0 auto !important;
     min-height: var(--tap-min) !important;
-    padding: 7px 10px !important;
+    padding: 6px 10px !important;
   }
 
   [data-core-tool='heroes'] .heroes-layout:not(.has-detail) .heroes-ranking-list {
@@ -4530,21 +4530,21 @@ body[data-active-tab='loyalty'] .bug-report-fab {
 
   .hero-rank-row {
     min-height: 62px !important;
-    padding: 7px 8px !important;
-    gap: 7px !important;
+    padding: 6px 8px !important;
+    gap: 6px !important;
   }
 
   .rank-medal--num {
     min-width: 32px !important;
     width: 32px;
     height: 32px;
-    font-size: 0.72rem !important;
+    font-size: 0.75rem !important;
   }
 
   .rank-img {
     width: 40px !important;
     height: 40px !important;
-    border-radius: 12px !important;
+    border-radius: 10px !important;
   }
 
   .heroes-mobile-back {
@@ -4575,12 +4575,12 @@ body[data-active-tab='loyalty'] .bug-report-fab {
 @media (max-width: 360px) {
   #comboFooterBar:not(.hidden) {
     grid-template-columns: 140px minmax(0, 1fr);
-    gap: 5px;
+    gap: 4px;
     padding: 6px !important;
   }
 
   .core-tool-commandbar .generator-selection-actions .selection-action-btn {
-    font-size: 0.56rem;
+    font-size: 0.75rem;
   }
 }
 
@@ -4607,7 +4607,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
   }
 
   #generatorSection .generator-filter-panel > .tool-filter-block :is(h2, h3) {
-    margin-bottom: 7px !important;
+    margin-bottom: 6px !important;
   }
 
   #generatorSection #generatorSeasonFilters,
@@ -4637,7 +4637,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
     width: 100%;
     min-width: 0;
     min-height: var(--tap-min) !important;
-    padding: 7px 6px !important;
+    padding: 6px !important;
     white-space: normal;
   }
 
@@ -4648,7 +4648,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
   #generatorSection .tool-filter-block--skin .gen-skin-nudge {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    gap: 7px;
+    gap: 6px;
   }
 
   #generatorSection .tool-filter-block--skin .gen-skin-nudge-actions {
@@ -4668,7 +4668,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto;
-    gap: 7px;
+    gap: 6px;
     box-shadow: none;
   }
 
@@ -4719,9 +4719,9 @@ body[data-active-tab='loyalty'] .bug-report-fab {
   #heroesSection .heroes-toolbar {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 7px !important;
-    margin: 0 0 7px;
-    padding: 7px !important;
+    gap: 6px !important;
+    margin: 0 0 6px;
+    padding: 6px !important;
     border: 1px solid var(--border);
     border-radius: var(--radius-card);
     background: var(--panel-strong);
@@ -4750,7 +4750,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
   #heroesSection .heroes-sort-control {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    gap: 5px;
+    gap: 4px;
   }
 
   #heroesSection .heroes-sort-control select {
@@ -4790,7 +4790,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
   #heroesSection .heroes-filter-deck .heroes-season-hint {
     grid-row: 3;
     margin: 0;
-    padding: 0 7px;
+    padding: 0 6px;
   }
 
   #heroesSection .heroes-filter-deck .heroes-season-tabs {
@@ -4822,7 +4822,7 @@ body[data-active-tab='loyalty'] .bug-report-fab {
   #heroesSection :is(.heroes-filter-pill, .hero-tab-season) {
     flex: 0 0 auto !important;
     min-height: var(--tap-min) !important;
-    padding: 7px 10px !important;
+    padding: 6px 10px !important;
   }
 }
 
@@ -4860,8 +4860,8 @@ body.keyboard-open .a2hs-banner {
 .a2hs-banner-msg {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  font-size: 0.82rem;
+  gap: 0.625rem;
+  font-size: 0.875rem;
   line-height: 1.35;
 }
 .a2hs-banner-icon {
@@ -4871,7 +4871,7 @@ body.keyboard-open .a2hs-banner {
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: 9px;
+  border-radius: 8px;
   background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(129, 140, 248, 0.15));
   color: #7dd3fc;
 }
@@ -4881,24 +4881,24 @@ body.keyboard-open .a2hs-banner {
 }
 .a2hs-banner-title {
   font-weight: 600;
-  font-size: 0.84rem;
-  margin-bottom: 0.1rem;
+  font-size: 0.875rem;
+  margin-bottom: 0.125rem;
 }
 .a2hs-banner-sub {
   color: #94a3b8;
-  font-size: 0.73rem;
+  font-size: 0.75rem;
 }
 .a2hs-banner-install {
   display: block;
   width: calc(100% - 0.5rem);
-  margin: 0.45rem auto 0;
+  margin: 0.5rem auto 0;
   min-height: 44px;
-  padding: 0.35rem 0.5rem;
+  padding: 0.375rem 0.5rem;
   border: none;
-  border-radius: 9px;
+  border-radius: 8px;
   background: linear-gradient(135deg, #38bdf8, #818cf8);
   color: #fff;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
   transition:
@@ -4924,7 +4924,7 @@ body.keyboard-open .a2hs-banner {
   border: none;
   background: transparent;
   color: #64748b;
-  font-size: 1.1rem;
+  font-size: 1rem;
   cursor: pointer;
   border-radius: 6px;
   transition: background 0.15s ease;
@@ -4942,7 +4942,7 @@ body.keyboard-open .a2hs-banner {
   .a2hs-banner {
     width: calc(100vw - 1rem);
     bottom: calc(104px + var(--safe-bottom, 0px));
-    padding: 0.65rem 3rem 0.65rem 0.65rem;
+    padding: 0.625rem 3rem 0.625rem 0.625rem;
   }
 }
 
@@ -4957,13 +4957,13 @@ body.keyboard-open .a2hs-banner {
 
   #generatorSection .core-tool-commandbar .selection-action-btn {
     padding-inline: 4px !important;
-    font-size: 0.55rem;
+    font-size: 0.75rem;
   }
 }
 
 @media (max-width: 430px) {
   body.admin-standalone-page .admin-shell-title {
-    font-size: clamp(1.1rem, 5.2vw, 1.35rem) !important;
+    font-size: clamp(1rem, 5.2vw, 1.25rem) !important;
   }
   body.admin-standalone-page .admin-brand-logo {
     width: 64px !important;
@@ -4975,7 +4975,7 @@ body.keyboard-open .a2hs-banner {
   }
   body.admin-standalone-page .admin-back-tools {
     min-height: 44px !important;
-    padding-inline: 0.35rem !important;
+    padding-inline: 0.375rem !important;
     font-size: 0.75rem !important;
   }
   body.admin-standalone-page .admin-back-tools:first-of-type {
@@ -4992,14 +4992,14 @@ body.keyboard-open .a2hs-banner {
     grid-template-columns: minmax(0, 1fr) !important;
   }
   #ocrDashboardRoot .dash-table-wrap {
-    font-size: 0.7rem !important;
+    font-size: 0.75rem !important;
   }
   #ocrDashboardRoot .dash-table--stack td {
-    font-size: 0.7rem !important;
-    padding: 0.3rem 0.4rem !important;
+    font-size: 0.75rem !important;
+    padding: 0.25rem 0.375rem !important;
   }
   #ocrDashboardRoot .dash-table--stack td::before {
-    font-size: 0.65rem !important;
+    font-size: 0.75rem !important;
   }
 }
 
@@ -5082,7 +5082,7 @@ body.keyboard-open .a2hs-banner {
    spill — the card is 96px wide and cannot hold three full-size badges. */
 @media (max-width: 480px) {
   .hero-card-badges {
-    gap: 3px;
+    gap: 2px;
     min-height: 22px;
   }
   .hero-card-badges .hero-tag,
@@ -5091,7 +5091,7 @@ body.keyboard-open .a2hs-banner {
   .hero-card-badges .generator-skin-toggle {
     min-width: 0;
     padding-inline: 4px;
-    font-size: 0.56rem;
+    font-size: 0.75rem;
     letter-spacing: 0;
     white-space: nowrap;
     overflow: hidden;

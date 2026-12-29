@@ -28,7 +28,7 @@
   border-radius: inherit;
   color: var(--text-primary);
   background: transparent;
-  font: 800 0.76rem/1 Inter, system-ui, sans-serif;
+  font: 600 0.75rem/1 var(--ff-font-ui);
   text-align: start;
   cursor: pointer;
 }
@@ -81,14 +81,14 @@
   right: auto;
   left: 0;
   display: grid;
-  gap: 3px;
+  gap: 2px;
   width: min(238px, calc(100vw - 24px));
   max-height: min(450px, calc(100dvh - 86px));
-  padding: 7px;
+  padding: 6px;
   overflow-x: hidden;
   overflow-y: auto;
   border: 1px solid color-mix(in srgb, var(--brand-light) 42%, var(--border));
-  border-radius: 17px;
+  border-radius: 14px;
   background:
     radial-gradient(180px 90px at 0 0, color-mix(in srgb, var(--brand-light) 12%, transparent), transparent 72%),
     radial-gradient(170px 90px at 100% 100%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 74%),
@@ -112,10 +112,10 @@
   min-height: 44px;
   padding: 8px 10px;
   border: 1px solid transparent;
-  border-radius: 12px;
+  border-radius: 8px;
   color: var(--text-secondary);
   background: transparent;
-  font: 750 0.83rem/1.2 Inter, system-ui, sans-serif;
+  font: 600 0.875rem/1.2 var(--ff-font-ui);
   text-align: start;
   cursor: pointer;
 }
@@ -146,8 +146,8 @@
 
 .standalone-language-option-code {
   color: var(--text-dim);
-  font-size: 0.63rem;
-  font-weight: 900;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
 }
 
@@ -162,12 +162,12 @@
   .standalone-language-popover .standalone-language-button {
     grid-template-columns: minmax(0, 1fr) 10px;
     gap: 2px;
-    padding: 0 7px 0 9px;
+    padding: 0 6px 0 8px;
     text-align: center;
   }
 
   [dir='rtl'] .standalone-language-popover .standalone-language-button {
-    padding: 0 9px 0 7px;
+    padding: 0 8px 0 6px;
   }
 
   .standalone-language-popover .lang-select-icon {
@@ -176,13 +176,13 @@
 
   .standalone-language-label {
     font-size: 0;
-    font-weight: 900;
+    font-weight: 700;
     letter-spacing: 0.06em;
   }
 
   .standalone-language-label::after {
     content: attr(data-short);
-    font-size: 0.68rem;
+    font-size: 0.75rem;
   }
 
   .standalone-language-menu {

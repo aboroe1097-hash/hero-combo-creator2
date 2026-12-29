@@ -195,7 +195,7 @@ function build() {
   overlay.innerHTML = `
     <div class="cmdk-panel" role="document">
       <div class="cmdk-input-row">
-        <svg class="cmdk-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3" stroke-linecap="round"/></svg>
+        <svg class="cmdk-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3" stroke-linecap="round"/></svg>
         <input class="cmdk-input" type="text" role="combobox" aria-expanded="false" aria-controls="cmdkList" aria-autocomplete="list" autocomplete="off" spellcheck="false" />
       </div>
       <ul class="cmdk-list" id="cmdkList" role="listbox"></ul>

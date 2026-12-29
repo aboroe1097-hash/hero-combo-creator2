@@ -91,7 +91,7 @@ import {
 } from './eden-public-season.js';
 import { SEASON_REGISTRY_PATH, normalizeSeasonRegistry } from './eden-seasons.js';
 
-export const APP_VERSION = '17.1.0';
+export const APP_VERSION = '17.1.1';
 // Every new season uses the published projection; legacy X1 retains its archive.
 const EDEN_WORKSPACE_ID = resolvePublicEdenWorkspace({
   workspace: document.body?.dataset?.edenWorkspace,
@@ -3861,10 +3861,7 @@ function renderPublicMyStatsCard() {
       : '';
   const body = `<div class="eden-x1-my-stats-shell">
     <label class="dash-search-wrap dash-weighted-search eden-x1-my-stats-search" for="edenX1MyStatsSearch">
-      <svg class="dash-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <circle cx="11" cy="11" r="8" />
-        <path d="M21 21l-4.35-4.35" />
-      </svg>
+      <svg class="dash-search-icon" width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
       <input id="edenX1MyStatsSearch" class="dash-search-input" type="search" value="${esc(currentPublicStatsSearch)}" placeholder="${esc(t('edenX1MyStatsPlaceholder'))}" autocomplete="off" aria-label="${esc(t('edenX1MyStatsPlaceholder'))}" />
     </label>
     <p class="eden-x1-my-stats-helper">${esc(t('edenX1MyStatsHint'))}</p>
@@ -5316,10 +5313,7 @@ function renderPublicWeightedContributionTable() {
   const searchControl = allRows.length
     ? `<div class="eden-x1-public-table-toolbar">
       <label class="dash-search-wrap dash-weighted-search eden-x1-public-search" for="edenX1PublicWeightedSearch">
-        <svg class="dash-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="11" cy="11" r="8" />
-          <path d="M21 21l-4.35-4.35" />
-        </svg>
+        <svg class="dash-search-icon" width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
         <input id="edenX1PublicWeightedSearch" class="dash-search-input" type="search" value="${esc(currentPublicTableSearch)}" placeholder="${esc(t('adminSearchPh'))}" autocomplete="off" aria-label="${esc(t('adminSearchPh'))}" />
       </label>
     </div>`
@@ -5940,10 +5934,7 @@ function renderPublicModal() {
   return `<div id="edenX1PublicModal" class="dash-modal eden-x1-public-modal" role="dialog" aria-modal="true" aria-hidden="true" inert aria-labelledby="edenX1PublicModalTitle" tabindex="-1">
     <div class="dash-modal-content" style="max-width:min(920px,calc(100vw - 2rem))">
       <button id="edenX1PublicModalClose" class="dash-modal-close" type="button" aria-label="${esc(t('edenX1ModalClose'))}">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
+        <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
       <div class="dash-modal-title-area">
         <h3 class="dash-modal-title" id="edenX1PublicModalTitle">${esc(t('edenX1ModalDetails'))}</h3>
@@ -6400,7 +6391,7 @@ function renderWeightedContributionRow(row, index, options = {}) {
         <strong class="dash-weighted-mobile-player-name${supportHonorNameClass}" data-player="${esc(row.playerName)}" aria-hidden="true">${renderTaggedPlayerName(row)}</strong>
       </span>
       <button class="eden-x1-row-expand-toggle" type="button" aria-expanded="false" aria-controls="${rowId}-details" aria-label="${esc(row.playerName)}" tabindex="0">
-        <svg class="eden-x1-row-expand-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        <svg class="eden-x1-row-expand-chevron" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
       </button>
     </td>
     <td class="dash-weighted-player-cell" data-label="${esc(t('adminContributionMember'))}"><strong${supportHonorNameAttr}>${renderTaggedPlayerName(row)}</strong></td>
@@ -6497,7 +6488,7 @@ function renderTable(rows, recordLabel, options = {}) {
     <div class="dash-card dash-weighted-contribution-card dash-contribution-weighted-card eden-x1-weighted-card${rewardViewClass} ${compactView ? 'dash-weighted-compact' : ''}">
       <div class="dash-card-hdr dash-card-hdr-wrap${hasModeControls ? ' eden-x1-contribution-mode-header' : ''}">
         <h2 class="dash-card-title">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
             <path d="M12 20V10" />
             <path d="M18 20V4" />
             <path d="M6 20v-6" />
@@ -6508,10 +6499,7 @@ function renderTable(rows, recordLabel, options = {}) {
         <div class="dash-weighted-table-controls${hasModeControls ? ' eden-x1-contribution-mode-tools' : ''}">
           <span class="dash-weighted-contribution-meta">${esc(meta)}</span>
           <label class="dash-search-wrap dash-weighted-search" for="edenX1TableSearch">
-            <svg class="dash-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="11" cy="11" r="8" />
-              <path d="M21 21l-4.35-4.35" />
-            </svg>
+            <svg class="dash-search-icon" width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
             <input id="edenX1TableSearch" class="dash-search-input" type="search" value="${esc(currentTableSearch)}" placeholder="${esc(t('adminSearchPh'))}" autocomplete="off" />
           </label>
           ${renderWeightedMobileSortSelect(numberMode)}
@@ -6561,7 +6549,7 @@ function renderRewardSlotTable(view) {
     <div class="dash-card dash-weighted-contribution-card dash-contribution-weighted-card eden-x1-weighted-card eden-x1-slots-card${rewardViewClass}">
       <div class="dash-card-hdr dash-card-hdr-wrap">
         <h2 class="dash-card-title">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
             <path d="M12 20V10" />
             <path d="M18 20V4" />
             <path d="M6 20v-6" />
@@ -6848,7 +6836,7 @@ function renderAnnouncementTable() {
     <div id="edenX1FinalRewardsCard" class="dash-card dash-weighted-contribution-card dash-contribution-weighted-card eden-x1-weighted-card eden-x1-slots-card eden-x1-announcement-card${rewardViewClass}" data-announcement-export="top20" tabindex="-1">
       <div class="dash-card-hdr dash-card-hdr-wrap">
         <h2 class="dash-card-title">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
             <path d="M8 21h8" />
             <path d="M12 17v4" />
             <path d="M17 4H7v5a5 5 0 0 0 10 0Z" />
@@ -7288,7 +7276,7 @@ function renderEdenPodium() {
     const name = stripGuildTagsFromPlayerName(row.playerName || '');
     const score = formatEdenNumber(valueOf(row.weightedScore || 0));
     return `<div class="eden-x1-podium-card" data-rank="${rank}">
-      <span class="eden-x1-podium-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5v1a4 4 0 0 0 4 4M16 6h3v1a4 4 0 0 1-4 4M12 12v4M9 20h6M10 16h4v4h-4z"/></svg></span>
+      <span class="eden-x1-podium-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5v1a4 4 0 0 0 4 4M16 6h3v1a4 4 0 0 1-4 4M12 12v4M9 20h6M10 16h4v4h-4z"/></svg></span>
       <span class="eden-x1-podium-name">${esc(name)}</span>
       <span class="eden-x1-podium-score">${esc(score)}</span>
       <div class="eden-x1-podium-bar"><span class="eden-x1-podium-rank-num">${rank}</span></div>

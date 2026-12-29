@@ -75,7 +75,7 @@ const FOCUS_RADIUS = 15;
 
 // A small brush: the skin-code mark on a lineup, explained by its tooltip.
 const SKIN_ICON =
-  '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18.4 3.6a2 2 0 0 1 2.8 2.8L12 15.6 8.4 12z"/><path d="M8 13.5c-2.2 0-3.6 1.5-3.6 3.4 0 1.5-.8 2.3-1.9 2.6 1 .9 2.6 1.4 4.2 1.4 2.9 0 4.8-1.9 4.8-4.3z"/></svg>';
+  '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18.4 3.6a2 2 0 0 1 2.8 2.8L12 15.6 8.4 12z"/><path d="M8 13.5c-2.2 0-3.6 1.5-3.6 3.4 0 1.5-.8 2.3-1.9 2.6 1 .9 2.6 1.4 4.2 1.4 2.9 0 4.8-1.9 4.8-4.3z"/></svg>';
 
 const KEYS_HTML = `
   <table>
