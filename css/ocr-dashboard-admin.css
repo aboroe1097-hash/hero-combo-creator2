@@ -2770,6 +2770,33 @@
   color: var(--text-primary);
   font-weight: 600;
 }
+/* On a phone the table stacks into cards. At its desktop width every value sat
+   outside the card. */
+@media (max-width: 768px) {
+  #ocrDashboardRoot .dash-duty-summary-table.dash-table--stack {
+    min-width: 0;
+  }
+  #ocrDashboardRoot .dash-duty-summary-table.dash-table--stack td:nth-child(n) {
+    min-width: 0;
+    text-align: start;
+    white-space: normal;
+  }
+  #ocrDashboardRoot :is(.dash-duty-summary-table, .dash-duty-detail-table).dash-table--stack td {
+    grid-template-columns: 100px minmax(0, 1fr);
+  }
+  #ocrDashboardRoot .dash-table--stack .dash-duty-match-confirm {
+    max-width: 100%;
+    letter-spacing: 0;
+    white-space: normal;
+  }
+  #ocrDashboardRoot .dash-table--stack td::before {
+    letter-spacing: 0;
+  }
+  #ocrDashboardRoot .dash-activity-kpi-label {
+    letter-spacing: -0.02em;
+    text-transform: none;
+  }
+}
 #ocrDashboardRoot .dash-vote-summary-table {
   min-width: 760px;
   table-layout: fixed;

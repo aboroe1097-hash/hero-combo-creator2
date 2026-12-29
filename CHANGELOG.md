@@ -11,6 +11,7 @@ This is the release history, newest first. Entries describe their release-time b
 - Icons are one set, drawn the same way everywhere, and each tool has its own. Strife over Dragon has crossed swords and VTS Admin a padlock; both used to be the same shield.
 - The tabs mark what is new with a dot instead of a small label on top of the name. The More menu still spells it out.
 - Velo's Rampart fits a phone without sliding sideways, and its theme button no longer shows the sun and the moon at once.
+- Admin on a phone: the Pathers summary shows its values again. They sat outside the card.
 - A link to the site shared in a chat now shows a wide picture with the name and six heroes, and the icon of the installed app is sharp at every size.
 
 ## 17.1.0 - 2026-12-26
