@@ -2650,6 +2650,10 @@
   display: block;
   word-break: break-word;
 }
+/* A time or a position is one value; it never breaks in the middle. */
+#ocrDashboardRoot .dash-duty-detail-table :is(td:nth-child(3), td:nth-child(5)) .dash-duty-cell-value {
+  white-space: nowrap;
+}
 #ocrDashboardRoot .dash-duty-times {
   line-height: 1.35;
 }

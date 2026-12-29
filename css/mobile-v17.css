@@ -442,6 +442,7 @@
       grid-area: heroes !important;
       display: grid !important;
       grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      align-items: start !important;
       gap: 8px !important;
       width: 100% !important;
       min-width: 0 !important;
@@ -478,7 +479,9 @@
 
     #app .generated-combo-card .saved-combo-slot-item span,
     #app .generated-combo-card .gen-combo-slot-label {
-      display: block !important;
+      display: -webkit-box !important;
+      -webkit-box-orient: vertical !important;
+      -webkit-line-clamp: 2 !important;
       width: 100% !important;
       max-width: 100% !important;
       margin: 0 !important;
@@ -491,8 +494,7 @@
       font-weight: 600 !important;
       line-height: 1.2 !important;
       text-align: center !important;
-      text-overflow: ellipsis !important;
-      white-space: nowrap !important;
+      white-space: normal !important;
     }
 
     #app .generated-combo-card .generated-counter-row {
@@ -667,6 +669,55 @@
     #app .generated-combo-card .saved-combo-slot-item span,
     #app .generated-combo-card .gen-combo-slot-label {
       font-size: 0.75rem !important;
+    }
+  }
+
+  /* The narrowest phones (320px): every label keeps its whole words. */
+  @media (max-width: 340px) {
+    #app .tool-nav-inner {
+      grid-template-columns: minmax(0, 1fr) 44px !important;
+    }
+
+    #app #tabNavScroll .tab-pill,
+    #app .shell-more-button {
+      padding-inline: 0 !important;
+      letter-spacing: -0.03em !important;
+    }
+
+    #app #heroesSection .heroes-sort-control > span {
+      display: none !important;
+    }
+
+    #app #heroesSection .heroes-toolbar-actions {
+      gap: 4px !important;
+    }
+
+    #app #heroesSection .heroes-sort-control {
+      display: flex !important;
+      flex: 1 1 0 !important;
+      padding: 2px 4px !important;
+    }
+
+    #app #heroesSection .heroes-export-btn {
+      padding: 0 8px !important;
+    }
+
+    #comboFooterBar .drag-hint-text {
+      display: none !important;
+    }
+
+    #comboFooterBar:not(.hidden) {
+      grid-template-columns: 122px minmax(0, 1fr) !important;
+    }
+
+    #comboFooterBar .combo-slot {
+      width: 38px !important;
+      min-width: 38px !important;
+    }
+
+    #comboFooterBar #comboButtonsRow button {
+      padding: 4px 2px !important;
+      letter-spacing: 0 !important;
     }
   }
 }

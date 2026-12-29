@@ -106,6 +106,7 @@
   #app #researchSection .research-card-title { font: 700 20px/1.25 var(--ff-font-ui) !important; color: var(--eh-ink) !important; margin: 0 !important; min-height: 0 !important; }
   #app #researchSection .research-card-meta { display: flex !important; flex-wrap: wrap !important; gap: 4px 10px !important; align-items: baseline !important; margin-top: -8px !important; min-height: 0 !important; }
   #app #researchSection :is(.research-card-unlock, .research-card-resource) { font: 400 14px/1.4 var(--ff-font-ui) !important; color: var(--eh-ink-2) !important; border: 0 !important; background: none !important; padding: 0 !important; margin: 0 !important; }
+  #app #researchSection .research-card-resource { flex: 0 1 auto !important; max-width: 100% !important; text-align: start !important; }
   #app #researchSection .research-card-unlock span { display: none !important; }
   /* No condition: the name of the medal is enough. */
   #app #researchSection .research-card-unlock[hidden] { display: none !important; }

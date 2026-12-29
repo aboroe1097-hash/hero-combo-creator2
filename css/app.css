@@ -12048,6 +12048,7 @@ body.admin-standalone-page .command-kicker {
 }
 
 .generated-combo-card .saved-combo-slots {
+  align-items: flex-start;
   width: 100%;
   min-width: 0;
   justify-content: flex-start;
@@ -12073,6 +12074,11 @@ body.admin-standalone-page .command-kicker {
   max-width: 86px;
   font-size: 0.75rem;
   line-height: 1.15;
+}
+
+/* A long hero name takes a second line instead of losing its end. */
+.generated-combo-card .saved-combo-slot-item .gen-combo-slot-label {
+  white-space: normal;
 }
 
 .generated-combo-card .gen-score-panel {

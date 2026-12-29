@@ -469,7 +469,9 @@ const LIMITS = {
   // before the review fixes. Retain ~4 KiB.
   // 17.0.20: the rebuilt Route Planner measures 34832.9 KiB in CI. Retain ~4 KiB.
   // 17.1.0: the PDFs and sharing release measures 34847.5 KiB in CI. Retain ~4 KiB.
-  totalDeployBytes: 34852 * 1024,
+  // 17.1.1: the site's own fonts (about 200 KiB) and the sharp app icons and share
+  // card (about 280 KiB) bring CI to 35296.5 KiB. Retain ~4 KiB.
+  totalDeployBytes: 35301 * 1024,
   // Raised from 16 MiB for the two mapper map plates, which keep their pixel
   // dimensions because stage1-labeled.png carries fine label text that
   // quantisation would smudge. Audited at 17,566.1 KiB.
@@ -585,7 +587,8 @@ const LIMITS = {
   // 17.0.18 adds the Research & Towers Hub's stylesheet: 937.
   // 17.1.0 adds a picture of page one for each of the 14 PDFs, and a chunk shared by
   // the downloads page and the hub PDFs tab: 952.
-  deployFileCount: 952,
+  // 17.1.1 adds the font files with their licences, two app icons and the share card: 964.
+  deployFileCount: 964,
   // 17.1.1 serves Sora and the Arabic font from this site. The @font-face rules in
   // _tokens.css (about 1.5 KiB) replace a Google stylesheet that this check never
   // counted, so the six light pages below rise to their measured size plus ~1 KiB.

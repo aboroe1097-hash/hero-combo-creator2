@@ -919,7 +919,7 @@
   color: var(--ff-dash-ink-0e7490-1);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 #ocrDashboardRoot .dash-ops-analytics-btn {
@@ -940,7 +940,7 @@
 }
 #ocrDashboardRoot .dash-ops-card {
   min-height: 132px;
-  padding: 0.875rem;
+  padding: 0.75rem;
   border: 1px solid rgba(148, 163, 184, 0.18);
   border-radius: 10px;
   background: rgba(15, 23, 42, 0.58);
@@ -952,6 +952,7 @@
   color: var(--text-primary);
   font-size: clamp(1rem, 1.05vw, 1.25rem);
   line-height: 1.12;
+  letter-spacing: -0.02em;
 }
 #ocrDashboardRoot .dash-ops-card p {
   margin: 0.5rem 0 0;
