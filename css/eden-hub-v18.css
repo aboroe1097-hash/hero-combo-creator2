@@ -250,6 +250,8 @@ a.eh-signup { border: 1px solid var(--eh-line); border-radius: var(--eh-r); back
   /* Tools and the bar under the map */
   #edenMapRoot .eden-tool-segment { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 4px !important; width: auto !important; padding: 4px !important; border: 1px solid var(--eh-line) !important; border-radius: var(--eh-r) !important; background: var(--eh-card) !important; overflow: visible !important; }
   #edenMapRoot .eden-tool-segment .eden-tool-btn { padding: 4px 2px !important; border: 0 !important; background: none !important; color: var(--eh-ink-2) !important; font-size: 14px !important; }
+  /* The Russian names are longer than their buttons at 14px. */
+  @media (max-width: 640px) { #edenMapRoot:lang(ru) .eden-tool-segment .eden-tool-btn { padding-inline: 0 !important; font-size: 12px !important; letter-spacing: -0.02em !important; } }
   #edenMapRoot .eden-tool-segment .eden-tool-btn.active { background: var(--eh-soft) !important; color: var(--eh-accent-ink) !important; font-weight: 600 !important; }
   #edenMapRoot .eden-path-tools { display: none !important; flex-wrap: wrap !important; gap: 8px !important; width: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; overflow: visible !important; }
   #edenMapRoot .eden-path-tools.eden-path-tools--visible { display: flex !important; height: auto !important; max-height: none !important; }

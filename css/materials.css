@@ -2027,8 +2027,7 @@
     padding: 0.375rem 0.625rem;
     font-size: 0.75rem;
     font-weight: 600;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.2;
   }
 }
 
@@ -2816,6 +2815,10 @@
 .dm-v2 .dm-set-picker button {
   min-height: 40px;
   font-size: 0.75rem;
+}
+.dm-set-picker button:lang(ru) {
+  padding-inline: 0 !important;
+  letter-spacing: -0.03em;
 }
 
 .dm-v2 .dm-plan-bar__progress {

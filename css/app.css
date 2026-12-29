@@ -12818,8 +12818,7 @@ body.admin-standalone-page .command-kicker {
   color: #94a3b8;
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  text-align: center;
 }
 
 .strife-stage-grid {

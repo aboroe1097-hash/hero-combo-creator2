@@ -46,7 +46,7 @@ One filled button per group: the thing most people came to do. The rest are outl
 
 ## Type
 
-One font, Sora, from `fonts/` on our own site. Arabic pages add IBM Plex Sans Arabic; other pages never load it. Both are set by `--ff-font-ui`, so no rule names a font. Digits all have the same width, so numbers line up in columns without a second font.
+One font, Sora, from `fonts/` on our own site. Arabic pages add IBM Plex Sans Arabic; other pages never load it. Cyrillic letters use Onest, which loads only when a page shows some. All are set by `--ff-font-ui`, so no rule names a font. Digits all have the same width, so numbers line up in columns without a second font.
 
 | Size | Use it for |
 |---|---|

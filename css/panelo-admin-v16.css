@@ -376,6 +376,7 @@
 
     :root[data-ui-style='panelo'] #ocrDashboardRoot .pn-admin-rail .dash-subtab-btn span {
       font-size: inherit !important;
+      white-space: normal !important;
     }
 
     :root[data-ui-style='panelo']

@@ -5,7 +5,8 @@
    ============================================================= */
 
 /* The site serves its own lettering (OFL, see fonts/). Sora is the only typeface;
-   it has no Arabic letters, so Arabic pages add IBM Plex Sans Arabic below. */
+   it has no Arabic letters, so Arabic pages add IBM Plex Sans Arabic below, and no
+   Cyrillic ones, so Onest covers those wherever they appear. */
 @font-face {
   font-family: 'Sora';
   font-weight: 400;
@@ -44,6 +45,13 @@
   font-weight: 700;
   font-display: swap;
   src: url('../fonts/sora-latin-700.woff2');
+}
+@font-face {
+  font-family: 'Onest';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/onest-cyrillic.woff2');
+  unicode-range: U+400-4FF, U+2116;
 }
 @font-face {
   font-family: 'Plex Arabic';
@@ -128,7 +136,7 @@
   --ff-grad-primary: var(--ff-gradient-primary);
   --ff-grad-celestial: var(--ff-gradient-celestial);
 
-  --ff-font-ui: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ff-font-ui: 'Sora', 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ff-font-mono: var(--ff-font-ui);
   --ff-font-data: var(--ff-font-ui);
   /* Digits of equal width, so numbers line up in lists and tables. */
@@ -367,7 +375,7 @@
 }
 
 :root:lang(ar) {
-  --ff-font-ui: 'Sora', 'Plex Arabic', system-ui, sans-serif;
+  --ff-font-ui: 'Sora', 'Plex Arabic', 'Onest', system-ui, sans-serif;
 }
 
 [data-theme='light'] {

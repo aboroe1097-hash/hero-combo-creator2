@@ -219,8 +219,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 34792 since 17.0.19: the Research & Towers Hub revamp.
   // 34837 since 17.0.20: the rebuilt Route Planner measures 34832.9 KiB.
   // 34852 since 17.1.0: the PDFs and sharing release measures 34847.5 KiB.
-  // 35301 since 17.1.1: our own fonts, app icons and share card measure 35296.5 KiB.
-  assert.match(sizeCheck, /totalDeployBytes: 35301 \* 1024/);
+  // 35324 since 17.1.1: our own fonts, app icons and share card.
+  assert.match(sizeCheck, /totalDeployBytes: 35324 \* 1024/);
   // 736 since the 2027 signup revival: sharing js/all-star-boh-model.js between
   // the member route, the admin dashboard and the AI public-data adapter emits
   // two chunks no single route owned before (measured 733 files, three spare).
@@ -243,8 +243,8 @@ test('aggregate CSS budget records the current route-isolated feature baseline',
   // 934 since 17.0.15: the winter scene's lazy script and stylesheet.
   // 936 since 17.0.16: the Eden Hub's stylesheet and Home picture.
   // 937 since 17.0.19: the Research & Towers Hub's stylesheet.
-  // 964 since 17.1.1: fonts and their licences, app icons and the share card.
-  assert.match(sizeCheck, /deployFileCount: 964/);
+  // 966 since 17.1.1: fonts and their licences, app icons and the share card.
+  assert.match(sizeCheck, /deployFileCount: 966/);
   // 16.7.12: the six standalone pages load the Panelo layer and its page rules.
   assert.match(sizeCheck, /'profile\.html': \{ desktop: 70 \* 1024, mobile: 70 \* 1024 \}/);
   assert.match(sizeCheck, /'arcade\.html': \{ desktop: 491 \* 1024, mobile: 587 \* 1024 \}/);
