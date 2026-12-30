@@ -2,6 +2,11 @@
 
 This is the release history, newest first. Entries describe their release-time behavior and may refer to retired features. For the current toolkit use the [README](README.md); for release rules use [AGENTS.md](AGENTS.md). Documentation and internal cleanup may ship without an application-version change.
 
+## 17.1.2 - 2026-12-30
+
+- Account page: when Google sign-in cannot load on a device, the message now says so and what to try: turn off an ad blocker or VPN, or use email and password. Before, it said the account service was unavailable, as if everyone were locked out.
+- Account page: when the browser cannot save a sign-in, for example in private browsing or with full storage, the message says that instead. Any other account failure shows its error code, and error messages stay for 12 seconds instead of 5.
+
 ## 17.1.1 - 2026-12-28
 
 - Hero Atlas: the X8 heroes no longer all show 100. Cyrus leads with 90, then Warhammer 88, Warden 87, Bjorn 85, Ragnar 83, Scarlet Reaver 81 and Skanda 80. Before, their scores went over the limit, so the list put them in alphabetical order.

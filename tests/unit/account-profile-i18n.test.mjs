@@ -248,7 +248,6 @@ test('account errors map deterministically and never expose raw Firebase message
     'auth/user-disabled',
     'auth/operation-not-allowed',
     'auth/network-request-failed',
-    'auth/internal-error',
     'auth/account-exists-with-different-credential',
     'auth/invalid-password',
     'auth/wrong-password',
@@ -287,4 +286,31 @@ test('account errors map deterministically and never expose raw Firebase message
     accountErrorMessage({ code: 'auth/weak-password' }, keyTranslator),
     'translated:error.weakPassword'
   );
+});
+
+test('auth/internal-error names the real cause instead of an outage', () => {
+  const internal = (customData) => ({ code: 'auth/internal-error', customData });
+  for (const locale of ACCOUNT_LOCALES) {
+    const pack = ACCOUNT_I18N_PACKS[locale];
+    // Firebase attaches the script tag's error event when Google's helper cannot load.
+    assert.equal(
+      accountErrorMessage(internal({ type: 'error' }), locale),
+      pack['error.googleUnavailable'],
+      locale
+    );
+    // Firebase 12.19 attaches the storage exception when the session cannot be saved.
+    assert.equal(
+      accountErrorMessage(internal({ originalError: new Error('QuotaExceededError') }), locale),
+      pack['error.storageUnavailable'],
+      locale
+    );
+    // Any other cause keeps the service message, with the code for a screenshot.
+    for (const customData of [undefined, {}, { appName: '[DEFAULT]' }]) {
+      assert.equal(
+        accountErrorMessage(internal(customData), locale),
+        `${pack['error.internal']} (auth/internal-error)`,
+        locale
+      );
+    }
+  }
 });
