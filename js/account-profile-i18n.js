@@ -107,9 +107,9 @@ const BASE_ACCOUNT_TRANSLATIONS = {
     'error.network': 'Check your connection and try again.',
     'error.internal': 'The account service is temporarily unavailable.',
     'error.googleUnavailable':
-      'Google sign-in could not load on this device. Turn off any ad blocker or VPN and try again, or use email and password.',
+      'Google sign-in could not load here. Turn off any ad blocker or VPN, or use email and password.',
     'error.storageUnavailable':
-      'This browser could not save your sign-in. Leave private browsing or free up storage, then try again.',
+      'This browser could not save your sign-in. Leave private browsing or free up storage.',
     'error.invalidGameName': 'Enter your in-game name (1–50 characters).',
     'error.invalidState': 'Enter your current state (up to 160 characters).',
     'error.invalidReferralSource': 'Tell us how you heard about us (up to 160 characters).',
@@ -187,9 +187,9 @@ const BASE_ACCOUNT_TRANSLATIONS = {
     'error.network': 'Comprueba tu conexión y vuelve a intentarlo.',
     'error.internal': 'El servicio de cuentas no está disponible temporalmente.',
     'error.googleUnavailable':
-      'El acceso con Google no se pudo cargar en este dispositivo. Desactiva el bloqueador de anuncios o la VPN y vuelve a intentarlo, o usa correo y contraseña.',
+      'El acceso con Google no se pudo cargar. Desactiva el bloqueador de anuncios o la VPN, o usa correo y contraseña.',
     'error.storageUnavailable':
-      'Este navegador no pudo guardar tu sesión. Sal de la navegación privada o libera espacio y vuelve a intentarlo.',
+      'Este navegador no pudo guardar tu sesión. Sal de la navegación privada o libera espacio.',
     'error.invalidGameName': 'Introduce tu nombre en el juego (1–50 caracteres).',
     'error.invalidState': 'Introduce tu estado actual (máximo 160 caracteres).',
     'error.invalidReferralSource': 'Cuéntanos cómo nos conociste (máximo 160 caracteres).',
@@ -268,9 +268,9 @@ const BASE_ACCOUNT_TRANSLATIONS = {
     'error.network': 'Verifique sua conexão e tente novamente.',
     'error.internal': 'O serviço de contas está temporariamente indisponível.',
     'error.googleUnavailable':
-      'O login do Google não carregou neste dispositivo. Desative o bloqueador de anúncios ou a VPN e tente novamente, ou use e-mail e senha.',
+      'O login do Google não carregou. Desative o bloqueador de anúncios ou a VPN, ou use e-mail e senha.',
     'error.storageUnavailable':
-      'Este navegador não conseguiu salvar seu login. Saia da navegação privada ou libere espaço e tente novamente.',
+      'Este navegador não conseguiu salvar seu login. Saia da navegação privada ou libere espaço.',
     'error.invalidGameName': 'Digite seu nome no jogo (1–50 caracteres).',
     'error.invalidState': 'Digite seu estado atual (até 160 caracteres).',
     'error.invalidReferralSource': 'Conte como você nos conheceu (até 160 caracteres).',
@@ -349,9 +349,9 @@ const BASE_ACCOUNT_TRANSLATIONS = {
     'error.network': 'Prüfe deine Verbindung und versuche es erneut.',
     'error.internal': 'Der Kontodienst ist vorübergehend nicht verfügbar.',
     'error.googleUnavailable':
-      'Die Google-Anmeldung konnte auf diesem Gerät nicht geladen werden. Schalte Werbeblocker oder VPN aus und versuche es erneut, oder nutze E-Mail und Passwort.',
+      'Die Google-Anmeldung wurde nicht geladen. Schalte Werbeblocker oder VPN aus, oder nutze E-Mail und Passwort.',
     'error.storageUnavailable':
-      'Dieser Browser konnte deine Anmeldung nicht speichern. Verlasse den privaten Modus oder gib Speicherplatz frei und versuche es erneut.',
+      'Dieser Browser konnte deine Anmeldung nicht speichern. Verlasse den privaten Modus oder gib Speicher frei.',
     'error.invalidGameName': 'Gib deinen Namen im Spiel ein (1–50 Zeichen).',
     'error.invalidState': 'Gib deinen aktuellen Staat ein (höchstens 160 Zeichen).',
     'error.invalidReferralSource': 'Sag uns, wie du von uns erfahren hast (höchstens 160 Zeichen).',
@@ -430,9 +430,9 @@ const BASE_ACCOUNT_TRANSLATIONS = {
     'error.network': 'Vérifiez votre connexion et réessayez.',
     'error.internal': 'Le service de compte est temporairement indisponible.',
     'error.googleUnavailable':
-      'La connexion Google n’a pas pu se charger sur cet appareil. Désactivez le bloqueur de publicités ou le VPN et réessayez, ou utilisez e-mail et mot de passe.',
+      'La connexion Google n’a pas pu se charger. Désactivez le bloqueur de publicités ou le VPN, ou utilisez e-mail et mot de passe.',
     'error.storageUnavailable':
-      'Ce navigateur n’a pas pu enregistrer votre connexion. Quittez la navigation privée ou libérez de l’espace, puis réessayez.',
+      'Ce navigateur n’a pas pu enregistrer votre connexion. Quittez la navigation privée ou libérez de l’espace.',
     'error.invalidGameName': 'Saisissez votre nom dans le jeu (1 à 50 caractères).',
     'error.invalidState': 'Saisissez votre état actuel (160 caractères maximum).',
     'error.invalidReferralSource':
@@ -511,9 +511,9 @@ const BASE_ACCOUNT_TRANSLATIONS = {
     'error.network': 'Provjerite vezu i pokušajte ponovno.',
     'error.internal': 'Usluga računa privremeno nije dostupna.',
     'error.googleUnavailable':
-      'Prijava putem Googlea nije se učitala na ovom uređaju. Isključite blokator oglasa ili VPN i pokušajte ponovno ili upotrijebite e-poštu i lozinku.',
+      'Prijava putem Googlea nije se učitala. Isključite blokator oglasa ili VPN ili upotrijebite e-poštu i lozinku.',
     'error.storageUnavailable':
-      'Ovaj preglednik nije mogao spremiti vašu prijavu. Izađite iz privatnog načina ili oslobodite prostor pa pokušajte ponovno.',
+      'Ovaj preglednik nije mogao spremiti prijavu. Izađite iz privatnog načina ili oslobodite prostor.',
     'error.invalidGameName': 'Unesite ime u igri (1–50 znakova).',
     'error.invalidState': 'Unesite trenutačnu državu (najviše 160 znakova).',
     'error.invalidReferralSource': 'Recite nam kako ste čuli za nas (najviše 160 znakova).',
@@ -592,9 +592,9 @@ const BASE_ACCOUNT_TRANSLATIONS = {
     'error.network': 'Bağlantınızı kontrol edip yeniden deneyin.',
     'error.internal': 'Hesap hizmeti geçici olarak kullanılamıyor.',
     'error.googleUnavailable':
-      'Google ile oturum açma bu cihazda yüklenemedi. Reklam engelleyiciyi veya VPN’i kapatıp yeniden deneyin ya da e-posta ve şifre kullanın.',
+      'Google ile oturum açma yüklenemedi. Reklam engelleyiciyi veya VPN’i kapatın ya da e-posta ve şifre kullanın.',
     'error.storageUnavailable':
-      'Bu tarayıcı oturumunuzu kaydedemedi. Gizli gezinmeden çıkın veya depolama alanı açın, ardından yeniden deneyin.',
+      'Bu tarayıcı oturumunuzu kaydedemedi. Gizli gezinmeden çıkın veya yer açın.',
     'error.invalidGameName': 'Oyun içi adınızı girin (1–50 karakter).',
     'error.invalidState': 'Mevcut eyaletinizi girin (en fazla 160 karakter).',
     'error.invalidReferralSource': 'Bizi nereden duyduğunuzu belirtin (en fazla 160 karakter).',
@@ -672,9 +672,9 @@ const BASE_ACCOUNT_TRANSLATIONS = {
     'error.network': 'Проверьте подключение и повторите.',
     'error.internal': 'Сервис аккаунтов временно недоступен.',
     'error.googleUnavailable':
-      'Вход через Google не загрузился на этом устройстве. Отключите блокировщик рекламы или VPN и повторите попытку либо войдите по почте и паролю.',
+      'Вход через Google не загрузился. Отключите блокировщик рекламы или VPN либо войдите по почте и паролю.',
     'error.storageUnavailable':
-      'Браузер не смог сохранить ваш вход. Выйдите из приватного режима или освободите место и повторите попытку.',
+      'Браузер не смог сохранить вход. Выйдите из приватного режима или освободите место.',
     'error.invalidGameName': 'Введите имя в игре (1–50 символов).',
     'error.invalidState': 'Укажите текущий штат (не более 160 символов).',
     'error.invalidReferralSource': 'Расскажите, как вы о нас узнали (не более 160 символов).',
@@ -752,9 +752,9 @@ const BASE_ACCOUNT_TRANSLATIONS = {
     'error.network': 'Periksa koneksi Anda dan coba lagi.',
     'error.internal': 'Layanan akun untuk sementara tidak tersedia.',
     'error.googleUnavailable':
-      'Login Google tidak dapat dimuat di perangkat ini. Matikan pemblokir iklan atau VPN lalu coba lagi, atau gunakan email dan kata sandi.',
+      'Login Google tidak dapat dimuat. Matikan pemblokir iklan atau VPN, atau gunakan email dan kata sandi.',
     'error.storageUnavailable':
-      'Peramban ini tidak dapat menyimpan login Anda. Keluar dari mode privat atau kosongkan penyimpanan, lalu coba lagi.',
+      'Peramban ini tidak dapat menyimpan login Anda. Keluar dari mode privat atau kosongkan penyimpanan.',
     'error.invalidGameName': 'Masukkan nama dalam game Anda (1–50 karakter).',
     'error.invalidState': 'Masukkan state Anda saat ini (maksimal 160 karakter).',
     'error.invalidReferralSource':
@@ -828,10 +828,8 @@ const BASE_ACCOUNT_TRANSLATIONS = {
     'error.operationNotAllowed': '此登录方式不可用。',
     'error.network': '请检查网络连接后重试。',
     'error.internal': '账户服务暂时不可用。',
-    'error.googleUnavailable':
-      '此设备无法加载 Google 登录。请关闭广告拦截器或 VPN 后重试，或使用邮箱和密码登录。',
-    'error.storageUnavailable':
-      '此浏览器无法保存您的登录状态。请退出无痕浏览或释放存储空间后重试。',
+    'error.googleUnavailable': '无法加载 Google 登录。请关闭广告拦截器或 VPN，或使用邮箱和密码登录。',
+    'error.storageUnavailable': '此浏览器无法保存登录状态。请退出无痕浏览或释放存储空间。',
     'error.invalidGameName': '请输入游戏内名称（1–50 个字符）。',
     'error.invalidState': '请输入当前州（最多 160 个字符）。',
     'error.invalidReferralSource': '请告诉我们你是如何了解到我们的（最多 160 个字符）。',
@@ -906,9 +904,9 @@ const BASE_ACCOUNT_TRANSLATIONS = {
     'error.network': 'تحقق من اتصالك ثم حاول مجددًا.',
     'error.internal': 'خدمة الحساب غير متاحة مؤقتًا.',
     'error.googleUnavailable':
-      'تعذر تحميل تسجيل الدخول عبر Google على هذا الجهاز. أوقف مانع الإعلانات أو VPN ثم حاول مجددًا، أو استخدم البريد الإلكتروني وكلمة المرور.',
+      'تعذر تحميل تسجيل الدخول عبر Google. أوقف مانع الإعلانات أو VPN، أو استخدم البريد الإلكتروني وكلمة المرور.',
     'error.storageUnavailable':
-      'تعذر على هذا المتصفح حفظ تسجيل دخولك. اخرج من التصفح الخاص أو وفّر مساحة تخزين ثم حاول مجددًا.',
+      'تعذر على هذا المتصفح حفظ تسجيل دخولك. اخرج من التصفح الخاص أو وفّر مساحة.',
     'error.invalidGameName': 'أدخل اسمك داخل اللعبة (من 1 إلى 50 حرفًا).',
     'error.invalidState': 'أدخل ولايتك الحالية (حتى 160 حرفًا).',
     'error.invalidReferralSource': 'أخبرنا كيف سمعت عنا (حتى 160 حرفًا).',
@@ -984,10 +982,8 @@ const BASE_ACCOUNT_TRANSLATIONS = {
     'error.operationNotAllowed': '이 로그인 방법은 사용할 수 없습니다.',
     'error.network': '인터넷 연결을 확인한 후 다시 시도하세요.',
     'error.internal': '계정 서비스를 일시적으로 사용할 수 없습니다.',
-    'error.googleUnavailable':
-      '이 기기에서 Google 로그인을 불러오지 못했습니다. 광고 차단기나 VPN을 끄고 다시 시도하거나 이메일과 비밀번호를 사용하세요.',
-    'error.storageUnavailable':
-      '이 브라우저에 로그인 정보를 저장하지 못했습니다. 비공개 브라우징을 종료하거나 저장 공간을 확보한 후 다시 시도하세요.',
+    'error.googleUnavailable': 'Google 로그인을 불러오지 못했습니다. 광고 차단기나 VPN을 끄거나 이메일과 비밀번호를 사용하세요.',
+    'error.storageUnavailable': '이 브라우저에 로그인 정보를 저장하지 못했습니다. 비공개 브라우징을 종료하거나 저장 공간을 확보하세요.',
     'error.invalidGameName': '게임 내 이름을 입력하세요(1~50자).',
     'error.invalidState': '현재 주를 입력하세요(최대 160자).',
     'error.invalidReferralSource': '저희를 어떻게 알게 되었는지 알려 주세요(최대 160자).',
@@ -1067,9 +1063,9 @@ const BASE_ACCOUNT_TRANSLATIONS = {
     'error.network': 'Controlla la connessione e riprova.',
     'error.internal': 'Il servizio account è temporaneamente non disponibile.',
     'error.googleUnavailable':
-      'L’accesso con Google non si è caricato su questo dispositivo. Disattiva il blocco annunci o la VPN e riprova, oppure usa email e password.',
+      'L’accesso con Google non si è caricato. Disattiva il blocco annunci o la VPN, oppure usa email e password.',
     'error.storageUnavailable':
-      'Questo browser non è riuscito a salvare l’accesso. Esci dalla navigazione privata o libera spazio, poi riprova.',
+      'Questo browser non è riuscito a salvare l’accesso. Esci dalla navigazione privata o libera spazio.',
     'error.invalidGameName': 'Inserisci il nome nel gioco (1–50 caratteri).',
     'error.invalidState': 'Inserisci lo stato attuale (massimo 160 caratteri).',
     'error.invalidReferralSource': 'Spiega come ci hai conosciuto (massimo 160 caratteri).',
