@@ -353,7 +353,7 @@ test('profile page separates provider auth from required private profile complet
   assert.match(pageSource, /upgradeGuestWithGoogle\(\{/);
   assert.doesNotMatch(pageSource, /upgradeGuestWithGoogle\([^)]*collectOnboarding/);
   assert.doesNotMatch(pageSource, /reportOnboardingValidity/);
-  assert.match(pageSource, /setTimeout\(dismissStatus, kind === 'error' \? 5000 : 3500\)/);
+  assert.match(pageSource, /setTimeout\(dismissStatus, kind === 'error' \? 12000 : 3500\)/);
   assert.match(pageSource, /event\.key === 'Escape'/);
   assert.match(profileHtml, /id="accountStatusDismiss"/);
   // Assert against package.json rather than a literal: pinning 14.2.20 here is

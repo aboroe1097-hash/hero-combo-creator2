@@ -1,10 +1,18 @@
 // GENERATED FILE — do not edit by hand.
 // Regenerate with `npm run velo:changelog` (scripts/build-changelog-digest.mjs)
 // after every CHANGELOG.md release entry so Velo can answer "what changed?".
-export const VELO_CHANGELOG_DIGEST_VERSION = "17.1.1";
+export const VELO_CHANGELOG_DIGEST_VERSION = "17.1.2";
 
 export const VELO_CHANGELOG_DIGEST = Object.freeze(
   [
+  {
+    "version": "17.1.2",
+    "date": "2026-12-30",
+    "highlights": [
+      "Account page: when Google sign-in cannot load on a device, the message now says so and what to try: turn off an ad blocker or VPN, or use email and password. Before, it said the account service was unavailable, as if everyone were locked out.",
+      "Account page: when the browser cannot save a sign-in, for example in private browsing or with full storage, the message says that instead. Any other account failure shows its error code, and error messages stay for 12 seconds instead of 5."
+    ]
+  },
   {
     "version": "17.1.1",
     "date": "2026-12-28",
@@ -99,18 +107,6 @@ export const VELO_CHANGELOG_DIGEST = Object.freeze(
     "highlights": [
       "Eden Loyalty: Production vs Processing now shows two comparisons, in the live summary and in the results. \"Whole production\" counts all six sources and \"Supply units only\" counts sources 1, 2, 3 and 6. Each has its own sum, its share of the daily processing as a bar, and its own…",
       "Eden Loyalty: a note under the production sources says which ones make supply units for camp upgrades (1, 2, 3 and 6) and which make construction materials (4 and 5). Upgrade times are worked out as before, from supply units alone."
-    ]
-  },
-  {
-    "version": "17.0.13",
-    "date": "2026-12-22",
-    "highlights": [
-      "Velo is now version 2.0, with a new voice, a new chat and a new drawing of the same dragon.",
-      "Velo judges lineups and ideas. Give three heroes and it says where they stand on the list, which skills cannot reach, which troop buffs miss, what the lineup lacks and what beats it.",
-      "Velo works through what-ifs: swap a hero, move a row, change a troop, or fight a lineup you name. A drawing under the answer shows the lineup before and after, with its position on the list.",
-      "One or two enemy heroes are enough to ask for a counter; you no longer need the whole lineup.",
-      "New knowledge: 36 dated notes on battle rules, status effects, Eden, medals and seasons from public guides, and skills for 21 heroes the site had none for. Medal budgets, Royal Tech, artifacts, class paths, bounties, throne titles and Eden tiles can be asked about too.",
-      "Every answer says what it rests on: recorded fights, site data, a general rule, or community guides with their month."
     ]
   }
 ].map((release) =>

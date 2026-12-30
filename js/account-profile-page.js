@@ -97,7 +97,8 @@ function announce(message, kind = 'info') {
   statusMessage.textContent = message;
   status.dataset.kind = kind;
   status.hidden = !message;
-  if (message) statusTimer = globalThis.setTimeout(dismissStatus, kind === 'error' ? 5000 : 3500);
+  // Errors say what to do next, so they stay long enough to read and screenshot.
+  if (message) statusTimer = globalThis.setTimeout(dismissStatus, kind === 'error' ? 12000 : 3500);
 }
 
 function updateSaveState() {
