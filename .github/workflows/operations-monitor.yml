@@ -11,7 +11,7 @@ permissions:
 jobs:
   availability:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v7
@@ -33,10 +33,15 @@ jobs:
           for (const [name, url, validate] of checks) {
             let failure;
             for (let attempt = 0; attempt < 3; attempt += 1) {
+              // A provider can be slow for a moment; a real fault is still there a minute later.
+              if (attempt) await new Promise((resolve) => setTimeout(resolve, 60000));
               try {
                 const response = await fetch(url, { headers: { Origin: origin }, signal: AbortSignal.timeout(20000) });
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                if (validate) { if (!validate(await response.json())) throw new Error('Required configuration is unavailable'); }
+                if (validate) {
+                  const data = await response.json();
+                  if (!validate(data)) throw new Error(data.modelReady === false ? 'The AI model did not answer' : 'Required configuration is unavailable');
+                }
                 else if (!(await response.text()).includes('<html')) throw new Error('Expected a website page');
                 failure = null;
                 break;
