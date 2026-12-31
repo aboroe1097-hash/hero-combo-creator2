@@ -23,12 +23,7 @@ function formatBytes(bytes) {
 
 const processor = postcss([
   cssnano({
-    preset: [
-      'default',
-      {
-        normalizeUrl: false,
-      },
-    ],
+    disable: ['normalizeUrl'],
   }),
 ]);
 
